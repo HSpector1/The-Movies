@@ -2,13 +2,13 @@
 
 ## Cold start — new-host M1a, 2026-11-27
 
-Last writer: Codex coordinator. The Owner authorized new-host setup and the observed M1a baseline. Engine restoration and the engine lane completed. Native execution is pending the Owner's Unity install.
+Last writer: Codex coordinator. The Owner authorized new-host setup and the observed M1a baseline. Engine restoration and its lane completed. The Owner reports Unity installed and activated. The resume probe could not locate the editor binary from this session.
 
 - Engine `p18-season-20261028` at `18c3e8cfe11d0e294bef5e64aff362907ec2c627`. Unity `sprint15-consumer-20261028` at `4c4167671360fdfa13bad06594e64be075dfa2b8`. Records started at `2710f4c8ae64e144257e67f395eae0179fe938ce`. Use the three sibling worktrees under `~/Studio-M1a`. The transferred trees stay in place.
 - Read the [setup receipt](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/SETUP-RECEIPT.md) and [M1a results](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M1a/RESULTS.md) first. Work from the M1a continuation there. Browser KEEP stands. PR #20 stays draft.
 - CF09 projection 71 seal PASS, both typechecks and contract checks PASS, browser build index matches, Chrome smoke 1/1 and packaged supervisor help loads on Node 20.20.2 ARM64. Both source trees are clean. The owner-only Save48 inputs match all four recorded hashes. P13A remains MISSING-INPUT for M1b-P.
 - One coordinator and one heavy lane. No Studio lane or Unity job is in flight. The new host's lock and handoff-guard routes are configured. Direct observation of a Claude snapshot deferral remains open.
-- **Exact next action.** After the Owner installs and activates Unity 6000.3.22f1 ARM64, verify the installation and closed Editor, admit a fresh lane, and run the first cold `-batchmode -nographics -projectPath "$P" -quit -logFile "$EV/compile.log"` from the pinned project. Read the log and exit before EditMode, PlayMode, admission and launch. M1b requires a later authorization and actual M1a evidence.
+- **Exact next action.** Resolve the Owner-reported Unity.app path from Hub/Finder. Verify the installed 6000.3.22f1 ARM64 binary, macOS build support and closed Editor. Admit a fresh lane and run the first cold `-batchmode -nographics -projectPath "$P" -quit -logFile "$EV/compile.log"` from the pinned project. Read the log and exit before EditMode, PlayMode, admission and launch. M1b requires a later authorization and actual M1a evidence.
 
 ## Claude: current resume — 2026-10-27, 13:35 CDT
 

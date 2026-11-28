@@ -1,6 +1,6 @@
 # M1a results — 2026-11-27
 
-**Partial.** The engine baseline and CF09 pairing completed. The first native execution is blocked by the absent pinned Unity editor. There is no native compiler or test result yet.
+**Partial.** The engine baseline and CF09 pairing completed. On resume the Owner reported Unity 6000.3.22f1 installed and activated. The pinned Editor executable could not be located from this session. There is no native compiler or test result yet.
 
 ## Engine and pairing evidence
 
@@ -30,18 +30,20 @@ The first local binding attempt stopped before preflight because eight tracked s
 
 | Step | Outcome |
 |---|---|
-| Unity 6000.3.22f1 editor and module | **BLOCKED · TOOLCHAIN.** Hub and Editor are absent from the checked locations. Installation and licence activation are Owner actions. |
+| Unity 6000.3.22f1 editor and module | **BLOCKED · TOOLCHAIN DISCOVERY.** The Owner reports installation and activation. The expected ARM64 executable and macOS support could not be inspected. Licence readiness remains unverified from this session. |
 | Package resolution and compile | **UNRUN.** No Editor invocation or compiler diagnostics. Package versions are committed and resolution is pending. |
 | EditMode | **UNRUN.** No NUnit XML or executed cases. Sprint 15's predicted commission-profile failures remain predictions. |
 | PlayMode | **UNRUN.** No NUnit XML or executed cases. The projection-32 embedded wire dependency affects the 14 of 22 files identified by Revision 2. Actual failures and unaffected coverage still require measurement. |
 | macOS diagnostic build | **UNRUN.** No .app in the pinned checkout. Compile and any applicable cold-import admission evidence are required first. |
 | Supervised launch, Bridge and save | **UNRUN.** The native player was unavailable. No native Bridge session, studio founding, week advance or save was observed. |
 
+## Native resume — 2026-11-27, 19:54 EST
+
+The shell reports the same Apple M5 Max and macOS 27.0 build 26A428 recorded during setup. The default editor binary, both Applications folders, the Unity Hub data directory, Spotlight, LaunchServices and package receipts supplied no editor path. The local and remote source refs still match the published checkpoints, and the two source trees were clean. No Unity command ran and no heavy lane was acquired. The completed engine evidence was reused.
+
 ## Exact continuation
 
-The Owner installs the [Unity Hub](https://unity.com/download), signs in and activates the appropriate licence, then installs the Apple silicon editor from the [6000.3.22f1 release](https://unity.com/releases/editor/whats-new/6000.3.22f1). Leave the project closed for the batch lane.
-
-On confirmation, verify the installed ARM64 editor and Mac Standalone support, take a fresh lane, and run the first cold import and compile of the pinned project. In the admitted lane use the following command with a fresh external evidence folder:
+Get the path to `Unity.app` from the installed editor in Unity Hub's Installs view or Finder's Get Info. Verify the installed ARM64 editor and Mac Standalone support at that location, then take a fresh lane and run the first cold import and compile of the pinned project. Use that verified path for `U` if Hub installed it outside the default folder. In the admitted lane use the following command with a fresh external evidence folder:
 
 ```sh
 U='/Applications/Unity/Hub/Editor/6000.3.22f1/Unity.app/Contents/MacOS/Unity'
