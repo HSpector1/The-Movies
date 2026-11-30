@@ -8,6 +8,8 @@ Unity `a76afbf4` physically entered Industry at 100%, 150% and 200%. Unity `6129
 
 Unity `1ef11a47` adds Television under Industry and the published-choice commission draft. The genuine P18 supplemental campaign paid $900,000 at week 428 and reached an operational Laboratory in week 440. Run the focused gate on the integrated candidate, then qualify the native commission, cancellation and settlement.
 
+Unity `1ef11a47` passed all 536 focused EditMode checks. Independent review identified a licensed property that could be missed on a later Rights page. Unity `b2b39a7a` reads the later pages within the displayed authority. Verify this pair and complete supervised Television play.
+
 ## Previous checkpoint — M4 native financial workflows qualified, 2026-11-30
 
 Published engine `18c3e8cf` and Unity `5a93d140` passed 461 focused EditMode, 2,166 full EditMode and 159 affected PlayMode checks, the CF09 pair seal, macOS build and one independent review. The supervised native p15b5 campaign recorded the reviewed $2,000 loan and the separately confirmed $390,000 maximum shortcut. The p16 campaign paid $50,000 for diligence, acquired Night Orchard at $6,663,240 and reloaded its named save. One contract was retained, five exits settled and 34 titles transferred. The reloaded state matched the independent engine replay.
