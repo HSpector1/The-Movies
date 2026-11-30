@@ -12,7 +12,15 @@ The **NEW CURRENT-ENGINE FIXTURE** is generated and published at Unity `b451d62f
 
 Unity `26b5129c` also refreshes the P11 projection fixtures that blocked 27 EditMode cases. The pinned P11 generator emitted eight rows, each verified against its length, output hash and source hash. Both generators exited 0 in a single serialized source-generation run on battery, with unchanged before/after checkout snapshots. An independent reader inflated both C# literals and verified the provenance, raw hashes and research state. The static CF09 pair verification passed for the new source commit. [Exact pair verification](PAIR-VERIFICATION.json)
 
-The November 30 11:26 EST power sample was battery. The native sequence for this exact commit uses fresh AC admission per stage, in order: `m1b-focused-r1`, `m1b-full-r1` if focused passed, then `m1b-play-r1` in the isolated project. Its summary is `~/Studio-M1a/evidence/m1b-tools/native-gates.log`. A source or admission failure stops the sequence. Reconcile the XML and postflight records before claiming a new test result, hostile ACCEPT, native attestation or player interaction. M2 remains gated.
+## Native measurements on AC
+
+All gates were admitted sequentially. At Unity `b451d62f`, focused EditMode passed 172/172. Full unfiltered EditMode passed 1,950/1,950 with no skips and one passed generated-union F12 sentinel. Unfiltered PlayMode ran the same 229 named cases as M1a, with 218 passes, nine failures and the two existing IMGUI typing skips. Of the former 204 schema failures, 195 passed and nine reached different assertions. All 23 earlier passes remained green. The original mismatch count fell to zero. [Case outcomes](PLAYMODE-B451D62F.json)
+
+The three canonical freeze comparisons matched. PlayMode wrote only the observed AA setting in its disposable copy. The clone's HEAD and staged content also matched, although its index bytes changed. A scratch reproduction showed the postflight `git diff HEAD` can write index stat-cache data even with optional locks off. The original failed byte check stands. Using `-c diff.autoRefreshIndex=false` for evidence collection retained the exact index on the following native run.
+
+Independent hostile source review found that the compact Next Action Band omitted the disarm message displayed by the full memo. On local red commit `dbbcaf9b`, the compact-band witness read “NO PICTURE” and one of 35 cases failed. At published `86fd6540`, both memo surfaces show the disarm notice, a retained engine refusal has first priority, and the same 35 cases passed. At `fb7cecc7` the PlayMode person-change receipt scenario uses a detached engine profile with its contract terms applied. Its formerly failing case passed alone with the clone index and original project intact.
+
+The other eight `b451d62f` PlayMode failures concern Production/Company and film-journey screens. Keep the exact failing assertions and viewport sizes. The 1,950-case full EditMode result belongs to `b451d62f`. The final source verdict, attestation and physical campaign route remain outstanding.
 
 ## Earlier November 30 repair checkpoint
 

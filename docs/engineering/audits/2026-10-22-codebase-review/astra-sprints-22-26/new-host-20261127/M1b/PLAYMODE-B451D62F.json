@@ -1,0 +1,1169 @@
+{
+  "unity": "b451d62f0bbbeb5732286e4b3809b5018cce1b6d",
+  "baselineXML": "d7ee39910f8d1c871d687490440cf670a33d599c307f34262521aed8bc60f5cb",
+  "currentXML": "05eabbba11c1dc124f5830be014f9e562522db570fe8c53ba35a510558e1d199",
+  "transitions": {
+    "Passed -> Passed": 23,
+    "Failed -> Passed": 195,
+    "Failed -> Failed": 9,
+    "Skipped -> Skipped": 2
+  },
+  "cases": [
+    {
+      "test": "Studio.Tests.PlayMode.StudioCastingCompareNavigationTests.EscapeReturnsToComparisonScrollAndExactInvoker",
+      "before": "Passed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioCastingCompareNavigationTests.RefreshRevealsTheCurrentExactDossierHeading",
+      "before": "Passed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioCastingCompareNavigationTests.SuspendedRevealCannotMoveFocusAfterHideAndReopen",
+      "before": "Passed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDevelopmentDisplayedIntentTests.Development_ChangedReviewCannotReviveAnUnsentDecision(\"accept\",\"back-return\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDevelopmentDisplayedIntentTests.Development_ChangedReviewCannotReviveAnUnsentDecision(\"accept\",\"client\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDevelopmentDisplayedIntentTests.Development_ChangedReviewCannotReviveAnUnsentDecision(\"accept\",\"cover-return\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDevelopmentDisplayedIntentTests.Development_ChangedReviewCannotReviveAnUnsentDecision(\"accept\",\"disable\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDevelopmentDisplayedIntentTests.Development_ChangedReviewCannotReviveAnUnsentDecision(\"accept\",\"intent\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDevelopmentDisplayedIntentTests.Development_ChangedReviewCannotReviveAnUnsentDecision(\"accept\",\"no-receipt-rect\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDevelopmentDisplayedIntentTests.Development_ChangedReviewCannotReviveAnUnsentDecision(\"accept\",\"project\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDevelopmentDisplayedIntentTests.Development_ChangedReviewCannotReviveAnUnsentDecision(\"rewrite\",\"back-return\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDevelopmentDisplayedIntentTests.Development_ChangedReviewCannotReviveAnUnsentDecision(\"rewrite\",\"client\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDevelopmentDisplayedIntentTests.Development_ChangedReviewCannotReviveAnUnsentDecision(\"rewrite\",\"cover-return\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDevelopmentDisplayedIntentTests.Development_ChangedReviewCannotReviveAnUnsentDecision(\"rewrite\",\"disable\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDevelopmentDisplayedIntentTests.Development_ChangedReviewCannotReviveAnUnsentDecision(\"rewrite\",\"intent\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDevelopmentDisplayedIntentTests.Development_ChangedReviewCannotReviveAnUnsentDecision(\"rewrite\",\"no-receipt-rect\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDevelopmentDisplayedIntentTests.Development_ChangedReviewCannotReviveAnUnsentDecision(\"rewrite\",\"project\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDevelopmentDisplayedIntentTests.Development_ChangedReviewCannotReviveAnUnsentDecision(\"rewrite\",\"unavailable\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDevelopmentDisplayedIntentTests.Development_ClientReplacementDetachesPresentationButKeepsOriginalPostAndRetryBytes(\"accept\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDevelopmentDisplayedIntentTests.Development_ClientReplacementDetachesPresentationButKeepsOriginalPostAndRetryBytes(\"rewrite\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDevelopmentDisplayedIntentTests.Development_DestroyedOriginalClientCannotLeaveAReceiptAssociationOnAutomaticDiscovery(\"accept\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDevelopmentDisplayedIntentTests.Development_DestroyedOriginalClientCannotLeaveAReceiptAssociationOnAutomaticDiscovery(\"rewrite\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDevelopmentDisplayedIntentTests.Development_HealthyReadKeepsOneExactDecisionAndClearsPendingFeedbackOnReceipt(\"accept\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDevelopmentDisplayedIntentTests.Development_HealthyReadKeepsOneExactDecisionAndClearsPendingFeedbackOnReceipt(\"rewrite\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDevelopmentDisplayedIntentTests.Development_OnlyItsMatchingRejectionClearsPendingAndShowsTheAuthorityRemedy(\"accept\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDevelopmentDisplayedIntentTests.Development_OnlyItsMatchingRejectionClearsPendingAndShowsTheAuthorityRemedy(\"rewrite\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDevelopmentDisplayedIntentTests.Development_UnarmedDecisionRefusesBeforeAnyReservation(\"accept\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDevelopmentDisplayedIntentTests.Development_UnarmedDecisionRefusesBeforeAnyReservation(\"rewrite\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDevelopmentDisplayedIntentTests.Development_UnavailableRewriteRefusesBeforeAnyReservation",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.ActualEngineRefusalRetainsItsSentenceAndUnchangedDraftLatch",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.ChangedPackageOrOwnerCancelsOnlyTheUnsentConfirmation(\"antagonist\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.ChangedPackageOrOwnerCancelsOnlyTheUnsentConfirmation(\"back\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.ChangedPackageOrOwnerCancelsOnlyTheUnsentConfirmation(\"close\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.ChangedPackageOrOwnerCancelsOnlyTheUnsentConfirmation(\"context\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.ChangedPackageOrOwnerCancelsOnlyTheUnsentConfirmation(\"covered\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.ChangedPackageOrOwnerCancelsOnlyTheUnsentConfirmation(\"craft\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.ChangedPackageOrOwnerCancelsOnlyTheUnsentConfirmation(\"digest\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.ChangedPackageOrOwnerCancelsOnlyTheUnsentConfirmation(\"director\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.ChangedPackageOrOwnerCancelsOnlyTheUnsentConfirmation(\"disabled\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.ChangedPackageOrOwnerCancelsOnlyTheUnsentConfirmation(\"escape\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.ChangedPackageOrOwnerCancelsOnlyTheUnsentConfirmation(\"hidden\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.ChangedPackageOrOwnerCancelsOnlyTheUnsentConfirmation(\"host-disabled\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.ChangedPackageOrOwnerCancelsOnlyTheUnsentConfirmation(\"lead\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.ChangedPackageOrOwnerCancelsOnlyTheUnsentConfirmation(\"marketing\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.ChangedPackageOrOwnerCancelsOnlyTheUnsentConfirmation(\"negative\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.ChangedPackageOrOwnerCancelsOnlyTheUnsentConfirmation(\"opaque\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.ChangedPackageOrOwnerCancelsOnlyTheUnsentConfirmation(\"project\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.ChangedPackageOrOwnerCancelsOnlyTheUnsentConfirmation(\"revision\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.ChangedPackageOrOwnerCancelsOnlyTheUnsentConfirmation(\"runtime\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.ChangedPackageOrOwnerCancelsOnlyTheUnsentConfirmation(\"session\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.ChangedPackageOrOwnerCancelsOnlyTheUnsentConfirmation(\"support\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.ComparedUnavailableReturnKeepsExactPassageAndFocusThroughOrdinaryBindsAcrossSixSizes",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.ComparisonControlsRefreshChangedFactsDraftPinsAndNewContextsWithIdenticalIds",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.ComparisonReturnYieldsToWheelRolePinsContextHideAndFocusCallbacks",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.DisabledButLiveBridgeCannotAdmitANewConfirmation",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.EmptyPackageShortageAndReceiptLeaveCandidatesAndActionsReachableAcrossSixSizes",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.FilledLongRoleNamesAndUnavailablePersonLeaveReadinessActionsAndCandidatesReachableAcrossSixSizes",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.FormedProjectMayLeaveBoardBeforeItsOwnedReceiptArrives",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.HealthyReadReservesOneExactQuoteWithoutLocalReceiptOrRequote",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.PostedRequestSurvivesDetachmentButItsOldCallbackCannotReopenReceipt(\"back\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.PostedRequestSurvivesDetachmentButItsOldCallbackCannotReopenReceipt(\"close\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.PostedRequestSurvivesDetachmentButItsOldCallbackCannotReopenReceipt(\"context\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.PostedRequestSurvivesDetachmentButItsOldCallbackCannotReopenReceipt(\"disabled\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.PostedRequestSurvivesDetachmentButItsOldCallbackCannotReopenReceipt(\"escape\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.PostedRequestSurvivesDetachmentButItsOldCallbackCannotReopenReceipt(\"host-disabled\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.PostedRequestSurvivesDetachmentButItsOldCallbackCannotReopenReceipt(\"runtime\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.PostedRequestSurvivesDetachmentButItsOldCallbackCannotReopenReceipt(\"session\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.PublicEditAndReturnCannotReviveTheOldReviewedConfirmation(\"marketing\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.PublicEditAndReturnCannotReviveTheOldReviewedConfirmation(\"negative\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.PublicEditAndReturnCannotReviveTheOldReviewedConfirmation(\"person\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedGreenlightHostTests.ReviewFeedbackAndButtonsRemainContainedAtAllRequiredTextSizesAndViewports",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.ContractCancelledUnsentReviewCannotReviveByReopeningSamePerson",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.ContractChangedOwnerCancelsUnsentWithoutRequoting",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.ContractHealthyReadRetainsAttachedReviewAndPostsItsOriginalQuoteOnce",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.ContractPointerDownCannotCommitAReplacementQuote",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.ContractPostedResponseKeepsOriginalPersonAfterClosingAndChangingProfile",
+      "before": "Failed",
+      "after": "Failed",
+      "message": "Newtonsoft.Json.JsonSerializationException : Cannot write a null value for property 'collaborators'. Property requires a value. Path ''."
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.ContractReplacementClientCannotCompleteOriginalPostedAction",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.HealthyReadReservesExactlyOnePublishedActionAndDoesNotClaimSubmission",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.ImmediatePathRechecksActualAdmission(\"disabled\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.ImmediatePathRechecksActualAdmission(\"duplicate\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.ImmediatePathRechecksActualAdmission(\"hidden\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.ImmediatePathRechecksActualAdmission(\"token\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.OriginalRefusalReleasesOnlyItsPendingDecision",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.PostedNavigationKeepsExactBytesAndOriginalReceiptOwner(\"closed\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.PostedNavigationKeepsExactBytesAndOriginalReceiptOwner(\"menu-return\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.PostedNavigationKeepsExactBytesAndOriginalReceiptOwner(\"route-return\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.PostedNavigationKeepsExactBytesAndOriginalReceiptOwner(\"selection-return\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.RemovedProductionBeforeAcceptedSnapshotRetainsItsExactReceipt",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.SetChangedAuthorityClearsUnsentPresentationWithoutAskingAnotherQuote",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.SetHealthyReadKeepsOneReviewedQuoteAndPostedBytesSurviveClose",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.SetLeavingAndReopeningTheSamePreviewCancelsUnsentConfirmation",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.SetPointerDownCannotCommitAReplacementQuote",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.UnsentDecisionCannotSurviveAChangedOwnerOrLeaveAndReturn(\"closed\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.UnsentDecisionCannotSurviveAChangedOwnerOrLeaveAndReturn(\"closed-open-seams\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.UnsentDecisionCannotSurviveAChangedOwnerOrLeaveAndReturn(\"digest\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.UnsentDecisionCannotSurviveAChangedOwnerOrLeaveAndReturn(\"director\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.UnsentDecisionCannotSurviveAChangedOwnerOrLeaveAndReturn(\"disabled\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.UnsentDecisionCannotSurviveAChangedOwnerOrLeaveAndReturn(\"duplicate\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.UnsentDecisionCannotSurviveAChangedOwnerOrLeaveAndReturn(\"hidden\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.UnsentDecisionCannotSurviveAChangedOwnerOrLeaveAndReturn(\"menu-return\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.UnsentDecisionCannotSurviveAChangedOwnerOrLeaveAndReturn(\"read-failed\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.UnsentDecisionCannotSurviveAChangedOwnerOrLeaveAndReturn(\"removed\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.UnsentDecisionCannotSurviveAChangedOwnerOrLeaveAndReturn(\"revision\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.UnsentDecisionCannotSurviveAChangedOwnerOrLeaveAndReturn(\"route-return\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.UnsentDecisionCannotSurviveAChangedOwnerOrLeaveAndReturn(\"runtime\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.UnsentDecisionCannotSurviveAChangedOwnerOrLeaveAndReturn(\"selection-return\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.UnsentDecisionCannotSurviveAChangedOwnerOrLeaveAndReturn(\"session\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedProductionOperationTests.UnsentDecisionCannotSurviveAChangedOwnerOrLeaveAndReturn(\"token\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedReviewAcknowledgementTests.ARefusedOriginalRequestReleasesPendingWithoutAnAcknowledgementLatch",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedReviewAcknowledgementTests.AnotherCastingSessionIntentCannotConfirmTheDisplayedResults",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedReviewAcknowledgementTests.ChangedOwnerOrReviewCancelsUnsentConfirmation(\"close\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedReviewAcknowledgementTests.ChangedOwnerOrReviewCancelsUnsentConfirmation(\"context\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedReviewAcknowledgementTests.ChangedOwnerOrReviewCancelsUnsentConfirmation(\"covered\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedReviewAcknowledgementTests.ChangedOwnerOrReviewCancelsUnsentConfirmation(\"digest\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedReviewAcknowledgementTests.ChangedOwnerOrReviewCancelsUnsentConfirmation(\"disabled\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedReviewAcknowledgementTests.ChangedOwnerOrReviewCancelsUnsentConfirmation(\"hidden\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedReviewAcknowledgementTests.ChangedOwnerOrReviewCancelsUnsentConfirmation(\"project\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedReviewAcknowledgementTests.ChangedOwnerOrReviewCancelsUnsentConfirmation(\"review-session\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedReviewAcknowledgementTests.ChangedOwnerOrReviewCancelsUnsentConfirmation(\"revision\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedReviewAcknowledgementTests.ChangedOwnerOrReviewCancelsUnsentConfirmation(\"session\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedReviewAcknowledgementTests.ChangedOwnerOrReviewCancelsUnsentConfirmation(\"token\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedReviewAcknowledgementTests.DisabledBridgeCannotAdmitANewReviewConfirmation",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedReviewAcknowledgementTests.HealthyReadReservesOneExactReviewWithoutPretendingItWasAcknowledged",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedReviewAcknowledgementTests.OriginalPostedRequestSurvivesWhileOldPresentationReleasesItsPendingState(\"close\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedReviewAcknowledgementTests.OriginalPostedRequestSurvivesWhileOldPresentationReleasesItsPendingState(\"context\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedReviewAcknowledgementTests.OriginalPostedRequestSurvivesWhileOldPresentationReleasesItsPendingState(\"disabled\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedReviewAcknowledgementTests.OriginalPostedRequestSurvivesWhileOldPresentationReleasesItsPendingState(\"runtime\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedReviewAcknowledgementTests.OriginalPostedRequestSurvivesWhileOldPresentationReleasesItsPendingState(\"session\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedScreenTestHostTests.AfterDispatch_DetachmentPreservesExactEnvelopeAndCannotAcknowledgeFromAnotherClient(\"client\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedScreenTestHostTests.AfterDispatch_DetachmentPreservesExactEnvelopeAndCannotAcknowledgeFromAnotherClient(\"close\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedScreenTestHostTests.AfterDispatch_DetachmentPreservesExactEnvelopeAndCannotAcknowledgeFromAnotherClient(\"destroyed-client\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedScreenTestHostTests.AfterDispatch_DetachmentPreservesExactEnvelopeAndCannotAcknowledgeFromAnotherClient(\"disable\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedScreenTestHostTests.ChangedPlanner_CancelsOnlyUnsentClick(\"cancel\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedScreenTestHostTests.ChangedPlanner_CancelsOnlyUnsentClick(\"client\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedScreenTestHostTests.ChangedPlanner_CancelsOnlyUnsentClick(\"context\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedScreenTestHostTests.ChangedPlanner_CancelsOnlyUnsentClick(\"destroyed-client\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedScreenTestHostTests.ChangedPlanner_CancelsOnlyUnsentClick(\"disable\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedScreenTestHostTests.ChangedPlanner_CancelsOnlyUnsentClick(\"edit-return\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedScreenTestHostTests.ChangedPlanner_CancelsOnlyUnsentClick(\"exact-id\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedScreenTestHostTests.ChangedPlanner_CancelsOnlyUnsentClick(\"hide-return\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedScreenTestHostTests.ChangedPlanner_CancelsOnlyUnsentClick(\"order\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedScreenTestHostTests.ChangedPlanner_CancelsOnlyUnsentClick(\"quote-project\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedScreenTestHostTests.EngineRefusal_PreservesExactMessageWithoutRequotingUnchangedSlate",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedScreenTestHostTests.EnvelopeRefusal_RearmsQuoteOnlyAndPreservesAllSixChoices(\"SESSION_MISMATCH\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedScreenTestHostTests.EnvelopeRefusal_RearmsQuoteOnlyAndPreservesAllSixChoices(\"STALE_REVISION\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedScreenTestHostTests.HealthyRead_ActualStartKeepsExactSixChoicesAndTerms_WithoutRequoteOrDuplicate",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedSigningHostTests.AfterDispatch_DetachmentPreservesExactEnvelopeAndCannotAcknowledgeFromAnotherClient(\"client\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedSigningHostTests.AfterDispatch_DetachmentPreservesExactEnvelopeAndCannotAcknowledgeFromAnotherClient(\"close\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedSigningHostTests.AfterDispatch_DetachmentPreservesExactEnvelopeAndCannotAcknowledgeFromAnotherClient(\"destroyed-client\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedSigningHostTests.AfterDispatch_DetachmentPreservesExactEnvelopeAndCannotAcknowledgeFromAnotherClient(\"disable\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedSigningHostTests.ChangedReview_CancelsUnsentClickAndKeepsPackageDraft(\"back-return\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedSigningHostTests.ChangedReview_CancelsUnsentClickAndKeepsPackageDraft(\"client\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedSigningHostTests.ChangedReview_CancelsUnsentClickAndKeepsPackageDraft(\"context\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedSigningHostTests.ChangedReview_CancelsUnsentClickAndKeepsPackageDraft(\"destroyed-client\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedSigningHostTests.ChangedReview_CancelsUnsentClickAndKeepsPackageDraft(\"disable\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedSigningHostTests.ChangedReview_CancelsUnsentClickAndKeepsPackageDraft(\"hide-return\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedSigningHostTests.ChangedReview_CancelsUnsentClickAndKeepsPackageDraft(\"person\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedSigningHostTests.ChangedReview_CancelsUnsentClickAndKeepsPackageDraft(\"term\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedSigningHostTests.HealthyRead_ActualSignHandlerKeepsOfferWhilePrimaryHides_AndPostsOnlyOnce",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedSigningHostTests.PostedSigning_OfferOnlyPeelRetainsExactReceiptOwner(\"Back\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedSigningHostTests.PostedSigning_OfferOnlyPeelRetainsExactReceiptOwner(\"Escape\")",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioDisplayedSigningHostTests.StaleOffer_RetainsExistingReviewOfferAgainRoute",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioFinanceGamepadNavigationTests.FinanceCoverageWithdrawsOnDisable_WithoutChangingConfiguredMemoVisibility",
+      "before": "Passed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioFinanceGamepadNavigationTests.QueuedGamepad_CancelPeelsFinanceWorkspaceThroughProductionInput",
+      "before": "Passed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioFinanceGamepadNavigationTests.QueuedGamepad_CancelRespectsActualMenuSuppression_ThenWorksAfterRelease",
+      "before": "Passed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioFinanceGamepadNavigationTests.QueuedGamepad_NavigatesAllFinanceTabsPeriodAndBack_WithoutCallingUiCallbacks",
+      "before": "Passed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioFinanceGamepadNavigationTests.QueuedGamepad_SelectsRecordedWindowAndMovesOneAbsoluteWeekOnChart",
+      "before": "Passed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioLaboratoryBootstrapOrderTests.FirstAppliedGeneratedSnapshot_CreatesExactLabAndPersonWithoutAnotherRevision",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioLaboratoryGamepadNavigationTests.QueuedGamepad_CancelPeelsOneLaboratoryReviewThenReturnsToLot",
+      "before": "Passed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioLaboratoryGamepadNavigationTests.QueuedGamepad_MenuSuppressionPreservesReviewAndRestoresFocusBeforeCancel",
+      "before": "Passed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioMemoRefreshGeometryTests.ActionableResearch_KeepsActualButtonGeometryDuringHealthyRead_AndRefusesOutage",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioMemoRefreshGeometryTests.PublishedReleaseGeometryIsExactReadOnlyAndWithdrawsWithTheMemo",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioMemoRefreshGeometryTests.ResizingAnUnsentReleaseCancelsBeforeCreatingItsWorkflowPost",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioMemoRefreshGeometryTests.WrappedMemoActionsFitAtEverySharedTextSize",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioNativeInputAndReturnRegressionTests.CompactOverlayHostsPersonAndPicture_At1280x720At200Percent_R2",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioNativeInputAndReturnRegressionTests.EmployeeRowActivationOpensExactlyOneInspection_WhileALotSelectionStands",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioNativeInputAndReturnRegressionTests.Escape_ClosesTheOpenOverlayOrFind_WithoutOpeningTheMenu_AndALaterPressReachesIt",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioNativeInputAndReturnRegressionTests.ExcursionRestoresTheSavedOffsetAndInvokingFocus_WithoutArmingAReveal_BothRails",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioNativeInputAndReturnRegressionTests.FindFocusesItsFieldTheFrameItIsDrawn_AndReleasesBothKeyboardFactsOnTabOut",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioNativeInputAndReturnRegressionTests.LaneInspectorControlsPublishInsideThePanel_At1440x900At200Percent_R1",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioNativeInputAndReturnRegressionTests.RailHeaderAndToolbarControlsStayPairwiseDisjoint_At1440x900At200Percent_R3",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioProductionAndCampaignLayoutTests.CampaignOperationAndOriginalRetryRemainAboveTheBodyWithLongReviewedNames",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioProductionAndCampaignLayoutTests.CampaignOverwriteGateTracksActiveIdentityWithoutChangingReviewedRequest",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioProductionAndCampaignLayoutTests.CatalogueChildFocusKeepsPreviewUnderTheAdmittedClickPoint",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioProductionAndCampaignLayoutTests.FilmResultBusinessAndDisclosureRemainReachableAcrossSixSizesAndRefresh",
+      "before": "Failed",
+      "after": "Failed",
+      "message": "  (1280, 720) @ 150 detail refresh context; interim=27\n  Expected: 315.0f +/- 1\n  But was:  27.0f\n"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioProductionAndCampaignLayoutTests.HistoryCausesAndExactFilmReturnRemainReachableAcrossSixSizes",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioProductionAndCampaignLayoutTests.LaboratoryCoreParagraphsFitWhileActionFeedbackStaysPinnedAcrossSixSizes",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioProductionAndCampaignLayoutTests.ProductionDetailsAndSharedRailFocusStayExactAcrossSixSizes",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioProductionAndCampaignLayoutTests.ProductionEntryRemainsReadableClearOfRailsAndExactAcrossAllSixSizes",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioProductionAndCampaignLayoutTests.ProductionKeepsActionReasonAndScrollableCompanyInsideAllSixSizes",
+      "before": "Failed",
+      "after": "Failed",
+      "message": "System.NullReferenceException : Object reference not set to an instance of an object"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioProductionAndCampaignLayoutTests.ProfileContractReviewKeepsIdentityExplanationAndDecisionReachableAcrossSixSizes",
+      "before": "Failed",
+      "after": "Failed",
+      "message": "  (1280, 720) @ 200 renew physical explanation viewport\n  Expected: greater than 120\n  But was:  74.0f\n"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioProductionAndCampaignLayoutTests.ProfileKeepsCurrentHiringAndFinalCareerReachableAcrossAllSixSizes",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioProductionAndCampaignLayoutTests.SelectionReceiptBodyAndExistingRoutesStayClearAcrossSixSizes",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioProductionAndCampaignLayoutTests.SetInspectionArrivesAtExactIdentityWhenRowExceedsViewport",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioProductionAndCampaignLayoutTests.SetInspectionBackRestoresProductionReadingAtLargeText",
+      "before": "Failed",
+      "after": "Failed",
+      "message": "System.NullReferenceException : Object reference not set to an instance of an object"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioProductionAndCampaignLayoutTests.SetQuoteAndActionsRemainReadableAndReachableAcrossSixSizes",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioProductionScrollReturnTests.FocusThatWithdrawsReturnCannotBeFollowedByOldOffsetWrites",
+      "before": "Passed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioProductionScrollReturnTests.FreshReturnRestoresBothIndependentScrollPositions",
+      "before": "Passed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioProductionScrollReturnTests.RemovedProductionSettlesItsEmptyViewsWithoutSubstitutingAnotherFilm",
+      "before": "Passed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioProductionScrollReturnTests.WithdrawnOldScheduleCannotMoveLaterScrollAfterHideAndReopen",
+      "before": "Passed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioProductionSetInspectionTests.ChangedOwnerBeforeScheduledRevealCannotMoveTheNewView",
+      "before": "Passed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioProductionSetInspectionTests.LeavingInspectionForAnotherStageCannotRestoreItsOldNotice",
+      "before": "Passed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioProductionSetInspectionTests.NewlyInsertedInspectionNoticeImmediatelyUsesReadableBodySize",
+      "before": "Passed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioProductionSetInspectionTests.PlayerPointerBeforeScheduledRevealCancelsAutomaticAlignment",
+      "before": "Passed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioProductionSetInspectionTests.RefreshBeforeScheduledRevealUsesTheNewExactRow",
+      "before": "Passed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioR3N2NativeFindingRegressionTests.Escape_ClosingTheOverlay_RestoresTheInvokingRailFocus_OrDropsItCleanly",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioR3N2NativeFindingRegressionTests.Escape_WithFindFocused_FirstReleasesTheField_SecondClosesFind_NeverTheMenu",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioR3N2NativeFindingRegressionTests14.ClickIntoSearchField_MovesTheRingOnce_ALaterKeyPressNeverRecapturesIt_F21",
+      "before": "Skipped",
+      "after": "Skipped",
+      "message": "IMGUI TextField focus and typing cannot be driven by injected events in the Editor harness; proven natively: Build50 run A5 maps 052-056 (click + typing), Build54 run N2G early-2026-09-16T02-49 maps 017-027 (click, typing, Tab-out, Down, Return) \u2014 see K10 addendum"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioR3N2NativeFindingRegressionTests14.DownArrow_MovesTheRowCursorToTheNextPersonRow_AndReturnOpensThatExactRow_F21",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioR3N2NativeFindingRegressionTests14.EscapeLadder_AfterPointerOpen_RestoresFocusThenReleasesIt_MenuStaysClosed_F16",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioR3N2NativeFindingRegressionTests14.LaboratoryDeselected_WithdrawsTheDisclosure_BackToAllInFooter_AllInFooterWithdrawal",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioR3N2NativeFindingRegressionTests14.MouseDownIntoSearchField_ThenTyping_ReconcilesTheRingOnTheNextKeyDown_F17b",
+      "before": "Skipped",
+      "after": "Skipped",
+      "message": "IMGUI TextField focus and typing cannot be driven by injected events in the Editor harness; proven natively: Build50 run A5 maps 052-056 (click + typing), Build54 run N2G early-2026-09-16T02-49 maps 017-027 (click, typing, Tab-out, Down, Return) \u2014 see K10 addendum"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioR3N2NativeFindingRegressionTests14.NextActionBand_EyebrowHeadlineAndReasonRects_StayFullyInsideTheBand_F24",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioR3N2NativeFindingRegressionTests14.ScreenplayCard_PublishesRailScriptDetails_AndActivationOpensExactlyThatScreenplay_F23",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioR3N2NativeFindingRegressionTests14.TabDownReturnAndSpace_OnFocusedCards_OpensTheLaneInspector_F17a",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioR3N3PortraitSlotPlayModeTests.OverlayHeader_OpensTheExactLaneRecordId_AndTheIdentityLawHoldsForTheOpenRecord",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioR3N3PortraitSlotPlayModeTests.SheetSixPersonSet_EveryRowPublishesAtEveryTextSize_WithItsOwnCaptureOrItsOwnMonogram",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioR3N3PortraitSlotPlayModeTests.SparseControl_AnEmptyRoster_StandsTheRailDown_AndAStaleCaptureNeverResurrectsARow",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioR3N3PortraitSlotPlayModeTests.TheAdversarialNamePair_NeverSharesAFace_AtEveryTextSize",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioR3N4FilmJourneyRenderedTests.F26_NoDevelopmentActionRectIsEverPublishedOutsideTheCard_AtEverySheetCell",
+      "before": "Failed",
+      "after": "Failed",
+      "message": "  1280x720 @100% (department): 'development-card-scroll' at (x:748.00, y:170.00, width:520.00, height:456.00) lies past the card's own rect (x:748.00, y:94.00, width:520.00, height:456.00) \u2014 R1.3 says publish NO rect rather than an off-screen one\n  Expected: less than or equal to 551.0f\n  But was:  626.0f\n"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioR3N4FilmJourneyRenderedTests.F26_TheDevelopmentCardBodyScrolls_AtEveryTextSizeIncludingOneHundred",
+      "before": "Failed",
+      "after": "Failed",
+      "message": "  100%: W5's remedy order ends in SCROLL \u2014 the card must own a scrolling body at every text size\n  Expected: True\n  But was:  False\n"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioR3N4FilmJourneyRenderedTests.F26_TheReviewRouteAtTwelveEightyByOneHundred_PublishesInsideTheViewport_AndItsAcceptActionIsReachable",
+      "before": "Failed",
+      "after": "Failed",
+      "message": "  the Development card's review route must publish a rect on the lot\n  Expected: True\n  But was:  False\n"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioR3N4FilmJourneyRenderedTests.F2_ThePinnedStripNeverNestsASecondScroll_AndTheRefusalIsPinnedBesideItsControl",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioR3N4FilmJourneyRenderedTests.F2_TheProductionDetailClampHolds_AtEverySheetCell",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioR3N4FilmJourneyRenderedTests.PerState_TheProductionWorkspaceSaysWhichStateItIsIn_AtEverySheetCell",
+      "before": "Failed",
+      "after": "Failed",
+      "message": "  J1 available @ 1280x720 200%: the clamp holds while this state is on screen\n  Expected: True\n  But was:  False\n"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioSharedTextSizeTests.AttachedFinanceDropdownChangesTheSharedPreference",
+      "before": "Passed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioSharedTextSizeTests.ImmediateScalingOfRebuiltStyledRowsWaitsForTheirAuthoredFonts",
+      "before": "Passed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioSharedTextSizeTests.NestedInheritedAndExplicitTextKeepTheirOwnAuthoredSizes",
+      "before": "Passed",
+      "after": "Passed"
+    },
+    {
+      "test": "Studio.Tests.PlayMode.StudioSharedTextSizeTests.RepeatedChangesAndNewRowsNeverUseAnEnlargedBaseline",
+      "before": "Passed",
+      "after": "Passed"
+    }
+  ]
+}

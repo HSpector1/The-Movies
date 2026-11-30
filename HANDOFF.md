@@ -2,11 +2,11 @@
 
 ## Cold start — M1b native qualification, 2026-11-30
 
-Last writer: Codex coordinator. M1b is authorized. Engine `18c3e8cf` and Unity `b451d62f` are published and statically resealed. PR #20 remains draft. Conditional M2 requires native qualification and save/reload.
+Last writer: Codex coordinator. M1b remains active. Engine `18c3e8cf` is pinned. Unity `sprint15-consumer-20261028` is published at `fb7cecc7`. PR #20 remains draft.
 
-- **Completed.** Published six Unity commits covering the measured EditMode failure groups and the **NEW CURRENT-ENGINE FIXTURE**. Independent postflight verified the two generated fixture sets and unchanged source during generation. See [M1b results and hashes](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M1b/RESULTS.md). Original M1a XML and wire remain intact. The historical P13A recovery is closed.
-- **Inspect first.** Read `~/Studio-M1a/evidence/m1b-tools/native-gates.log`, `m1b-{focused,full,play}-r1/lane.log.meta`, each existing outcome, and `~/Studio-M1a/HEAVY-LANE-LOCK`. Preserve any live Editor or Owner player. The previous code-generation waiters were retired and both source generators ran under `m1b-codegen-r1`.
-- **Next.** The single native sequence attempts focused EditMode on AC, full EditMode only after a focused pass, then unfiltered PlayMode on the isolated warm copy. Inspect the XML and per-case PlayMode comparison before a repair or review. If these gates qualify, obtain independent hostile ACCEPT, emit and verify CF09, then rebuild and complete real native founding, week advance, release and save/reload. A static pair verification cannot qualify M1b.
+- [M1b results and case outcomes](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M1b/RESULTS.md). New current-engine PlayMode fixture and regenerated P11 fixtures verified. On AC at `b451d62f`, full EditMode passed 1,950/1,950 including F12. Full PlayMode passed 218, failed nine, skipped two. All 204 old schema stops cleared.
+- The hostile source review found a second disarm surface. Native red/green at `dbbcaf9b` and `86fd6540` proved the correction. `fb7cecc7` restored the source profile for one of the nine PlayMode failures and passed the focused case. The canonical project and Owner profile remain intact. Preserve the isolated clone's original index-stat guard result.
+- Before execution inspect `~/Studio-M1a/HEAVY-LANE-LOCK`, the current Editor/player, and the latest entries in `~/Studio-M1a/evidence/m1b-*`. Next reconcile the eight viewport/reading-position failures, run invalidated checks, verify the final exact full EditMode and independent verdict, then attest, rebuild and exercise native founding, week advance and save/reload. No M2 work has started.
 
 ## Historical cold start — M1a native player verified, 2026-11-30
 
