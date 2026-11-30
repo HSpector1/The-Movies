@@ -17,7 +17,7 @@ await withEngine(enginePath, output, async (load, engine) => {
   const {rightsDeskView} = await load('src/core/rightsDesk.ts')
   const {tvView} = await load('src/core/tvView.ts')
   const {BridgeSession} = await load('bridge/session.ts')
-  const {PROTOCOL_VERSION, SCHEMA_ID, PROJECTION_VERSION, BRIDGE_SCHEMA, validateQuote} = await load('bridge/protocol.ts')
+  const {PROTOCOL_VERSION, SCHEMA_ID, PROJECTION_VERSION, BRIDGE_SCHEMA, validateQuote, validateIndustry} = await load('bridge/protocol.ts')
   const {parseWireValue} = await load('bridge/schema/runtime.ts')
   const {DEFAULT_BRIDGE_RUNTIME_CHECKPOINT_LIMITS:limits} = await load('bridge/runtime-checkpoint.ts')
   const {initialCampaignLibrary, encodeCampaignLibrary, loadCampaignLibrary} = await load('bridge/runtime/campaign-library.ts')
@@ -52,11 +52,41 @@ await withEngine(enginePath, output, async (load, engine) => {
     entries[name]={request,response}
     return response.quote
   }
+  const capturePage=(work,name)=>{
+    const request={protocolVersion:PROTOCOL_VERSION,schemaId:SCHEMA_ID,sessionId:work.sessionId,
+      expectedStateRevision:work.stateRevision,requestId:'m2-rights-page-'+name,type:'industryQuery',view:'rights',
+      targetId:null,page:0,pageSize:50,lane:'recent',period:'all'}
+    const parsed=validateIndustry(request)
+    assert(parsed.ok,'closed Industry request parser: '+name)
+    const page=work.industry(parsed.request)
+    assert.deepEqual(parseWireValue(BRIDGE_SCHEMA.$defs.StudioIndustryResponse,page),page)
+    assert.equal(page.view,'rights')
+    assert.equal(page.rights.week,entries[name].response.gameWeek)
+    for (const field of ['sessionId','stateRevision','stateDigest']) assert.equal(page[field],entries[name].response[field])
+    entries[name].pageRequest=request
+    entries[name].page=page
+    return page.rights
+  }
+  const checkAccept=(work,page,offer,direction,instrument,verb)=>{
+    const row=page.offers.find(o=>o.offerId===offer.id)
+    assert(row && row.role==='counterparty' && row.direction===direction && row.instrument.kind===instrument)
+    assert.equal(row.saleReviewRequired,false)
+    assert.equal(row.closing,null)
+    assert.equal(row.acceptIntent.kind,'acceptRightsOffer')
+    assert.equal(row.acceptIntent.confirmation,'required')
+    assert(row.acceptIntent.label.includes(': '+verb+' '))
+    assert.deepEqual(work.snapshot().availableIntents.find(i=>i.intentId===row.acceptIntent.intentId),row.acceptIntent)
+    return row
+  }
   const command=(s,id,intentId)=>s.command({protocolVersion:PROTOCOL_VERSION,schemaId:SCHEMA_ID,sessionId:s.sessionId,
     commandId:id,expectedStateRevision:s.stateRevision,type:'submitIntent',payload:{intentId}})
   const willingSession=session(state,'willing')
   const willing=quote(willingSession,'willing',sale)
   assert(willing.ok && willing.playerSells && willing.willingness.willing && willing.consequence.answer.kind==='closed')
+  const willingPage=capturePage(willingSession,'willing')
+  const offeredTitle=willingPage.titles.find(t=>t.subject.right==='R1' && t.subject.propertyId===subject.propertyId)
+  assert(offeredTitle && offeredTitle.liveSeasonIds.includes(season.seasonId) && offeredTitle.value===price && offeredTitle.saleRefusal===null)
+  assert(willingPage.counterparties.some(c=>c.studioId===rival))
   const disclosed=willing.consequence.seasons.find(s=>s.seasonId===season.seasonId)
   assert.equal(disclosed.after.cancellation.cause,'rights')
   assert.equal(disclosed.after.cancellation.week,C+2)
@@ -94,11 +124,21 @@ await withEngine(enginePath, output, async (load, engine) => {
   const film=state.hollywood.films.find(f=>f.studioId===rival && f.provenance==='simulation/v1' && f.settledWeek!==null)
   assert(film)
   const buyer=incoming('sell',{right:'R2',filmId:film.filmId},100000)
-  const purchased=quote(session(buyer.state,'purchase'),'purchase',{plan:'accept',offerId:buyer.offer.id})
+  const buyerSession=session(buyer.state,'purchase')
+  const purchased=quote(buyerSession,'purchase',{plan:'accept',offerId:buyer.offer.id})
   assert(purchased.ok && !purchased.playerSells && purchased.direction==='sell' && purchased.consequence===null)
+  checkAccept(buyerSession,capturePage(buyerSession,'purchase'),buyer.offer,'sell','title','buy')
+  // P16B exclusive sequel grant: the rival offers to pay the player for a bounded R3 licence;
+  // neither the R1 title nor the player's live season is being sold. No new licence-origin UI.
+  const grant=makeOffer(state,{offerorId:rival,counterpartyId:me,direction:'buy',price:1,
+    instrument:{kind:'licence',right:'R3',subject,scope:{use:'sequel'},exclusive:true,startWeek:C,endWeekExclusive:C+12}},C,STABLE)
+  const grantSession=session(grant.state,'licence')
+  const licence=quote(grantSession,'licence',{plan:'accept',offerId:grant.offer.id})
+  assert(licence.ok && !licence.playerSells && licence.consequence===null && licence.instrument.kind==='licence')
+  checkAccept(grantSession,capturePage(grantSession,'licence'),grant.offer,'buy','licence','grant')
   const files=[]
   files.push(write(output,'unity/Assets/Studio/Tests/EditMode/Fixtures/m2-rights-offer-quotes.json',json(entries)))
-  console.log('Verified seven rights quote request/response pairs.')
+  console.log('Verified eight rights quote pairs and three complete Rights Industry pages with current action tokens.')
   const branches=[
     ['willing',state,'Quote at valuation, confirm, advance twice; compare the actual season.'],
     ['unwilling',state,'Quote valuation + 1, confirm despite predicted refusal, advance through expiry.'],
@@ -107,6 +147,7 @@ await withEngine(enginePath, output, async (load, engine) => {
     ['unknown-studio',state,'Unknown studio cannot be selected from a validated native counterparty list. The protocol fixture contains this refusal.'],
     ['accept',seller.state,'Injected rival buy offer on the player’s R1. Player sells, needs quoted season disclosure.'],
     ['purchase',buyer.state,'Injected rival sell offer on the rival R2. Player buys, two-gesture confirmation.'],
+    ['licence',grant.state,'Injected rival buy offer on an exclusive sequel licence. Player grants the licence and retains the R1 title.'],
   ]
   const profiles={}
   let catalogue
@@ -143,18 +184,18 @@ await withEngine(enginePath, output, async (load, engine) => {
   const combined=write(output,'profiles/all-scenarios/bridge-runtime/bridge-runtime-v1.json',allBytes)
   files.push(combined)
   const paths=['tests/bridge-astra27-rights-estate.test.ts','tests/helpers/p18-season-world.ts','tests/helpers/p18-route.ts',
-    'tests/helpers/p16-fixtures.ts','src/core/rightsDesk.ts','src/core/assetSale.ts','src/core/rightsFinance.ts','src/core/tvView.ts',
+    'tests/helpers/p16-fixtures.ts','src/core/rightsDesk.ts','src/core/assetSale.ts','src/core/rightsFinance.ts','src/core/tvView.ts','src/core/licence.ts','tests/p16b-asset-sale.test.ts',
     'bridge/rightsDesk.ts','bridge/session.ts','bridge/runtime/campaign-library.ts','bridge/runtime-checkpoint.ts']
   const sourceHashes=Object.fromEntries(paths.map(p=>[p,sha(readFileSync(join(engine,p)))]))
   const fixtureBinding=write(output,'unity/Assets/Studio/Tests/EditMode/Fixtures/m2-rights-offer-quotes.manifest.json',
     json({kind:'native-rights-quote-fixture/v1',engineCommit,protocolVersion:PROTOCOL_VERSION,projectionVersion:PROJECTION_VERSION,
-      schemaId:SCHEMA_ID,sourceHashes,fixture:files[0],scenarios:Object.keys(entries),generatorSha256:sha(readFileSync(fileURLToPath(import.meta.url))),
+      schemaId:SCHEMA_ID,sourceHashes,fixture:files[0],scenarios:Object.keys(entries),industryPages:['willing','purchase','licence'],generatorSha256:sha(readFileSync(fileURLToPath(import.meta.url))),
       devices:'Natural P18 season with the documented two cash bootstraps. Only incoming offers use the explicit Sprint 27 core makeOffer device. All requests are validated and responses emitted by BridgeSession.'}))
   files.push(fixtureBinding)
   write(output,'PROVENANCE.json',json({kind:'m2-sprint27-engine-fixtures/v1',engineCommit,sourceHashes,
     scripts:Object.fromEntries(['generate.mjs','engine-runtime.mjs'].map(n=>[n,sha(readFileSync(fileURLToPath(new URL(n,import.meta.url))))])),
     protocol:PROTOCOL_VERSION,projection:PROJECTION_VERSION,schemaId:SCHEMA_ID,seed:SEED,week:C,player:me,rival,title:held.title,
-    subject,price,unwillingPrice:price+1,seasonId:season.seasonId,sellerIncomingOffer:seller.offer.id,rivalSaleOffer:buyer.offer.id,
+    subject,price,unwillingPrice:price+1,seasonId:season.seasonId,sellerIncomingOffer:seller.offer.id,rivalSaleOffer:buyer.offer.id,rivalLicenceBuyOffer:grant.offer.id,
     disclosedDevices:['P18 season builder funds the test studio twice with its documented ledger entries. The P16 test’s STABLE readers select the candidate rival and construct incoming offers. Engine quotes and commits use their ordinary production law.',
       'Every profile is a separate current-engine test campaign. Rival-initiated incoming offers use core makeOffer as in the Sprint 27 test. The player cannot make rivals originate them in play.',
       'Quoted replies include actual processingMs. Native catalogue IDs are minted by initialCampaignLibrary. Hashes identify this generation. Independent branches and core oracle rows are setup/expectations, not observed native actions.'],

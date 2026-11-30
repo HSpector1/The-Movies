@@ -1,0 +1,741 @@
+{
+  "engine": "18c3e8cfe11d0e294bef5e64aff362907ec2c627",
+  "unity": "56ce805f9fc4c3b17f6ca4b5d7cd16cb2ed7b04f",
+  "gates": {
+    "full": {
+      "lane": "m2-full-56ce805f9fc4c3b17f6ca4b5d7cd16cb2ed7b04f",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "artifact": "contract-gate-editmode.xml",
+      "sha256": "086ca4af9fdbac79012bafd7bda67c9f8f6525a7f6219de3c656d6f50449d3ac",
+      "counts": {
+        "total": 2006,
+        "passed": 2006,
+        "failed": 0,
+        "skipped": 0
+      },
+      "F12": [
+        "Studio.Tests.EditMode.StudioBridgeGeneratedUnionFixtureTests.F12_DiscriminatorRejectsUnknownAndDuplicateStates",
+        "Studio.Tests.EditMode.StudioBridgeGeneratedUnionFixtureTests.F12_ProductionStateUnionRoundTripsAllMembers"
+      ]
+    },
+    "displayed": {
+      "lane": "m2-displayed-56ce805f9fc4c3b17f6ca4b5d7cd16cb2ed7b04f",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "artifact": "playmode-m1b.xml",
+      "sha256": "56e507708a27656892b845c2a6ee862c9a4b8abfcfda6f454b13814595352774",
+      "counts": {
+        "total": 159,
+        "passed": 159,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "build": {
+      "lane": "m2-build-56ce805f9fc4c3b17f6ca4b5d7cd16cb2ed7b04f",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "artifact": "build.log",
+      "sha256": "5299410d088bea77b7994e22db0a516aa4950d087db3211489070955ed2c57bf"
+    },
+    "seal": {
+      "lane": "m2-seal-56ce805f9fc4c3b17f6ca4b5d7cd16cb2ed7b04f",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "artifact": "pair.json",
+      "sha256": "1cebb1f93a63aabdabf76525e04f7e2e85fcb1e73d3bd2c86abc8f930fdb5f62"
+    }
+  },
+  "screens": {
+    "willing-quote": {
+      "file": "screens/willing-quote.jpg",
+      "sha256": "ac964933286f034a035d87b23c4943d36c7e02556ea82ab037328dce2f358cf7",
+      "fullWindowSHA256": "811f8246ca6a2a49806edfc7f6fc25dc8bc60edb15aedfc4fec27b93f5cf1c86",
+      "stateReceiptSHA256": "79713fbf397b4c23b4db1db08b92803f42fb93ffb2f1208dd9a8a6257b49bc50"
+    },
+    "willing-terminal": {
+      "file": "screens/willing-terminal.jpg",
+      "sha256": "5d993c3a42a104260bea88679b3856855ae4062f1986ff6d803546cf394fe9e2",
+      "fullWindowSHA256": "ced6e7d1f19e0f5a2b8996c411e20df5ca7a9a1eb70bfdbabf604ee63773180f",
+      "stateReceiptSHA256": "459d09f63343c8c0ccdc713af1c30ed34097e1d0b6a3b403185a05f50f3f3b49"
+    },
+    "unwilling-quote": {
+      "file": "screens/unwilling-quote.jpg",
+      "sha256": "16cdf584baf5e6115a00a5d740dc76a11a0a8ee471a8949144c58dac82ba93a2",
+      "fullWindowSHA256": "6856371d2f7c6e0e9ea1442331959cb4e1ebf3c51fc397f3022744e2c163fd0c",
+      "stateReceiptSHA256": "be6dc833023b97f07ae804077f359e7cf0ad9a403013a48c5a51c7518a8f90e9"
+    },
+    "unwilling-terminal": {
+      "file": "screens/unwilling-terminal.jpg",
+      "sha256": "647a53e50ffdac7fa9db467e1ce640caeace814ec545c7165d865fa9545bcb09",
+      "fullWindowSHA256": "4e1248318fe98d39bab97e55d2221f78f2df902c7c16c423627068029f73f1eb",
+      "stateReceiptSHA256": "d1432fdadc3d6584351062e37f655a0f72bd3c5bde59567ae537e67671da854d"
+    },
+    "duplicate-quote": {
+      "file": "screens/duplicate-quote.jpg",
+      "sha256": "b4915238bea5aa8c408747e1ce44e5d5adab7b6b00e72301f4ee814a1c81b5c4",
+      "fullWindowSHA256": "4047d39fddad2f269e5ff9b62f9a2b80944a5de7031220b2bff3d50018ccdfbf",
+      "stateReceiptSHA256": "36ea9f9eceaf69366ff8419116af245a212d3e72ee65253006411ecc86486005"
+    },
+    "stale-obsolete": {
+      "file": "screens/stale-obsolete.jpg",
+      "sha256": "94760741b4d6e83892e53d6d09924fbaff500c19cd5bbec63aeeb8cef35174cd",
+      "fullWindowSHA256": "fb02ba989a96adcaac45cc3e9fcbb89de39035b90903c4e3fc636e91b432e537",
+      "stateReceiptSHA256": "dac753e8a743077bc11de79ce0c3574d4ec28ebae32f8c2f133be1e919b2b235"
+    },
+    "stale-requoted": {
+      "file": "screens/stale-requoted.jpg",
+      "sha256": "15e5390cc7cf91d3d0a31174203295a0ef4e8d7182011519af975ce9521a9801",
+      "fullWindowSHA256": "c6192958a83155ab71b5443f8e04fa93e84274c497202c1c02b8149a47018084",
+      "stateReceiptSHA256": "dac753e8a743077bc11de79ce0c3574d4ec28ebae32f8c2f133be1e919b2b235"
+    },
+    "purchase-review": {
+      "file": "screens/purchase-review.jpg",
+      "sha256": "c1209dc085764d50bc7147c3ed781352b3c78051eda1f21717753e4b4c53e4a0",
+      "fullWindowSHA256": "284448d9ab42372a9e02e733567b336a961966c0b4dbb9c308e82c33184ad32e",
+      "stateReceiptSHA256": "01628496230b2cb94dc76aa15b9650fd90efcf7c6bcd5d4c8ee30f34216ea53a"
+    },
+    "licence-review": {
+      "file": "screens/licence-review.jpg",
+      "sha256": "7c0f8fd8fd4c07003a8e6293d5ab5ff90bedd3077009114dafe27d4ab8e77604",
+      "fullWindowSHA256": "7f0d45724c88ab73972a7109267ef1c43d83c704bbc07ac1ab06664af8934e35",
+      "stateReceiptSHA256": "f9062d884e83a10a87cc2482572f2a671522d09bf21655850a40b0a90e72b633"
+    },
+    "accept-review": {
+      "file": "screens/accept-review.jpg",
+      "sha256": "cadf3d3106d8d45ff8f573679c39f35b1e15969343ac7e3cdd4b802f075d734d",
+      "fullWindowSHA256": "89c689b8270f14bf61eb6b596040a95c3c0a8971286c166f60f1c6b21d8dd82f",
+      "stateReceiptSHA256": "3d4d7ec5b699dc9236a7c74879e1a861d1ee046fe8265022325c88b4d17bad17"
+    },
+    "withdraw-completed": {
+      "file": "screens/withdraw-completed.jpg",
+      "sha256": "4e67320dd114c2de26327425cab7b75bac31d2665e87a136813c2d6bd3514f79",
+      "fullWindowSHA256": "92b8c78e1a9a5a0381b01a9f4678b26bff7a88bde9cb47628f30d9bea61caafc",
+      "stateReceiptSHA256": "a5b63c393ebebc745b7266cbe5a7ddf106c1fc2a48d0440d1f351148c9eaed1d"
+    },
+    "reject-completed": {
+      "file": "screens/reject-completed.jpg",
+      "sha256": "21a01edccbef28f22dcbdb725cd53576468b0c1d68bf1e9045466cfeb1c6212f",
+      "fullWindowSHA256": "4dc783f97f608efa6369b74d03e63e1318282ac45a0b7aeb8e132d9837af2166",
+      "stateReceiptSHA256": "84cc4c832bd086239724b40b7816f13d602c3abeaf37adb9ab85eeab64b63658"
+    }
+  },
+  "campaigns": {
+    "accept-completed": {
+      "profileSHA256": "e154db4304f2fa731ceca08957db33a5684127c7f9371fc7101f9c48380bcf72",
+      "workingCheckpointSHA256": "bb94a76115267a55ce84256f81eff8cdbdbc2833ccdd95bffc7e9c31ecbcbb51",
+      "stateDigest": "da64fc6efb343921a5f03c0d1659b1066c3ad6c2908a4e78cd27245f33265ac9",
+      "session": "057f1a71-03d2-4b14-beb3-25c203aa372f",
+      "week": 428,
+      "revision": 1,
+      "offers": [
+        {
+          "id": "rights-offer-271",
+          "instrument": {
+            "kind": "title",
+            "subject": {
+              "propertyId": "story-property:c-00",
+              "right": "R1"
+            }
+          },
+          "direction": "buy",
+          "price": 0,
+          "offerorId": "studio-373a3bcc-r02",
+          "counterpartyId": "studio-373a3bcc-player",
+          "status": "accepted",
+          "expiresWeek": 432,
+          "resolvedWeek": 428,
+          "transactionId": "rights-tx-272"
+        }
+      ],
+      "commands": [
+        {
+          "type": "submitIntent",
+          "commandId": "7dd0b6bedbf04276a44266e1dca00a37",
+          "expectedStateRevision": 0,
+          "payload": {
+            "intentId": "intent-v4-0e925a7b09a01789b3e62c7045d04cb69386d02359f25d4314428b9d1e21f709"
+          }
+        }
+      ],
+      "transactions": [
+        {
+          "amount": 0,
+          "bidId": null,
+          "estateId": null,
+          "id": "rights-tx-272",
+          "kind": "titleSale",
+          "licenceId": null,
+          "lotId": null,
+          "offerId": "rights-offer-271",
+          "payeeId": "studio-373a3bcc-player",
+          "payerId": "studio-373a3bcc-r02",
+          "subject": {
+            "propertyId": "story-property:c-00",
+            "right": "R1"
+          },
+          "titleEventIds": [
+            "rights-event-273"
+          ],
+          "week": 428
+        }
+      ]
+    },
+    "licence-completed": {
+      "profileSHA256": "695b3bd9facff68f1821ecb22f977a80ca1ecd42f286d3f048ac7056d277c2d3",
+      "workingCheckpointSHA256": "f6b51960ca727466fce056f63fb72b6885f78bf30da0f9322b87a04f15935554",
+      "stateDigest": "3e4a3f1a072fb7dc5f122a2324f230738a1fb3ab37c4be467531ebc94a69f30a",
+      "session": "0a8ad7c5-7052-40c5-8735-dc9ecebaae67",
+      "week": 428,
+      "revision": 1,
+      "offers": [
+        {
+          "id": "rights-offer-271",
+          "instrument": {
+            "endWeekExclusive": 440,
+            "exclusive": true,
+            "kind": "licence",
+            "right": "R3",
+            "scope": {
+              "use": "sequel"
+            },
+            "startWeek": 428,
+            "subject": {
+              "propertyId": "story-property:c-00",
+              "right": "R1"
+            }
+          },
+          "direction": "buy",
+          "price": 1,
+          "offerorId": "studio-373a3bcc-r02",
+          "counterpartyId": "studio-373a3bcc-player",
+          "status": "accepted",
+          "expiresWeek": 432,
+          "resolvedWeek": 428,
+          "transactionId": "rights-tx-272"
+        }
+      ],
+      "commands": [
+        {
+          "type": "submitIntent",
+          "commandId": "3926158c3cf045d2aa024a9406865b11",
+          "expectedStateRevision": 0,
+          "payload": {
+            "intentId": "intent-v4-179297a0d36a8b7c2cd2e15d06030d82d68db75d8387c19e978cc007bcfcefa5"
+          }
+        }
+      ],
+      "transactions": [
+        {
+          "amount": 1,
+          "bidId": null,
+          "estateId": null,
+          "id": "rights-tx-272",
+          "kind": "licenceGrant",
+          "licenceId": "rights-licence-273",
+          "lotId": null,
+          "offerId": "rights-offer-271",
+          "payeeId": "studio-373a3bcc-player",
+          "payerId": "studio-373a3bcc-r02",
+          "subject": {
+            "propertyId": "story-property:c-00",
+            "right": "R1"
+          },
+          "titleEventIds": [],
+          "week": 428
+        }
+      ]
+    },
+    "licence-review": {
+      "profileSHA256": "81f5b51f7d6479b1bae71c809696373274fefd9e0227cebd45bac47ba1a97df1",
+      "workingCheckpointSHA256": "b55aa80fdc413a49a1fb99c3d37060ad75e8ca150547ae1cda943bdad56aebae",
+      "stateDigest": "e370d5c333e9bb8c7eb4568d3132da959bb421b90ce462c01bd0f2e30430c71b",
+      "session": "0a8ad7c5-7052-40c5-8735-dc9ecebaae67",
+      "week": 428,
+      "revision": 0,
+      "offers": [
+        {
+          "id": "rights-offer-271",
+          "instrument": {
+            "endWeekExclusive": 440,
+            "exclusive": true,
+            "kind": "licence",
+            "right": "R3",
+            "scope": {
+              "use": "sequel"
+            },
+            "startWeek": 428,
+            "subject": {
+              "propertyId": "story-property:c-00",
+              "right": "R1"
+            }
+          },
+          "direction": "buy",
+          "price": 1,
+          "offerorId": "studio-373a3bcc-r02",
+          "counterpartyId": "studio-373a3bcc-player",
+          "status": "open",
+          "expiresWeek": 432,
+          "resolvedWeek": null,
+          "transactionId": null
+        }
+      ],
+      "commands": [],
+      "transactions": []
+    },
+    "purchase-completed": {
+      "profileSHA256": "fc65e14711fc4c7da48711a907d61bf8b5bac8eb202d8d43dfe2e7b6a51db136",
+      "workingCheckpointSHA256": "881a3391d9ee4561054368df1163ca0cd64f7fb37c6f306d95a52a777d3cb0c9",
+      "stateDigest": "bdd52fe928f77315a4de27881076481c42caf1b09d186f300d7452b432362908",
+      "session": "e9e84a52-a6c3-465f-8bb0-4a1ba6eff962",
+      "week": 428,
+      "revision": 1,
+      "offers": [
+        {
+          "id": "rights-offer-271",
+          "instrument": {
+            "kind": "title",
+            "subject": {
+              "filmId": "studio-373a3bcc-r02:film:0",
+              "right": "R2"
+            }
+          },
+          "direction": "sell",
+          "price": 100000,
+          "offerorId": "studio-373a3bcc-r02",
+          "counterpartyId": "studio-373a3bcc-player",
+          "status": "accepted",
+          "expiresWeek": 432,
+          "resolvedWeek": 428,
+          "transactionId": "rights-tx-272"
+        }
+      ],
+      "commands": [
+        {
+          "type": "submitIntent",
+          "commandId": "c09249cb0b40451dacb28df14021280d",
+          "expectedStateRevision": 0,
+          "payload": {
+            "intentId": "intent-v4-3935c09b403d7beaf51054dfc8a35db14b2da83a496b84bad56a6548ce9ad801"
+          }
+        }
+      ],
+      "transactions": [
+        {
+          "amount": 100000,
+          "bidId": null,
+          "estateId": null,
+          "id": "rights-tx-272",
+          "kind": "titleSale",
+          "licenceId": null,
+          "lotId": null,
+          "offerId": "rights-offer-271",
+          "payeeId": "studio-373a3bcc-r02",
+          "payerId": "studio-373a3bcc-player",
+          "subject": {
+            "filmId": "studio-373a3bcc-r02:film:0",
+            "right": "R2"
+          },
+          "titleEventIds": [
+            "rights-event-273"
+          ],
+          "week": 428
+        }
+      ]
+    },
+    "purchase-review": {
+      "profileSHA256": "df66b2034b294640d7ba6aeddd7cd7c643e562644eb47e93cafeb3230d46d1c0",
+      "workingCheckpointSHA256": "8ce89b4a57b4f22f666a1dc962847040ba13cce377096bb9967f5ba2b1991c1c",
+      "stateDigest": "f556e694fcdf26fb87f498b2c1267bfab4dbce29b76c56409d89564eae615700",
+      "session": "e9e84a52-a6c3-465f-8bb0-4a1ba6eff962",
+      "week": 428,
+      "revision": 0,
+      "offers": [
+        {
+          "id": "rights-offer-271",
+          "instrument": {
+            "kind": "title",
+            "subject": {
+              "filmId": "studio-373a3bcc-r02:film:0",
+              "right": "R2"
+            }
+          },
+          "direction": "sell",
+          "price": 100000,
+          "offerorId": "studio-373a3bcc-r02",
+          "counterpartyId": "studio-373a3bcc-player",
+          "status": "open",
+          "expiresWeek": 432,
+          "resolvedWeek": null,
+          "transactionId": null
+        }
+      ],
+      "commands": [],
+      "transactions": []
+    },
+    "reject-before": {
+      "profileSHA256": "bfdfe35050ed64f5dea4782d1a461d7f32bd88602ae35404397507bb3a6674fd",
+      "workingCheckpointSHA256": "01b8fc884c20646cbc49624851726c55c7410de5e27d06e64468eb9cc1cca122",
+      "stateDigest": "f556e694fcdf26fb87f498b2c1267bfab4dbce29b76c56409d89564eae615700",
+      "session": "3988c7ce-ca31-40f2-9985-b1057f87918a",
+      "week": 428,
+      "revision": 0,
+      "offers": [
+        {
+          "id": "rights-offer-271",
+          "instrument": {
+            "kind": "title",
+            "subject": {
+              "filmId": "studio-373a3bcc-r02:film:0",
+              "right": "R2"
+            }
+          },
+          "direction": "sell",
+          "price": 100000,
+          "offerorId": "studio-373a3bcc-r02",
+          "counterpartyId": "studio-373a3bcc-player",
+          "status": "open",
+          "expiresWeek": 432,
+          "resolvedWeek": null,
+          "transactionId": null
+        }
+      ],
+      "commands": [],
+      "transactions": []
+    },
+    "reject-completed": {
+      "profileSHA256": "70624165c2536ab6a2199c42a6f5fa1d8fc6d2d3e4e989a38693321dbb38224a",
+      "workingCheckpointSHA256": "8e650c56ce6fb66d2b2b0a92443914ed41fffd829c86fc216bc055fac787b4a9",
+      "stateDigest": "b13117f18b529af662da510bc74d1545eb44f6114a6b621727230e9689bd953f",
+      "session": "3988c7ce-ca31-40f2-9985-b1057f87918a",
+      "week": 428,
+      "revision": 1,
+      "offers": [
+        {
+          "id": "rights-offer-271",
+          "instrument": {
+            "kind": "title",
+            "subject": {
+              "filmId": "studio-373a3bcc-r02:film:0",
+              "right": "R2"
+            }
+          },
+          "direction": "sell",
+          "price": 100000,
+          "offerorId": "studio-373a3bcc-r02",
+          "counterpartyId": "studio-373a3bcc-player",
+          "status": "rejected",
+          "expiresWeek": 432,
+          "resolvedWeek": 428,
+          "transactionId": null
+        }
+      ],
+      "commands": [
+        {
+          "type": "submitIntent",
+          "commandId": "aecb0c0793ef428ea340360ee1097d2d",
+          "expectedStateRevision": 0,
+          "payload": {
+            "intentId": "intent-v4-256570b993c4882cfc056d53f5a18f92d0938607da380e570828f19da964a654"
+          }
+        }
+      ],
+      "transactions": []
+    },
+    "stale-unsubmitted": {
+      "profileSHA256": "b54d965a9c772b514b0f6028097e9687a3309d27a500b512502f43cc77d6bea0",
+      "workingCheckpointSHA256": "7ee5fc11f32f5bb6479f0055a3fab4b101e09ecfeb214afc625601146e88dcf1",
+      "stateDigest": "4ac1d3047605d462acdaf8cd817626365f853ec4515f1b7eafc528db714e488f",
+      "session": "50405671-d345-4d8b-aa7e-9d2cc3078064",
+      "week": 429,
+      "revision": 1,
+      "offers": [],
+      "commands": [
+        {
+          "type": "submitIntent",
+          "commandId": "657e30afb609443e9997bf100f893898",
+          "expectedStateRevision": 0,
+          "payload": {
+            "intentId": "intent-v4-bd8fed7b86196a0288f1ce91ea4fcb6d96e3253446a7c5fd0d2fdae5114c3fe2"
+          }
+        }
+      ],
+      "transactions": []
+    },
+    "unwilling-open": {
+      "profileSHA256": "f73a157f3e660c43c4eb717f7415a07e1a1481b7a78c718a6d0ab82505de565b",
+      "workingCheckpointSHA256": "987ba18d396e641b731a3e96e76545c1e8d861cd32d33ec1726fbf983ca1aac5",
+      "stateDigest": "3113a5eb03f322b28250d1f89767a02f5bb520b7c0a5876f8edf7c0499b4d095",
+      "session": "feb77e86-0644-4eee-95d8-1c48107e89fc",
+      "week": 428,
+      "revision": 1,
+      "offers": [
+        {
+          "id": "rights-offer-271",
+          "instrument": {
+            "kind": "title",
+            "subject": {
+              "propertyId": "story-property:c-00",
+              "right": "R1"
+            }
+          },
+          "direction": "sell",
+          "price": 1,
+          "offerorId": "studio-373a3bcc-player",
+          "counterpartyId": "studio-373a3bcc-r02",
+          "status": "open",
+          "expiresWeek": 432,
+          "resolvedWeek": null,
+          "transactionId": null
+        }
+      ],
+      "commands": [
+        {
+          "type": "submitIntent",
+          "commandId": "1aef667421ed4c958caa25e097431e72",
+          "expectedStateRevision": 0,
+          "payload": {
+            "intentId": "intent-v4-76e8ff41291e1ec6c39c8edbd40f1fe3bd8e074ed29f327da0ad445f1224b412"
+          }
+        }
+      ],
+      "transactions": []
+    },
+    "unwilling-terminal": {
+      "profileSHA256": "c0242fd740db0926059ad9b87b9ae784840c5f4fd9bb86ff9b8902ae5e3b8f3f",
+      "workingCheckpointSHA256": "d4abfe2f118c7e3f0355dca92127de5c6fc42152d7e0f3c8e6a982d0cd4cb847",
+      "stateDigest": "1536848493f3314717a3c11c2ec5af1d590ff15f379394c79a91c078a40c5327",
+      "session": "feb77e86-0644-4eee-95d8-1c48107e89fc",
+      "week": 429,
+      "revision": 2,
+      "offers": [
+        {
+          "id": "rights-offer-271",
+          "instrument": {
+            "kind": "title",
+            "subject": {
+              "propertyId": "story-property:c-00",
+              "right": "R1"
+            }
+          },
+          "direction": "sell",
+          "price": 1,
+          "offerorId": "studio-373a3bcc-player",
+          "counterpartyId": "studio-373a3bcc-r02",
+          "status": "rejected",
+          "expiresWeek": 432,
+          "resolvedWeek": 429,
+          "transactionId": null
+        }
+      ],
+      "commands": [
+        {
+          "type": "submitIntent",
+          "commandId": "1aef667421ed4c958caa25e097431e72",
+          "expectedStateRevision": 0,
+          "payload": {
+            "intentId": "intent-v4-76e8ff41291e1ec6c39c8edbd40f1fe3bd8e074ed29f327da0ad445f1224b412"
+          }
+        },
+        {
+          "type": "submitIntent",
+          "commandId": "ee3f80d96b7d43a6803c4c69e1d0bbe6",
+          "expectedStateRevision": 1,
+          "payload": {
+            "intentId": "intent-v4-f812279cce247bcdcad9fbb5f4e5bfcfe451f2c7fc31a6ff7ad9a06d4032ac9e"
+          }
+        }
+      ],
+      "transactions": []
+    },
+    "willing-open": {
+      "profileSHA256": "06678a748eeef0a2267ff00c0b4da8fd3df0edc67d2e351d6ba6143d3f68b083",
+      "workingCheckpointSHA256": "f264ea30269dd958f1129656085be80dc6f8982a414980f951823fcc47e65b03",
+      "stateDigest": "17fa930174e53ee378cfc659920193be408b3a0f633242844af326ba027f32f2",
+      "session": "m2-rights-willing",
+      "week": 428,
+      "revision": 1,
+      "offers": [
+        {
+          "id": "rights-offer-271",
+          "instrument": {
+            "kind": "title",
+            "subject": {
+              "propertyId": "story-property:c-00",
+              "right": "R1"
+            }
+          },
+          "direction": "sell",
+          "price": 0,
+          "offerorId": "studio-373a3bcc-player",
+          "counterpartyId": "studio-373a3bcc-r02",
+          "status": "open",
+          "expiresWeek": 432,
+          "resolvedWeek": null,
+          "transactionId": null
+        }
+      ],
+      "commands": [
+        {
+          "type": "submitIntent",
+          "commandId": "0399efecaca449f6ba89045512d7d5aa",
+          "expectedStateRevision": 0,
+          "payload": {
+            "intentId": "intent-v4-7536816817858454ca130ad8008825eee95eba44ce343e4c0370c33a459e0fdb"
+          }
+        }
+      ],
+      "transactions": []
+    },
+    "willing-terminal": {
+      "profileSHA256": "26d78f791f361e13919229a79f052c5104b3f22b8ddcc247c08887c42b79c75e",
+      "workingCheckpointSHA256": "de7f72a78319840cd294a78eb11ddbbcb4059f96cf007c391c78ca4688f17261",
+      "stateDigest": "22990c5d362685a99cea6ec25ff20ecbe0608ca4e9d14f4bae8a9ec4df7ea644",
+      "session": "m2-rights-willing",
+      "week": 430,
+      "revision": 3,
+      "offers": [
+        {
+          "id": "rights-offer-271",
+          "instrument": {
+            "kind": "title",
+            "subject": {
+              "propertyId": "story-property:c-00",
+              "right": "R1"
+            }
+          },
+          "direction": "sell",
+          "price": 0,
+          "offerorId": "studio-373a3bcc-player",
+          "counterpartyId": "studio-373a3bcc-r02",
+          "status": "accepted",
+          "expiresWeek": 432,
+          "resolvedWeek": 429,
+          "transactionId": "rights-tx-272"
+        }
+      ],
+      "commands": [
+        {
+          "type": "submitIntent",
+          "commandId": "0399efecaca449f6ba89045512d7d5aa",
+          "expectedStateRevision": 0,
+          "payload": {
+            "intentId": "intent-v4-7536816817858454ca130ad8008825eee95eba44ce343e4c0370c33a459e0fdb"
+          }
+        },
+        {
+          "type": "submitIntent",
+          "commandId": "694f04189bea41e2aeee13b09fee7ea4",
+          "expectedStateRevision": 1,
+          "payload": {
+            "intentId": "intent-v4-1e4e3af874dba3ce839db2bad01955020be43a1a5755d461324d32d7bc2bc2a1"
+          }
+        },
+        {
+          "type": "submitIntent",
+          "commandId": "1d65a84d307a49d5bc15811c9d34d795",
+          "expectedStateRevision": 2,
+          "payload": {
+            "intentId": "intent-v4-64e263cac9e6843f2d3ab4e3b1d844e917f74e99294cc9aea7447e5d9903ff3b"
+          }
+        }
+      ],
+      "transactions": [
+        {
+          "amount": 0,
+          "bidId": null,
+          "estateId": null,
+          "id": "rights-tx-272",
+          "kind": "titleSale",
+          "licenceId": null,
+          "lotId": null,
+          "offerId": "rights-offer-271",
+          "payeeId": "studio-373a3bcc-player",
+          "payerId": "studio-373a3bcc-r02",
+          "subject": {
+            "propertyId": "story-property:c-00",
+            "right": "R1"
+          },
+          "titleEventIds": [
+            "rights-event-273"
+          ],
+          "week": 429
+        }
+      ]
+    },
+    "withdraw-before": {
+      "profileSHA256": "44eba494cf3f133b1ed90339709085157c84201277b19c108ffe6375babacdae",
+      "workingCheckpointSHA256": "e4724a2500038f063e6f38b371c7be43890c441c39dd6efe102d09328b20d7e3",
+      "stateDigest": "17fa930174e53ee378cfc659920193be408b3a0f633242844af326ba027f32f2",
+      "session": "d68859cc-7751-4503-b6c7-6bff7e5913ec",
+      "week": 428,
+      "revision": 0,
+      "offers": [
+        {
+          "id": "rights-offer-271",
+          "instrument": {
+            "kind": "title",
+            "subject": {
+              "propertyId": "story-property:c-00",
+              "right": "R1"
+            }
+          },
+          "direction": "sell",
+          "price": 0,
+          "offerorId": "studio-373a3bcc-player",
+          "counterpartyId": "studio-373a3bcc-r02",
+          "status": "open",
+          "expiresWeek": 432,
+          "resolvedWeek": null,
+          "transactionId": null
+        }
+      ],
+      "commands": [],
+      "transactions": []
+    },
+    "withdraw-completed": {
+      "profileSHA256": "4f67b224ba88564ac8bc250acd50b1a4b435320304a42a1aeba71c12d7e74e6c",
+      "workingCheckpointSHA256": "e705f54e02d0d296e20aefb540dcbdafa294299c652ea18f55ca35bd8df26215",
+      "stateDigest": "54e8e35324e641f71ef0297f7f2a359c0cb73a05efb7bd55c852c9b7f399b604",
+      "session": "d68859cc-7751-4503-b6c7-6bff7e5913ec",
+      "week": 428,
+      "revision": 1,
+      "offers": [
+        {
+          "id": "rights-offer-271",
+          "instrument": {
+            "kind": "title",
+            "subject": {
+              "propertyId": "story-property:c-00",
+              "right": "R1"
+            }
+          },
+          "direction": "sell",
+          "price": 0,
+          "offerorId": "studio-373a3bcc-player",
+          "counterpartyId": "studio-373a3bcc-r02",
+          "status": "withdrawn",
+          "expiresWeek": 432,
+          "resolvedWeek": 428,
+          "transactionId": null
+        }
+      ],
+      "commands": [
+        {
+          "type": "submitIntent",
+          "commandId": "f492d3b24f7443f5a9694dd0f8ad2e99",
+          "expectedStateRevision": 0,
+          "payload": {
+            "intentId": "intent-v4-ca1635830653ecba467512a9fa3b56d65c2ba4d5d3478bbd6a8a684626b0c3d6"
+          }
+        }
+      ],
+      "transactions": []
+    }
+  },
+  "native": {
+    "lane": "m2-native-56ce805f9fc4c3b17f6ca4b5d7cd16cb2ed7b04f-final",
+    "outcome": "payload=0 wrapper=0 postflight=0",
+    "sourceProfileSha256": "e81e02d78aa8db2688b1cd0df2726f6bead350b7019e946603505edc233e2297",
+    "engineLogSHA256": "7f2cd6b9f4bc163cf9c05deb29be35403571be28d440e1d04ce93ae6ccb8445b",
+    "supervisorLogSHA256": "ebe36c5518bbeb4ed983ad54502e267bab91c6c76d3c4a49e1e215499d46efeb",
+    "inputLogSHA256": "d693a88147d0ad401a0a0908199a023e4b9e509db1942f54c78e371cdfb5577f"
+  }
+}

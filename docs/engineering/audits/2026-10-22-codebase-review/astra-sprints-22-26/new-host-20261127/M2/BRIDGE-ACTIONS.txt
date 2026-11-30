@@ -1,0 +1,17 @@
+2026-11-30T17:49:33.315Z commandId=81b3b4ad829349f79043d4a83d348b8a expectedRevision=0 operation=quoteRightsOffer result=accepted revision=0 disposition=transient durationMs=20.180
+2026-11-30T17:49:36.186Z commandId=0399efecaca449f6ba89045512d7d5aa expectedRevision=0 operation=submitIntent result=accepted revision=1 disposition=first-seen durationMs=117.351
+2026-11-30T17:49:42.729Z commandId=694f04189bea41e2aeee13b09fee7ea4 expectedRevision=1 operation=submitIntent result=accepted revision=2 disposition=first-seen durationMs=106.030
+2026-11-30T17:49:46.464Z commandId=1d65a84d307a49d5bc15811c9d34d795 expectedRevision=2 operation=submitIntent result=accepted revision=3 disposition=first-seen durationMs=107.915
+2026-11-30T17:50:12.015Z commandId=4008e49c67a2459daa9a92c8e12a33e1 expectedRevision=0 operation=quoteRightsOffer result=accepted revision=0 disposition=transient durationMs=13.628
+2026-11-30T17:50:14.853Z commandId=1aef667421ed4c958caa25e097431e72 expectedRevision=0 operation=submitIntent result=accepted revision=1 disposition=first-seen durationMs=102.188
+2026-11-30T17:50:21.304Z commandId=ee3f80d96b7d43a6803c4c69e1d0bbe6 expectedRevision=1 operation=submitIntent result=accepted revision=2 disposition=first-seen durationMs=102.653
+2026-11-30T17:50:45.544Z commandId=94aad5929a19495abb76fb45bb439907 expectedRevision=0 operation=quoteRightsOffer result=accepted revision=0 disposition=transient durationMs=4.700
+2026-11-30T17:51:06.010Z commandId=28f44c62246148659c04577eb6a390a7 expectedRevision=0 operation=quoteRightsOffer result=accepted revision=0 disposition=transient durationMs=18.095
+2026-11-30T17:51:12.466Z commandId=657e30afb609443e9997bf100f893898 expectedRevision=0 operation=submitIntent result=accepted revision=1 disposition=first-seen durationMs=114.759
+2026-11-30T17:51:19.226Z commandId=31b3b705fdf94e54aaa1c49444b50fcc expectedRevision=1 operation=quoteRightsOffer result=accepted revision=1 disposition=transient durationMs=12.879
+2026-11-30T17:51:49.194Z commandId=c09249cb0b40451dacb28df14021280d expectedRevision=0 operation=submitIntent result=accepted revision=1 disposition=first-seen durationMs=103.902
+2026-11-30T17:52:21.042Z commandId=3926158c3cf045d2aa024a9406865b11 expectedRevision=0 operation=submitIntent result=accepted revision=1 disposition=first-seen durationMs=94.470
+2026-11-30T17:52:44.154Z commandId=0b64d1497fa64474b6b4471d59286228 expectedRevision=0 operation=quoteRightsOffer result=accepted revision=0 disposition=transient durationMs=15.074
+2026-11-30T17:52:46.655Z commandId=7dd0b6bedbf04276a44266e1dca00a37 expectedRevision=0 operation=submitIntent result=accepted revision=1 disposition=first-seen durationMs=98.813
+2026-11-30T17:54:57.180Z commandId=f492d3b24f7443f5a9694dd0f8ad2e99 expectedRevision=0 operation=submitIntent result=accepted revision=1 disposition=first-seen durationMs=92.830
+2026-11-30T17:55:24.939Z commandId=aecb0c0793ef428ea340360ee1097d2d expectedRevision=0 operation=submitIntent result=accepted revision=1 disposition=first-seen durationMs=87.557

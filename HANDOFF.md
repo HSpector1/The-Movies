@@ -1,10 +1,12 @@
 # HANDOFF
 
-## Cold start — M1b qualified, bounded M2 authorized
+## Cold start — M1b qualified and M2 completed
 
-Engine `18c3e8cf` and Unity `be049435` are the qualified published pair. Full EditMode 1,951 passed including F12. PlayMode 227 passed and the same two cases skipped. CF09 v2 was emitted and re-verified after independent ACCEPT. Native campaign founding, week advance, two-gesture theatrical release, fractional contract quote and named post-release save/quit/relaunch/load all passed. A separate genuine Week 208 campaign showed both null-studio career events without a studio button. All player sessions closed normally. [M1b results and source identities](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M1b/RESULTS.md)
+The published engine is `18c3e8cf`. Unity `be049435` carries the verified M1b native CF09 attestation, full 1,951 EditMode passes, 227 PlayMode passes and two historical skips. Crown Gate M1b was saved and reloaded after theatrical release. [M1b qualification](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M1b/RESULTS.md)
 
-The Owner's conditional M2 order is active. Follow Revision 2 of NEW-LAPTOP-IMPLEMENTATION-PLAN.md for the Rights desk and its native examples. Use the pinned engine and published Unity lineage. The engine-produced fixtures and consumer driver are published through `104de51c`. Native focused EditMode passed all 255 cases. [M2 progress and evidence](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M2/RESULTS.md). UI staging is under `~/Studio-M1a/evidence/m2-work`. Complete the full gates, review and native transactions before closing M2. Preserve M1b's named profile and all evidence. PR #20 remains draft. No M3 or merge.
+Bounded M2 closed on Unity `56ce805f`. All 2,006 EditMode cases and all 159 displayed-intent PlayMode cases passed. The static pair seal, native Mac build, independent review and real player transactions passed. Week 430 season settlement matched the disclosed sale. The native session closed normally. [M2 results, screenshots and Bridge actions](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M2/RESULTS.md)
+
+The Owner requested 25 further native playtest iterations and improvements based on the existing plan. The first two checked one-click withdrawal and rejection on isolated saves in the final M2 player. Continue in fresh admitted lanes on AC, preserving the Owner campaign. PR #20 stays draft. No M3 or merge.
 
 ## Historical cold start — M1a native player verified, 2026-11-30
 

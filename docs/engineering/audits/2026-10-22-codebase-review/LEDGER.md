@@ -1,3 +1,7 @@
+## M2 native Rights qualification — 2026-11-30
+
+Engine `18c3e8cf` and Unity `56ce805f` passed 2,006 EditMode cases, 159 displayed-intent PlayMode cases, static pair seal, independent review, macOS build and actual native Rights transactions. [M2 evidence](astra-sprints-22-26/new-host-20261127/M2/RESULTS.md). M1b CF09 and its named save remain separately qualified.
+
 ## M1b first full native gates — 2026-11-30
 
 Unity `b451d62f` passed unfiltered EditMode 1,950/1,950. Unfiltered PlayMode reached all 204 formerly blocked cases, with 195 of those passing. Compact-band disarm and one PlayMode profile failure subsequently repaired and witnessed natively. [M1b results](astra-sprints-22-26/new-host-20261127/M1b/RESULTS.md)

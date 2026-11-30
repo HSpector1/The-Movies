@@ -1,0 +1,270 @@
+{
+  "kind": "m2-sprint27-engine-fixtures/v1",
+  "engineCommit": "18c3e8cfe11d0e294bef5e64aff362907ec2c627",
+  "sourceHashes": {
+    "tests/bridge-astra27-rights-estate.test.ts": "0f8cdee45b8a718c561e132bd65adf42d2dc070439ad3eeb4433e566012433d9",
+    "tests/helpers/p18-season-world.ts": "71fd8182a4b4000086c58fa736d51a09f067aeb23c5a7a6416129992bdda571f",
+    "tests/helpers/p18-route.ts": "eeb284027a5632d81d2572842a59755bbeca7f72d0fd47e782f6a66acf186bfe",
+    "tests/helpers/p16-fixtures.ts": "d8eaad4f93f21a841eec105320b0c78e9d8bf601a301e6edc11caa035878e0a3",
+    "src/core/rightsDesk.ts": "8f0e8f9786f0eb85fb3b6d4f4c670ca526a997044d9f6c02eae54769b8e1da69",
+    "src/core/assetSale.ts": "cf4458cc4686586f81165bbede768eff997bee25e119236693db54285a1f8336",
+    "src/core/rightsFinance.ts": "29d0b594a7101711dafc9cf09d94762bff302f7efcd686f90d832bafa0d305d8",
+    "src/core/tvView.ts": "cc2b52ddc69c9ad88dcee15972819dd6b592080e70ba5f572ca734b3bddd8e83",
+    "src/core/licence.ts": "89af31a96b5fa1ae6d6905387133b911d3d2a32bd5936c8b4f62d57bdfb7dc3c",
+    "tests/p16b-asset-sale.test.ts": "db34203d9f71b0a467fc7f9f3457222d38e2ddaeee5f9ce31af8a9fa7f14688e",
+    "bridge/rightsDesk.ts": "42e2f582e5eb4d332384c49e70c6819111c7b52089266766571bc0847b1d3577",
+    "bridge/session.ts": "236d995c5473385f2cab9137f107f2f191232fb605514e9a018d9b403e3b3528",
+    "bridge/runtime/campaign-library.ts": "6bdaf627ddf7e535480161854279e624ee0638576e617832b3afff9b323c67e4",
+    "bridge/runtime-checkpoint.ts": "f328de3ed218825f2efedb8fea605e2acb561a57d1eb761a45c7e41c6f34bcb1"
+  },
+  "scripts": {
+    "generate.mjs": "863325fa54636854862a4df574e28a4e44ca0b145dd34f33bd3783e1cc02d875",
+    "engine-runtime.mjs": "f8cea54c5fd7f91c1dde0b60752086f8d0f60d559ec8b3515411863b6b1bbc54"
+  },
+  "protocol": 4,
+  "projection": 71,
+  "schemaId": "sha256:3ce933d743ecbcdd15f4eec9c6d243599957393ce3e8aab90875303923a14441",
+  "seed": "p18-sprint12-season-01",
+  "week": 428,
+  "player": "studio-373a3bcc-player",
+  "rival": "studio-373a3bcc-r02",
+  "title": "The Fading Impresario",
+  "subject": {
+    "right": "R1",
+    "propertyId": "story-property:c-00"
+  },
+  "price": 0,
+  "unwillingPrice": 1,
+  "seasonId": "tv-season-2",
+  "sellerIncomingOffer": "rights-offer-271",
+  "rivalSaleOffer": "rights-offer-271",
+  "rivalLicenceBuyOffer": "rights-offer-271",
+  "disclosedDevices": [
+    "P18 season builder funds the test studio twice with its documented ledger entries. The P16 test’s STABLE readers select the candidate rival and construct incoming offers. Engine quotes and commits use their ordinary production law.",
+    "Every profile is a separate current-engine test campaign. Rival-initiated incoming offers use core makeOffer as in the Sprint 27 test. The player cannot make rivals originate them in play.",
+    "Quoted replies include actual processingMs. Native catalogue IDs are minted by initialCampaignLibrary. Hashes identify this generation. Independent branches and core oracle rows are setup/expectations, not observed native actions."
+  ],
+  "referenceOnly": {
+    "saleOfferId": "rights-offer-271",
+    "predicted": {
+      "kind": "outcome",
+      "week": 428,
+      "refusal": null,
+      "answer": {
+        "kind": "closed",
+        "week": 429,
+        "price": 0,
+        "reason": null,
+        "expiresWeek": null
+      },
+      "reachesWeek": 430,
+      "seasons": [
+        {
+          "seasonId": "tv-season-2",
+          "seriesTitle": "The Long Night",
+          "before": {
+            "creditedUnits": 0,
+            "totalUnits": 12,
+            "earned": 0,
+            "received": 120000
+          },
+          "after": {
+            "status": "cancelled",
+            "cancellation": {
+              "week": 430,
+              "cause": "rights"
+            },
+            "deliveredWeek": null,
+            "creditedUnits": 1,
+            "earned": 0,
+            "settlement": {
+              "week": 430,
+              "refundDue": 120000,
+              "refundPaid": 120000,
+              "chargeDue": 120000,
+              "chargePaid": 120000,
+              "closureId": null
+            },
+            "outstanding": 0
+          }
+        }
+      ],
+      "digest": "{\"subject\":{\"right\":\"R1\",\"propertyId\":\"story-property:c-00\"},\"week\":428,\"answer\":{\"kind\":\"closed\",\"week\":429,\"price\":0},\"reachesWeek\":430,\"seasons\":[{\"seasonId\":\"tv-season-2\",\"before\":{\"creditedUnits\":0,\"totalUnits\":12,\"earned\":0,\"received\":120000},\"after\":{\"status\":\"cancelled\",\"cancellation\":{\"week\":430,\"cause\":\"rights\"},\"deliveredWeek\":null,\"creditedUnits\":1,\"earned\":0,\"settlement\":{\"week\":430,\"refundDue\":120000,\"refundPaid\":120000,\"chargeDue\":120000,\"chargePaid\":120000,\"closureId\":null},\"outstanding\":0}}]}"
+    },
+    "coreAfterTwoWeeks": {
+      "status": "cancelled",
+      "cancellation": {
+        "week": 430,
+        "cause": "rights"
+      },
+      "deliveredWeek": null,
+      "creditedUnits": 1,
+      "earned": 0,
+      "settlement": {
+        "week": 430,
+        "refundDue": 120000,
+        "refundPaid": 120000,
+        "chargeDue": 120000,
+        "chargePaid": 120000,
+        "closureId": null
+      },
+      "outstanding": 0
+    },
+    "unwillingOfferId": "rights-offer-271",
+    "unwillingExpiresWeek": 432,
+    "unwillingCoreTerminal": "rejected",
+    "unwillingResolvedWeek": 429
+  },
+  "profiles": {
+    "willing": {
+      "file": "profiles/willing/bridge-runtime/bridge-runtime-v1.json",
+      "sha256": "25493f4c561da2d2bdc5faff8953b61a5636a2b37b8ed787826aa1dbf4a4d0cb",
+      "bytes": 1143728,
+      "sessionId": "m2-rights-willing",
+      "week": 428,
+      "catalogueId": "34d2af04-ec14-40ca-97ef-0a5beb6bb8de",
+      "checkpointSha256": "5446de6deec3e13e823184f698338686804fa509b101034ce0010adab5c2382f",
+      "stateDigest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d",
+      "action": "Quote at valuation, confirm, advance twice; compare the actual season."
+    },
+    "unwilling": {
+      "file": "profiles/unwilling/bridge-runtime/bridge-runtime-v1.json",
+      "sha256": "13ec24a0a7a7a3058e07afe833d6df4e73b051b676c234a55ce1d0b71e901e04",
+      "bytes": 1143730,
+      "sessionId": "m2-rights-unwilling",
+      "week": 428,
+      "catalogueId": "fbcfd1e4-a36b-41d2-ba84-00427e300cdc",
+      "checkpointSha256": "19e9dbba0b947b75b8a0f69c68d37c4df5643abe414bac3f843c59edf3862f1b",
+      "stateDigest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d",
+      "action": "Quote valuation + 1, confirm despite predicted refusal, advance through expiry."
+    },
+    "stale": {
+      "file": "profiles/stale/bridge-runtime/bridge-runtime-v1.json",
+      "sha256": "60a6834be68c8787c0d3e36e5cbed225674230ba084352ef56bc823a44daab62",
+      "bytes": 1143714,
+      "sessionId": "m2-rights-stale",
+      "week": 428,
+      "catalogueId": "e1f157d9-3ef7-4018-adc6-2a3024676273",
+      "checkpointSha256": "b9c6ee04bcc5a958a192a135576a3c5e4ae0c169c9a986974c5dc861cf64e22d",
+      "stateDigest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d",
+      "action": "Quote at valuation, advance one week in the player, test stale confirmation, re-quote."
+    },
+    "duplicate": {
+      "file": "profiles/duplicate/bridge-runtime/bridge-runtime-v1.json",
+      "sha256": "9394a2baf4ebf1367068a2f0a3063b5fffc8e1e0176a8d67b1246c112d321c6a",
+      "bytes": 1144390,
+      "sessionId": "m2-rights-duplicate",
+      "week": 428,
+      "catalogueId": "15f7a3e6-26ca-4285-bf7a-505d203c98bc",
+      "checkpointSha256": "4bf6c3f0e0f86c470be053d45cf67fe8caff1a623b453eed9a81a8ab7cd7d10f",
+      "stateDigest": "17fa930174e53ee378cfc659920193be408b3a0f633242844af326ba027f32f2",
+      "action": "One willing offer already open, created via Bridge. Quote same rival and title."
+    },
+    "unknown-studio": {
+      "file": "profiles/unknown-studio/bridge-runtime/bridge-runtime-v1.json",
+      "sha256": "a3a2b29801a9ab18cd0782f1258ec2cd55e9a476d2d6c319b254f96122f41cbd",
+      "bytes": 1143735,
+      "sessionId": "m2-rights-unknown-studio",
+      "week": 428,
+      "catalogueId": "7ceae500-cab6-4756-9a24-1fa5e6fffc9f",
+      "checkpointSha256": "144b3a27b94ca4539104185567a3e96089ac192e08779282a4ba21bd259e7cb2",
+      "stateDigest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d",
+      "action": "Unknown studio cannot be selected from a validated native counterparty list. The protocol fixture contains this refusal."
+    },
+    "accept": {
+      "file": "profiles/accept/bridge-runtime/bridge-runtime-v1.json",
+      "sha256": "3ed31d7532982c25d5856214b620c167dde1d8bf31fb49b260bb1427397683a6",
+      "bytes": 1144387,
+      "sessionId": "m2-rights-accept",
+      "week": 428,
+      "catalogueId": "ebedf259-97e3-44d0-98cc-e715537cad39",
+      "checkpointSha256": "3ccc1bfca53bd2649acfa76e428e15e222917dc9756ea38be6fe9c05982a107c",
+      "stateDigest": "30ce723941f99d8ae7a3421688885c3d9f03da099e7cf97f83e009b93d48ad51",
+      "action": "Injected rival buy offer on the player’s R1. Player sells, needs quoted season disclosure."
+    },
+    "purchase": {
+      "file": "profiles/purchase/bridge-runtime/bridge-runtime-v1.json",
+      "sha256": "cbcdef268e4f64720db2426585d9b1e0fe3afdd8f559096c310a059fc230b7b6",
+      "bytes": 1144365,
+      "sessionId": "m2-rights-purchase",
+      "week": 428,
+      "catalogueId": "b02c12d9-277d-4ca1-a5d5-c6166cfb0441",
+      "checkpointSha256": "375163871a24982e9ac1646475ca1da679a680297ea1b5a2fdf43579850c7cbb",
+      "stateDigest": "f556e694fcdf26fb87f498b2c1267bfab4dbce29b76c56409d89564eae615700",
+      "action": "Injected rival sell offer on the rival R2. Player buys, two-gesture confirmation."
+    },
+    "licence": {
+      "file": "profiles/licence/bridge-runtime/bridge-runtime-v1.json",
+      "sha256": "5bfc87b3e59839542d8d8596c9287af7f9d02c5bd81fc103026ea326da526dd1",
+      "bytes": 1144460,
+      "sessionId": "m2-rights-licence",
+      "week": 428,
+      "catalogueId": "65019c0e-549e-42aa-bfcc-fb6580cc7e27",
+      "checkpointSha256": "5ed1aa2b6bcddba9169a5df33c1732c804fb84ddad0d39001dbf66ee52ca13de",
+      "stateDigest": "e370d5c333e9bb8c7eb4568d3132da959bb421b90ce462c01bd0f2e30430c71b",
+      "action": "Injected rival buy offer on an exclusive sequel licence. Player grants the licence and retains the R1 title."
+    }
+  },
+  "combined": {
+    "file": "profiles/all-scenarios/bridge-runtime/bridge-runtime-v1.json",
+    "sha256": "e81e02d78aa8db2688b1cd0df2726f6bead350b7019e946603505edc233e2297",
+    "bytes": 3813309
+  },
+  "files": [
+    {
+      "file": "unity/Assets/Studio/Tests/EditMode/Fixtures/m2-rights-offer-quotes.json",
+      "sha256": "6c03f417c7cf93558c6632ed0faad4eac2d216b0f9ddeceb064b4043abebf3f4",
+      "bytes": 40087
+    },
+    {
+      "file": "profiles/willing/bridge-runtime/bridge-runtime-v1.json",
+      "sha256": "25493f4c561da2d2bdc5faff8953b61a5636a2b37b8ed787826aa1dbf4a4d0cb",
+      "bytes": 1143728
+    },
+    {
+      "file": "profiles/unwilling/bridge-runtime/bridge-runtime-v1.json",
+      "sha256": "13ec24a0a7a7a3058e07afe833d6df4e73b051b676c234a55ce1d0b71e901e04",
+      "bytes": 1143730
+    },
+    {
+      "file": "profiles/stale/bridge-runtime/bridge-runtime-v1.json",
+      "sha256": "60a6834be68c8787c0d3e36e5cbed225674230ba084352ef56bc823a44daab62",
+      "bytes": 1143714
+    },
+    {
+      "file": "profiles/duplicate/bridge-runtime/bridge-runtime-v1.json",
+      "sha256": "9394a2baf4ebf1367068a2f0a3063b5fffc8e1e0176a8d67b1246c112d321c6a",
+      "bytes": 1144390
+    },
+    {
+      "file": "profiles/unknown-studio/bridge-runtime/bridge-runtime-v1.json",
+      "sha256": "a3a2b29801a9ab18cd0782f1258ec2cd55e9a476d2d6c319b254f96122f41cbd",
+      "bytes": 1143735
+    },
+    {
+      "file": "profiles/accept/bridge-runtime/bridge-runtime-v1.json",
+      "sha256": "3ed31d7532982c25d5856214b620c167dde1d8bf31fb49b260bb1427397683a6",
+      "bytes": 1144387
+    },
+    {
+      "file": "profiles/purchase/bridge-runtime/bridge-runtime-v1.json",
+      "sha256": "cbcdef268e4f64720db2426585d9b1e0fe3afdd8f559096c310a059fc230b7b6",
+      "bytes": 1144365
+    },
+    {
+      "file": "profiles/licence/bridge-runtime/bridge-runtime-v1.json",
+      "sha256": "5bfc87b3e59839542d8d8596c9287af7f9d02c5bd81fc103026ea326da526dd1",
+      "bytes": 1144460
+    },
+    {
+      "file": "profiles/all-scenarios/bridge-runtime/bridge-runtime-v1.json",
+      "sha256": "e81e02d78aa8db2688b1cd0df2726f6bead350b7019e946603505edc233e2297",
+      "bytes": 3813309
+    },
+    {
+      "file": "unity/Assets/Studio/Tests/EditMode/Fixtures/m2-rights-offer-quotes.manifest.json",
+      "sha256": "c2b8a0c7ddbe5deb0d3608a6b8c266554dddb85bf8e4ab9c489683ae739ec2be",
+      "bytes": 2433
+    }
+  ]
+}
