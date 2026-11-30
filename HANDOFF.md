@@ -4,7 +4,7 @@
 
 Codex verified engine `18c3e8cf`, Unity `5a93d140` and records `04c42bad9`. Correct the lot navigation obstruction, integrate the existing P18 Television workflows, qualify in the native player and publish. The coordinator owns the heavy lane and canonical repositories. [M5 entry and assignments](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M5/ENTRY.md)
 
-Unity `a76afbf4` places the enlarged Administration card below the actual next-step band and tools row. The navigation change awaits physical input checks. Generate the original P18 fixture on the pinned engine and qualify the native surfaces.
+Unity `a76afbf4` physically entered Industry at 100%, 150% and 200%. Unity `6129efd0` adds the P18 quote driver, focused wire assertions and original fixture. Continue UI integration and gated gameplay. Projection 71 omits the sound-chain choice in the original no-Laboratory P18 world. An Owner decision on exposing core choices is pending. A naturally constructed Laboratory variant can verify the existing-protocol route. [Verified evidence](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M5/RESULTS.md)
 
 ## Previous checkpoint — M4 native financial workflows qualified, 2026-11-30
 

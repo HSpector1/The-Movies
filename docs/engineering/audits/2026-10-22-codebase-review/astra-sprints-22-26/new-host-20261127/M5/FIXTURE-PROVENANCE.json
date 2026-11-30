@@ -1,0 +1,107 @@
+{
+  "kind": "native-television-fixture/v1",
+  "engineCommit": "18c3e8cfe11d0e294bef5e64aff362907ec2c627",
+  "protocolVersion": 4,
+  "projectionVersion": 71,
+  "schemaId": "sha256:3ce933d743ecbcdd15f4eec9c6d243599957393ce3e8aab90875303923a14441",
+  "liveSaveVersion": 51,
+  "fixture": {
+    "file": "unity/Assets/Studio/Tests/EditMode/Fixtures/m5-television.json",
+    "sha256": "f8cb13259fb5cdd35614a884262725aa0e311641f43bd47553327f3a98af01a9",
+    "bytes": 10113269
+  },
+  "sourceHashes": {
+    "ui/e2e/p18-season.spec.ts": "4c289e53ae0b162ed9300df382b9ef8ce822320c1772add27c54b787ece4338d",
+    "ui/src/components/P18Season.tsx": "4a510f708d5a8b2e2b81ed655e84193aadcbe6d2e1949fea3448465913311ac6",
+    "tests/bridge-p18-season.test.ts": "d315337a6242fd6ac3d566c4b97990ebd8a2d7580fe71ef8a12aba7df01cbff9",
+    "tests/bridge-astra20-intent-confirmation.test.ts": "7222284f34e0b724db7c9ed991ff2bd69111384a9c3a97bc26f045cef9537297",
+    "tests/p18-commission.test.ts": "21f70d4ad786b6a9e0a9fe0d84c155e9c253451b8a03f1ff5d9a15628f27bff7",
+    "tests/p18-delivery.test.ts": "9edb88fcbe883561c760af7c62db3ab9e5136e3483dbad68fdb0c8bac43a88fe",
+    "tests/p18-save-step.test.ts": "5b0d97f28f107c4666c35b36b44021dc482ad7f8d52e41367454487a64810869",
+    "tests/p18-work.test.ts": "0153cc94c30f2f01b1424700ae9037cc6cda57a8a1a5bbbde757e9ac36e59c19",
+    "tests/helpers/p18-season-world.ts": "71fd8182a4b4000086c58fa736d51a09f067aeb23c5a7a6416129992bdda571f",
+    "tests/helpers/p18-route.ts": "eeb284027a5632d81d2572842a59755bbeca7f72d0fd47e782f6a66acf186bfe",
+    "src/harness/p13a/fixtures.ts": "f9d07ff10728ef42aa4973e97880e2300b9f29c32db3cc3b4bd6e4cdbd01f6d5",
+    "src/core/actions.ts": "2388521153b8ddc20ed629d4f32912c4d6bf2495d38cd47689b988a956c72c98",
+    "src/core/tick.ts": "57aa376ef0d67cc22760faefbf8dca58ca1df43ea1a71badd80185dd48d60333",
+    "src/core/save.ts": "0e9d305ced66ca400c7363e86e3412365bd1475a635b1a47e9e463b1b4b06dbd",
+    "src/core/tvCommission.ts": "9dc81e2007e14817f5374dd43e4c1b55c00dd08432b708afb8785b9733b1b1ac",
+    "src/core/tvReaders.ts": "da8d6c532672ec89a4ca60f019d4891014d73673d39b8369cdcf836ae60a79a8",
+    "src/core/tvSeason.ts": "7e08678aad6d51c73bd41fda38d03bd151c24681adbdf810b17534de716b7afd",
+    "src/core/tvSettlement.ts": "15bacbab96d47bb25e1a3eac71eb180a7319d1a068794efb3078de59027d9d7f",
+    "src/core/tvView.ts": "cc2b52ddc69c9ad88dcee15972819dd6b592080e70ba5f572ca734b3bddd8e83",
+    "bridge/industry.ts": "e64e7e80e59fface3fc72c0b0c1b323d7da38e5b452ab77cd03784d68c0ced12",
+    "bridge/laboratory.ts": "a2f5fd404fc44758bbc86a9ffc3653d2c624fcd9f5079179b177566619cbff0f",
+    "bridge/rightsDesk.ts": "42e2f582e5eb4d332384c49e70c6819111c7b52089266766571bc0847b1d3577",
+    "bridge/television.ts": "6f2664ef83d8457a0c47a174cb418b41fe838fb65e24ed30264983213842c6a0",
+    "bridge/protocol.ts": "71b920d90ce9a54214c7dd82208a168bd71cab9be60efa11d2ae3a81d7e0b7fa",
+    "bridge/schema/bridge-schema.ts": "9307063cb767faa31bf814d372df1dc178878b09ca929a93a7f024d85c178641",
+    "bridge/schema/industry-schema.ts": "8a70e394437c579d79d6a3e2d6377706d297b85160e53b4cb40f61f32215d502",
+    "bridge/schema/runtime.ts": "3dcc22f998f7b2d82490fe178bf21469c8536e178a625c116dc2680072e13ef9",
+    "bridge/session.ts": "236d995c5473385f2cab9137f107f2f191232fb605514e9a018d9b403e3b3528",
+    "bridge/runtime-checkpoint.ts": "f328de3ed218825f2efedb8fea605e2acb561a57d1eb761a45c7e41c6f34bcb1",
+    "bridge/runtime/campaign-library.ts": "6bdaf627ddf7e535480161854279e624ee0638576e617832b3afff9b323c67e4",
+    "bridge/runtime/campaign-storage-codec.ts": "0a841b9a31e04e21480fd1a64ae95d8d2fd7d9420add04a3b080fc3753031ef1"
+  },
+  "scripts": {
+    "generate.mjs": "94f58853195dd8faa569b2e8e26e8a5b5c33c3d38f014b942aefe71d41321e24",
+    "television-producer.test.mjs": "a4b13dfc278964b0d810bdd3d1597d1b9c63c7143c78c8c443d375c007d5ee21",
+    "engine-runtime.mjs": "46324049dc05fcbc6836928c0fafd9dab6a4c87ab1f1d6504240e76f308c637d",
+    "readback.py": "ce6905c1ac11c4e9c39d5f895d59d1dd6cbdb806bcdfb880c17fef49033ae247"
+  },
+  "historic": {
+    "file": "docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/sprint26/lane/full-tree-s26-r1/core-including-bridge.json",
+    "sha256": "2404dd1da2d4534180064d40f880f091e55bac39dd15fcdfa8c2104342dcc72c",
+    "passed": [
+      {
+        "title": "quotes the core admission for a lawful commission and commits it through the minted intent, exactly as the core action does",
+        "status": "passed"
+      },
+      {
+        "title": "refuses by the core's own sentence at the quote, registers no commit and leaves the state untouched",
+        "status": "passed"
+      },
+      {
+        "title": "the television view reads the live season, its next milestone and the settlement a cancellation would take now",
+        "status": "passed"
+      },
+      {
+        "title": "cancels through the cancelTvSeason intent: the refund, then the charge, and the row turns terminal",
+        "status": "passed"
+      },
+      {
+        "title": "settles a part-paid cancellation through settleTvObligations, the refund before the charge, only from cash held",
+        "status": "passed"
+      },
+      {
+        "title": "a closed player with obligations owed from before its closure gets no settle verb on the snapshot or the television page (FIX-S13B-1 item 5)",
+        "status": "passed"
+      }
+    ]
+  },
+  "seed": "p18-sprint12-season-01",
+  "devices": [
+    "The published P18 season builder creates the seeded campaign through lawful week advances, contracts, greenlight and cancellation, and sound-chain purchase and adoption. Its two disclosed P14B.2 funding rows set campaign cash to $30 million at inception and again on completion of the route.",
+    "The commission, first credited unit and full cancellation use this route directly. The separate payable campaign reproduces the Bridge test that sets cash to $50,000 before cancelling the first-unit season and $100,000 after cancellation. Each set includes the original balancing ledger entry. Native users can load that campaign to exercise partial repayment.",
+    "The producer uses the pinned historical test helpers, validates the actual requests and responses against projection 71 and compares every accepted financial command to a separate core action."
+  ],
+  "scenarios": [
+    "openingSnapshot",
+    "openingPage",
+    "openingRightsPage",
+    "commissionRefused",
+    "commissionDoubled",
+    "commissionLawful",
+    "liveSnapshot",
+    "livePage",
+    "commissionActive",
+    "commissionStale",
+    "progressSnapshot",
+    "progressPage",
+    "cancelledPage",
+    "brokePage",
+    "payableSnapshot",
+    "payablePage",
+    "settledPage"
+  ]
+}
