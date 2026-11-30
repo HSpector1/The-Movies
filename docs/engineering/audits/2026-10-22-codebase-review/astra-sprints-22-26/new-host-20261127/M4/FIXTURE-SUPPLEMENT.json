@@ -1,0 +1,49 @@
+{
+  "kind": "m4-default-retention-refusals/v1",
+  "engineCommit": "18c3e8cfe11d0e294bef5e64aff362907ec2c627",
+  "originalSha": "d69b86228ebf4c3904db44aa77970c669b4fad7fd5280b715ad56950632b2237",
+  "primaryFixture": {
+    "file": "unity/Assets/Studio/Tests/EditMode/Fixtures/m4-financial-quotes.json",
+    "sha256": "eed48377a90c583865bf15c73e605d5c1653c2dbe199e552804ddc9812c8a1d1",
+    "bytes": 4215129
+  },
+  "inputs": {
+    "absorptionPartialDefault": {
+      "profile": "partial",
+      "profileSha256": "8676e83b6a4c4792b7ccf3ab2d2783f671b096a2fc0764dc80259e1a337cb880",
+      "page": "partialDiligenceDetail",
+      "stateDigest": "406e07a2a60badb0744c0c0b9d42bfb8b76e4094aa619e3531e4fda8953b3e2c",
+      "reason": "disclosureScope"
+    },
+    "absorptionExpiredDefault": {
+      "profile": "expired",
+      "profileSha256": "b41b2ad8e354e9e522d4629d03464b3551056dcce5d4a94a39d4815b8a01aaba",
+      "page": "expiredDiligenceDetail",
+      "stateDigest": "ee0c03d946ab5a14d730f586ada532d7c9a644370f59665033f78edc281cdff7",
+      "reason": "quoteTooOld"
+    },
+    "absorptionInvalidConsideration": {
+      "profile": "paid",
+      "profileSha256": "74c65023179adb03247123c06c1ba84c262b823ea8b123800dc18428030e71f1",
+      "page": "diligenceDetail",
+      "stateDigest": "f49a4e5a6f7f0bd55c0e5ea7d81d2fc43de03004e1e6ecf05048149de0c97c61",
+      "reason": "invalidConsideration"
+    }
+  },
+  "scripts": {
+    "generate.mjs": "b85231798f8d3ca8402e131bf1b40622648b63eb5976f7db09fa079e9683153e",
+    "engine-runtime.mjs": "c9898a6bcf0d7bd0fdd36f81a5b6955d8497b0474d7d341e5735257a7bb9334b"
+  },
+  "files": [
+    {
+      "file": "unity/Assets/Studio/Tests/EditMode/Fixtures/m4-financial-refusals.json",
+      "sha256": "f05f07b1ead661b8a555359c2ee9f58d5bb08ef4c81d2dff07e26b77f4b44313",
+      "bytes": 4545
+    },
+    {
+      "file": "unity/Assets/Studio/Tests/EditMode/Fixtures/m4-financial-refusals.json.meta",
+      "sha256": "eee2bfda095d45357eafa54fdc4aa68771e3758da46159798c2b86a4d60714aa",
+      "bytes": 155
+    }
+  ]
+}

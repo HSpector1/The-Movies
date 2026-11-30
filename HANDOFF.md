@@ -4,7 +4,7 @@
 
 The Owner authorized M4. Codex verified the published engine `18c3e8cf`, Unity `7d8a2deb` and records `07a673dcf`. M3 is closed. The coordinator owns integration and the single heavy lane. Implement Finance loans, Industry paid diligence and healthy absorption from their existing engine routes, then verify the published pair and supervised native results. [M4 entry and assignments](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M4/ENTRY.md)
 
-The p15b5 and p16 producer passed. Candidate `f246bb1b` passed 457 focused cases after correcting the test panel mount. Continue from the independent source review, full and affected native gates, CF09 pair, build and supervised financial journeys. [M4 results](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M4/RESULTS.md)
+Candidate `c5f3b0b1` passed 460 focused and 2,165 full EditMode cases, pair verification, build and the native loan and R03 acquisition routes. Native captures revealed invisible selection state and an undelineated principal input. Latest local Unity `5a93d140` adds visible controls. Qualify that exact pair, verify the live aged-report refusal, and publish the final evidence. [M4 results](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M4/RESULTS.md)
 
 ## Previous checkpoint — M3 native Estates qualified, 2026-11-30
 
