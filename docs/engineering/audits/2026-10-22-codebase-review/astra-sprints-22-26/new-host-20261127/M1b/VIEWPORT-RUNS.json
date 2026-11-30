@@ -1,0 +1,159 @@
+{
+  "m1b-play-layout-r1": {
+    "unity": "af69c73afd8bf5ca22967458a2b617e067e5a595",
+    "nunit": {
+      "result": "Failed(Child)",
+      "total": "6",
+      "passed": "2",
+      "failed": "4",
+      "skipped": "0"
+    },
+    "xmlSHA256": "5fc67640247a17b4805438fd49b537bc227311bf4440b2d91635ac3a24bcf975",
+    "wrapper": "payload=1 wrapper=1 postflight=0",
+    "freezeMatched": true,
+    "clone": {
+      "editorExit": 2,
+      "headAndIndexUnchanged": true,
+      "knownChangesOnly": true,
+      "gitStatus": [
+        " M ProjectSettings/QualitySettings.asset"
+      ],
+      "trackedChanges": {
+        "ProjectSettings/QualitySettings.asset": {
+          "before": "090a55b055d0ca59514b95b9943041d452d18d27db736ce4f2f5867b05ce5c88",
+          "after": "e9f97078e5dfb47d076c7a94b8e9934a82284da7ba547a24df29c945b7f6afad"
+        }
+      }
+    },
+    "cases": {
+      "Studio.Tests.PlayMode.StudioProductionAndCampaignLayoutTests.ProductionKeepsActionReasonAndScrollableCompanyInsideAllSixSizes": {
+        "result": "Passed"
+      },
+      "Studio.Tests.PlayMode.StudioProductionAndCampaignLayoutTests.SetInspectionBackRestoresProductionReadingAtLargeText": {
+        "result": "Passed"
+      },
+      "Studio.Tests.PlayMode.StudioR3N4FilmJourneyRenderedTests.F26_NoDevelopmentActionRectIsEverPublishedOutsideTheCard_AtEverySheetCell": {
+        "result": "Failed",
+        "message": "1280x720 @100% (review): the card must have drawn\n  Expected: not equal to (x:0.00, y:0.00, width:0.00, height:0.00)\n  But was:  (x:0.00, y:0.00, width:0.00, height:0.00)"
+      },
+      "Studio.Tests.PlayMode.StudioR3N4FilmJourneyRenderedTests.F26_TheDevelopmentCardBodyScrolls_AtEveryTextSizeIncludingOneHundred": {
+        "result": "Failed",
+        "message": "100%: W5's remedy order ends in SCROLL \u2014 the card must own a scrolling body at every text size\n  Expected: True\n  But was:  False"
+      },
+      "Studio.Tests.PlayMode.StudioR3N4FilmJourneyRenderedTests.F26_TheReviewRouteAtTwelveEightyByOneHundred_PublishesInsideTheViewport_AndItsAcceptActionIsReachable": {
+        "result": "Failed",
+        "message": "the review route must publish on the lot; layer=Department, card(screen)=(x:748.00, y:170.00, width:520.00, height:456.00), review control(GUI)=(x:768.00, y:480.00, width:480.00, height:54.00)\n  Expected: True\n  But was:  False"
+      },
+      "Studio.Tests.PlayMode.StudioR3N4FilmJourneyRenderedTests.PerState_TheProductionWorkspaceSaysWhichStateItIsIn_AtEverySheetCell": {
+        "result": "Failed",
+        "message": "J1 available @ 1280x720 200%: clamp failed; pane=(x:339.00, y:0.00, width:753.00, height:417.00), identity=(x:0.00, y:0.00, width:753.00, height:96.00), body=(x:0.00, y:102.00, width:753.00, height:123.00), footer=(x:0.00, y:229.50, width:753.00, height:187.50), row=(x:0.00, y:15.00, width:753.00, height:183.00)\n  Expected: True\n  But was:  False"
+      }
+    }
+  },
+  "m1b-play-business-r1": {
+    "unity": "4fed545f2b50c2ab1f61a72e3f5f357a1c70f150",
+    "nunit": {
+      "result": "Failed(Child)",
+      "total": "2",
+      "passed": "1",
+      "failed": "1",
+      "skipped": "0"
+    },
+    "xmlSHA256": "ee0c816fc4366faad3f52ec6b67988ffde5a6af5874b56a6334ffccdd3e32a5c",
+    "wrapper": "payload=1 wrapper=1 postflight=0",
+    "freezeMatched": true,
+    "clone": {
+      "editorExit": 2,
+      "headAndIndexUnchanged": true,
+      "knownChangesOnly": true,
+      "gitStatus": [
+        " M ProjectSettings/QualitySettings.asset"
+      ],
+      "trackedChanges": {
+        "ProjectSettings/QualitySettings.asset": {
+          "before": "090a55b055d0ca59514b95b9943041d452d18d27db736ce4f2f5867b05ce5c88",
+          "after": "e9f97078e5dfb47d076c7a94b8e9934a82284da7ba547a24df29c945b7f6afad"
+        }
+      }
+    },
+    "cases": {
+      "Studio.Tests.PlayMode.StudioProductionAndCampaignLayoutTests.FilmResultBusinessAndDisclosureRemainReachableAcrossSixSizesAndRefresh": {
+        "result": "Failed",
+        "message": "(1280, 720) @ 100 detail refresh context; interim=-127.5\n  Expected: 0.0f +/- 1\n  But was:  -127.5f"
+      },
+      "Studio.Tests.PlayMode.StudioProductionAndCampaignLayoutTests.ProfileContractReviewKeepsIdentityExplanationAndDecisionReachableAcrossSixSizes": {
+        "result": "Passed"
+      }
+    }
+  },
+  "m1b-play-film-r2": {
+    "unity": "2a95abdf78491183ecd04d474456a3b838c5d546",
+    "nunit": {
+      "result": "Passed",
+      "total": "1",
+      "passed": "1",
+      "failed": "0",
+      "skipped": "0"
+    },
+    "xmlSHA256": "7f27060f4b11a875434771feb281cad5825d248b54566c67ab1bca7141d7653e",
+    "wrapper": "payload=0 wrapper=0 postflight=0",
+    "freezeMatched": true,
+    "clone": {
+      "editorExit": 0,
+      "headAndIndexUnchanged": true,
+      "knownChangesOnly": true,
+      "gitStatus": [
+        " M ProjectSettings/QualitySettings.asset"
+      ],
+      "trackedChanges": {
+        "ProjectSettings/QualitySettings.asset": {
+          "before": "090a55b055d0ca59514b95b9943041d452d18d27db736ce4f2f5867b05ce5c88",
+          "after": "e9f97078e5dfb47d076c7a94b8e9934a82284da7ba547a24df29c945b7f6afad"
+        }
+      }
+    },
+    "cases": {
+      "Studio.Tests.PlayMode.StudioProductionAndCampaignLayoutTests.FilmResultBusinessAndDisclosureRemainReachableAcrossSixSizesAndRefresh": {
+        "result": "Passed"
+      }
+    }
+  },
+  "m1b-play-f26-r2": {
+    "unity": "d3a90953af508d7d529bc9bd02cff8993041b127",
+    "nunit": {
+      "result": "Passed",
+      "total": "3",
+      "passed": "3",
+      "failed": "0",
+      "skipped": "0"
+    },
+    "xmlSHA256": "14aff15225d0f15d0c83d5fcca8a53106beeb9b89560e1d452d7758fc3fa699c",
+    "wrapper": "payload=0 wrapper=0 postflight=0",
+    "freezeMatched": true,
+    "clone": {
+      "editorExit": 0,
+      "headAndIndexUnchanged": true,
+      "knownChangesOnly": true,
+      "gitStatus": [
+        " M ProjectSettings/QualitySettings.asset"
+      ],
+      "trackedChanges": {
+        "ProjectSettings/QualitySettings.asset": {
+          "before": "090a55b055d0ca59514b95b9943041d452d18d27db736ce4f2f5867b05ce5c88",
+          "after": "e9f97078e5dfb47d076c7a94b8e9934a82284da7ba547a24df29c945b7f6afad"
+        }
+      }
+    },
+    "cases": {
+      "Studio.Tests.PlayMode.StudioR3N4FilmJourneyRenderedTests.F26_NoDevelopmentActionRectIsEverPublishedOutsideTheCard_AtEverySheetCell": {
+        "result": "Passed"
+      },
+      "Studio.Tests.PlayMode.StudioR3N4FilmJourneyRenderedTests.F26_TheDevelopmentCardBodyScrolls_AtEveryTextSizeIncludingOneHundred": {
+        "result": "Passed"
+      },
+      "Studio.Tests.PlayMode.StudioR3N4FilmJourneyRenderedTests.F26_TheReviewRouteAtTwelveEightyByOneHundred_PublishesInsideTheViewport_AndItsAcceptActionIsReachable": {
+        "result": "Passed"
+      }
+    }
+  }
+}

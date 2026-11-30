@@ -2,11 +2,11 @@
 
 ## Cold start — M1b native qualification, 2026-11-30
 
-Last writer: Codex coordinator. M1b remains active. Engine `18c3e8cf` is pinned. Unity `sprint15-consumer-20261028` is published at `fb7cecc7`. PR #20 remains draft.
+Last writer: Codex coordinator. M1b remains active. Engine `18c3e8cf` is pinned. Unity `sprint15-consumer-20261028` is published at `d3a90953`. PR #20 remains draft.
 
 - [M1b results and case outcomes](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M1b/RESULTS.md). New current-engine PlayMode fixture and regenerated P11 fixtures verified. On AC at `b451d62f`, full EditMode passed 1,950/1,950 including F12. Full PlayMode passed 218, failed nine, skipped two. All 204 old schema stops cleared.
 - The hostile source review found a second disarm surface. Native red/green at `dbbcaf9b` and `86fd6540` proved the correction. `fb7cecc7` restored the source profile for one of the nine PlayMode failures and passed the focused case. The canonical project and Owner profile remain intact. Preserve the isolated clone's original index-stat guard result.
-- Before execution inspect `~/Studio-M1a/HEAVY-LANE-LOCK`, the current Editor/player, and the latest entries in `~/Studio-M1a/evidence/m1b-*`. Next reconcile the eight viewport/reading-position failures, run invalidated checks, verify the final exact full EditMode and independent verdict, then attest, rebuild and exercise native founding, week advance and save/reload. No M2 work has started.
+- Before execution inspect `~/Studio-M1a/HEAVY-LANE-LOCK`, the current Editor/player, and the latest entries in `~/Studio-M1a/evidence/m1b-*`. The six-cell company, set, film-result and contract cases now pass focused checks. See the latest [viewport results](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M1b/VIEWPORT-RUNS.json) for screenplay and production-state diagnostics. Next resolve the outstanding rendered gates, run invalidated checks, verify the final exact full EditMode and independent verdict, then attest, rebuild and exercise native founding, week advance and save/reload. No M2 work has started.
 
 ## Historical cold start — M1a native player verified, 2026-11-30
 

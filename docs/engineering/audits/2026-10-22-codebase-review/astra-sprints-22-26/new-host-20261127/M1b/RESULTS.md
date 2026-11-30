@@ -35,6 +35,10 @@ M1b is open. Engine `18c3e8cf` remains pinned and PR #20 remains draft. Unity br
 
 The November 29 [M1a XML counts](../M1a/RESULTS.md) remain the last executed Unity measurements at this checkpoint. The four changes above are published, pending focused and full native execution. The 27 projection-70 wire failures require regeneration of the P11 fixtures from their pinned source inputs by `scripts/generate-p11-editmode-fixtures.mts` on the exact engine commit.
 
+## Rendered layout follow-up
+
+At Unity `d3a90953`, the 6-cell company and set-inspection checks pass. The film-result disclosure and scroll position pass after retaining identical film results during refresh and using zero as the bottom when all content fits. Both contract decision controls and the explanation now fit at 200% text. On the compact screenplay review change the three F26 cases returned 3 passed and 0 failed. The separate four-state production clamp failed at 1280×720, 200% text in the earlier focused lane. Exact cases, evidence hashes and original outcomes are in [the focused run record](VIEWPORT-RUNS.json).
+
 ## Historical recovery and replacement authorization
 
 Both permitted October 29 release assets matched their expected sizes and SHA-256. Across 92,007 archive entries, a streaming check hashed all 75,875 regular members (1,884,652,688 logical bytes) against the three pinned digests for the library, manifest and research-active checkpoint. There were zero matches. No files were extracted. Full private member inventories remain under `~/Studio-M1a/evidence/m1b-p13a`. [Verified archive identities](archive-verification.json) · [Digest comparison](member-hash-comparison.json)
