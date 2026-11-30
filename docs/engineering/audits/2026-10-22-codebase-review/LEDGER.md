@@ -935,3 +935,5 @@ No new consumer qualification results from this attempt. Focused root types and3
 2026-11-30 — M1b native campaign at `be049435`. Six signings, founding, Week 2 named save/quit/relaunch/load, two-gesture film release, Week 15 in theaters, fractional contract quote and post-release save verified. Both sessions closed cleanly. Null-ID Industry activity witness pending. [Campaign journey](astra-sprints-22-26/new-host-20261127/M1b/CAMPAIGN-JOURNEY.json)
 
 2026-11-30 — M1b QUALIFIED at engine `18c3e8cf` and Unity `be049435`. Verified post-release Week 15 slot reload and native Industry null-studio actions. All four supervisor sessions closed. Bounded M2 started under the conditional Owner order. [Qualification evidence](astra-sprints-22-26/new-host-20261127/M1b/RESULTS.md)
+
+2026-11-30 — M2 Rights fixtures `739f5c00`, wire driver `104de51c`. Seven canonical request/response pairs captured, 255 focused native EditMode cases passed. Desk and player route outstanding. [M2 results](astra-sprints-22-26/new-host-20261127/M2/RESULTS.md)
