@@ -4,6 +4,8 @@
 
 Codex verified engine `18c3e8cf`, Unity `5a93d140` and records `04c42bad9`. Correct the lot navigation obstruction, integrate the existing P18 Television workflows, qualify in the native player and publish. The coordinator owns the heavy lane and canonical repositories. [M5 entry and assignments](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M5/ENTRY.md)
 
+Unity `a76afbf4` places the enlarged Administration card below the actual next-step band and tools row. The navigation change awaits physical input checks. Generate the original P18 fixture on the pinned engine and qualify the native surfaces.
+
 ## Previous checkpoint — M4 native financial workflows qualified, 2026-11-30
 
 Published engine `18c3e8cf` and Unity `5a93d140` passed 461 focused EditMode, 2,166 full EditMode and 159 affected PlayMode checks, the CF09 pair seal, macOS build and one independent review. The supervised native p15b5 campaign recorded the reviewed $2,000 loan and the separately confirmed $390,000 maximum shortcut. The p16 campaign paid $50,000 for diligence, acquired Night Orchard at $6,663,240 and reloaded its named save. One contract was retained, five exits settled and 34 titles transferred. The reloaded state matched the independent engine replay.
