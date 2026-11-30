@@ -1,0 +1,684 @@
+{
+  "qualifiedM2": "56ce805f9fc4c3b17f6ca4b5d7cd16cb2ed7b04f",
+  "testedImprovement": "486d8b5628174a3bd0184bec56e09bd6ea6cf1c3",
+  "engine": "18c3e8cfe11d0e294bef5e64aff362907ec2c627",
+  "iterations": [
+    {
+      "iteration": 1,
+      "activity": "Withdraw an outgoing offer",
+      "result": "One click withdrew it. The journal recorded one command and no transfer.",
+      "lane": "m2-native-56ce805f9fc4c3b17f6ca4b5d7cd16cb2ed7b04f-final",
+      "frames": [
+        {
+          "tag": "withdraw-open",
+          "windowSHA256": "7f976e98c845d9f6d1fc525dbe6802fdc26d46bb27773c05234c7f13f82ee283",
+          "textSHA256": "c8623cbb4a6482f18fa7b2a74f39c9684a2baec5394ed1a29d0fae15454e86e8",
+          "receiptSHA256": "52315b69543ee7b3359741a24febf9b486c80b20bde4a907046566a4fa255a22",
+          "week": 428,
+          "revision": 0,
+          "digest": "17fa930174e53ee378cfc659920193be408b3a0f633242844af326ba027f32f2"
+        },
+        {
+          "tag": "withdraw-completed",
+          "windowSHA256": "92b8c78e1a9a5a0381b01a9f4678b26bff7a88bde9cb47628f30d9bea61caafc",
+          "textSHA256": "842a5e8bfd5589f4721cae318143464b6ea3644435050287efcb139915232319",
+          "receiptSHA256": "a5b63c393ebebc745b7266cbe5a7ddf106c1fc2a48d0440d1f351148c9eaed1d",
+          "week": 428,
+          "revision": 1,
+          "digest": "54e8e35324e641f71ef0297f7f2a359c0cb73a05efb7bd55c852c9b7f399b604"
+        }
+      ]
+    },
+    {
+      "iteration": 2,
+      "activity": "Reject an incoming offer",
+      "result": "One click rejected it. There was no transfer.",
+      "lane": "m2-native-56ce805f9fc4c3b17f6ca4b5d7cd16cb2ed7b04f-final",
+      "frames": [
+        {
+          "tag": "reject-open",
+          "windowSHA256": "ded361abbb96bb8ebe7573adb60402ce17a96d4285fa3db17177d00661b0cd6d",
+          "textSHA256": "03acea9a33d67a99b356c7a96f5c510f7806f25eb110dbea088e8e24eeb8eb38",
+          "receiptSHA256": "da378a7197464769a825ced0ba6df140c0a99603a79397a0c4337e45da9a9a8f",
+          "week": 428,
+          "revision": 0,
+          "digest": "f556e694fcdf26fb87f498b2c1267bfab4dbce29b76c56409d89564eae615700"
+        },
+        {
+          "tag": "reject-completed",
+          "windowSHA256": "4dc783f97f608efa6369b74d03e63e1318282ac45a0b7aeb8e132d9837af2166",
+          "textSHA256": "aced84ddce787afcf927f983b14717b32900a5904db5f62adaeb8769b2b5234c",
+          "receiptSHA256": "84cc4c832bd086239724b40b7816f13d602c3abeaf37adb9ab85eeab64b63658",
+          "week": 428,
+          "revision": 1,
+          "digest": "b13117f18b529af662da510bc74d1545eb44f6114a6b621727230e9689bd953f"
+        }
+      ]
+    },
+    {
+      "iteration": 3,
+      "activity": "Clear the sale price and recover",
+      "result": "An empty value withheld the quote. Entering zero restored a willing review. The empty input had no visible outline.",
+      "lane": "m2-native-56ce805f9fc4c3b17f6ca4b5d7cd16cb2ed7b04f-iterate",
+      "frames": [
+        {
+          "tag": "iter03-empty",
+          "windowSHA256": "630c34e5e7f80a04576bd7cd5450dd300e75f47f24f230dce7b3f7ab69d6ebf9",
+          "textSHA256": "b4e84ee6ac506b58cd5aec234c2268faa54e31c6226ddbd12e21c456fdcbdab9",
+          "receiptSHA256": "79713fbf397b4c23b4db1db08b92803f42fb93ffb2f1208dd9a8a6257b49bc50",
+          "week": 428,
+          "revision": 0,
+          "digest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d"
+        },
+        {
+          "tag": "iter03-ready",
+          "windowSHA256": "365c7c4e37c5306a19834e27f392cdd5db1ebcbadda54a9d25485ae7d0ceb850",
+          "textSHA256": "7d3cd0fccc0e21a3b290eac53272a1952df8f329e2225afee73f10c33cf451fa",
+          "receiptSHA256": "79713fbf397b4c23b4db1db08b92803f42fb93ffb2f1208dd9a8a6257b49bc50",
+          "week": 428,
+          "revision": 0,
+          "digest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d"
+        }
+      ]
+    },
+    {
+      "iteration": 4,
+      "activity": "Enter invalid prices",
+      "result": "Negative, fractional and above-limit values withheld the quote. The form gave the same generic instruction for an above-limit whole number. A $1 price restored review.",
+      "lane": "m2-native-56ce805f9fc4c3b17f6ca4b5d7cd16cb2ed7b04f-iterate",
+      "frames": [
+        {
+          "tag": "iter04-negative-blocked",
+          "windowSHA256": "9ac33249c33831db372a54a6e0e27575ce6962c0e3c0885951078b965c70663f",
+          "textSHA256": "a09ee3b92c19381df7cb8e3e466b34f646427c4c4b5c34c9c206215936569c03",
+          "receiptSHA256": "79713fbf397b4c23b4db1db08b92803f42fb93ffb2f1208dd9a8a6257b49bc50",
+          "week": 428,
+          "revision": 0,
+          "digest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d"
+        },
+        {
+          "tag": "iter04-fraction-blocked",
+          "windowSHA256": "a3c2e7b993c40dafed5aee94aea829292cbb341f40d0c422e0a01f64eed7d69b",
+          "textSHA256": "e9479e399bb97461325562179b1954e9646263474029fc15ee634efd756fe6bc",
+          "receiptSHA256": "79713fbf397b4c23b4db1db08b92803f42fb93ffb2f1208dd9a8a6257b49bc50",
+          "week": 428,
+          "revision": 0,
+          "digest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d"
+        },
+        {
+          "tag": "iter04-overflow-blocked",
+          "windowSHA256": "74017df579a66573af6cb54de8c935bffce0009ad088979a61f28c14502093e4",
+          "textSHA256": "f9675e5afa0108494063912098261b057f2b644f1372150c963ef6bf27f27410",
+          "receiptSHA256": "79713fbf397b4c23b4db1db08b92803f42fb93ffb2f1208dd9a8a6257b49bc50",
+          "week": 428,
+          "revision": 0,
+          "digest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d"
+        },
+        {
+          "tag": "iter04-decline",
+          "windowSHA256": "44ecc436254d88a0765a9fe92960f9da2b881c4c21b11e2920835b9d9bbd1a47",
+          "textSHA256": "07260767ad34a83ff092d5c3498f4c0e5546594580c1a75e095ca4b4fd1814df",
+          "receiptSHA256": "79713fbf397b4c23b4db1db08b92803f42fb93ffb2f1208dd9a8a6257b49bc50",
+          "week": 428,
+          "revision": 0,
+          "digest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d"
+        }
+      ]
+    },
+    {
+      "iteration": 5,
+      "activity": "Back out of a priced sale review",
+      "result": "The form retained the buyer and $1 price. Reopening the review returned the same buyer decision.",
+      "lane": "m2-native-56ce805f9fc4c3b17f6ca4b5d7cd16cb2ed7b04f-iterate",
+      "frames": [
+        {
+          "tag": "iter05-returned",
+          "windowSHA256": "6d2ac62e79e3d9e2243bda1c08e00fc601090232aadb1935b439159716e2af85",
+          "textSHA256": "80e9faf4bf9c4111ff5389b3aacd10163b806e9f926588bcfaf8d4c79ab9d1c5",
+          "receiptSHA256": "79713fbf397b4c23b4db1db08b92803f42fb93ffb2f1208dd9a8a6257b49bc50",
+          "week": 428,
+          "revision": 0,
+          "digest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d"
+        },
+        {
+          "tag": "iter05-repriced",
+          "windowSHA256": "3151ace3334f4761589cc2c6b556e9d42619f6dc871934068ecc4b8e9beb4d1d",
+          "textSHA256": "81204610cb662f6bd793006de3de5f2dac54143aa52b5ce6fb0f9cee3739ef1c",
+          "receiptSHA256": "79713fbf397b4c23b4db1db08b92803f42fb93ffb2f1208dd9a8a6257b49bc50",
+          "week": 428,
+          "revision": 0,
+          "digest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d"
+        }
+      ]
+    },
+    {
+      "iteration": 6,
+      "activity": "Choose the only eligible buyer",
+      "result": "The popup offered only Rose Lantern Films and crowded the price label. Selecting it returned the correct quote.",
+      "lane": "m2-native-56ce805f9fc4c3b17f6ca4b5d7cd16cb2ed7b04f-iterate",
+      "frames": [
+        {
+          "tag": "iter06-chooser",
+          "windowSHA256": "90d2a26f568379941d7c70ffff1dad587615b94aa55f6c7c613d263077d92338",
+          "textSHA256": "6115cc4685e3589a92c3d5be36dccf7fe6e64e71c7c9ca72280a1e8d5f8d3be2",
+          "receiptSHA256": "79713fbf397b4c23b4db1db08b92803f42fb93ffb2f1208dd9a8a6257b49bc50",
+          "week": 428,
+          "revision": 0,
+          "digest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d"
+        },
+        {
+          "tag": "iter06-terms",
+          "windowSHA256": "e327ef1a46260a585b65d6d59eaf093e2059cbb58053fc25827ccd14edd230c8",
+          "textSHA256": "71622ce2f4edefa57167587ac964b956a595f93587aa2ffa860bd5eebaf6cdfc",
+          "receiptSHA256": "79713fbf397b4c23b4db1db08b92803f42fb93ffb2f1208dd9a8a6257b49bc50",
+          "week": 428,
+          "revision": 0,
+          "digest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d"
+        }
+      ]
+    },
+    {
+      "iteration": 7,
+      "activity": "Read a sale review at 150%",
+      "result": "The buyer decision and commit action remained available.",
+      "lane": "m2-native-56ce805f9fc4c3b17f6ca4b5d7cd16cb2ed7b04f-iterate",
+      "frames": [
+        {
+          "tag": "iter07-before",
+          "windowSHA256": "86899d2d6f192e1fad8ca4e45178a172680f20cf772bb3c90d9b85f10a0db001",
+          "textSHA256": "a382a441a49c908353a839bd055f8510aee1c3e3b954b371ad67f0c554f3f477",
+          "receiptSHA256": "79713fbf397b4c23b4db1db08b92803f42fb93ffb2f1208dd9a8a6257b49bc50",
+          "week": 428,
+          "revision": 0,
+          "digest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d"
+        },
+        {
+          "tag": "iter07-scaled",
+          "windowSHA256": "157ac40f29c504111051c20f4fcce526b10f250f705dcdbb1fa579bf14753aeb",
+          "textSHA256": "f53ea3f986c3ab25ca4b1a55df3b465100c9d2a2c2d3d62cdec48aca0fb11209",
+          "receiptSHA256": "79713fbf397b4c23b4db1db08b92803f42fb93ffb2f1208dd9a8a6257b49bc50",
+          "week": 428,
+          "revision": 0,
+          "digest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d"
+        }
+      ]
+    },
+    {
+      "iteration": 8,
+      "activity": "Read the season outcome at 200%",
+      "result": "The enlarged review showed the season and the confirm action after disclosure.",
+      "lane": "m2-native-56ce805f9fc4c3b17f6ca4b5d7cd16cb2ed7b04f-iterate",
+      "frames": [
+        {
+          "tag": "iter08-medium",
+          "windowSHA256": "caae2cfbc8a6f74c88dec02739fc164f0638816315f832c2cf6232aca7f298ae",
+          "textSHA256": "fc85af84a74e780be2fff3d0c8fb67a569df03b83787e2efc31e04ab2f6f631f",
+          "receiptSHA256": "79713fbf397b4c23b4db1db08b92803f42fb93ffb2f1208dd9a8a6257b49bc50",
+          "week": 428,
+          "revision": 0,
+          "digest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d"
+        },
+        {
+          "tag": "iter08-large",
+          "windowSHA256": "2df0bc42fdbf308c3a1c4ae2617402f1459b3bedc9dc2beabbdcdc89c935db9b",
+          "textSHA256": "0fd851a626aeb9560b82741a20e1b4f3fcb3ac8b55466caf2fad3bb32c6ff250",
+          "receiptSHA256": "79713fbf397b4c23b4db1db08b92803f42fb93ffb2f1208dd9a8a6257b49bc50",
+          "week": 428,
+          "revision": 0,
+          "digest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d"
+        }
+      ]
+    },
+    {
+      "iteration": 9,
+      "activity": "Cover and resume a priced review",
+      "result": "The system menu covered the desk. Resume restored the same terms without a transaction.",
+      "lane": "m2-native-56ce805f9fc4c3b17f6ca4b5d7cd16cb2ed7b04f-iterate",
+      "frames": [
+        {
+          "tag": "iter09-covered",
+          "windowSHA256": "9387c70afc80bd5a63535a9840851802e5085ea3f0b3f953e5e4b27ab2b1baa7",
+          "textSHA256": "0b4dae27eded8f152f607d2a0be348ea7f9a01ca8836e926fa7374095314e0b5",
+          "receiptSHA256": "79713fbf397b4c23b4db1db08b92803f42fb93ffb2f1208dd9a8a6257b49bc50",
+          "week": 428,
+          "revision": 0,
+          "digest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d"
+        },
+        {
+          "tag": "iter09-uncovered",
+          "windowSHA256": "a0cc0c83256e22c73cef7211df46d16018c1761fc9e4216750a9f17e901407e0",
+          "textSHA256": "86542161623d52205333f574facb6390cd85c2611096ef7c01e4d17f74010b3a",
+          "receiptSHA256": "79713fbf397b4c23b4db1db08b92803f42fb93ffb2f1208dd9a8a6257b49bc50",
+          "week": 428,
+          "revision": 0,
+          "digest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d"
+        }
+      ]
+    },
+    {
+      "iteration": 10,
+      "activity": "Return from Movie Charts to Rights",
+      "result": "The tabs reopened the chart and the studio\u2019s holdings.",
+      "lane": "m2-native-56ce805f9fc4c3b17f6ca4b5d7cd16cb2ed7b04f-iterate",
+      "frames": [
+        {
+          "tag": "iter10-movies",
+          "windowSHA256": "2cb0439e88bfd264875cfee3fdb657e26e1d0b40f0e42c3d24152f15f6df3e27",
+          "textSHA256": "6e6104cd1b65a5030c8dfbcb5484419f931ceb3bfee38b9e17d4b9c38923f4c7",
+          "receiptSHA256": "79713fbf397b4c23b4db1db08b92803f42fb93ffb2f1208dd9a8a6257b49bc50",
+          "week": 428,
+          "revision": 0,
+          "digest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d"
+        },
+        {
+          "tag": "iter10-rights-again",
+          "windowSHA256": "b512cb0e1ea0d812be4838e5329aa9a45f93804220a52a560c6ac37410a6f208",
+          "textSHA256": "78da21797494cbe3d03dfe2c9eedad29163427c274f0a6428dfb29a48e37f842",
+          "receiptSHA256": "79713fbf397b4c23b4db1db08b92803f42fb93ffb2f1208dd9a8a6257b49bc50",
+          "week": 428,
+          "revision": 0,
+          "digest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d"
+        }
+      ]
+    },
+    {
+      "iteration": 11,
+      "activity": "Switch from Industry Pulse to Studio Charts",
+      "result": "The appropriate Industry views and rival listing appeared.",
+      "lane": "m2-native-56ce805f9fc4c3b17f6ca4b5d7cd16cb2ed7b04f-iterate",
+      "frames": [
+        {
+          "tag": "iter11-pulse",
+          "windowSHA256": "2578a335514eb66dd2e340e6b7187fa382eceb32df29c025f6921042ea3e4e4f",
+          "textSHA256": "c27ef8ea83277f7a6ad1ed5523a6d23986cb85392c8aa854ffd4d4ca6d608055",
+          "receiptSHA256": "79713fbf397b4c23b4db1db08b92803f42fb93ffb2f1208dd9a8a6257b49bc50",
+          "week": 428,
+          "revision": 0,
+          "digest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d"
+        },
+        {
+          "tag": "iter11-studios",
+          "windowSHA256": "9dbc2861cb1d0de330f95e6f6eef033577089b07c6f19733b81542ac9b6937f6",
+          "textSHA256": "51e24741bfefccdcf4887843e885ddd867cd7bb0e7a129aa7ea0d3f450e7a7fa",
+          "receiptSHA256": "79713fbf397b4c23b4db1db08b92803f42fb93ffb2f1208dd9a8a6257b49bc50",
+          "week": 428,
+          "revision": 0,
+          "digest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d"
+        }
+      ]
+    },
+    {
+      "iteration": 12,
+      "activity": "Inspect the rival studio",
+      "result": "Opening Rose Lantern Films showed its studio page. Back returned to the chart.",
+      "lane": "m2-native-56ce805f9fc4c3b17f6ca4b5d7cd16cb2ed7b04f-iterate",
+      "frames": [
+        {
+          "tag": "iter12-rival",
+          "windowSHA256": "bedc1786d3cb7525e099420cc726871961ac6d8492b4c37b682b3a76d76f3e03",
+          "textSHA256": "9e41059a3f5ab9f727455d8a66b1e1cd6897de4d81f50c49ab03edf144e49c09",
+          "receiptSHA256": "79713fbf397b4c23b4db1db08b92803f42fb93ffb2f1208dd9a8a6257b49bc50",
+          "week": 428,
+          "revision": 0,
+          "digest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d"
+        },
+        {
+          "tag": "iter12-return",
+          "windowSHA256": "a28fd3fd3acaf6bbbcdd6d72ef1691ac7c9d51436d0691682160a0ec4b7a2f8a",
+          "textSHA256": "628b992d83ca070bdc208e99ee770fc2407591ce0eaddb460f07b0ae33039fae",
+          "receiptSHA256": "79713fbf397b4c23b4db1db08b92803f42fb93ffb2f1208dd9a8a6257b49bc50",
+          "week": 428,
+          "revision": 0,
+          "digest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d"
+        }
+      ]
+    },
+    {
+      "iteration": 13,
+      "activity": "Repeat an outstanding sale proposal",
+      "result": "The desk showed the duplicate refusal with no commit action.",
+      "lane": "m2-native-56ce805f9fc4c3b17f6ca4b5d7cd16cb2ed7b04f-iterate",
+      "frames": [
+        {
+          "tag": "duplicate-quote",
+          "windowSHA256": "eefa68b459c3df172ad82088f21fefd9e8d846ab727847cf0f12b46bc38f3c52",
+          "textSHA256": "9920d75f5c31243399c99146dcc1db778d165b2e50edc8085a9a3070019580cb",
+          "receiptSHA256": "ddc54d289efdf9bd20d834cbec9f4413cf9de4c1c58b81ad288695a2ed6871a8",
+          "week": 428,
+          "revision": 0,
+          "digest": "17fa930174e53ee378cfc659920193be408b3a0f633242844af326ba027f32f2"
+        }
+      ]
+    },
+    {
+      "iteration": 14,
+      "activity": "Advance time with a lawful review open",
+      "result": "The old confirmation disappeared. The next review showed terms for week 429.",
+      "lane": "m2-native-56ce805f9fc4c3b17f6ca4b5d7cd16cb2ed7b04f-iterate",
+      "frames": [
+        {
+          "tag": "stale-obsolete",
+          "windowSHA256": "b98de66461c01cf065cbf177070d9744ceb8772cc3f39bee17fe9dcac9cf47e1",
+          "textSHA256": "7aa4e16e04f15cfd28eccad45e8bf1b250057d376a58be0e9b5db2d4701bdbbb",
+          "receiptSHA256": "62864c64d128ed5ad36190d63497d99f8f6f0c33d2c2d5aada93065f554134a0",
+          "week": 429,
+          "revision": 1,
+          "digest": "4ac1d3047605d462acdaf8cd817626365f853ec4515f1b7eafc528db714e488f"
+        },
+        {
+          "tag": "stale-requoted",
+          "windowSHA256": "dc2ea1fa122f39e3053e3f15db3717bbad42eb361cda6ca424275be57c941ecd",
+          "textSHA256": "2113a2627ecccdd0df4367ed9b771fd292972c2841494363c72e08384193e515",
+          "receiptSHA256": "62864c64d128ed5ad36190d63497d99f8f6f0c33d2c2d5aada93065f554134a0",
+          "week": 429,
+          "revision": 1,
+          "digest": "4ac1d3047605d462acdaf8cd817626365f853ec4515f1b7eafc528db714e488f"
+        }
+      ]
+    },
+    {
+      "iteration": 15,
+      "activity": "Submit an offer above the rival bid",
+      "result": "The game accepted the $1 offer for submission. The rival rejected it at the next boundary.",
+      "lane": "m2-native-56ce805f9fc4c3b17f6ca4b5d7cd16cb2ed7b04f-iterate",
+      "frames": [
+        {
+          "tag": "unwilling-open",
+          "windowSHA256": "8f9d098c6f68a5588c6baae5570eed45a553de0a3f1fe2ccd08b00291f98c0ed",
+          "textSHA256": "396e1ce321451667376d264ed7290b03714685a89c402da79c53035356e2ce3e",
+          "receiptSHA256": "1fa3babc06682141c4978f6294f6053d0a4420bffb4fd2ff6a6df2ac160ea543",
+          "week": 428,
+          "revision": 1,
+          "digest": "3113a5eb03f322b28250d1f89767a02f5bb520b7c0a5876f8edf7c0499b4d095"
+        },
+        {
+          "tag": "unwilling-terminal",
+          "windowSHA256": "8e1d831e41a60c48651015c502d8a5cb9d9e304ca43640a17bdb0f529e47529f",
+          "textSHA256": "9c6c890cb4d2e963c039a30d3a0e08b77e1c684f1a6082a87571c9e764d24917",
+          "receiptSHA256": "21fb5a8cf98391b336b9aedb91923c6df874ec7a2bef10ff01ab1ad256571c81",
+          "week": 429,
+          "revision": 2,
+          "digest": "1536848493f3314717a3c11c2ec5af1d590ff15f379394c79a91c078a40c5327"
+        }
+      ]
+    },
+    {
+      "iteration": 16,
+      "activity": "Buy a rival\u2019s film title",
+      "result": "Review made no change. Confirm transferred $100,000 from the player for the title.",
+      "lane": "m2-native-56ce805f9fc4c3b17f6ca4b5d7cd16cb2ed7b04f-iterate",
+      "frames": [
+        {
+          "tag": "purchase-review",
+          "windowSHA256": "79dc9c8ca534e6bbe673b40916a01ed464eafd77f4428131c2515d27eb11e86f",
+          "textSHA256": "63aabc778e0b7a3d3a7c139b159e8499b6879146b463ab58bc89f39ca543955d",
+          "receiptSHA256": "6f1f7785e7cfd65661820cfe67ac2ef3ef6b502ec6cab86006a8a83884b277ad",
+          "week": 428,
+          "revision": 0,
+          "digest": "f556e694fcdf26fb87f498b2c1267bfab4dbce29b76c56409d89564eae615700"
+        },
+        {
+          "tag": "purchase-completed",
+          "windowSHA256": "6bc2766d755ca0be1a232408855f26412b0cb2493203d48feeac4605e5391fc0",
+          "textSHA256": "f1a9f2be7003e01f1f302b2a617a2f52a8efd91323ca72cacffc63091e1a7096",
+          "receiptSHA256": "5bc67d35f4d59ecf166824298ff4ab7ecd2b833bd4b1d882b1cc0e70982b5ebc",
+          "week": 428,
+          "revision": 1,
+          "digest": "bdd52fe928f77315a4de27881076481c42caf1b09d186f300d7452b432362908"
+        }
+      ]
+    },
+    {
+      "iteration": 17,
+      "activity": "Grant the rival a licence",
+      "result": "Review identified the licence grant. Confirm paid the player $1.",
+      "lane": "m2-native-56ce805f9fc4c3b17f6ca4b5d7cd16cb2ed7b04f-iterate",
+      "frames": [
+        {
+          "tag": "licence-review",
+          "windowSHA256": "c4d2a3097233fe668b6b44f99deb3de94618510a7fbf88ba3cf315b48c2cc794",
+          "textSHA256": "ebdb313084aa422434a74e3a4e3a24907a5d82c875ce4a845cbf3bd0f1b1c589",
+          "receiptSHA256": "fb5c3d0a8622bb9728b522322b46833fc930f18e28f08a9bf3b9784db277cca9",
+          "week": 428,
+          "revision": 0,
+          "digest": "e370d5c333e9bb8c7eb4568d3132da959bb421b90ce462c01bd0f2e30430c71b"
+        },
+        {
+          "tag": "licence-completed",
+          "windowSHA256": "5fefb80b76af11215f9148586371b04a98326e46c6c7acf971a9cf9e904f78ee",
+          "textSHA256": "0402aca58faf1d7345dc377fa24fccb0d7eed1d057b2a5a6f414477322053870",
+          "receiptSHA256": "8c3eea529413de8644ea755b1a92aa6b48775ad0d724a93741213a50ded616ff",
+          "week": 428,
+          "revision": 1,
+          "digest": "3e4a3f1a072fb7dc5f122a2324f230738a1fb3ab37c4be467531ebc94a69f30a"
+        }
+      ]
+    },
+    {
+      "iteration": 18,
+      "activity": "Accept a rival bid on the player\u2019s title",
+      "result": "The player reviewed the season disclosure before the incoming sale closed.",
+      "lane": "m2-native-56ce805f9fc4c3b17f6ca4b5d7cd16cb2ed7b04f-iterate",
+      "frames": [
+        {
+          "tag": "accept-review",
+          "windowSHA256": "858b156bc37b1487f800975fbed23ca98779c0aacaaedcc152ef2ee8c2e5a116",
+          "textSHA256": "a7977c02df3d5c43c4542d585b6d81c1b1f5b0cff5d83c82a2a941014eee0a01",
+          "receiptSHA256": "a47a13595aba8089904201e1576cd274622194231c68765759224c764073ffc7",
+          "week": 428,
+          "revision": 0,
+          "digest": "30ce723941f99d8ae7a3421688885c3d9f03da099e7cf97f83e009b93d48ad51"
+        },
+        {
+          "tag": "accept-completed",
+          "windowSHA256": "9dedd7ad808468d4a05eee0ee352fc5ac29a12ba14e5ede653f37e5c003d95d2",
+          "textSHA256": "bee0763f0e3b94cf7a2270f945f8cefe51295d095d1a74e51f65847f43f972d6",
+          "receiptSHA256": "953c24ad352354bc0b5ffd4984c4ad5d31daa655e9866b3bdcc5593dd2d03bb7",
+          "week": 428,
+          "revision": 1,
+          "digest": "da64fc6efb343921a5f03c0d1659b1066c3ad6c2908a4e78cd27245f33265ac9"
+        }
+      ]
+    },
+    {
+      "iteration": 19,
+      "activity": "Save and reload an open sale",
+      "result": "The named slot restored the same game digest and open offer.",
+      "lane": "m2-native-56ce805f9fc4c3b17f6ca4b5d7cd16cb2ed7b04f-iterate",
+      "frames": [
+        {
+          "tag": "iter19-saved",
+          "windowSHA256": "fdcee5e92cc0e401225ccbb0e6a1486cca0fc221f227372e9ef26a48410c4b13",
+          "textSHA256": "c16c7851e7e4faf742003167f3a5c9c32f7d4f44a7c2b1ea90278724e7d0578e",
+          "receiptSHA256": "bb36e59c0f6c847d361afc5cc1047b93cc4cfe60fe73fa244d5fb7c60d68df9d",
+          "week": 428,
+          "revision": 1,
+          "digest": "17fa930174e53ee378cfc659920193be408b3a0f633242844af326ba027f32f2"
+        },
+        {
+          "tag": "iter19-restored",
+          "windowSHA256": "3c71dec5536b045d0ac0fd4c0b12791efb97f50fe9c2d705542dfd2af2570134",
+          "textSHA256": "3db1041a9df2743172fc8b8c4e63898b10b12be64d8398879fdda495257957cd",
+          "receiptSHA256": "dd0c0b1224760cc197a3a22559e36a3d0158e1004c1813c09ddfbcbe732e7d9d",
+          "week": 428,
+          "revision": 0,
+          "digest": "17fa930174e53ee378cfc659920193be408b3a0f633242844af326ba027f32f2"
+        }
+      ]
+    },
+    {
+      "iteration": 20,
+      "activity": "Save and reload the settled sale",
+      "result": "After two weeks, save and load restored the same digest and transferred title.",
+      "lane": "m2-native-56ce805f9fc4c3b17f6ca4b5d7cd16cb2ed7b04f-iterate",
+      "frames": [
+        {
+          "tag": "iter20-saved",
+          "windowSHA256": "6f1a11450a3a423a39777cada305171c202f972495becf6b434be94d90664f70",
+          "textSHA256": "5526456db3e30f0d12a18d2bd9aa65b8333eea48b6d6aa6861dd74f89f828d3f",
+          "receiptSHA256": "0f2002aff1d6597aa270f503ca5efa459c0bd6dc961000b52f5f6f13dee992ac",
+          "week": 430,
+          "revision": 2,
+          "digest": "22990c5d362685a99cea6ec25ff20ecbe0608ca4e9d14f4bae8a9ec4df7ea644"
+        },
+        {
+          "tag": "iter20-restored",
+          "windowSHA256": "37d4357c655a7550a04443859ee7b0ca9ef212c55f7bfd3f3087ce925e4a8ca7",
+          "textSHA256": "2f37273f89cb95d556fc0130792ea493f7f8fa3e7c5bcfc0715ab8aa7e131d90",
+          "receiptSHA256": "0ae69841bb6905586b6a7e8fdafb87c4deb4aff7dc4db3c899fd6492211ba55a",
+          "week": 430,
+          "revision": 0,
+          "digest": "22990c5d362685a99cea6ec25ff20ecbe0608ca4e9d14f4bae8a9ec4df7ea644"
+        }
+      ]
+    },
+    {
+      "iteration": 21,
+      "activity": "Reload the existing theatrical campaign",
+      "result": "The isolated copy loaded Crown Gate M1b and City of Reverie in theaters.",
+      "lane": "m2-native-486d8b5628174a3bd0184bec56e09bd6ea6cf1c3-crown",
+      "frames": [
+        {
+          "tag": "iter21-loaded",
+          "windowSHA256": "03157184c6dbbae5173d92473414395c7e83ce88aa5f20f30af85492b0236c76",
+          "textSHA256": "f4f4f50eb5e4d5742b7903791a86a648a02d86d101c06de5e74260750a9e094e",
+          "receiptSHA256": "293e40401878c5cc2995e0b9a4bde5f3f6bb2a89a50ed01e2403eee05090a3c0",
+          "week": 14,
+          "revision": 0,
+          "digest": "b2dfd89e6d7bdd59e1669db46cc07763b3a496ef23930c4051fc76351f80079e"
+        },
+        {
+          "tag": "iter21-restored",
+          "windowSHA256": "90acb761793997a5805522ebcabe5d2331ca073de4c46724318a5d739b9ad557",
+          "textSHA256": "311031a9904846c8794e20c3db51068811cdaa69c5fa99098481e771d27a6b46",
+          "receiptSHA256": "293e40401878c5cc2995e0b9a4bde5f3f6bb2a89a50ed01e2403eee05090a3c0",
+          "week": 14,
+          "revision": 0,
+          "digest": "b2dfd89e6d7bdd59e1669db46cc07763b3a496ef23930c4051fc76351f80079e"
+        }
+      ]
+    },
+    {
+      "iteration": 22,
+      "activity": "Inspect the released picture in the native lot",
+      "result": "The picture card opened Film Result for City of Reverie, with opening gross of $5.2M and an audience score of 64/100.",
+      "lane": "m2-native-486d8b5628174a3bd0184bec56e09bd6ea6cf1c3-crown",
+      "frames": [
+        {
+          "tag": "iter22-lot",
+          "windowSHA256": "907a1c43d7da5402e5051cd12adb23c665d70e093b268910237d224b0dd8c754",
+          "textSHA256": "da525ea103f8571ebd4af4d6c1f4b1c1f28c3eeb54b862b3c98f8bee1d8719a4",
+          "receiptSHA256": "293e40401878c5cc2995e0b9a4bde5f3f6bb2a89a50ed01e2403eee05090a3c0",
+          "week": 14,
+          "revision": 0,
+          "digest": "b2dfd89e6d7bdd59e1669db46cc07763b3a496ef23930c4051fc76351f80079e"
+        },
+        {
+          "tag": "iter22-picture",
+          "windowSHA256": "8b9b31a37936b5238c052415a43358f762bedcaf42a37be5605dcc2f47f2a840",
+          "textSHA256": "11b5bdc25884ae2487f816a9e18f1e9917e654857b9a4838db98ac032867edaf",
+          "receiptSHA256": "293e40401878c5cc2995e0b9a4bde5f3f6bb2a89a50ed01e2403eee05090a3c0",
+          "week": 14,
+          "revision": 0,
+          "digest": "b2dfd89e6d7bdd59e1669db46cc07763b3a496ef23930c4051fc76351f80079e"
+        },
+        {
+          "tag": "iter22-result",
+          "windowSHA256": "c7d6ef5c9b8600943ba31e5d232ada572f97893bb079fe87e9d4cd940e0ce13c",
+          "textSHA256": "b708c616dd2e5f901074c69a11734bb5e68f608fbbd5777296baa9462e7fd3fd",
+          "receiptSHA256": "293e40401878c5cc2995e0b9a4bde5f3f6bb2a89a50ed01e2403eee05090a3c0",
+          "week": 14,
+          "revision": 0,
+          "digest": "b2dfd89e6d7bdd59e1669db46cc07763b3a496ef23930c4051fc76351f80079e"
+        }
+      ]
+    },
+    {
+      "iteration": 23,
+      "activity": "Advance the released-film campaign",
+      "result": "The clock advanced to calendar week 16 and the picture entered the second week of its six-week theatrical run.",
+      "lane": "m2-native-486d8b5628174a3bd0184bec56e09bd6ea6cf1c3-crown",
+      "frames": [
+        {
+          "tag": "iter23-before",
+          "windowSHA256": "72b04de6ed9ea1aed11955c2a00a14aebb78047b131ea4cfb365845ff4513a22",
+          "textSHA256": "d599859b17518ff52185f1cc34fcb83713ead0e352f8758b719c0107e2d7df13",
+          "receiptSHA256": "293e40401878c5cc2995e0b9a4bde5f3f6bb2a89a50ed01e2403eee05090a3c0",
+          "week": 14,
+          "revision": 0,
+          "digest": "b2dfd89e6d7bdd59e1669db46cc07763b3a496ef23930c4051fc76351f80079e"
+        },
+        {
+          "tag": "iter23-after",
+          "windowSHA256": "fb886d60e3704d21f2583f9d9ec5aaf3394d3e62ad4e4803ba3dc610fa307396",
+          "textSHA256": "6be62abf5e4a63f008501dd3f3fdac468c6f7b69c705c41106c2b66dfc9d7561",
+          "receiptSHA256": "262eb19ec19ccd665e0a5d3ba0a52c2f4cda78a2dbb48c1c0a6bac9f7317b167",
+          "week": 15,
+          "revision": 1,
+          "digest": "1a3f4ddf17565506d0816329c6491a23442972c852b06ceb9d4f46c995e5d5a0"
+        }
+      ]
+    },
+    {
+      "iteration": 24,
+      "activity": "Correct an invalid price on the revised form",
+      "result": "A visible price input and explicit range error allowed correction. The sole buyer appeared directly on the form.",
+      "lane": "m2-native-486d8b5628174a3bd0184bec56e09bd6ea6cf1c3-final",
+      "frames": [
+        {
+          "tag": "iter24-empty",
+          "windowSHA256": "7f594f761b906f842e62976095ed2664c256c27ad699f4ee485ee1b2141574df",
+          "textSHA256": "102f23c7c967cf924aa5599dbd218f9e8a98111785143bced023e0989b46fc12",
+          "receiptSHA256": "79713fbf397b4c23b4db1db08b92803f42fb93ffb2f1208dd9a8a6257b49bc50",
+          "week": 428,
+          "revision": 0,
+          "digest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d"
+        },
+        {
+          "tag": "iter24-overflow",
+          "windowSHA256": "85b76695157a075226a2605908984b1295ec724e67adb550684b4ed544acddf6",
+          "textSHA256": "18170762e649047c26fa4c64a2c3202270871ee0d464b06de6468c5d08231820",
+          "receiptSHA256": "79713fbf397b4c23b4db1db08b92803f42fb93ffb2f1208dd9a8a6257b49bc50",
+          "week": 428,
+          "revision": 0,
+          "digest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d"
+        },
+        {
+          "tag": "iter24-corrected",
+          "windowSHA256": "334ade20291e81c3ec4d0b2f8fc4c69fc7d2b917811c433be69a5fec1f01afd9",
+          "textSHA256": "dbda9b8cf345b72071985a50397b5036d15036c535394cf09f07e821167d079e",
+          "receiptSHA256": "79713fbf397b4c23b4db1db08b92803f42fb93ffb2f1208dd9a8a6257b49bc50",
+          "week": 428,
+          "revision": 0,
+          "digest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d"
+        }
+      ]
+    },
+    {
+      "iteration": 25,
+      "activity": "Complete the sale through the revised form",
+      "result": "The willing offer opened and closed. The stored season matched the prior disclosure after two weeks.",
+      "lane": "m2-native-486d8b5628174a3bd0184bec56e09bd6ea6cf1c3-final",
+      "frames": [
+        {
+          "tag": "iter25-quote",
+          "windowSHA256": "5c6c6958a76ed058c2c7ce73daadf00cc2aefcbbcbfe729ab7c34f9f06d82573",
+          "textSHA256": "d46b908792bafa721c097a007503e469ed52a02bd50aeb4642d3dd762892c6a3",
+          "receiptSHA256": "79713fbf397b4c23b4db1db08b92803f42fb93ffb2f1208dd9a8a6257b49bc50",
+          "week": 428,
+          "revision": 0,
+          "digest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d"
+        },
+        {
+          "tag": "iter25-terminal",
+          "windowSHA256": "14c4b325d987926cdbfb64ed4568c88a3902cef4cecea5a65764d5f39505a72b",
+          "textSHA256": "b219c924ff3414239dea5507f35ab7e58c8c5efe630f49c2d0d2f49ca289dd66",
+          "receiptSHA256": "2f00765385be332c1401a29598ff5702faebd461aa353a619d9f7eccb9dbf8d9",
+          "week": 430,
+          "revision": 3,
+          "digest": "22990c5d362685a99cea6ec25ff20ecbe0608ca4e9d14f4bae8a9ec4df7ea644"
+        }
+      ]
+    }
+  ]
+}

@@ -45,3 +45,5 @@ The supervisor launched the rebuilt game with an isolated eight-slot campaign li
 | Withdrew an outstanding sale and rejected an incoming title offer | Each required one click. The persisted offer reached withdrawn or rejected respectively, with no payment or transfer. [Withdrawal](screens/withdraw-completed.jpg) · [Rejection](screens/reject-completed.jpg) |
 
 The season readback used the existing engine Television projection on the actual persisted campaign. The season's detailed settlement was verified there. The native Rights desk showed the prior disclosure and subsequent sale status. Player-originated buy or licence proposals, Estates and the native Television desk belong outside this milestone. PR #20 remains open in draft.
+
+The Owner’s follow-on playtest produced a separately tested form improvement at Unity `486d8b56`. [25 native iterations and final results](playtest-25/RESULTS.md)

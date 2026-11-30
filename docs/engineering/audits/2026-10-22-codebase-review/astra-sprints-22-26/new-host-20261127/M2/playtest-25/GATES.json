@@ -1,0 +1,74 @@
+{
+  "unity": "486d8b5628174a3bd0184bec56e09bd6ea6cf1c3",
+  "engine": "18c3e8cfe11d0e294bef5e64aff362907ec2c627",
+  "gates": {
+    "full": {
+      "run": "m2-full-486d8b5628174a3bd0184bec56e09bd6ea6cf1c3",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "file": "contract-gate-editmode.xml",
+      "sha256": "6e176267b7e5f0cec4c7546f905fb02856a56a5e290ffe9d413388de7b53d7d6",
+      "counts": {
+        "total": 2008,
+        "passed": 2008,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "displayed": {
+      "run": "m2-displayed-486d8b5628174a3bd0184bec56e09bd6ea6cf1c3",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "file": "playmode-m1b.xml",
+      "sha256": "82b69a5f8b8d135c2b0ed3da77b7112a356782235aa836b928f6736e3723d468",
+      "counts": {
+        "total": 159,
+        "passed": 159,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "seal": {
+      "run": "m2-seal-486d8b5628174a3bd0184bec56e09bd6ea6cf1c3",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "file": "pair.json",
+      "sha256": "3c124963dd1f9b57e4016340ae7affedbaba0df004075d94d35e8a665b7e7cb5"
+    },
+    "build": {
+      "run": "m2-build-486d8b5628174a3bd0184bec56e09bd6ea6cf1c3",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "file": "build.log",
+      "sha256": "2c82b907144e4e2680c64408b9bb79a860a362ba4ee79d8f6af30ad0415b9a41"
+    },
+    "readback": {
+      "run": "m2-readback-486d8b5628174a3bd0184bec56e09bd6ea6cf1c3",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "file": "readback/ACTUAL-SEASON.json",
+      "sha256": "4f4c0d0e91393bb523093c875518b110cd47b0caae18d27f5a841028022fa849"
+    }
+  },
+  "nativeSessions": {
+    "m2-native-486d8b5628174a3bd0184bec56e09bd6ea6cf1c3-crown": {
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "inputSHA256": "c87929419258848458154814f7387ae7e1fc59852f83cbf4040c4980abd017a1",
+      "engineLogSHA256": "7ae811f15e8ac4b8a68cf60966b1326e9ae310da67c457c977d0f874662866e0",
+      "supervisorLogSHA256": "009b8896715f013d88143ff7924a76ababd14fc8c9222c0560dc4364507b9418"
+    },
+    "m2-native-486d8b5628174a3bd0184bec56e09bd6ea6cf1c3-final": {
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "inputSHA256": "18a207e77e1c323d158589993add132745ed9eaac9c1851d649feb49289657eb",
+      "engineLogSHA256": "9057cab2e732cdf1e183755bd77a7d3851c801c110913ed362ff3681c5b3420b",
+      "supervisorLogSHA256": "5fb35cf480f344f20e11175dc81a1701196fd122f7e2c2f5c4852e56933087c7"
+    },
+    "m2-native-56ce805f9fc4c3b17f6ca4b5d7cd16cb2ed7b04f-final": {
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "inputSHA256": "d693a88147d0ad401a0a0908199a023e4b9e509db1942f54c78e371cdfb5577f",
+      "engineLogSHA256": "7f2cd6b9f4bc163cf9c05deb29be35403571be28d440e1d04ce93ae6ccb8445b",
+      "supervisorLogSHA256": "ebe36c5518bbeb4ed983ad54502e267bab91c6c76d3c4a49e1e215499d46efeb"
+    },
+    "m2-native-56ce805f9fc4c3b17f6ca4b5d7cd16cb2ed7b04f-iterate": {
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "inputSHA256": "cba783eee769cfa3a12d39b9ef53f1230b7371a8cf5f2ec87347d5c8a40cef71",
+      "engineLogSHA256": "450ea074628581d9f2ee075465f70116a74ae6a2a7822bb2548a2640e589bd8d",
+      "supervisorLogSHA256": "b3216f394bad33e9b9e0ed273fa17bd754d8538c41df0df2f27151fdadf740fe"
+    }
+  }
+}

@@ -6,7 +6,7 @@ The published engine is `18c3e8cf`. Unity `be049435` carries the verified M1b na
 
 Bounded M2 closed on Unity `56ce805f`. All 2,006 EditMode cases and all 159 displayed-intent PlayMode cases passed. The static pair seal, native Mac build, independent review and real player transactions passed. Week 430 season settlement matched the disclosed sale. The native session closed normally. [M2 results, screenshots and Bridge actions](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M2/RESULTS.md)
 
-The Owner requested 25 further native playtest iterations and improvements based on the existing plan. The first two checked one-click withdrawal and rejection on isolated saves in the final M2 player. Continue in fresh admitted lanes on AC, preserving the Owner campaign. PR #20 stays draft. No M3 or merge.
+The follow-on 25 native playtest iterations are complete. The published Unity tip is `486d8b56`. Its sale form shows the input surface, exact range feedback and the sole buyer. Full EditMode passed 2,008/2,008, displayed PlayMode passed 159/159, and the macOS build, two native launches and the frozen season readback passed. The qualifying M1b save and historical fixture evidence remain available. All player lanes closed normally. [25-iteration report](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M2/playtest-25/RESULTS.md). PR #20 remains draft. Further milestones require a new Owner order.
 
 ## Historical cold start — M1a native player verified, 2026-11-30
 

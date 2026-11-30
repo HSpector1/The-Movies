@@ -1,0 +1,164 @@
+{
+  "kind": "m2-native-persisted-season-readback/v1",
+  "passed": true,
+  "failures": [],
+  "scope": "Independent read-only observation of the native supervisor’s atomically persisted working checkpoint using the production Bridge Industry television query. It does not establish a rendered Television screen or who performed the input.",
+  "engineCommit": "18c3e8cfe11d0e294bef5e64aff362907ec2c627",
+  "database": "/Users/zacheryspector/Studio-M1a/evidence/m2-native-486d8b5628174a3bd0184bec56e09bd6ea6cf1c3-final/iter25-terminal-library.json",
+  "profileSha256": "bf2c0f0576d8ef389f11e1bf56a9ab1f3a8c946a9bce6cc10e46040794952577",
+  "profileBytes": 4305541,
+  "provenance": "/Users/zacheryspector/Studio-M1a/evidence/m2-fixture-r2/generated/PROVENANCE.json",
+  "provenanceSha256": "1b8525eaa9dcfdfdf45b8f0a36da308f629ba1c2c00370028ba743b1f8b25bb7",
+  "activeCampaignId": "34d2af04-ec14-40ca-97ef-0a5beb6bb8de",
+  "activeCampaignLabel": "M2 Rights willing",
+  "sessionId": "m2-rights-willing",
+  "week": 430,
+  "revision": 3,
+  "stateDigest": "22990c5d362685a99cea6ec25ff20ecbe0608ca4e9d14f4bae8a9ec4df7ea644",
+  "workingCheckpointSha256": "b49c96be85cd86eee810dc8e30ca0a06b45af12ab9500b6e1b5f1e060ef2d937",
+  "request": {
+    "protocolVersion": 4,
+    "schemaId": "sha256:3ce933d743ecbcdd15f4eec9c6d243599957393ce3e8aab90875303923a14441",
+    "sessionId": "m2-rights-willing",
+    "requestId": "m2-rights-actual-season-readback",
+    "expectedStateRevision": 3,
+    "type": "industryQuery",
+    "view": "television",
+    "targetId": null,
+    "page": 0,
+    "pageSize": 50,
+    "lane": "recent",
+    "period": "all"
+  },
+  "observedRow": {
+    "seasonId": "tv-season-2",
+    "seriesId": "tv-series-1",
+    "seriesTitle": "The Long Night",
+    "propertyId": "story-property:c-00",
+    "status": "cancelled",
+    "block": "scripts",
+    "blockLabel": "Season scripts",
+    "creditedUnits": 1,
+    "totalUnits": 12,
+    "stall": null,
+    "commitWeek": 428,
+    "dueWeek": 444,
+    "finalWeek": 448,
+    "deliveredWeek": null,
+    "cancellation": {
+      "week": 430,
+      "cause": "rights"
+    },
+    "nextMilestone": null,
+    "agreement": {
+      "agreementId": "tv-agreement-4",
+      "fee": 600000,
+      "advance": 120000,
+      "earned": 0,
+      "received": 120000,
+      "unearnedAdvance": 0,
+      "settlement": {
+        "chargeDue": 120000,
+        "chargePaid": 120000,
+        "closureId": null,
+        "refundDue": 120000,
+        "refundPaid": 120000,
+        "week": 430
+      },
+      "outstanding": 0
+    },
+    "distribution": {
+      "licenceId": "rights-licence-270",
+      "availableFromWeek": null,
+      "availableUntilWeekExclusive": null,
+      "available": false,
+      "expired": false
+    },
+    "cancelPreview": null,
+    "settlePreview": null,
+    "cancelIntent": null,
+    "settleIntent": null
+  },
+  "saleOffer": {
+    "counterpartyId": "studio-373a3bcc-r02",
+    "direction": "sell",
+    "disclosureId": null,
+    "expiresWeek": 432,
+    "id": "rights-offer-271",
+    "instrument": {
+      "kind": "title",
+      "subject": {
+        "propertyId": "story-property:c-00",
+        "right": "R1"
+      }
+    },
+    "offerorId": "studio-373a3bcc-player",
+    "price": 0,
+    "quoteAgePolicyVersion": 1,
+    "refusal": null,
+    "resolvedWeek": 429,
+    "status": "accepted",
+    "transactionId": "rights-tx-272",
+    "week": 428
+  },
+  "transaction": {
+    "amount": 0,
+    "bidId": null,
+    "estateId": null,
+    "id": "rights-tx-272",
+    "kind": "titleSale",
+    "licenceId": null,
+    "lotId": null,
+    "offerId": "rights-offer-271",
+    "payeeId": "studio-373a3bcc-player",
+    "payerId": "studio-373a3bcc-r02",
+    "subject": {
+      "propertyId": "story-property:c-00",
+      "right": "R1"
+    },
+    "titleEventIds": [
+      "rights-event-273"
+    ],
+    "week": 429
+  },
+  "holdsTitle": false,
+  "nativeQuote": null,
+  "predicted": {
+    "status": "cancelled",
+    "cancellation": {
+      "week": 430,
+      "cause": "rights"
+    },
+    "deliveredWeek": null,
+    "creditedUnits": 1,
+    "earned": 0,
+    "settlement": {
+      "week": 430,
+      "refundDue": 120000,
+      "refundPaid": 120000,
+      "chargeDue": 120000,
+      "chargePaid": 120000,
+      "closureId": null
+    },
+    "outstanding": 0
+  },
+  "actual": {
+    "status": "cancelled",
+    "cancellation": {
+      "week": 430,
+      "cause": "rights"
+    },
+    "deliveredWeek": null,
+    "creditedUnits": 1,
+    "earned": 0,
+    "settlement": {
+      "chargeDue": 120000,
+      "chargePaid": 120000,
+      "closureId": null,
+      "refundDue": 120000,
+      "refundPaid": 120000,
+      "week": 430
+    },
+    "outstanding": 0
+  }
+}

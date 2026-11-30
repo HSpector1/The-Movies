@@ -1,3 +1,7 @@
+## Native follow-on playtest — 2026-11-30
+
+Completed 25 player scenarios through the campaign and Rights desk. Unity `486d8b56` improves the sale form. Full EditMode passed 2,008/2,008, displayed PlayMode passed 159/159 and the persisted season matched the disclosed sale. [Iteration report](astra-sprints-22-26/new-host-20261127/M2/playtest-25/RESULTS.md)
+
 ## M2 native Rights qualification — 2026-11-30
 
 Engine `18c3e8cf` and Unity `56ce805f` passed 2,006 EditMode cases, 159 displayed-intent PlayMode cases, static pair seal, independent review, macOS build and actual native Rights transactions. [M2 evidence](astra-sprints-22-26/new-host-20261127/M2/RESULTS.md). M1b CF09 and its named save remain separately qualified.
