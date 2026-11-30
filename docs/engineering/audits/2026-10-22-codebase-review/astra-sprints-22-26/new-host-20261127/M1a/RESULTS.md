@@ -64,6 +64,10 @@ The observed profile had zero campaign records and no active campaign. macOS per
 
 M1b requires separate Owner authorization. Its first inputs are the measured EditMode failures above, the projection-32 fixture and missing historical P13A inputs for M1b-P. Native qualification still requires full clean EditMode evidence, independent ACCEPT and CF09 attestation, followed by the required native campaign and save/reload evidence. Browser KEEP remains scoped to the prior browser playtest.
 
+## Post-publication player handback, November 30
+
+The original player and supervisor had exited normally so the records freeze could close. The coordinator requested that quit before checking whether the host still had AC power. The fresh r5 preflight measured 96% on battery, adequate disk and zero competing jobs. It denied the return-to-player launch before lock acquisition. The successful r4 launch and screenshot above remain the verified result. A one-shot r6 retry waits for AC and uses fresh admission evidence before opening the same app. Check `native-r6/startup.log` for its disposition.
+
 ## Local evidence
 
 Lane scripts preserve full commands, including test result and log flags. Logs, NUnit XML, canonical admission reports, the original game-window PNG and the isolated profile remain outside Git. The following SHA-256 values identify the measured artifacts.
