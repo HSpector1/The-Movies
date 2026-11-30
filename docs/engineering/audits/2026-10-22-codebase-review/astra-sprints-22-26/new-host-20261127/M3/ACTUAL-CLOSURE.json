@@ -1,0 +1,59 @@
+{
+  "slot": "working",
+  "librarySha256": "07aee1bf9f174de240dff99aed0599d4a3db265b036f89ed32a124d32a44c15f",
+  "checkpointSha256": "8b3f0b03c9986e11ea37f81cb1efd1df2d1dfa3b49b15cb4ff5f4faaa26ce549",
+  "stateDigest": "bf34f10591e4d64cf786c2fefea41e1cb7331f7cda5f8a2ec8e1e37da5a75790",
+  "referenceStateDigest": "bf34f10591e4d64cf786c2fefea41e1cb7331f7cda5f8a2ec8e1e37da5a75790",
+  "stateDigestMatch": true,
+  "settlementMatch": true,
+  "observed": {
+    "week": 176,
+    "estateId": "estate:studio-closure-1",
+    "lotId": "studio-closure-1:rights-lot:1",
+    "closureId": "studio-closure-1",
+    "closedWeek": 176,
+    "lotStatus": "sold",
+    "ownBid": {
+      "bidId": "estate-bid-21",
+      "amount": 9528,
+      "week": 164,
+      "status": "won",
+      "disqualification": null
+    },
+    "sale": {
+      "amount": 9528,
+      "buyerId": "studio-aca408ec-player",
+      "buyerName": "Your Studio"
+    },
+    "transactionId": "rights-tx-27",
+    "archivedLots": [
+      "studio-closure-1:rights-lot:2",
+      "studio-closure-1:rights-lot:3",
+      "studio-closure-1:rights-lot:4",
+      "studio-closure-1:rights-lot:5",
+      "studio-closure-1:rights-lot:6",
+      "studio-closure-1:rights-lot:7",
+      "studio-closure-1:rights-lot:8",
+      "studio-closure-1:rights-lot:9",
+      "studio-closure-1:rights-lot:10",
+      "studio-closure-1:rights-lot:11",
+      "studio-closure-1:rights-lot:12",
+      "studio-closure-1:rights-lot:13",
+      "studio-closure-1:rights-lot:14",
+      "studio-closure-1:rights-lot:15",
+      "studio-closure-1:rights-lot:16",
+      "studio-closure-1:rights-lot:17",
+      "studio-closure-1:rights-lot:18",
+      "studio-closure-1:rights-lot:19",
+      "studio-closure-1:rights-lot:20"
+    ],
+    "claims": [
+      {
+        "kind": "employment",
+        "count": 6,
+        "paid": 0,
+        "unpaid": 1963676
+      }
+    ]
+  }
+}

@@ -1,3 +1,7 @@
+## M3 native Estates qualified — 2026-11-30
+
+Unity `7d8a2deb` and engine `18c3e8cf` passed the affected gates and CF09 pair verification. The native R04 route refused an underbid, invalidated a stale review, sealed the player’s $9,528 bid and showed the winning sale and six employment claims. The saved and reloaded week-176 campaign matched the independent control’s full digest. [Results and reviewed evidence](astra-sprints-22-26/new-host-20261127/M3/RESULTS.md)
+
 ## Native follow-on playtest — 2026-11-30
 
 Completed 25 player scenarios through the campaign and Rights desk. Unity `486d8b56` improves the sale form. Full EditMode passed 2,008/2,008, displayed PlayMode passed 159/159 and the persisted season matched the disclosed sale. [Iteration report](astra-sprints-22-26/new-host-20261127/M2/playtest-25/RESULTS.md)

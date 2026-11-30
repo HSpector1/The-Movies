@@ -1,0 +1,13 @@
+{
+  "lane": "m3-native-7d8a2deb1597d47f161891ded06b75b0998dd19b-r1",
+  "launch": "launch-20261130T195316393Z-343dbf98-e8a3-42e7-9edb-bf3e630099bb",
+  "session": "m3-estates-native-open",
+  "sourceProfileSHA256": "bb284ea2007a66095dddbc1fd8ec57149dffefd41db8f473e69cf08242000365",
+  "frame": "R04 week-163 opening",
+  "week": 163,
+  "revision": 0,
+  "sceneObjectsCreated": 43,
+  "stateDigest": "a2fc9e2b25c7c035e4532cb5294f59b24fb27bd6e148caca49f4ec2fdf5294a5",
+  "playerWindowSHA256": "472160209ff61a4abe2e6dae2aa50cb372bb9992a419586214db8d741374c50b",
+  "screenThumbnailSHA256": "4ea8574996d8e08d70f06f20375a5e1cec9987c78ea3e8d06d6bcd50c6ac910c"
+}

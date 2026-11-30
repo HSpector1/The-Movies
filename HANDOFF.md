@@ -1,10 +1,10 @@
 # HANDOFF
 
-## Cold start — M3 native Estates in progress
+## Cold start — M3 native Estates qualified, 2026-11-30
 
-The Owner authorized the bounded native Estates milestone in Revision 2. The coordinator verified the published engine `18c3e8cf`, Unity `486d8b56` and records `ca692db95` at entry. PR #20 is draft. The authentic R04 week-162 Save48 input matches the producer’s SHA-256 `cd11f369558e09f1d65d8e848374ea028f4c5f666c168b5527e48c098cfdfb19`. The source save stays in private staging.
+Codex closed the authorized M3 milestone. Engine `18c3e8cf` and Unity `7d8a2deb` are published. M3 passed independent review, 365 focused and 2,083 full EditMode cases, 159 displayed-intent PlayMode cases, CF09 pair verification and the macOS build. PR #20 is open and draft.
 
-R04 generation passed. Unity wire `9b8e036b` passed 355 focused cases. Local integrated candidate `7d8a2deb` passed 365 focused and 2,083 full EditMode cases. Continue the displayed-intent PlayMode gate, independent review, published-pair seal, build and supervised R04 bid through closure. [M3 results and fixture provenance](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M3/RESULTS.md). The Coordinator owns the heavy lane. M1b and M2 remain closed.
+In the native game, the R04 estate rejected $9,527 and invalidated the week-163 review on advance. Your Studio sealed a fresh $9,528 bid in week 164, won *Portrait of a Meridian* in week 176 and reloaded the saved settlement. The control and reloaded state digest match. R04 showed 19 archived lots, six employment claims and no TV claims. The lane closed normally. No milestone is in flight. [M3 results](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M3/RESULTS.md) · [Independent review](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M3/REVIEW.md)
 
 ## Earlier checkpoint — M1b qualified and M2 completed
 

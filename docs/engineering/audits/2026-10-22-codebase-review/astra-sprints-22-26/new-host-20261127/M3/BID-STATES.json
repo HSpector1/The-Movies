@@ -1,0 +1,78 @@
+{
+  "stale164": {
+    "sourceSHA256": "528cfdde75da4872313c19c46eb9d5d18bcb482ec560b8e53304f1c9424d6d61",
+    "checkpointSHA256": "226afb5d6223328023523e45be5bcfb8ec122893c7395ee7795373c51c5505e7",
+    "stateDigest": "8f9b462316f038838a6731227394e3be83bdccbfbaa72b50c981ff0f3ad13575",
+    "week": 164,
+    "revision": 1,
+    "session": "m3-estates-native-open",
+    "player": "studio-aca408ec-player",
+    "estateId": "estate:studio-closure-1",
+    "closesWeek": 176,
+    "closedWeek": null,
+    "lotId": "studio-closure-1:rights-lot:1",
+    "minimumBid": 9528,
+    "lotStatus": "open",
+    "myBids": [],
+    "sale": null,
+    "journalCount": 1
+  },
+  "sealed164": {
+    "sourceSHA256": "41f8423b5f7cc5bd864f5d8662fc0a7cc9b11cb47560dd03fa41e40270c45fa8",
+    "checkpointSHA256": "885de35bf8517c56c810d9f679692fc4cd8c232ace453812154c15f90b591367",
+    "stateDigest": "56c0c1dfd47aa1e1c7ea47ec0ba58c4262f544969c3b6ec80afbf99ccdbb387d",
+    "week": 164,
+    "revision": 2,
+    "session": "m3-estates-native-open",
+    "player": "studio-aca408ec-player",
+    "estateId": "estate:studio-closure-1",
+    "closesWeek": 176,
+    "closedWeek": null,
+    "lotId": "studio-closure-1:rights-lot:1",
+    "minimumBid": 9528,
+    "lotStatus": "open",
+    "myBids": [
+      {
+        "id": "estate-bid-21",
+        "amount": 9528,
+        "week": 164,
+        "status": "sealed",
+        "disqualification": null
+      }
+    ],
+    "sale": null,
+    "journalCount": 2
+  },
+  "closed176": {
+    "sourceSHA256": "07aee1bf9f174de240dff99aed0599d4a3db265b036f89ed32a124d32a44c15f",
+    "checkpointSHA256": "8b3f0b03c9986e11ea37f81cb1efd1df2d1dfa3b49b15cb4ff5f4faaa26ce549",
+    "stateDigest": "bf34f10591e4d64cf786c2fefea41e1cb7331f7cda5f8a2ec8e1e37da5a75790",
+    "week": 176,
+    "revision": 14,
+    "session": "m3-estates-native-open",
+    "player": "studio-aca408ec-player",
+    "estateId": "estate:studio-closure-1",
+    "closesWeek": 176,
+    "closedWeek": 176,
+    "lotId": "studio-closure-1:rights-lot:1",
+    "minimumBid": 9528,
+    "lotStatus": "sold",
+    "myBids": [
+      {
+        "id": "estate-bid-21",
+        "amount": 9528,
+        "week": 164,
+        "status": "won",
+        "disqualification": null
+      }
+    ],
+    "sale": {
+      "id": "rights-tx-27",
+      "kind": "estateSale",
+      "amount": 9528,
+      "payerId": "studio-aca408ec-player",
+      "payeeId": null
+    },
+    "journalCount": 14
+  }
+}

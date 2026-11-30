@@ -1,0 +1,59 @@
+{
+  "engine": "18c3e8cfe11d0e294bef5e64aff362907ec2c627",
+  "unity": "7d8a2deb1597d47f161891ded06b75b0998dd19b",
+  "gates": {
+    "focused": {
+      "run": "m3-focused-7d8a2deb1597d47f161891ded06b75b0998dd19b",
+      "artifact": "focused.xml",
+      "sha256": "6bd359d14dfb80ef5344b8a097e5aad8b328d8d4ffe1f9d4d8962a10c47daf99",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "counts": {
+        "total": 365,
+        "passed": 365,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "full": {
+      "run": "m3-full-7d8a2deb1597d47f161891ded06b75b0998dd19b",
+      "artifact": "contract-gate-editmode.xml",
+      "sha256": "79a39da95f6a1e2cf97ed8a59cbb550a546d0fcae9a95c87c2768b47c326cc23",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "counts": {
+        "total": 2083,
+        "passed": 2083,
+        "failed": 0,
+        "skipped": 0
+      },
+      "generatedFixtureSentinel": [
+        "Studio.Tests.EditMode.StudioBridgeGeneratedUnionFixtureTests.F12_DiscriminatorRejectsUnknownAndDuplicateStates",
+        "Studio.Tests.EditMode.StudioBridgeGeneratedUnionFixtureTests.F12_ProductionStateUnionRoundTripsAllMembers"
+      ]
+    },
+    "displayed": {
+      "run": "m3-displayed-7d8a2deb1597d47f161891ded06b75b0998dd19b",
+      "artifact": "playmode-m1b.xml",
+      "sha256": "b1d4454563c18768a04ed2568ab199072af3453b5dfc6536883d62fc84a88757",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "counts": {
+        "total": 159,
+        "passed": 159,
+        "failed": 0,
+        "skipped": 0
+      },
+      "isolatedCloneSettingsEvidenceSHA256": "4a44df6dfd1192705af1be755c5d097c4e5fb3fa821b40e4fbcc058457a5704e"
+    },
+    "seal": {
+      "run": "m3-seal-7d8a2deb1597d47f161891ded06b75b0998dd19b",
+      "artifact": "pair.json",
+      "sha256": "43ce89a9a32a3fbcc19ff7ca4eacc9879fe8a5321bc30aaa8942887a9c94cab8",
+      "outcome": "payload=0 wrapper=0 postflight=0"
+    },
+    "build": {
+      "run": "m3-build-7d8a2deb1597d47f161891ded06b75b0998dd19b",
+      "artifact": "build.log",
+      "sha256": "957f4df007b8594d5affe0ac47bff0a0ffebdb382d7b6ea95235d8782d593fe3",
+      "outcome": "payload=0 wrapper=0 postflight=0"
+    }
+  }
+}
