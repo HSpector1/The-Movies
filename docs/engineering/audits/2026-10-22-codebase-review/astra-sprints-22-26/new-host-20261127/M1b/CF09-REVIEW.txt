@@ -1,0 +1,6 @@
+ACCEPT be049435fd50689d4da282f632422c53a96388de
+Independent read-only hostile reviewer /root/audit. Engine 18c3e8cfe11d0e294bef5e64aff362907ec2c627.
+The reviewer verified both published refs. The enlarged Production panel retains its 82% viewport bound. Full EditMode passed 1,951 of 1,951 with F12 and the two new confirmation cases. Full PlayMode passed 227 of 229 with the same two historical IMGUI skips and zero failures. All 204 former schema failures passed. The reviewer verified source freezes, receipt pins, AC and exclusive lane, and the isolated clone's HEAD, index and known AA change.
+EditMode XML SHA-256 0d315a873abe2ed28103ef980bcda563e0c7e360babfeefc3bda100c352ed157
+PlayMode XML SHA-256 4f39cc79bb6d600180cfa284643805196e0f912f49bf3cdb1ea1d44bc81a63c0
+This verdict applies to the named source pair. The live player route has its own evidence.

@@ -1,0 +1,68 @@
+{
+  "EditMode": {
+    "counts": {
+      "total": "1951",
+      "passed": "1951",
+      "failed": "0",
+      "skipped": "0",
+      "inconclusive": "0"
+    },
+    "xmlSHA256": "0d315a873abe2ed28103ef980bcda563e0c7e360babfeefc3bda100c352ed157",
+    "logSHA256": "1431ababbf8a806dad6cddda911a1f4901995156630fe52d8ef5b06a42fe247e",
+    "skippedCases": []
+  },
+  "PlayMode": {
+    "counts": {
+      "total": "229",
+      "passed": "227",
+      "failed": "0",
+      "skipped": "2",
+      "inconclusive": "0"
+    },
+    "xmlSHA256": "4f39cc79bb6d600180cfa284643805196e0f912f49bf3cdb1ea1d44bc81a63c0",
+    "logSHA256": "64f5b279e275ca46abc5ff4e90df601b1e1a4cde7c2ef750b34f6c6b45de93cd",
+    "skippedCases": [
+      "Studio.Tests.PlayMode.StudioR3N2NativeFindingRegressionTests14.ClickIntoSearchField_MovesTheRingOnce_ALaterKeyPressNeverRecapturesIt_F21",
+      "Studio.Tests.PlayMode.StudioR3N2NativeFindingRegressionTests14.MouseDownIntoSearchField_ThenTyping_ReconcilesTheRingOnTheNextKeyDown_F17b"
+    ]
+  },
+  "engine": "18c3e8cfe11d0e294bef5e64aff362907ec2c627",
+  "unity": "be049435fd50689d4da282f632422c53a96388de",
+  "transitions": {
+    "Passed -> Passed": 23,
+    "Failed -> Passed": 204,
+    "Skipped -> Skipped": 2
+  },
+  "clone": {
+    "editorExit": 0,
+    "headAndIndexUnchanged": true,
+    "knownChangesOnly": true,
+    "gitStatus": [
+      " M ProjectSettings/QualitySettings.asset"
+    ],
+    "trackedChanges": {
+      "ProjectSettings/QualitySettings.asset": {
+        "before": "090a55b055d0ca59514b95b9943041d452d18d27db736ce4f2f5867b05ce5c88",
+        "after": "e9f97078e5dfb47d076c7a94b8e9934a82284da7ba547a24df29c945b7f6afad"
+      }
+    }
+  },
+  "attestationSHA256": "c58d561998368985fc5f237352323d1deb5ce05d4b9ef8aad8f46702c5235d7c",
+  "immutableVerificationLogSHA256": "c58d561998368985fc5f237352323d1deb5ce05d4b9ef8aad8f46702c5235d7c",
+  "buildLogSHA256": "cbd7b01b564b7ddc1f9b96fb40f536ac3c5000e311fe1633344f45f983fb36c4",
+  "previousUnfilteredRun": {
+    "unity": "5bfe22236fb2fa0b46b851d8ae5f4369ffe9d017",
+    "independentVerdict": "NEEDS CHANGES",
+    "xmlSHA256": "765dd42457e7355ec650502109747225784ce9fa704cacd2b4f356e6f31db515",
+    "counts": {
+      "total": "229",
+      "passed": "225",
+      "failed": "2",
+      "skipped": "2"
+    },
+    "failures": {
+      "Studio.Tests.PlayMode.StudioProductionAndCampaignLayoutTests.ProductionKeepsActionReasonAndScrollableCompanyInsideAllSixSizes": "  (1440, 900) @ 200 readable pinned context\n  Expected: greater than 30\n  But was:  0.0f\n",
+      "Studio.Tests.PlayMode.StudioR3N4FilmJourneyRenderedTests.PerState_TheProductionWorkspaceSaysWhichStateItIsIn_AtEverySheetCell": "  J4 refused @ 1280x720 200%: clamp failed; pane=(x:339.00, y:0.00, width:753.00, height:417.00), identity=(x:0.00, y:0.00, width:753.00, height:96.00), body=(x:0.00, y:102.00, width:753.00, height:123.00), footer=(x:0.00, y:229.50, width:753.00, height:187.50), row=(x:0.00, y:15.00, width:753.00, height:183.00)\n  Expected: True\n  But was:  False\n"
+    }
+  }
+}
