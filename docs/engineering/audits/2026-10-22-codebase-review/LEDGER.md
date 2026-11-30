@@ -1,3 +1,7 @@
+## M1b current-engine fixture published — 2026-11-30
+
+Unity `26b5129c` refreshes the P11 fixtures. `b451d62f` adds the new funded-research wire, producer and provenance. The pinned engine/Unity pair passed static CF09 verification. Native checks remain subject to AC admission. [M1b results](astra-sprints-22-26/new-host-20261127/M1b/RESULTS.md)
+
 ## M1b native qualification opened — 2026-11-30
 
 Four scoped Unity repairs published from the measured M1a failures. Both authorized archive inventories and full member-hash searches are complete. The Owner approved a new current-engine PlayMode fixture. Native gates and CF09 attestation remain open. [M1b results](astra-sprints-22-26/new-host-20261127/M1b/RESULTS.md)

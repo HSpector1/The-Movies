@@ -2,11 +2,11 @@
 
 ## Cold start — M1b native qualification, 2026-11-30
 
-Last writer: Codex coordinator. The Owner authorized M1b, the separately labelled current-engine PlayMode fixture and conditional M2. Engine `18c3e8cf` remains pinned. Unity `sprint15-consumer-20261028` now has four repair commits through `b94d77b3`. PR #20 stays draft.
+Last writer: Codex coordinator. M1b is authorized. Engine `18c3e8cf` and Unity `b451d62f` are published and statically resealed. PR #20 remains draft. Conditional M2 requires native qualification and save/reload.
 
-- Read [M1b results](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M1b/RESULTS.md) and the [original failures](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M1a/RESULTS.md). Both archive searches finished. The exact historical P13A inputs were absent. The Owner approved the current engine as the producer for a new fixture.
-- **Live continuation as of 11:11 EST.** r6 expired, no Owner game was running and macOS still reported battery. A one-shot waiter for `evidence/m1b-p11-r1` will attempt AC admission. `evidence/m1b-wire-r1` waits for that lane's postflight before its own admission. Inspect both logs and `~/Studio-M1a/HEAVY-LANE-LOCK` before any action. Reuse their outputs if complete. These workers stage generated files only. Next, verify and commit the staged fixtures, then use the focused, full EditMode and isolated PlayMode payloads described in M1b results.
-- Qualification requires a clean current-pair full EditMode run, F12 sentinel, independent ACCEPT, real CF09 attestation and native campaign save/reload. No M2 work has started.
+- **Completed.** Published six Unity commits covering the measured EditMode failure groups and the **NEW CURRENT-ENGINE FIXTURE**. Independent postflight verified the two generated fixture sets and unchanged source during generation. See [M1b results and hashes](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M1b/RESULTS.md). Original M1a XML and wire remain intact. The historical P13A recovery is closed.
+- **Inspect first.** Read `~/Studio-M1a/evidence/m1b-tools/native-gates.log`, `m1b-{focused,full,play}-r1/lane.log.meta`, each existing outcome, and `~/Studio-M1a/HEAVY-LANE-LOCK`. Preserve any live Editor or Owner player. The previous code-generation waiters were retired and both source generators ran under `m1b-codegen-r1`.
+- **Next.** The single native sequence attempts focused EditMode on AC, full EditMode only after a focused pass, then unfiltered PlayMode on the isolated warm copy. Inspect the XML and per-case PlayMode comparison before a repair or review. If these gates qualify, obtain independent hostile ACCEPT, emit and verify CF09, then rebuild and complete real native founding, week advance, release and save/reload. A static pair verification cannot qualify M1b.
 
 ## Historical cold start — M1a native player verified, 2026-11-30
 

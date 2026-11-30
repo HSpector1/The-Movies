@@ -1,6 +1,20 @@
 # M1b native qualification
 
-## November 30 checkpoint
+## Current fixture and qualification status
+
+The **NEW CURRENT-ENGINE FIXTURE** is generated and published at Unity `b451d62f0bbbeb5732286e4b3809b5018cce1b6d`. It supersedes the projection-32 wire for new test runs. The original manifest, raw bytes and C# source are retained in history and in `evidence/m1b-codegen-r1/generated/historical`. Engine `18c3e8cf` produced the projection-71 wire from the committed week-260 Save32. One funded research action and one tick yielded week 261 with synchronized sound active, 10,000 spent, 1.5 verified work, the operational laboratory and its occupied scientist seat. The producer exported and reloaded the checkpoint, validated the snapshot against the strict current schema, and checked the identities used by the tests. [Generator, manifest, command and embedded wire](https://github.com/HSpector1/project-studio-unity-visual-spike/commit/b451d62f0bbbeb5732286e4b3809b5018cce1b6d)
+
+| Artifact | SHA-256 |
+|---|---|
+| Current checkpoint | `7d10f065082c237bdbc9a524b5b3dd698b135c0da6a34724f6db4a5ed728d953` |
+| Current raw wire, 929,757 bytes | `cb7251e5190478cca9da2ea7cd493bbdfa6b639c49ff80d15bf1fa7753828853` |
+| Historical raw wire, 750,852 bytes | `4d48cd12362dffb0e178894f5157c91046bb0cb5c532df6ce38ff4a7bd2a4496` |
+
+Unity `26b5129c` also refreshes the P11 projection fixtures that blocked 27 EditMode cases. The pinned P11 generator emitted eight rows, each verified against its length, output hash and source hash. Both generators exited 0 in a single serialized source-generation run on battery, with unchanged before/after checkout snapshots. An independent reader inflated both C# literals and verified the provenance, raw hashes and research state. The static CF09 pair verification passed for the new source commit. [Exact pair verification](PAIR-VERIFICATION.json)
+
+The November 30 11:26 EST power sample was battery. The native sequence for this exact commit uses fresh AC admission per stage, in order: `m1b-focused-r1`, `m1b-full-r1` if focused passed, then `m1b-play-r1` in the isolated project. Its summary is `~/Studio-M1a/evidence/m1b-tools/native-gates.log`. A source or admission failure stops the sequence. Reconcile the XML and postflight records before claiming a new test result, hostile ACCEPT, native attestation or player interaction. M2 remains gated.
+
+## Earlier November 30 repair checkpoint
 
 M1b is open. Engine `18c3e8cf` remains pinned and PR #20 remains draft. Unity branch `sprint15-consumer-20261028` descends from `4c41676`. The M1a r6 return-to-player attempt expired on battery before obtaining the lane. The resume scan found no active Owner player or supervisor. The original diagnostic profile remains in its evidence directory.
 
@@ -25,7 +39,7 @@ In M1a, PlayMode rewrote the active PC quality profile from 4× AA to disabled. 
 
 Pending: focused repairs, complete EditMode with the F12 sentinel, PlayMode case comparison, independent hostile review, verified CF09 attestation, and a rebuilt supervised native campaign, week advance and save/reload. M2 is conditional on qualification.
 
-## Prepared producers and native checks
+## Historical preparation before generation
 
 The local generator at `~/Studio-M1a/evidence/generate-current-playmode-wire.mjs` has SHA-256 `5594054b17b49b3cf5fe01b7d6719436159901ea01bd01bce8d8e7cde41aa7b0`. It takes the committed week-260 scientist Save32 from `tests/fixtures/p14/genuine-v32-c1-corpus/genuine-v32-scientist.json.gz` (uncompressed SHA-256 `20c9dff60e614b6c7c447f959dfc1e9d43d6852a40328aa3ad5df6c71208d668`). Its intended route uses the engine save migration, a funded research action, one engine tick, a checkpoint export and reload, then strict schema validation of the public Bridge snapshot. It checks the occupied scientist seat, research progress and the IDs that the affected test fixtures consume. The new manifest will label the result **NEW CURRENT-ENGINE FIXTURE**, retain original provenance, and record both the raw response hash and a content hash excluding only measured serialization time.
 
