@@ -1,0 +1,181 @@
+{
+  "kind": "native-financial-quote-fixture/v1",
+  "engineCommit": "18c3e8cfe11d0e294bef5e64aff362907ec2c627",
+  "protocolVersion": 4,
+  "projectionVersion": 71,
+  "schemaId": "sha256:3ce933d743ecbcdd15f4eec9c6d243599957393ce3e8aab90875303923a14441",
+  "liveSaveVersion": 51,
+  "fixture": {
+    "file": "unity/Assets/Studio/Tests/EditMode/Fixtures/m4-financial-quotes.json",
+    "sha256": "eed48377a90c583865bf15c73e605d5c1653c2dbe199e552804ddc9812c8a1d1",
+    "bytes": 4215129
+  },
+  "sourceHashes": {
+    "tests/bridge-p15b5-loan-choice.test.ts": "cb33baad4732e653c67fa1f35c90fa4416f7ac72e15bfcfa24e8d47121fa727e",
+    "tests/bridge-astra20-intent-confirmation.test.ts": "7222284f34e0b724db7c9ed991ff2bd69111384a9c3a97bc26f045cef9537297",
+    "tests/bridge-p16-rights-parity.test.ts": "2adb7dee787513b89e506dab2514a5ae68c5d5dfac7f350beb9eb66098390e43",
+    "tests/bridge-p16-paid-reports.test.ts": "c100a0715781b3b03a3958d875e9a5fe8cba3cb47d665cba1a48a3d8695fb8e6",
+    "tests/p16-absorption-public-action.test.ts": "1f5d4a3a88fcbfa404cc831ee70de893a3192722a5f6c5d8fd28975a5827eb07",
+    "tests/p16-absorption-clean-target.test.ts": "9c2dbd0f0f18829df8d54273fb21de26c2f703b7f39a17cd8bc4656c662d0e3d",
+    "tests/bridge-p16-absorption-finance.test.ts": "62e2ecd26fa50f5f3e805c3cd6ffa55d091d6e0b3578a67b6b944910e2d69e4a",
+    "tests/helpers/p16-actual-estate.ts": "32ab8ba91dd8ed92c5937d9b959d6b18eee01d70a73be1f40a665c8aa0239267",
+    "tests/helpers/p15b-live.ts": "921a8e1e69f07dfc3e9d6bcaeef63e0493772adac6f3c3b3deebaa1cb0e8a060",
+    "tests/p14d1-rival-shelving-fixtures.ts": "d356f28bda30816a27457ef54627ea8b38953b542fc8872c93e6d25dc339c0fe",
+    "src/core/actions.ts": "2388521153b8ddc20ed629d4f32912c4d6bf2495d38cd47689b988a956c72c98",
+    "src/core/dueDiligence.ts": "0b8045fd578553e9051658f2a7055879ca5a5b93754aacb19f04ca3543ee1bb6",
+    "src/core/rights.ts": "c8d62d92f7b2d896df11c86cb7c5a9b95d241526dc00a95b4093ad66fd059b6b",
+    "src/core/acquisition.ts": "816d636928f1b3e7308e0a794674082e02b008a6188e358e0aa829662e5dab2e",
+    "src/core/quoteAge.ts": "ac6de4653b25297d8ac7956f3a9e088e872ae6fc1ee8436f52eba75bf9126718",
+    "src/core/corporateConditionLive.ts": "4516a79f95a8a2a2351b113b462067be68778e96fd07eb4f67a323879b14533b",
+    "src/core/studioLoan.ts": "def5bd5b03e45b307615e33935ac6064e01e239735ee4128f61eae8a5b6f57b2",
+    "src/core/employment.ts": "38d27e1882f2f6ebae62ce7961a7e81d0e855b3cc392ce77056d9addb44c6d14",
+    "src/core/propertyValuation.ts": "1a538f9b3992f03efee8c15eb106f6885d0610964a4ac7787ee5a4d341664821",
+    "src/core/tick.ts": "57aa376ef0d67cc22760faefbf8dca58ca1df43ea1a71badd80185dd48d60333",
+    "src/core/save.ts": "0e9d305ced66ca400c7363e86e3412365bd1475a635b1a47e9e463b1b4b06dbd",
+    "bridge/protocol.ts": "71b920d90ce9a54214c7dd82208a168bd71cab9be60efa11d2ae3a81d7e0b7fa",
+    "bridge/schema/bridge-schema.ts": "9307063cb767faa31bf814d372df1dc178878b09ca929a93a7f024d85c178641",
+    "bridge/schema/industry-schema.ts": "8a70e394437c579d79d6a3e2d6377706d297b85160e53b4cb40f61f32215d502",
+    "bridge/schema/runtime.ts": "3dcc22f998f7b2d82490fe178bf21469c8536e178a625c116dc2680072e13ef9",
+    "bridge/session.ts": "236d995c5473385f2cab9137f107f2f191232fb605514e9a018d9b403e3b3528",
+    "bridge/loan.ts": "0733d07ccab04cd8aa6f2e2977be6ff0cc262b0cff811e664415f06ae9fdadf8",
+    "bridge/rights.ts": "88081804cb7f67a2313c1f7585143d0311e03b5ae627b4fda50b4b627a43b82e",
+    "bridge/rightsDesk.ts": "42e2f582e5eb4d332384c49e70c6819111c7b52089266766571bc0847b1d3577",
+    "bridge/paidReports.ts": "21de8fb18d0838927e6a8ba76c16ab6a02116eb3a11bf34851a377d57ffd78b8",
+    "bridge/industry.ts": "e64e7e80e59fface3fc72c0b0c1b323d7da38e5b452ab77cd03784d68c0ced12",
+    "bridge/runtime-checkpoint.ts": "f328de3ed218825f2efedb8fea605e2acb561a57d1eb761a45c7e41c6f34bcb1",
+    "bridge/runtime/campaign-library.ts": "6bdaf627ddf7e535480161854279e624ee0638576e617832b3afff9b323c67e4",
+    "bridge/runtime/campaign-storage-codec.ts": "0a841b9a31e04e21480fd1a64ae95d8d2fd7d9420add04a3b080fc3753031ef1"
+  },
+  "scripts": {
+    "generate.mjs": "a4e74ed810de12b6d3ae516c26ed505713be2ab08dd0a3e1c2f7a6c366a30d45",
+    "engine-runtime.mjs": "46324049dc05fcbc6836928c0fafd9dab6a4c87ab1f1d6504240e76f308c637d",
+    "financial-producer.test.mjs": "ea27ddbdfab14b325bf9a1977c1475f83190ddc3fe813d0a64516fd6b5e4e7d8",
+    "readback.py": "ade0bf31035fcaee97de461adbb9904f86d043ac452595b5f5eed82e871d4cbf"
+  },
+  "historic": {
+    "file": "docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/sprint26/lane/full-tree-s26-r1/core-including-bridge.json",
+    "sha256": "2404dd1da2d4534180064d40f880f091e55bac39dd15fcdfa8c2104342dcc72c",
+    "passed": [
+      {
+        "file": "bridge-p15b5-loan-choice.test.ts",
+        "title": "quotes and commits selected $2000 once, with exact terms and journal replay",
+        "status": "passed"
+      },
+      {
+        "file": "bridge-p15b5-loan-choice.test.ts",
+        "title": "distinct chosen principals bind distinct IDs; maximum shortcut remains exactly one option",
+        "status": "passed"
+      },
+      {
+        "file": "bridge-p15b5-loan-choice.test.ts",
+        "title": "illegal finite principals are precise noncommittable core refusals, never clamped",
+        "status": "passed"
+      },
+      {
+        "file": "bridge-p15b5-loan-choice.test.ts",
+        "title": "loan quotes use shared stale guard and clear-on-load even for digest-identical saved bytes",
+        "status": "passed"
+      },
+      {
+        "file": "bridge-p16-rights-parity.test.ts",
+        "title": "paid preview reveals no body or held report and real commit charges exactly once with public-action equality and same-command replay",
+        "status": "passed"
+      },
+      {
+        "file": "bridge-p16-rights-parity.test.ts",
+        "title": "held real report prices and commits exact fractional acquisition once with original quote pair linked titles and public direct action parity",
+        "status": "passed"
+      },
+      {
+        "file": "bridge-p16-rights-parity.test.ts",
+        "title": "unheld and genuinely paid partial-scope reports refuse before private absorption terms and never register an executable intent",
+        "status": "passed"
+      },
+      {
+        "file": "p16-absorption-public-action.test.ts",
+        "title": "actual held paid report expires after exactly13 ordinary ticks while a genuine fresh quote pair cannot rescue its old report authority",
+        "status": "passed"
+      },
+      {
+        "file": "p16-absorption-clean-target.test.ts",
+        "title": "retains one linked bargain, pays five capped exits and exact fractional cash at par, preserves titles/history and ordinary replay",
+        "status": "passed"
+      }
+    ]
+  },
+  "captureBinding": {
+    "save42": {
+      "name": "genuine-v42-rival-stall-week-130",
+      "gzip": {
+        "bytes": 121262,
+        "sha256": "af45c8a0efb9a56ac9ff4c16244509d59b49a02370f8390769c79b133d7238f6"
+      },
+      "decoded": {
+        "bytes": 1096270,
+        "sha256": "f0bf1f76552347f590b54cafefc5704a436f63de49c6782e9bb9a582f28f1425"
+      },
+      "facts": {
+        "week": 130,
+        "stalledStudioIds": [
+          "studio-aca408ec-r01",
+          "studio-aca408ec-r02"
+        ]
+      },
+      "manifestSha256": "35f281f6a56190b422c44d16838290a977a595db7e3ad3ace7c4d72cafb74f3f",
+      "provenanceSha256": "06901ba463970d092a384ffbeaf8b1316bee776c7d72ea73095cf1eecd0d896f"
+    },
+    "save48": {
+      "name": "r04-pre162.save48.json",
+      "sha256": "cd11f369558e09f1d65d8e848374ea028f4c5f666c168b5527e48c098cfdfb19",
+      "bytes": 1124940,
+      "week": 162,
+      "manifestSha256": "e7cf4625a1198ff229047460a5c25b82f50e70e5efa2523474abe2ade161a528",
+      "captureWriter": {
+        "HEAD": "67077b722e3bd477f57a5b03220e63497dc9957a",
+        "sourceTree": "476b387d65a4c427dc0f6120724e946cf22d7969",
+        "files": {
+          "tests/helpers/p15b-live.ts": "921a8e1e69f07dfc3e9d6bcaeef63e0493772adac6f3c3b3deebaa1cb0e8a060",
+          "tests/p14d1-rival-shelving-fixtures.ts": "d356f28bda30816a27457ef54627ea8b38953b542fc8872c93e6d25dc339c0fe",
+          "src/core/save.ts": "c7fbe216d86a1cf2acf971dd50d999c5797b431f24d4169b7ce7fcb3746706f7",
+          "src/core/studioClosure.ts": "f9385a431108150bb28362608992107c0b5e9468a2b144409554cfea0ad91f82"
+        }
+      },
+      "originalScope": "disclosed existingdrainedR04 transactionroute; no naturalcampaign acceptance"
+    }
+  },
+  "devices": [
+    "The authentic Save42 p13a-core-causal-01 week 130 was migrated by the original helper. The published p15b5 route adds a reconciled publicity expense equal to the player balance plus one dollar, then advances four ordinary weeks to warning. These are prepared player-eligibility controls.",
+    "Original week-162 Save48 belongs to the R04 capture. Its historical producer charged 10,000,000 to a settled R04 production, project, film, cash and closing finance period, and advanced normally. The R03 acquisition target is unchanged. The current helper verifies and migrates the predecessor. No healthy studio or earned capital is manufactured for this replay.",
+    "The healthy R03 test bought all three actual scopes, selected the first of six live contracts and priced its single bid with the engine library valuation, termination costs and absorptionAsk, following the passing historical Bridge route. Quoted, shortcut, partial and expired branches are independent.",
+    "Shortcut confirmation is a client gesture. The wire publishes a required option and accepts the subsequent submitIntent. The archived fixture records the actual Bridge option and command; native traces establish the first gesture sent no command.",
+    "Previews, industry pages, report scopes, success and refusals are produced by the pinned Bridge. Recipient-only findings appear only in paid report details. Campaign files and readback references are test controls. Native player actions need separate observation."
+  ],
+  "scenarios": [
+    "loanFinance",
+    "loanRefused",
+    "loanLawful",
+    "loanOutstanding",
+    "loanStale",
+    "shortcut",
+    "studioList",
+    "studioDetail",
+    "rightsPage",
+    "diligenceEmpty",
+    "diligenceRefused",
+    "diligenceLawful",
+    "diligenceList",
+    "diligenceDetail",
+    "diligenceStale",
+    "absorptionUnheld",
+    "absorptionRefused",
+    "absorptionUnaffordable",
+    "absorptionLawful",
+    "absorptionStale",
+    "partialDiligenceDetail",
+    "absorptionPartial",
+    "expiredDiligenceDetail",
+    "estateDiligenceOrigin",
+    "estateDiligenceLawful",
+    "absorptionExpired"
+  ]
+}
