@@ -1,6 +1,10 @@
 # HANDOFF
 
-## Cold start — M3 native Estates qualified, 2026-11-30
+## Cold start — M4 native financial workflows in progress
+
+The Owner authorized M4. Codex verified the published engine `18c3e8cf`, Unity `7d8a2deb` and records `07a673dcf`. M3 is closed. The coordinator owns integration and the single heavy lane. Implement Finance loans, Industry paid diligence and healthy absorption from their existing engine routes, then verify the published pair and supervised native results. [M4 entry and assignments](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M4/ENTRY.md)
+
+## Previous checkpoint — M3 native Estates qualified, 2026-11-30
 
 Codex closed the authorized M3 milestone. Engine `18c3e8cf` and Unity `7d8a2deb` are published. M3 passed independent review, 365 focused and 2,083 full EditMode cases, 159 displayed-intent PlayMode cases, CF09 pair verification and the macOS build. PR #20 is open and draft.
 
