@@ -1,0 +1,130 @@
+{
+  "slot": "working",
+  "reference": "progressNext",
+  "librarySHA256": "b0ad157ad547d94bd512e90dbec913d3536671f409b5c9fcf078b90d6c1404fe",
+  "checkpointSHA256": "9705e9657a5b9a3b7e9bcb794c88e77c91248c807f295eb328967b2fb0039a5c",
+  "stateDigest": "4103099c5e89a233b5cbbc89824129de8fc64449057cf064bf4012a9796bcadb",
+  "referenceStateDigest": "4103099c5e89a233b5cbbc89824129de8fc64449057cf064bf4012a9796bcadb",
+  "stateDigestMatch": true,
+  "week": 442,
+  "cash": 25045242,
+  "series": [
+    {
+      "createdWeek": 440,
+      "producerStudioId": "studio-373a3bcc-player",
+      "propertyId": "story-property:c-00",
+      "seasonIds": [
+        "tv-season-2"
+      ],
+      "seriesId": "tv-series-1",
+      "title": "The Long Night"
+    }
+  ],
+  "seasons": [
+    {
+      "seasonId": "tv-season-2",
+      "seriesId": "tv-series-1",
+      "agreementId": "tv-agreement-4",
+      "status": "live",
+      "commitWeek": 440,
+      "dueWeek": 456,
+      "finalWeek": 460,
+      "work": {
+        "block": "scripts",
+        "blockCredited": 2,
+        "creditedUnits": 2,
+        "lastCreditedWeek": 442,
+        "stageHeldSinceWeek": null,
+        "stall": null
+      },
+      "cancellation": null
+    }
+  ],
+  "agreements": [
+    {
+      "agreementId": "tv-agreement-4",
+      "commissionerId": "p18-limited-season-commissioner-v1",
+      "earned": 0,
+      "milestones": [],
+      "received": 120000,
+      "rulesetVersion": "tv-limited-season/v1",
+      "seasonId": "tv-season-2",
+      "studioId": "studio-373a3bcc-player",
+      "terms": {
+        "advance": 120000,
+        "cancellationCharge": 120000,
+        "distributionWeeks": 52,
+        "dueWeek": 456,
+        "fee": 600000,
+        "finalWeek": 460,
+        "lateDeductionMax": 48000,
+        "lateDeductionPerWeek": 12000,
+        "milestones": {
+          "delivery": 240000,
+          "pictureLock": 240000,
+          "scripts": 120000
+        },
+        "unitSpend": 25000
+      }
+    }
+  ],
+  "receipts": [
+    {
+      "agreementId": "tv-agreement-4",
+      "distributionLicenceId": "rights-licence-272",
+      "kind": "commissioned",
+      "receiptId": "tv-receipt-5",
+      "seasonId": "tv-season-2",
+      "seriesId": "tv-series-1",
+      "week": 440
+    },
+    {
+      "agreementId": "tv-agreement-4",
+      "amount": 120000,
+      "kind": "advancePaid",
+      "receiptId": "tv-receipt-6",
+      "seasonId": "tv-season-2",
+      "week": 440
+    },
+    {
+      "agreementId": "tv-agreement-4",
+      "amount": 25000,
+      "block": "scripts",
+      "creditedUnits": 1,
+      "kind": "unitCredited",
+      "receiptId": "tv-receipt-7",
+      "seasonId": "tv-season-2",
+      "week": 441
+    },
+    {
+      "agreementId": "tv-agreement-4",
+      "amount": 25000,
+      "block": "scripts",
+      "creditedUnits": 2,
+      "kind": "unitCredited",
+      "receiptId": "tv-receipt-8",
+      "seasonId": "tv-season-2",
+      "week": 442
+    }
+  ],
+  "financeRows": [
+    {
+      "amount": 120000,
+      "kind": "tvAdvance",
+      "note": "tv-receipt-6",
+      "week": 440
+    },
+    {
+      "amount": -25000,
+      "kind": "tvProductionSpend",
+      "note": "tv-receipt-7",
+      "week": 440
+    },
+    {
+      "amount": -25000,
+      "kind": "tvProductionSpend",
+      "note": "tv-receipt-8",
+      "week": 441
+    }
+  ]
+}

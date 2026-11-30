@@ -1,0 +1,96 @@
+{
+  "tv-stale-after-week": {
+    "offeredConfirmationOnNewWeek": false,
+    "before": {
+      "control": "laboratory",
+      "week": 440,
+      "stateDigest": "1ea8c8254a23994803b110919d393ae7969794e140414a3c28e6d672df306720",
+      "seasons": 0,
+      "transactions": []
+    },
+    "after": {
+      "control": "laboratoryNext",
+      "week": 441,
+      "stateDigest": "df904db9d94c3ef8b93f4f01c4755b4c23dc1e06a1a608ff9ee7638002334bfd",
+      "seasons": 0,
+      "transactions": []
+    },
+    "matchedFullState": true
+  },
+  "tv-cancel-stale": {
+    "offeredConfirmationOnNewWeek": false,
+    "before": {
+      "control": "progress",
+      "week": 441,
+      "stateDigest": "e0218dac8dd72d9c18dbaadb2881e4834a9cc56eddfe06cddadbb7c34c803f4e",
+      "seasons": 1,
+      "transactions": [
+        {
+          "week": 440,
+          "kind": "tvAdvance",
+          "amount": 120000,
+          "note": "tv-receipt-6"
+        }
+      ]
+    },
+    "after": {
+      "control": "progressNext",
+      "week": 442,
+      "stateDigest": "4103099c5e89a233b5cbbc89824129de8fc64449057cf064bf4012a9796bcadb",
+      "seasons": 1,
+      "transactions": [
+        {
+          "week": 440,
+          "kind": "tvAdvance",
+          "amount": 120000,
+          "note": "tv-receipt-6"
+        }
+      ]
+    },
+    "matchedFullState": true
+  },
+  "pay-settlement-stale": {
+    "offeredConfirmationOnNewWeek": false,
+    "before": {
+      "control": "payable",
+      "week": 429,
+      "stateDigest": "05e41c5b6377a46a399ddcecb4f9da9ed2fcba1b7ebd73a62948fa18a480d982",
+      "seasons": 1,
+      "transactions": [
+        {
+          "week": 428,
+          "kind": "tvAdvance",
+          "amount": 120000,
+          "note": "tv-receipt-6"
+        },
+        {
+          "week": 429,
+          "kind": "tvAdvanceRefund",
+          "amount": -50000,
+          "note": "tv-receipt-9"
+        }
+      ]
+    },
+    "after": {
+      "control": "payableNext",
+      "week": 430,
+      "stateDigest": "bd6a4046c4735e2dc480c5d850897eb385158d87c670022e429be250bbb1e270",
+      "seasons": 1,
+      "transactions": [
+        {
+          "week": 428,
+          "kind": "tvAdvance",
+          "amount": 120000,
+          "note": "tv-receipt-6"
+        },
+        {
+          "week": 429,
+          "kind": "tvAdvanceRefund",
+          "amount": -50000,
+          "note": "tv-receipt-9"
+        }
+      ]
+    },
+    "matchedFullState": true
+  }
+}

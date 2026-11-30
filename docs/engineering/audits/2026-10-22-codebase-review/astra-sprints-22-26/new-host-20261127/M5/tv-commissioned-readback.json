@@ -1,0 +1,98 @@
+{
+  "slot": "working",
+  "reference": "live",
+  "librarySHA256": "2fd88e1cc545fe0df44a2cf9c33405cd596bfd8be5ee011415452e97a124b6a2",
+  "checkpointSHA256": "935f48c6f53825802845ab2d691f36303a3fc5dd565b3d29851181f99b01ed2c",
+  "stateDigest": "ae27e0ac1ebdbea75e47d6093d9e8117c74b849bcd04e627864773a1c192a2b1",
+  "referenceStateDigest": "ae27e0ac1ebdbea75e47d6093d9e8117c74b849bcd04e627864773a1c192a2b1",
+  "stateDigestMatch": true,
+  "week": 440,
+  "cash": 25689636,
+  "series": [
+    {
+      "createdWeek": 440,
+      "producerStudioId": "studio-373a3bcc-player",
+      "propertyId": "story-property:c-00",
+      "seasonIds": [
+        "tv-season-2"
+      ],
+      "seriesId": "tv-series-1",
+      "title": "The Long Night"
+    }
+  ],
+  "seasons": [
+    {
+      "seasonId": "tv-season-2",
+      "seriesId": "tv-series-1",
+      "agreementId": "tv-agreement-4",
+      "status": "live",
+      "commitWeek": 440,
+      "dueWeek": 456,
+      "finalWeek": 460,
+      "work": {
+        "block": "scripts",
+        "blockCredited": 0,
+        "creditedUnits": 0,
+        "lastCreditedWeek": null,
+        "stageHeldSinceWeek": null,
+        "stall": null
+      },
+      "cancellation": null
+    }
+  ],
+  "agreements": [
+    {
+      "agreementId": "tv-agreement-4",
+      "commissionerId": "p18-limited-season-commissioner-v1",
+      "earned": 0,
+      "milestones": [],
+      "received": 120000,
+      "rulesetVersion": "tv-limited-season/v1",
+      "seasonId": "tv-season-2",
+      "studioId": "studio-373a3bcc-player",
+      "terms": {
+        "advance": 120000,
+        "cancellationCharge": 120000,
+        "distributionWeeks": 52,
+        "dueWeek": 456,
+        "fee": 600000,
+        "finalWeek": 460,
+        "lateDeductionMax": 48000,
+        "lateDeductionPerWeek": 12000,
+        "milestones": {
+          "delivery": 240000,
+          "pictureLock": 240000,
+          "scripts": 120000
+        },
+        "unitSpend": 25000
+      }
+    }
+  ],
+  "receipts": [
+    {
+      "agreementId": "tv-agreement-4",
+      "distributionLicenceId": "rights-licence-272",
+      "kind": "commissioned",
+      "receiptId": "tv-receipt-5",
+      "seasonId": "tv-season-2",
+      "seriesId": "tv-series-1",
+      "week": 440
+    },
+    {
+      "agreementId": "tv-agreement-4",
+      "amount": 120000,
+      "kind": "advancePaid",
+      "receiptId": "tv-receipt-6",
+      "seasonId": "tv-season-2",
+      "week": 440
+    }
+  ],
+  "financeRows": [
+    {
+      "amount": 120000,
+      "kind": "tvAdvance",
+      "note": "tv-receipt-6",
+      "week": 440
+    }
+  ]
+}

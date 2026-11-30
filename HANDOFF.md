@@ -1,14 +1,12 @@
 # HANDOFF
 
-## Cold start — M5 native Television in progress
+## Cold start — M5 Television published with a commission-choice limitation, 2026-11-30
 
-Codex verified engine `18c3e8cf`, Unity `5a93d140` and records `04c42bad9`. Correct the lot navigation obstruction, integrate the existing P18 Television workflows, qualify in the native player and publish. The coordinator owns the heavy lane and canonical repositories. [M5 entry and assignments](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M5/ENTRY.md)
+Last writer: Codex. Engine `18c3e8cf` and Unity `b2b39a7a` passed 539 focused EditMode, 159 displayed PlayMode and 2,219 full EditMode tests, CF09 pair verification and the macOS build. One independent reviewer accepted the measured native routes. On the original M4 world the player entered Industry at 100%, 150% and 200% text. [M5 results](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M5/RESULTS.md) · [Independent review](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M5/REVIEW.md)
 
-Unity `a76afbf4` physically entered Industry at 100%, 150% and 200%. Unity `6129efd0` adds the P18 quote driver, focused wire assertions and original fixture. Continue UI integration and gated gameplay. Projection 71 omits the sound-chain choice in the original no-Laboratory P18 world. An Owner decision on exposing core choices is pending. A naturally constructed Laboratory variant can verify the existing-protocol route. [Verified evidence](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M5/RESULTS.md)
+In the P18 Laboratory campaign, the native player commissioned The Long Night, reached 1/12 units, and cancelled after reviewing the $120,000 refund and $120,000 charge. Reloaded cash was $25,127,439. In the separate historical payable campaign, $100,000 paid down $190,000 owed, leaving $90,000. Both full saved and reloaded campaign digests matched their independent controls. The original campaign inputs, M1b–M4 records and test budgets are preserved. All player lanes closed normally.
 
-Unity `1ef11a47` adds Television under Industry and the published-choice commission draft. The genuine P18 supplemental campaign paid $900,000 at week 428 and reached an operational Laboratory in week 440. Run the focused gate on the integrated candidate, then qualify the native commission, cancellation and settlement.
-
-Unity `1ef11a47` passed all 536 focused EditMode checks. Independent review identified a licensed property that could be missed on a later Rights page. Unity `b2b39a7a` reads the later pages within the displayed authority. Verify this pair and complete supervised Television play.
+Direct commission on the original week-428 campaign remains blocked. Its synchronized sound chain is operational, but projection 71 omits the commission choices and the campaign has no Laboratory. The player inspected this limitation in the original save. Owner decision pending on exposing the existing core `tvCommissionChoices` on the Television page under protocol 4 with a new generated projection and CF09 pair. PR #20 is draft and unmerged. Further work requires the Owner’s decision.
 
 ## Previous checkpoint — M4 native financial workflows qualified, 2026-11-30
 

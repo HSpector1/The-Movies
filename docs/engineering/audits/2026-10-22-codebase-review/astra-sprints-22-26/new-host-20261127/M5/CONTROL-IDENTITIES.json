@@ -1,0 +1,113 @@
+{
+  "original": {
+    "engine": "18c3e8cfe11d0e294bef5e64aff362907ec2c627",
+    "fixtureSHA256": "f8cb13259fb5cdd35614a884262725aa0e311641f43bd47553327f3a98af01a9",
+    "profiles": {
+      "opening": {
+        "week": 428,
+        "sha256": "7009b047cb0378e87c19ff23d2b2a8a5b8320148769c3ea712f1692ef12e2539",
+        "stateDigest": "60f3006adca1283f4d7b7481f19fc2f5bee928e8f311f89215fd9f369d5f58c1"
+      },
+      "payable": {
+        "week": 429,
+        "sha256": "7ee399396485595fd506c6b58cf4b06c20c25aabaa0308640c35b316968cac6b",
+        "stateDigest": "05e41c5b6377a46a399ddcecb4f9da9ed2fcba1b7ebd73a62948fa18a480d982"
+      }
+    },
+    "controls": {
+      "opening": {
+        "week": 428,
+        "cash": 30000000,
+        "stateDigest": "60f3006adca1283f4d7b7481f19fc2f5bee928e8f311f89215fd9f369d5f58c1"
+      },
+      "live": {
+        "week": 428,
+        "cash": 30120000,
+        "stateDigest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d"
+      },
+      "openingNext": {
+        "week": 429,
+        "cash": 29705803,
+        "stateDigest": "038f341eb4f6fc1731fba58f1c74238100b040e726191eeacc90a417638a9bec"
+      },
+      "progress": {
+        "week": 429,
+        "cash": 29800803,
+        "stateDigest": "4ac1d3047605d462acdaf8cd817626365f853ec4515f1b7eafc528db714e488f"
+      },
+      "cancelled": {
+        "week": 429,
+        "cash": 29560803,
+        "stateDigest": "53e2250174fca90828e12686a044dc40576f62cb06fd4b27ff7762c65bcf13aa"
+      },
+      "progressNext": {
+        "week": 430,
+        "cash": 29481606,
+        "stateDigest": "5882df9de8a2d2023b5fe14cfea2878724986ff12836922e39dbb41ce91d6f47"
+      },
+      "broke": {
+        "week": 429,
+        "cash": 0,
+        "stateDigest": "dd2680fa83b234e946db179db5d8089b1c7886c88409e0f43eabc6a52dad671d"
+      },
+      "payable": {
+        "week": 429,
+        "cash": 100000,
+        "stateDigest": "05e41c5b6377a46a399ddcecb4f9da9ed2fcba1b7ebd73a62948fa18a480d982"
+      },
+      "settled": {
+        "week": 429,
+        "cash": 0,
+        "stateDigest": "d8d254bb6474ca4cbdbd087f272f499402ead280371af599bd0eb421b89bd071"
+      },
+      "payableNext": {
+        "week": 430,
+        "cash": -194197,
+        "stateDigest": "bd6a4046c4735e2dc480c5d850897eb385158d87c670022e429be250bbb1e270"
+      }
+    }
+  },
+  "laboratory": {
+    "engine": "18c3e8cfe11d0e294bef5e64aff362907ec2c627",
+    "fixtureSHA256": "82e638118b3354a39c6df355697cf9190ff83cdd02c39f6c0f06c6b1cb28565e",
+    "profiles": {
+      "laboratory": {
+        "week": 440,
+        "sha256": "71e05c3f9697515301941ac5617947cc0aaf749e2ff85dd135ab19d0ed1dc348",
+        "stateDigest": "1ea8c8254a23994803b110919d393ae7969794e140414a3c28e6d672df306720"
+      }
+    },
+    "controls": {
+      "laboratory": {
+        "week": 440,
+        "cash": 25569636,
+        "stateDigest": "1ea8c8254a23994803b110919d393ae7969794e140414a3c28e6d672df306720"
+      },
+      "laboratoryNext": {
+        "week": 441,
+        "cash": 25272439,
+        "stateDigest": "df904db9d94c3ef8b93f4f01c4755b4c23dc1e06a1a608ff9ee7638002334bfd"
+      },
+      "live": {
+        "week": 440,
+        "cash": 25689636,
+        "stateDigest": "ae27e0ac1ebdbea75e47d6093d9e8117c74b849bcd04e627864773a1c192a2b1"
+      },
+      "progress": {
+        "week": 441,
+        "cash": 25367439,
+        "stateDigest": "e0218dac8dd72d9c18dbaadb2881e4834a9cc56eddfe06cddadbb7c34c803f4e"
+      },
+      "progressNext": {
+        "week": 442,
+        "cash": 25045242,
+        "stateDigest": "4103099c5e89a233b5cbbc89824129de8fc64449057cf064bf4012a9796bcadb"
+      },
+      "cancelled": {
+        "week": 441,
+        "cash": 25127439,
+        "stateDigest": "20d08af321c4746236e44596751ec12ffcb4bb3c7cd50c645dea434e5c4a290a"
+      }
+    }
+  }
+}

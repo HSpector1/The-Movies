@@ -1,3 +1,7 @@
+## M5 native Television workflows — 2026-11-30
+
+Engine `18c3e8cf` and Unity `b2b39a7a` passed 539 focused EditMode, 159 affected PlayMode, 2,219 full EditMode, CF09 pair verification and a macOS build. Native input commissioned and cancelled a season in the P18 Laboratory campaign and settled a $100,000 payment in the payable campaign. Save/reload matched both full controls. The original no-Laboratory world cannot discover its chain through projection 71. [Results and coverage limits](astra-sprints-22-26/new-host-20261127/M5/RESULTS.md)
+
 ## M4 native financial workflows qualified — 2026-11-30
 
 Engine `18c3e8cf` and Unity `5a93d140` passed the focused, full EditMode and displayed PlayMode gates, CF09 pair verification, the macOS build and independent review. Real player input recorded both loan routes, purchased findings and closed Night Orchard’s $6,663,240 acquisition. The saved acquisition matched the independent control after reload. The native player also verified stale reviews and the week-175 age refusal. [Results and original evidence bindings](astra-sprints-22-26/new-host-20261127/M4/RESULTS.md)
