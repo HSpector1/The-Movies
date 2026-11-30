@@ -6,6 +6,8 @@ Codex verified engine `18c3e8cf`, Unity `5a93d140` and records `04c42bad9`. Corr
 
 Unity `a76afbf4` physically entered Industry at 100%, 150% and 200%. Unity `6129efd0` adds the P18 quote driver, focused wire assertions and original fixture. Continue UI integration and gated gameplay. Projection 71 omits the sound-chain choice in the original no-Laboratory P18 world. An Owner decision on exposing core choices is pending. A naturally constructed Laboratory variant can verify the existing-protocol route. [Verified evidence](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M5/RESULTS.md)
 
+Unity `1ef11a47` adds Television under Industry and the published-choice commission draft. The genuine P18 supplemental campaign paid $900,000 at week 428 and reached an operational Laboratory in week 440. Run the focused gate on the integrated candidate, then qualify the native commission, cancellation and settlement.
+
 ## Previous checkpoint — M4 native financial workflows qualified, 2026-11-30
 
 Published engine `18c3e8cf` and Unity `5a93d140` passed 461 focused EditMode, 2,166 full EditMode and 159 affected PlayMode checks, the CF09 pair seal, macOS build and one independent review. The supervised native p15b5 campaign recorded the reviewed $2,000 loan and the separately confirmed $390,000 maximum shortcut. The p16 campaign paid $50,000 for diligence, acquired Night Orchard at $6,663,240 and reloaded its named save. One contract was retained, five exits settled and 34 titles transferred. The reloaded state matched the independent engine replay.

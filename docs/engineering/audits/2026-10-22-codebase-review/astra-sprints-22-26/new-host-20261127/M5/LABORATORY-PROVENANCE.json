@@ -1,0 +1,318 @@
+{
+  "kind": "m5-legal-laboratory-variant/v1",
+  "engineCommit": "18c3e8cfe11d0e294bef5e64aff362907ec2c627",
+  "fixture": {
+    "file": "unity/Assets/Studio/Tests/EditMode/Fixtures/m5-television-laboratory.json",
+    "sha256": "82e638118b3354a39c6df355697cf9190ff83cdd02c39f6c0f06c6b1cb28565e",
+    "bytes": 7730660
+  },
+  "sourceHashes": {
+    "src/core/actions.ts": "2388521153b8ddc20ed629d4f32912c4d6bf2495d38cd47689b988a956c72c98",
+    "src/core/placement.ts": "b2c0314643dfea28f8ce69b8736d388fcdde52e42ee531cfb8687baf3a96ce13",
+    "src/core/tick.ts": "57aa376ef0d67cc22760faefbf8dca58ca1df43ea1a71badd80185dd48d60333",
+    "src/core/tuning.ts": "62ac75343951b7e8cc7ad4944f4735997a9801e355ee29eae5296cde91413880",
+    "bridge/placement.ts": "a43fca45894bd4f4dad6ce7435486d0b66ca645cfb41a763c9971ec35bdd2b96",
+    "bridge/laboratory.ts": "a2f5fd404fc44758bbc86a9ffc3653d2c624fcd9f5079179b177566619cbff0f",
+    "bridge/television.ts": "6f2664ef83d8457a0c47a174cb418b41fe838fb65e24ed30264983213842c6a0",
+    "bridge/session.ts": "236d995c5473385f2cab9137f107f2f191232fb605514e9a018d9b403e3b3528",
+    "src/core/tvCommission.ts": "9dc81e2007e14817f5374dd43e4c1b55c00dd08432b708afb8785b9733b1b1ac",
+    "src/core/tvView.ts": "cc2b52ddc69c9ad88dcee15972819dd6b592080e70ba5f572ca734b3bddd8e83",
+    "tests/helpers/p18-route.ts": "eeb284027a5632d81d2572842a59755bbeca7f72d0fd47e782f6a66acf186bfe",
+    "tests/helpers/p18-season-world.ts": "71fd8182a4b4000086c58fa736d51a09f067aeb23c5a7a6416129992bdda571f",
+    "src/harness/p13a/fixtures.ts": "f9d07ff10728ef42aa4973e97880e2300b9f29c32db3cc3b4bd6e4cdbd01f6d5"
+  },
+  "scripts": {
+    "generate.mjs": "982ed19276c718e0273f42c44ab04280bc1da96bf3d8e392c7ff7048f13aebdf",
+    "laboratory-producer.test.mjs": "06c200585e93048d766d5682c1ff42b02db169f7feb0905b1790a88d55e124c0",
+    "engine-runtime.mjs": "46324049dc05fcbc6836928c0fafd9dab6a4c87ab1f1d6504240e76f308c637d",
+    "readback.py": "ce6905c1ac11c4e9c39d5f895d59d1dd6cbdb806bcdfb880c17fef49033ae247"
+  },
+  "seed": "p18-sprint12-season-01",
+  "campaignLabel": "M5 laboratory",
+  "originalFixtureSHA256": "f8cb13259fb5cdd35614a884262725aa0e311641f43bd47553327f3a98af01a9",
+  "originalProvenanceSHA256": "b8597c01a1d450bd654e14df874e38a6bb3144b55202396b04cefeeb862cfa8d",
+  "originalOpeningProfileSHA256": "7009b047cb0378e87c19ff23d2b2a8a5b8320148769c3ea712f1692ef12e2539",
+  "originalOpeningDigest": "60f3006adca1283f4d7b7481f19fc2f5bee928e8f311f89215fd9f369d5f58c1",
+  "placementQuote": {
+    "request": {
+      "protocolVersion": 4,
+      "schemaId": "sha256:3ce933d743ecbcdd15f4eec9c6d243599957393ce3e8aab90875303923a14441",
+      "sessionId": "m5-lab-placement",
+      "expectedStateRevision": 0,
+      "commandId": "m5-laboratory-build",
+      "type": "quotePlacement",
+      "draft": {
+        "verb": "build",
+        "blueprintId": "research-laboratory",
+        "origin": {
+          "gx": 0,
+          "gy": 9
+        }
+      }
+    },
+    "response": {
+      "protocolVersion": 4,
+      "schemaId": "sha256:3ce933d743ecbcdd15f4eec9c6d243599957393ce3e8aab90875303923a14441",
+      "sessionId": "m5-lab-placement",
+      "commandId": "m5-laboratory-build",
+      "accepted": true,
+      "stateRevision": 0,
+      "gameWeek": 428,
+      "stateDigest": "60f3006adca1283f4d7b7481f19fc2f5bee928e8f311f89215fd9f369d5f58c1",
+      "quote": {
+        "financial": {
+          "cashBefore": 30000000,
+          "immediateCashChange": -900000,
+          "cashAfter": 29100000,
+          "weeklyOperatingCostBefore": 294197,
+          "weeklyOperatingCostAfter": 294197,
+          "weeklyPayrollChange": 0,
+          "netWeeklyCashflowBefore": -294197,
+          "netWeeklyCashflowAfter": -294197,
+          "runwayAfter": "Approx. 98 weeks at current pace",
+          "guaranteesBefore": 49668796,
+          "guaranteesAfter": 49668796,
+          "currentBasis": "After committing now; next advance 1928 · Week 13 → 1928 · Week 14. Current contracts, operational facilities and already-active theatrical receipts only.",
+          "laterBeginsWeek": 440,
+          "laterOperatingCost": 297197,
+          "laterNetWeeklyCashflow": -297197,
+          "laterRunway": "Approx. 97 weeks at current pace",
+          "laterBasis": "Completes on arrival in Week 440; its first operating debit is Week 440 → 441. Conditional comparison at today's pace, holding other costs, receipts and post-purchase cash fixed. This is not a forecast of cash on that future date.",
+          "exclusions": "Guarantees are future payroll, not a second debit. Excludes future decisions, unreleased-film revenue and unmodeled Builder employment costs."
+        },
+        "intentId": "intent-v4-ed96a1e529d488fa7f020207084a07d697d230b00e4b41f059bd5ff007a53f78",
+        "kind": "placeFacility",
+        "commitLabel": "BUILD RESEARCH LABORATORY — $900,000",
+        "startsNow": true,
+        "queues": false,
+        "queueNote": null,
+        "ok": true,
+        "blueprintId": "research-laboratory",
+        "name": "Research Laboratory",
+        "effectSummary": "Provides four laboratory seats; assign one Scientist to research synchronized sound.",
+        "origin": {
+          "gx": 0,
+          "gy": 9
+        },
+        "footprint": {
+          "width": 3,
+          "depth": 2
+        },
+        "parcelId": "west-lawn",
+        "cells": [
+          {
+            "gx": 0,
+            "gy": 9
+          },
+          {
+            "gx": 1,
+            "gy": 9
+          },
+          {
+            "gx": 2,
+            "gy": 9
+          },
+          {
+            "gx": 0,
+            "gy": 10
+          },
+          {
+            "gx": 1,
+            "gy": 10
+          },
+          {
+            "gx": 2,
+            "gy": 10
+          }
+        ],
+        "cellLegality": [
+          {
+            "cell": {
+              "gx": 0,
+              "gy": 9
+            },
+            "ok": true,
+            "rejection": null
+          },
+          {
+            "cell": {
+              "gx": 1,
+              "gy": 9
+            },
+            "ok": true,
+            "rejection": null
+          },
+          {
+            "cell": {
+              "gx": 2,
+              "gy": 9
+            },
+            "ok": true,
+            "rejection": null
+          },
+          {
+            "cell": {
+              "gx": 0,
+              "gy": 10
+            },
+            "ok": true,
+            "rejection": null
+          },
+          {
+            "cell": {
+              "gx": 1,
+              "gy": 10
+            },
+            "ok": true,
+            "rejection": null
+          },
+          {
+            "cell": {
+              "gx": 2,
+              "gy": 10
+            },
+            "ok": true,
+            "rejection": null
+          }
+        ],
+        "cost": 900000,
+        "weeklyOperatingCost": 3000,
+        "buildWeeks": 12,
+        "completesOnWeek": 440,
+        "capability": "laboratory",
+        "capacityDelta": 4,
+        "rejections": [],
+        "primary": null,
+        "primaryReason": null,
+        "unmetRequirements": [],
+        "instanceCount": 0,
+        "maxInstances": null,
+        "cashBefore": 30000000,
+        "cashAfter": 29100000,
+        "affordable": true,
+        "consequence": "Costs $900,000 now and $3,000 a week once open; opens in week 440 (12 weeks). Adds 4 laboratory capacity."
+      },
+      "processingMs": 11.064875000000029
+    }
+  },
+  "placement": {
+    "id": 3,
+    "blueprintId": "research-laboratory",
+    "parcelId": "west-lawn",
+    "origin": {
+      "gx": 0,
+      "gy": 9
+    },
+    "cells": [
+      {
+        "gx": 0,
+        "gy": 9
+      },
+      {
+        "gx": 1,
+        "gy": 9
+      },
+      {
+        "gx": 2,
+        "gy": 9
+      },
+      {
+        "gx": 0,
+        "gy": 10
+      },
+      {
+        "gx": 1,
+        "gy": 10
+      },
+      {
+        "gx": 2,
+        "gy": 10
+      }
+    ],
+    "facilityId": "facility-research-laboratory",
+    "projectId": "construction-research-laboratory",
+    "status": "underConstruction",
+    "placedWeek": 428,
+    "completesWeek": 440,
+    "cancellation": null
+  },
+  "capex": {
+    "week": 428,
+    "kind": "constructionCapex",
+    "amount": -900000,
+    "constructionProjectId": "construction-research-laboratory",
+    "note": "Research Laboratory construction"
+  },
+  "completed": {
+    "id": 3,
+    "blueprintId": "research-laboratory",
+    "parcelId": "west-lawn",
+    "origin": {
+      "gx": 0,
+      "gy": 9
+    },
+    "cells": [
+      {
+        "gx": 0,
+        "gy": 9
+      },
+      {
+        "gx": 1,
+        "gy": 9
+      },
+      {
+        "gx": 2,
+        "gy": 9
+      },
+      {
+        "gx": 0,
+        "gy": 10
+      },
+      {
+        "gx": 1,
+        "gy": 10
+      },
+      {
+        "gx": 2,
+        "gy": 10
+      }
+    ],
+    "facilityId": "facility-research-laboratory",
+    "projectId": "construction-research-laboratory",
+    "status": "operational",
+    "placedWeek": 428,
+    "completesWeek": 440,
+    "cancellation": null
+  },
+  "weekBefore": 428,
+  "weekOpened": 440,
+  "cashBefore": 30000000,
+  "cashAfterCapex": 29100000,
+  "cashWhenOperational": 25569636,
+  "gear": [
+    {
+      "id": "studio-373a3bcc-player:equipment:1",
+      "technologyId": "synchronized-sound",
+      "acquiredWeek": 416,
+      "source": "commercial",
+      "cost": 300000,
+      "holderAdoptionId": "studio-373a3bcc-player:sound-adoption:0"
+    }
+  ],
+  "draft": {
+    "seriesTitle": "The Long Night",
+    "propertyId": "story-property:c-00",
+    "roster": {
+      "writerId": "person-studio-373a3bcc-r02-0",
+      "directorId": "person-studio-373a3bcc-r03-1",
+      "cast": {
+        "lead": "person-studio-373a3bcc-r04-2",
+        "antagonist": "person-studio-373a3bcc-r04-3",
+        "support": "person-studio-373a3bcc-r04-4"
+      },
+      "craftId": "person-studio-373a3bcc-r02-5"
+    },
+    "adoptionId": "studio-373a3bcc-player:sound-adoption:0"
+  },
+  "procedure": "The published primary P18 opening is read from its hash-verified isolated campaign. Pay for a research laboratory through a genuine Bridge quote and command, advance ordinary engine weeks through completion, then use the same historical commission request. No campaign edits or new funding. The original campaign, its seed and its starting week are preserved."
+}
