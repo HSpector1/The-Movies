@@ -1,3 +1,7 @@
+## M4 native financial workflows qualified — 2026-11-30
+
+Engine `18c3e8cf` and Unity `5a93d140` passed the focused, full EditMode and displayed PlayMode gates, CF09 pair verification, the macOS build and independent review. Real player input recorded both loan routes, purchased findings and closed Night Orchard’s $6,663,240 acquisition. The saved acquisition matched the independent control after reload. The native player also verified stale reviews and the week-175 age refusal. [Results and original evidence bindings](astra-sprints-22-26/new-host-20261127/M4/RESULTS.md)
+
 ## M3 native Estates qualified — 2026-11-30
 
 Unity `7d8a2deb` and engine `18c3e8cf` passed the affected gates and CF09 pair verification. The native R04 route refused an underbid, invalidated a stale review, sealed the player’s $9,528 bid and showed the winning sale and six employment claims. The saved and reloaded week-176 campaign matched the independent control’s full digest. [Results and reviewed evidence](astra-sprints-22-26/new-host-20261127/M3/RESULTS.md)

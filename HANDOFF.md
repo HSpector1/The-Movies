@@ -1,10 +1,10 @@
 # HANDOFF
 
-## Cold start — M4 native financial workflows in progress
+## Cold start — M4 native financial workflows qualified, 2026-11-30
 
-The Owner authorized M4. Codex verified the published engine `18c3e8cf`, Unity `7d8a2deb` and records `07a673dcf`. M3 is closed. The coordinator owns integration and the single heavy lane. Implement Finance loans, Industry paid diligence and healthy absorption from their existing engine routes, then verify the published pair and supervised native results. [M4 entry and assignments](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M4/ENTRY.md)
+Published engine `18c3e8cf` and Unity `5a93d140` passed 461 focused EditMode, 2,166 full EditMode and 159 affected PlayMode checks, the CF09 pair seal, macOS build and one independent review. The supervised native p15b5 campaign recorded the reviewed $2,000 loan and the separately confirmed $390,000 maximum shortcut. The p16 campaign paid $50,000 for diligence, acquired Night Orchard at $6,663,240 and reloaded its named save. One contract was retained, five exits settled and 34 titles transferred. The reloaded state matched the independent engine replay.
 
-Candidate `c5f3b0b1` passed 460 focused and 2,165 full EditMode cases, pair verification, build and the native loan and R03 acquisition routes. Native captures revealed invisible selection state and an undelineated principal input. Latest local Unity `5a93d140` adds visible controls. Qualify that exact pair, verify the live aged-report refusal, and publish the final evidence. [M4 results](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M4/RESULTS.md)
+Week changes withdrew each kind of stale review. An expired report remained readable and the engine refused the acquisition. All three native sessions closed normally. At 150% text size the lot overlay can cover Open Industry on return through Administration. The route was reachable at 100%. PR #20 is open and draft. M4 is closed. Further milestones require a new Owner order. [M4 results](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M4/RESULTS.md) · [Review](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M4/REVIEW.md) · [Gate receipts](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M4/GATES.json)
 
 ## Previous checkpoint — M3 native Estates qualified, 2026-11-30
 

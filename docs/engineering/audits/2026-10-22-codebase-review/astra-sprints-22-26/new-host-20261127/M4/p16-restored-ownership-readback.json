@@ -1,0 +1,148 @@
+{
+  "slot": "working",
+  "reference": "acquired",
+  "librarySha256": "702de245c9e16d57e0cad94425db916b47901a44de359ae60fabfe746a418677",
+  "checkpointSha256": "949582263b5315ed897c088817223bf62e8a20345c5e016f840b42147eaa1ecd",
+  "stateDigest": "622e09c474d52415ce5ca75505c0aa7db5f9ba65dc20d257ee2eb96efbda311e",
+  "referenceStateDigest": "622e09c474d52415ce5ca75505c0aa7db5f9ba65dc20d257ee2eb96efbda311e",
+  "stateDigestMatch": true,
+  "week": 162,
+  "cash": 16403306.718992807,
+  "loans": [],
+  "paidReceipts": [
+    {
+      "fee": 50000,
+      "id": "rights-dd-2",
+      "quoteAgePolicyVersion": 1,
+      "recipientId": "studio-aca408ec-player",
+      "scope": [
+        "rights",
+        "employment",
+        "liabilities"
+      ],
+      "staleFromWeek": 175,
+      "target": {
+        "kind": "studio",
+        "studioId": "studio-aca408ec-r03"
+      },
+      "transactionId": "rights-tx-1",
+      "week": 162
+    }
+  ],
+  "absorptions": [
+    {
+      "id": "absorption-3",
+      "week": 162,
+      "buyerId": "studio-aca408ec-player",
+      "targetId": "studio-aca408ec-r03",
+      "disclosureId": "rights-dd-2",
+      "quotedAtWeek": 162,
+      "quoteAgePolicyVersion": 1,
+      "consideration": 6663240,
+      "cashBeforeExits": 6690650.718992807,
+      "exitCharges": 1144104,
+      "postExitCash": 5546546.718992807,
+      "outlay": 1116693.281007193,
+      "contracts": [
+        {
+          "buyerContractId": "studio-aca408ec-player:contract:person-studio-aca408ec-r03-0:162:player-24",
+          "exitCost": 0,
+          "sourceContractId": "studio-aca408ec-r03:contract:person-studio-aca408ec-r03-0:0",
+          "talentId": "person-studio-aca408ec-r03-0"
+        },
+        {
+          "buyerContractId": null,
+          "exitCost": 90896,
+          "sourceContractId": "studio-aca408ec-r03:contract:person-studio-aca408ec-r03-1:0",
+          "talentId": "person-studio-aca408ec-r03-1"
+        },
+        {
+          "buyerContractId": null,
+          "exitCost": 165152,
+          "sourceContractId": "studio-aca408ec-r03:contract:person-studio-aca408ec-r03-2:0",
+          "talentId": "person-studio-aca408ec-r03-2"
+        },
+        {
+          "buyerContractId": null,
+          "exitCost": 415688,
+          "sourceContractId": "studio-aca408ec-r03:contract:person-studio-aca408ec-r03-3:0",
+          "talentId": "person-studio-aca408ec-r03-3"
+        },
+        {
+          "buyerContractId": null,
+          "exitCost": 128908,
+          "sourceContractId": "studio-aca408ec-r03:contract:person-studio-aca408ec-r03-4:0",
+          "talentId": "person-studio-aca408ec-r03-4"
+        },
+        {
+          "buyerContractId": null,
+          "exitCost": 343460,
+          "sourceContractId": "studio-aca408ec-r03:contract:person-studio-aca408ec-r03-5:0",
+          "talentId": "person-studio-aca408ec-r03-5"
+        }
+      ],
+      "facilities": [
+        "studio-aca408ec-r03:development",
+        "studio-aca408ec-r03:stage",
+        "studio-aca408ec-r03:scenery",
+        "studio-aca408ec-r03:post",
+        "studio-aca408ec-r03:laboratory:0"
+      ],
+      "titleEventIds": [
+        "rights-event-5",
+        "rights-event-7",
+        "rights-event-9",
+        "rights-event-11",
+        "rights-event-13",
+        "rights-event-15",
+        "rights-event-17",
+        "rights-event-19",
+        "rights-event-21",
+        "rights-event-23",
+        "rights-event-25",
+        "rights-event-27",
+        "rights-event-29",
+        "rights-event-31",
+        "rights-event-33",
+        "rights-event-35",
+        "rights-event-37",
+        "rights-event-39",
+        "rights-event-41",
+        "rights-event-43",
+        "rights-event-45",
+        "rights-event-47",
+        "rights-event-49",
+        "rights-event-51",
+        "rights-event-53",
+        "rights-event-55",
+        "rights-event-57",
+        "rights-event-59",
+        "rights-event-61",
+        "rights-event-63",
+        "rights-event-65",
+        "rights-event-67",
+        "rights-event-69",
+        "rights-event-71"
+      ]
+    }
+  ],
+  "verifiedTransferredTitleCount": 34,
+  "targetCashAfterClose": [
+    0
+  ],
+  "financeRows": [
+    {
+      "amount": -50000,
+      "kind": "dueDiligenceFee",
+      "note": "rights-tx-1",
+      "week": 162
+    },
+    {
+      "amount": -1116693.281007193,
+      "kind": "acquisitionOutlay",
+      "note": "absorption-3",
+      "week": 162
+    }
+  ],
+  "verifiedPaidFindingsCount": 1
+}

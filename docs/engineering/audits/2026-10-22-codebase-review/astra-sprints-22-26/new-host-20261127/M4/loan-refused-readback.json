@@ -1,0 +1,18 @@
+{
+  "slot": "working",
+  "reference": "warning",
+  "librarySha256": "d44d6846e8c2f5282a29768a63c48767d7321358df420ecd30530bef15292c21",
+  "checkpointSha256": "98746a81583a43606f378be0744aee7ba07be48a4254e00424d3cae9aac8f05b",
+  "stateDigest": "acf5def0f98cd2c9739de5961f3a38dae9481654be6a62cf38c52bb7a937a3b6",
+  "referenceStateDigest": "acf5def0f98cd2c9739de5961f3a38dae9481654be6a62cf38c52bb7a937a3b6",
+  "stateDigestMatch": true,
+  "week": 134,
+  "cash": -60001,
+  "loans": [],
+  "paidReceipts": [],
+  "absorptions": [],
+  "verifiedTransferredTitleCount": 0,
+  "targetCashAfterClose": [],
+  "financeRows": [],
+  "verifiedPaidFindingsCount": 0
+}

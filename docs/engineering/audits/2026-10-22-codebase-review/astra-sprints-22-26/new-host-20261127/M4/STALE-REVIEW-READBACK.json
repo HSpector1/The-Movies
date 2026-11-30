@@ -1,0 +1,54 @@
+{
+  "diligence": {
+    "before": {
+      "week": 162,
+      "revision": 0,
+      "stateDigest": "62f6fae90cdb88672cb26da8285eb187c666cc0bdfe3aa03f884721c9da5df92",
+      "librarySHA256": "ec21aebf563c6cc2bcfd6fee3c4d15e201b2d9cd173bff25d5322960db5ad6c1",
+      "ownReports": [],
+      "ownAcquisitions": [],
+      "fees": [],
+      "outlays": []
+    },
+    "after": {
+      "week": 163,
+      "revision": 1,
+      "stateDigest": "a2fc9e2b25c7c035e4532cb5294f59b24fb27bd6e148caca49f4ec2fdf5294a5",
+      "librarySHA256": "57aaab5585610ec7d0a37f2db3789f47df40c955e8fe181804d22f55b2b3d157",
+      "ownReports": [],
+      "ownAcquisitions": [],
+      "fees": [],
+      "outlays": []
+    }
+  },
+  "absorption": {
+    "before": {
+      "week": 162,
+      "revision": 1,
+      "stateDigest": "f49a4e5a6f7f0bd55c0e5ea7d81d2fc43de03004e1e6ecf05048149de0c97c61",
+      "librarySHA256": "b82338e73258e5ffb3f9ed96c558b9e7c8de0912eaf503be4db30e017e58e12d",
+      "ownReports": [
+        "rights-dd-2"
+      ],
+      "ownAcquisitions": [],
+      "fees": [
+        "rights-tx-1"
+      ],
+      "outlays": []
+    },
+    "after": {
+      "week": 163,
+      "revision": 2,
+      "stateDigest": "142051d3c61637833f7edcef39074a621bf86b0d0a4d80fda39b5f3c5c879e01",
+      "librarySHA256": "6f1b60b7b92983342281a43eeb263151997d9373d992a08b5623d990192db7de",
+      "ownReports": [
+        "rights-dd-2"
+      ],
+      "ownAcquisitions": [],
+      "fees": [
+        "rights-tx-1"
+      ],
+      "outlays": []
+    }
+  }
+}

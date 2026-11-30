@@ -1,0 +1,18 @@
+{
+  "slot": "working",
+  "reference": "industry",
+  "librarySha256": "ec21aebf563c6cc2bcfd6fee3c4d15e201b2d9cd173bff25d5322960db5ad6c1",
+  "checkpointSha256": "bad32a4cf7a00d6f85060830237748aac77a079c2708634babc2cb333ddd2c6e",
+  "stateDigest": "62f6fae90cdb88672cb26da8285eb187c666cc0bdfe3aa03f884721c9da5df92",
+  "referenceStateDigest": "62f6fae90cdb88672cb26da8285eb187c666cc0bdfe3aa03f884721c9da5df92",
+  "stateDigestMatch": true,
+  "week": 162,
+  "cash": 17570000,
+  "loans": [],
+  "paidReceipts": [],
+  "absorptions": [],
+  "verifiedTransferredTitleCount": 0,
+  "targetCashAfterClose": [],
+  "financeRows": [],
+  "verifiedPaidFindingsCount": 0
+}

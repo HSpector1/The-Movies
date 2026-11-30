@@ -1,0 +1,271 @@
+{
+  "lane": "m4-native-5a93d1402e29efa851c75450121e9e4a16b6a499-warning-r1",
+  "supervisorExit": 0,
+  "inputSHA256": "e40d382b0068e5b46b7f82bdb538cda30226d99d792faf4b5b843a30160dd87d",
+  "engineLogSHA256": "8265683c508eecddd983d1d71005f0ec554b8ae0da395a0a7f3039c243555c3a",
+  "supervisorLogSHA256": "59ea0c193f89d809c66d4d2b954424f4380c6cbdd781f4acf75cfae63dce8761",
+  "frames": {
+    "loan-administration": {
+      "week": 134,
+      "revision": 0,
+      "stateDigest": "acf5def0f98cd2c9739de5961f3a38dae9481654be6a62cf38c52bb7a937a3b6",
+      "imageSHA256": "b984339337865a7d8308c5f7daedfc89df3b49a1bc1f2e1e40c01f757f617009",
+      "ocrSHA256": "1062775c5ce9b09ea442e54f7964e9558f6b86deb0655ca2a9454bd2956e7bce",
+      "captureStateSHA256": "68b0dc56d255980f63ba11cabb4dd66adb6954bba183a55ccd5f912ecd07dc0d"
+    },
+    "loan-arrival": {
+      "week": 134,
+      "revision": 0,
+      "stateDigest": "acf5def0f98cd2c9739de5961f3a38dae9481654be6a62cf38c52bb7a937a3b6",
+      "imageSHA256": "2fce70e36dcd8f9a8762e66a8d2df22e8669a3dd20c0f9a067afe1a7d744bdb6",
+      "ocrSHA256": "64e15f6af238a43cdd06b8399076e4055af0dd18e09cc0f1c764955f8b9a94c2",
+      "captureStateSHA256": "ccc461214e845018503b5db0c7ed170683935a9684bf7ef5e64122490d01f32b"
+    },
+    "loan-chosen135": {
+      "week": 135,
+      "revision": 2,
+      "stateDigest": "9a9c8dce99e3416f01fd7b2c21c5c9053fa46022d67180c421fe4467db6b3ccc",
+      "imageSHA256": "b671e15615f0729436bfd9adae2e888e45d0cdcecdad442be672923c70baac55",
+      "ocrSHA256": "54e4f453acf9efbe76086e6ddb6fe00e9cefa7b55a3d5d8677b015629187bae9",
+      "captureStateSHA256": "7015c464a324a721b9a749c0c71beebb04da50816a7e08eb2667bd0575eec014",
+      "publishedScreen": "screens/loan-chosen135.jpg",
+      "publishedScreenSHA256": "40bd9b3b3225a20f9a1a0820bf56cd5e615ed17ad8c69068a6bb62d666b75f91"
+    },
+    "loan-lawful134-entry": {
+      "week": 134,
+      "revision": 0,
+      "stateDigest": "acf5def0f98cd2c9739de5961f3a38dae9481654be6a62cf38c52bb7a937a3b6",
+      "imageSHA256": "cb4aaf0899da95c29c48fbe97c5ba1c41321458de82730a3737e195bb70a8a85",
+      "ocrSHA256": "6e86a2f49c1f35385b1044b2434b6b5e23d02f05f0b6161a21bac53cb79a2f39",
+      "captureStateSHA256": "68b0dc56d255980f63ba11cabb4dd66adb6954bba183a55ccd5f912ecd07dc0d"
+    },
+    "loan-lawful134-form": {
+      "week": 134,
+      "revision": 0,
+      "stateDigest": "acf5def0f98cd2c9739de5961f3a38dae9481654be6a62cf38c52bb7a937a3b6",
+      "imageSHA256": "12348d7a29c4c133a212ecd5156c9ed6fee491a6d37d04d7221eb96798733958",
+      "ocrSHA256": "cde0465d37369525c8e007d387cad522a169bbc8645d8dc4a11e9fd54e0fb40e",
+      "captureStateSHA256": "68b0dc56d255980f63ba11cabb4dd66adb6954bba183a55ccd5f912ecd07dc0d"
+    },
+    "loan-lawful134": {
+      "week": 134,
+      "revision": 0,
+      "stateDigest": "acf5def0f98cd2c9739de5961f3a38dae9481654be6a62cf38c52bb7a937a3b6",
+      "imageSHA256": "72f877d59f5f53e625137d99db3d1b5e226177cb79344c3e478ab001dcc00e60",
+      "ocrSHA256": "e24990833948a0ba4750c3be1dc413b66b9287a544545f3df3cab53f37e41620",
+      "captureStateSHA256": "68b0dc56d255980f63ba11cabb4dd66adb6954bba183a55ccd5f912ecd07dc0d"
+    },
+    "loan-lawful135-entry": {
+      "week": 135,
+      "revision": 1,
+      "stateDigest": "07ad407b5533ee20ac75d10d3829ba4903714b8230c8ed22bf9157a6f5b7f04a",
+      "imageSHA256": "72e6a5c6b6c9c44c6adc910827b9ff6e35a093c7e753f4261986318fdcf0e746",
+      "ocrSHA256": "cf2da86cc8f72397d2b278144fe35bc9813ba1fe7a4a421e8771cd30ae6895ec",
+      "captureStateSHA256": "ffd9b621ba76657de333b6216ae567a49ac70b617050c4acd9e91e49b92e3b89"
+    },
+    "loan-lawful135-form": {
+      "week": 135,
+      "revision": 1,
+      "stateDigest": "07ad407b5533ee20ac75d10d3829ba4903714b8230c8ed22bf9157a6f5b7f04a",
+      "imageSHA256": "d31e130986681f3841bdfac97013ee21db7b1333d96d4336d684d6b7fca1369e",
+      "ocrSHA256": "5ddc253e7ead2a049be3ff6d0faa79679ad1d806a80bf1b12af5e5240c7f8448",
+      "captureStateSHA256": "ffd9b621ba76657de333b6216ae567a49ac70b617050c4acd9e91e49b92e3b89"
+    },
+    "loan-lawful135": {
+      "week": 135,
+      "revision": 1,
+      "stateDigest": "07ad407b5533ee20ac75d10d3829ba4903714b8230c8ed22bf9157a6f5b7f04a",
+      "imageSHA256": "98f6442d70935af65d2886cf786af21bf2193687e5d3c8be5c1839caf423f049",
+      "ocrSHA256": "12189e758b21fb6c15f022dcf2894a0270933cb7d9d3e6295bb44a98fce37a8e",
+      "captureStateSHA256": "ffd9b621ba76657de333b6216ae567a49ac70b617050c4acd9e91e49b92e3b89",
+      "publishedScreen": "screens/loan-lawful135.jpg",
+      "publishedScreenSHA256": "46b050f5f67b54adf37b128ca38075f7efd442525dc72cf4a6a389109b29fb10"
+    },
+    "loan-loaded134": {
+      "week": 134,
+      "revision": 0,
+      "stateDigest": "acf5def0f98cd2c9739de5961f3a38dae9481654be6a62cf38c52bb7a937a3b6",
+      "imageSHA256": "b6e5a1bb91bba2f6a029ce1cadc07784ac685ca148c234b801780745c0b79939",
+      "ocrSHA256": "85c5849af415632454de956e5a288d4d077d03b75a48604338e443898fb42dbd",
+      "captureStateSHA256": "ccc461214e845018503b5db0c7ed170683935a9684bf7ef5e64122490d01f32b"
+    },
+    "loan-max-armed-back-nav": {
+      "week": 134,
+      "revision": 0,
+      "stateDigest": "acf5def0f98cd2c9739de5961f3a38dae9481654be6a62cf38c52bb7a937a3b6",
+      "imageSHA256": "7b468975acd5cb87e276064eba2ed46c333c709d8839ab235c9130cee31bfecb",
+      "ocrSHA256": "a0441d8ad5150a63c735354554642ad324f72a63f957f9c417e99f1d10aceb29",
+      "captureStateSHA256": "ccc461214e845018503b5db0c7ed170683935a9684bf7ef5e64122490d01f32b"
+    },
+    "loan-max-armed": {
+      "week": 134,
+      "revision": 0,
+      "stateDigest": "acf5def0f98cd2c9739de5961f3a38dae9481654be6a62cf38c52bb7a937a3b6",
+      "imageSHA256": "a1fd0954b12617ef38bff5899f69fa2220a66a5b6d9b48628098b24e7d812d30",
+      "ocrSHA256": "92046037a4ac3c800cacda489791086f9dc3bbe3982a7a6ed14efad08baee169",
+      "captureStateSHA256": "ccc461214e845018503b5db0c7ed170683935a9684bf7ef5e64122490d01f32b",
+      "publishedScreen": "screens/loan-max-armed.jpg",
+      "publishedScreenSHA256": "eb667ec92c0a12a0d2f41dd6ee4f3c6e3c608a07570ee628c45139d9ac61a0a3"
+    },
+    "loan-max-cancelled": {
+      "week": 134,
+      "revision": 0,
+      "stateDigest": "acf5def0f98cd2c9739de5961f3a38dae9481654be6a62cf38c52bb7a937a3b6",
+      "imageSHA256": "e7c816bf4e1a3f8646ffeedb943b85067b6c4c2aca019003daa8088ecf8e0c4c",
+      "ocrSHA256": "9e84879200f3d48ca2c3efc0167fc682e31afc78229af880d751e3f9c4aa324c",
+      "captureStateSHA256": "ccc461214e845018503b5db0c7ed170683935a9684bf7ef5e64122490d01f32b"
+    },
+    "loan-max-offer": {
+      "week": 134,
+      "revision": 0,
+      "stateDigest": "acf5def0f98cd2c9739de5961f3a38dae9481654be6a62cf38c52bb7a937a3b6",
+      "imageSHA256": "68e6d1bd68e62cd136947b968d0e3383e07cc8e77c77cab463263912a839bc6b",
+      "ocrSHA256": "14c16760f106ee10c395e5de42f5cb8651a24f882f8c6cdc96033db94d9d8acf",
+      "captureStateSHA256": "ccc461214e845018503b5db0c7ed170683935a9684bf7ef5e64122490d01f32b"
+    },
+    "loan-max-recorded": {
+      "week": 134,
+      "revision": 1,
+      "stateDigest": "1012cf8f2c695494ac82d8a2bfb456d746020a4f5a53701ed18f59f5d618d4ad",
+      "imageSHA256": "7dd9919e8f679df0bb4d2f71b3f063201404bd3555d54776372f6d8863151599",
+      "ocrSHA256": "32e21e17054a199215a0739e06ba17ed6a9ba1ffd9ea6af89e8116cfb6823ff8",
+      "captureStateSHA256": "75d4281943072a42c4d9e9c0765a9fdbd4f41ad058144f1d9b057c450557bbb5",
+      "publishedScreen": "screens/loan-max-recorded.jpg",
+      "publishedScreenSHA256": "8b3c8868ffa734151001e60517a2d8c3cb8d1bad24a35876acbf55eaabe5b831"
+    },
+    "loan-max-reviewed": {
+      "week": 134,
+      "revision": 0,
+      "stateDigest": "acf5def0f98cd2c9739de5961f3a38dae9481654be6a62cf38c52bb7a937a3b6",
+      "imageSHA256": "2bd7143eaff3cdc8c5654fec4e3525448640b74b51884e896a9005dbddd42470",
+      "ocrSHA256": "a0441d8ad5150a63c735354554642ad324f72a63f957f9c417e99f1d10aceb29",
+      "captureStateSHA256": "ccc461214e845018503b5db0c7ed170683935a9684bf7ef5e64122490d01f32b"
+    },
+    "loan-original-after-discard": {
+      "week": 134,
+      "revision": 0,
+      "stateDigest": "acf5def0f98cd2c9739de5961f3a38dae9481654be6a62cf38c52bb7a937a3b6",
+      "imageSHA256": "a0713610ad289185160f04b46b97e0c6391a64585799c68e7b9b739399a0438a",
+      "ocrSHA256": "4d21a534c938e295dcaec99c5f83d1a5a1b2afbbcb025a504256cc4c6ffeb64b",
+      "captureStateSHA256": "ccc461214e845018503b5db0c7ed170683935a9684bf7ef5e64122490d01f32b"
+    },
+    "loan-original-before": {
+      "week": 135,
+      "revision": 2,
+      "stateDigest": "9a9c8dce99e3416f01fd7b2c21c5c9053fa46022d67180c421fe4467db6b3ccc",
+      "imageSHA256": "ffaefc3768786ebe0cd48bcc1202fd9590c710e4e5473500b44e962b8c6fa8c2",
+      "ocrSHA256": "d6927c1635110b1292a5a774254f957f8f856521c660269c0590c7c10b8f16af",
+      "captureStateSHA256": "7015c464a324a721b9a749c0c71beebb04da50816a7e08eb2667bd0575eec014"
+    },
+    "loan-original-load-selected": {
+      "week": 135,
+      "revision": 2,
+      "stateDigest": "9a9c8dce99e3416f01fd7b2c21c5c9053fa46022d67180c421fe4467db6b3ccc",
+      "imageSHA256": "dc269d9f3fab6a8a4cec644cb5427ff3685dbe98b973ba0124d28c77665b4da8",
+      "ocrSHA256": "f4b4901e4aec3109443d33dc0847165a58d91fab9543690eb47fcda35e817fd8",
+      "captureStateSHA256": "7015c464a324a721b9a749c0c71beebb04da50816a7e08eb2667bd0575eec014"
+    },
+    "loan-original-selected": {
+      "week": 135,
+      "revision": 2,
+      "stateDigest": "9a9c8dce99e3416f01fd7b2c21c5c9053fa46022d67180c421fe4467db6b3ccc",
+      "imageSHA256": "60dcc595590ea69481ab38836bef68892136ce85fec2177a37dc5cff80c8d512",
+      "ocrSHA256": "631b12c53f1967328684164152497bec823331daa3638f209b50050ca2597bb1",
+      "captureStateSHA256": "7015c464a324a721b9a749c0c71beebb04da50816a7e08eb2667bd0575eec014"
+    },
+    "loan-original-slots": {
+      "week": 135,
+      "revision": 2,
+      "stateDigest": "9a9c8dce99e3416f01fd7b2c21c5c9053fa46022d67180c421fe4467db6b3ccc",
+      "imageSHA256": "c81e44bfd1ea3f3d7357184a4512bfd84586ef8a8fb8f4a90d53a19367b041cc",
+      "ocrSHA256": "dfca21033dccfe022f86a17a4ea1ca264b8509d17ca851d13f4b4c4d60ea250e",
+      "captureStateSHA256": "7015c464a324a721b9a749c0c71beebb04da50816a7e08eb2667bd0575eec014"
+    },
+    "loan-overview": {
+      "week": 134,
+      "revision": 0,
+      "stateDigest": "acf5def0f98cd2c9739de5961f3a38dae9481654be6a62cf38c52bb7a937a3b6",
+      "imageSHA256": "60d3dea4dc51d88d92829d4910b05e0435158d998fb35ce9e7aecd4a7a59e6e2",
+      "ocrSHA256": "93b1c047a7851b162004f62972fd2fdd034a4529c38143314efa8c1a4af1998c",
+      "captureStateSHA256": "ccc461214e845018503b5db0c7ed170683935a9684bf7ef5e64122490d01f32b"
+    },
+    "loan-refused-back-nav": {
+      "week": 134,
+      "revision": 0,
+      "stateDigest": "acf5def0f98cd2c9739de5961f3a38dae9481654be6a62cf38c52bb7a937a3b6",
+      "imageSHA256": "87a8c2360292786f482c02225c1ca00a2f8c163281864d23f35bf6230844707c",
+      "ocrSHA256": "66de26939e8fd2301e0b4bd5c215dbb69aac000ea40d2317ffb4d26161048448",
+      "captureStateSHA256": "68b0dc56d255980f63ba11cabb4dd66adb6954bba183a55ccd5f912ecd07dc0d"
+    },
+    "loan-refused-entry": {
+      "week": 134,
+      "revision": 0,
+      "stateDigest": "acf5def0f98cd2c9739de5961f3a38dae9481654be6a62cf38c52bb7a937a3b6",
+      "imageSHA256": "b3e595eaf5da1f16425a07c0b998e0be8fce50f3ebe9e8dd3d096fd65ea5244c",
+      "ocrSHA256": "a8fe5187bcced95e0934085e16383b35faa5faaf4c9b6e5593ea84c40c523a4c",
+      "captureStateSHA256": "68b0dc56d255980f63ba11cabb4dd66adb6954bba183a55ccd5f912ecd07dc0d"
+    },
+    "loan-refused-form": {
+      "week": 134,
+      "revision": 0,
+      "stateDigest": "acf5def0f98cd2c9739de5961f3a38dae9481654be6a62cf38c52bb7a937a3b6",
+      "imageSHA256": "2f33500de0eb2c24cc2834d376ee950c3e496e2d77d75e92a056ce6426175a27",
+      "ocrSHA256": "4531cfe8e09466618291bed666244a6733d9d75314d3f5d5ba53a8f2fc385e9f",
+      "captureStateSHA256": "68b0dc56d255980f63ba11cabb4dd66adb6954bba183a55ccd5f912ecd07dc0d",
+      "publishedScreen": "screens/loan-refused-form.jpg",
+      "publishedScreenSHA256": "f69eb893c4dfaeb8aa19bbff88de52c9cbb226db2fd926bda1f0e6d27f63d941"
+    },
+    "loan-refused": {
+      "week": 134,
+      "revision": 0,
+      "stateDigest": "acf5def0f98cd2c9739de5961f3a38dae9481654be6a62cf38c52bb7a937a3b6",
+      "imageSHA256": "09b210dc373220787123cdb08630f045e7ce1edbda3d77a4632c4d11447c380b",
+      "ocrSHA256": "365b8e8c380f5b8e4845d73cecd9e8c602b226c05742a65f01f2e6762c7c9d0b",
+      "captureStateSHA256": "68b0dc56d255980f63ba11cabb4dd66adb6954bba183a55ccd5f912ecd07dc0d",
+      "publishedScreen": "screens/loan-refused.jpg",
+      "publishedScreenSHA256": "da0f2959e950c9b7b02fd23ec90d45db981d597dfefa3341160d7e378146a3af"
+    },
+    "loan-stale135": {
+      "week": 135,
+      "revision": 1,
+      "stateDigest": "07ad407b5533ee20ac75d10d3829ba4903714b8230c8ed22bf9157a6f5b7f04a",
+      "imageSHA256": "b121b1992ede0172b7924440189646157f8067f9f6cc876a09003628965f32eb",
+      "ocrSHA256": "7ef7dcf3a85b9d5aae82184dbe350de0b396fcbde202a42d7996d67ffc62e3bd",
+      "captureStateSHA256": "ffd9b621ba76657de333b6216ae567a49ac70b617050c4acd9e91e49b92e3b89",
+      "publishedScreen": "screens/loan-stale135.jpg",
+      "publishedScreenSHA256": "dcc537b8da8db83839d7e81c788e4766473648db0e50c6123be7e00c86e8b5cd"
+    },
+    "loan-where": {
+      "week": 134,
+      "revision": 0,
+      "stateDigest": "acf5def0f98cd2c9739de5961f3a38dae9481654be6a62cf38c52bb7a937a3b6",
+      "imageSHA256": "01a027c33d3d8792119cd61a10e554ce841f31f9c53f42c9b0f7e5e432c3619b",
+      "ocrSHA256": "7e8e876e23db4b86c52d3acde044dbf1b43278dc788800040a53445074598832",
+      "captureStateSHA256": "ccc461214e845018503b5db0c7ed170683935a9684bf7ef5e64122490d01f32b"
+    },
+    "warning-exit-before": {
+      "week": 134,
+      "revision": 1,
+      "stateDigest": "1012cf8f2c695494ac82d8a2bfb456d746020a4f5a53701ed18f59f5d618d4ad",
+      "imageSHA256": "5188320a84f72a4c97c86d97f82d3de8a2e04b0aa8c2f143fb22c0da376b9d89",
+      "ocrSHA256": "32e21e17054a199215a0739e06ba17ed6a9ba1ffd9ea6af89e8116cfb6823ff8",
+      "captureStateSHA256": "75d4281943072a42c4d9e9c0765a9fdbd4f41ad058144f1d9b057c450557bbb5"
+    },
+    "warning-exit-confirm": {
+      "week": 134,
+      "revision": 1,
+      "stateDigest": "1012cf8f2c695494ac82d8a2bfb456d746020a4f5a53701ed18f59f5d618d4ad",
+      "imageSHA256": "4b10d4425b1ef35b4a24649745cea0b32a898922557b9e0e3dc86d3794fd51c9",
+      "ocrSHA256": "3e4ec1d4fc68546da4f4f619e711c597f6e049704b9ca738980e976bb8d045b6",
+      "captureStateSHA256": "75d4281943072a42c4d9e9c0765a9fdbd4f41ad058144f1d9b057c450557bbb5"
+    },
+    "warning-exit-menu": {
+      "week": 134,
+      "revision": 1,
+      "stateDigest": "1012cf8f2c695494ac82d8a2bfb456d746020a4f5a53701ed18f59f5d618d4ad",
+      "imageSHA256": "ba1f31db291b70ba379d7835a108b9ec528c2f521607240e279c03e21dd56b83",
+      "ocrSHA256": "6f3bd46ffeb84a276da64e8d9748e669fd6799c04bccb0a0bb94addeea03132a",
+      "captureStateSHA256": "75d4281943072a42c4d9e9c0765a9fdbd4f41ad058144f1d9b057c450557bbb5"
+    }
+  }
+}

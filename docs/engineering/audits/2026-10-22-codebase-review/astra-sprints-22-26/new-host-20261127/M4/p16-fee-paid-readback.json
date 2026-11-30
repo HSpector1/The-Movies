@@ -1,0 +1,44 @@
+{
+  "slot": "working",
+  "reference": "paid",
+  "librarySha256": "6bb6ce8fcd27d3621752730372f82da349b71d3dddb8cbaa65265f4140c78e75",
+  "checkpointSha256": "802b67321a2fcc81442692327aef72f6a27cfb608abf6e8ba9cad6d2084ce764",
+  "stateDigest": "f49a4e5a6f7f0bd55c0e5ea7d81d2fc43de03004e1e6ecf05048149de0c97c61",
+  "referenceStateDigest": "f49a4e5a6f7f0bd55c0e5ea7d81d2fc43de03004e1e6ecf05048149de0c97c61",
+  "stateDigestMatch": true,
+  "week": 162,
+  "cash": 17520000,
+  "loans": [],
+  "paidReceipts": [
+    {
+      "fee": 50000,
+      "id": "rights-dd-2",
+      "quoteAgePolicyVersion": 1,
+      "recipientId": "studio-aca408ec-player",
+      "scope": [
+        "rights",
+        "employment",
+        "liabilities"
+      ],
+      "staleFromWeek": 175,
+      "target": {
+        "kind": "studio",
+        "studioId": "studio-aca408ec-r03"
+      },
+      "transactionId": "rights-tx-1",
+      "week": 162
+    }
+  ],
+  "absorptions": [],
+  "verifiedTransferredTitleCount": 0,
+  "targetCashAfterClose": [],
+  "financeRows": [
+    {
+      "amount": -50000,
+      "kind": "dueDiligenceFee",
+      "note": "rights-tx-1",
+      "week": 162
+    }
+  ],
+  "verifiedPaidFindingsCount": 1
+}

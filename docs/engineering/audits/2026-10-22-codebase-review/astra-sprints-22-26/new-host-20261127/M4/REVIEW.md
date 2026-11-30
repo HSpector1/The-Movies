@@ -1,0 +1,11 @@
+# Independent M4 review
+
+One independent read-only reviewer examined the M3-to-M4 Unity diff, the pinned TypeScript producers, the fixture files and the original p15b5 and p16 checks. The reviewer traced each native commitment to the reviewed opaque intent and checked session, revision, digest, week, changed terms, Back, covering the workspace and deferred submission. Source review returned **ACCEPT** at Unity `5a93d1402e29efa851c75450121e9e4a16b6a499` against engine `18c3e8cfe11d0e294bef5e64aff362907ec2c627`.
+
+The reviewer verified the 34 pinned engine-source hashes and all four primary producer hashes. The supplemental refusals were checked against their original visible page and exact loaded campaign. The earlier acquisition form hid quotes from partial and expired disclosures and gated finite prices locally. The final form sends those drafts to the Bridge and presents its refusal, with private terms withheld when the Bridge withholds them. A rights-only report identifies the absence of purchased employment findings.
+
+During native review the reviewer confirmed that the original empty principal field had no visible boundary and that the diligence labels looked the same after toggling. The final change gave the field a border and put the current scope and retention selection on each control. [Qualification](GATES.json) · [Native results](RESULTS.md)
+
+The reviewer returned **ACCEPT M4** after verifying all five artifact hashes and postflights, the CF09 pair seal and the original XML results. All 461 focused EditMode cases, 2,166 full EditMode cases and 159 affected PlayMode cases passed with zero skips.
+
+The reviewer checked 124 capture records against the original image, OCR and state hashes and independently decoded 16 saved-library receipts across the three supervised sessions. The two loan branches matched their respective controls. Night Orchard’s single diligence fee, one retained contract, five exits and 34 transferred titles matched the replay, including the named save and reload. The week-175 session issued one transient quote and zero commits. The reviewer’s acceptance covers these prepared campaigns. Natural campaign progression and Owner play acceptance remain unassessed. [Finance](warning-journey.json) · [Acquisition](industry-journey.json) · [Expired report](expired-journey.json)
