@@ -1,0 +1,772 @@
+{
+  "engine": "18c3e8cfe11d0e294bef5e64aff362907ec2c627",
+  "unity": "be049435fd50689d4da282f632422c53a96388de",
+  "profile": "m1b-campaign-be049435fd50689d4da282f632422c53a96388de",
+  "inputs": "Permitted macOS mouse and keyboard events delivered to the verified, focused native player. Each observation used a window screenshot. Campaign receipts were read from the private profile.",
+  "stages": {
+    "001-gate": {
+      "lane": "m1b-native-first-be049435fd50689d4da282f632422c53a96388de",
+      "screen": "001-gate.png",
+      "screenshotSHA256": "582e100eac6fc44ba2c6ce6d7f92604943aca432362a7f3fa6fb32483c573f17",
+      "transcriptSHA256": "b98300741b38cb2402c7a501cba26e28cd4d55b71c3bbd7e661c692fa3f13f7c",
+      "state": {
+        "fileSHA256": "a63fc705bdcf3845003ed2e099db9060f9b846ee262ab8a0a804e1486fcd4da1",
+        "catalogueRevision": 0,
+        "activeCampaignId": null,
+        "working": {
+          "checkpointSHA256": "37dbae977b075941a01a53e73fef09ea82eae5f875b5ba5887be6650ac07f8d4",
+          "stateDigest": "72d382ba63b2e3cc0f02add4937262901d3aad807332e6e83498c9da37998543",
+          "revision": 0,
+          "session": "10841946-439c-43e4-80e3-157d4fd31288",
+          "saveVersion": 51,
+          "week": 0,
+          "studioName": null,
+          "foundingComplete": false,
+          "contracts": 0,
+          "released": 0,
+          "active": 0,
+          "journalCount": 0
+        },
+        "slots": []
+      }
+    },
+    "010-admin": {
+      "lane": "m1b-native-first-be049435fd50689d4da282f632422c53a96388de",
+      "screen": "010-admin.png",
+      "screenshotSHA256": "6a33bf5d360786bbabaddd08e911fd85f5b412c293c05b7a55b5e0ff5f07a9c8",
+      "transcriptSHA256": "8581c9a1e805508320e631e691c8fdd8e2933221e094d897b1bc7a0cd4e520f2",
+      "state": {
+        "fileSHA256": "a9ae97f16e71c5676a13c776c03ef49816a41a60e228d4659522d2bd2003e6d8",
+        "catalogueRevision": 0,
+        "activeCampaignId": null,
+        "working": {
+          "checkpointSHA256": "3ba1fa0bda93b8c45d3a5d58d78588411a83d0170acbf9bc2d10b1b9f3ec4d4e",
+          "stateDigest": "383df7b9100a235cd903d6d454373293f7eaa4ce86e7b963c3fc99e4c01e96a6",
+          "revision": 6,
+          "session": "10841946-439c-43e4-80e3-157d4fd31288",
+          "saveVersion": 51,
+          "week": 0,
+          "studioName": null,
+          "foundingComplete": false,
+          "contracts": 6,
+          "released": 0,
+          "active": 0,
+          "journalCount": 6
+        },
+        "slots": []
+      }
+    },
+    "012-founded": {
+      "lane": "m1b-native-first-be049435fd50689d4da282f632422c53a96388de",
+      "screen": "012-founded.png",
+      "screenshotSHA256": "b856afddc041467a89aa88aad6ff0285b1686b7aae8963118241dd48041314f2",
+      "transcriptSHA256": "33b12f0afb61dd44a5cb1fbbfd5f2fd40b6f774c28897830a9d7b5b194a71c2d",
+      "state": {
+        "fileSHA256": "3724c31e5905d062b6a568344400a6c02368aaed4f8408429f8f74ea8c478e2c",
+        "catalogueRevision": 0,
+        "activeCampaignId": null,
+        "working": {
+          "checkpointSHA256": "61cf5aad7a2164d20d43d0ca450b33e947450fb88b8c3bfa8e8dc464bb875822",
+          "stateDigest": "0586466508d4da8d3711e5237a6db35f90e2622a4ae8b5ef5e159a27753277c4",
+          "revision": 7,
+          "session": "10841946-439c-43e4-80e3-157d4fd31288",
+          "saveVersion": 51,
+          "week": 0,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 6,
+          "released": 0,
+          "active": 0,
+          "journalCount": 7
+        },
+        "slots": []
+      }
+    },
+    "014-week": {
+      "lane": "m1b-native-first-be049435fd50689d4da282f632422c53a96388de",
+      "screen": "014-week.png",
+      "screenshotSHA256": "2ac87f9225353921aeef144ac41ede1178c4d23aca5d3ca30501701f703d6c83",
+      "transcriptSHA256": "3679795388f2baa8a260ead9317e45aca6f14d4d9de480b498ac5609a3a16af0",
+      "state": {
+        "fileSHA256": "d3e10df18a93ee4962d7e9890a3bca9447d009bbbd67d4be778c446c6f1133cc",
+        "catalogueRevision": 0,
+        "activeCampaignId": null,
+        "working": {
+          "checkpointSHA256": "5a30a06a28cfad0ef8d1f58e19ca169850217df87625bbefac2bb73d467ef335",
+          "stateDigest": "5c52ba8918a203738b2b37dee45fc0dd1678d00a36f5f9dec930eca3f10b9c2a",
+          "revision": 9,
+          "session": "10841946-439c-43e4-80e3-157d4fd31288",
+          "saveVersion": 51,
+          "week": 1,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 6,
+          "released": 0,
+          "active": 0,
+          "journalCount": 9
+        },
+        "slots": []
+      }
+    },
+    "019-saved": {
+      "lane": "m1b-native-first-be049435fd50689d4da282f632422c53a96388de",
+      "screen": "019-saved.png",
+      "screenshotSHA256": "18462d5f30344b5351b051c9ad6003dc96a601fbc7b1b86085892388e213e8e2",
+      "transcriptSHA256": "899293f6946609c69e2ac95f6374885b04be62055cf47b02a80ef8c9cf6ed91e",
+      "state": {
+        "fileSHA256": "696ac97cd82b612ce7783786c78b03e6abd71d1624705e3e5756a576825800e1",
+        "catalogueRevision": 1,
+        "activeCampaignId": "44cd468f-03e9-4a78-8cef-d93c40820991",
+        "working": {
+          "checkpointSHA256": "ba51c0340887902b6af343308fc5e45b698165ee8d63bf7ba1f3d14e7f75413b",
+          "stateDigest": "5c52ba8918a203738b2b37dee45fc0dd1678d00a36f5f9dec930eca3f10b9c2a",
+          "revision": 0,
+          "session": "c2617592-95fd-4775-92f8-a88c51abcf04",
+          "saveVersion": 51,
+          "week": 1,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 6,
+          "released": 0,
+          "active": 0,
+          "journalCount": 0
+        },
+        "slots": [
+          {
+            "id": "44cd468f-03e9-4a78-8cef-d93c40820991",
+            "label": "Crown Gate M1b",
+            "slotRevision": 0,
+            "checkpointSHA256": "ba51c0340887902b6af343308fc5e45b698165ee8d63bf7ba1f3d14e7f75413b",
+            "stateDigest": "5c52ba8918a203738b2b37dee45fc0dd1678d00a36f5f9dec930eca3f10b9c2a",
+            "revision": 0,
+            "session": "c2617592-95fd-4775-92f8-a88c51abcf04",
+            "saveVersion": 51,
+            "week": 1,
+            "studioName": null,
+            "foundingComplete": true,
+            "contracts": 6,
+            "released": 0,
+            "active": 0,
+            "journalCount": 0
+          }
+        ]
+      }
+    },
+    "021-relaunch": {
+      "lane": "m1b-native-resume-be049435fd50689d4da282f632422c53a96388de",
+      "screen": "021-relaunch.png",
+      "screenshotSHA256": "25278b083369e85a149baec7474738ef0089913944e140926444575920553caa",
+      "transcriptSHA256": "93b5210e78f3244b8b1889307998a06b5ac4c10f601121a1723f2939489273f0",
+      "state": {
+        "fileSHA256": "696ac97cd82b612ce7783786c78b03e6abd71d1624705e3e5756a576825800e1",
+        "catalogueRevision": 1,
+        "activeCampaignId": "44cd468f-03e9-4a78-8cef-d93c40820991",
+        "working": {
+          "checkpointSHA256": "ba51c0340887902b6af343308fc5e45b698165ee8d63bf7ba1f3d14e7f75413b",
+          "stateDigest": "5c52ba8918a203738b2b37dee45fc0dd1678d00a36f5f9dec930eca3f10b9c2a",
+          "revision": 0,
+          "session": "c2617592-95fd-4775-92f8-a88c51abcf04",
+          "saveVersion": 51,
+          "week": 1,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 6,
+          "released": 0,
+          "active": 0,
+          "journalCount": 0
+        },
+        "slots": [
+          {
+            "id": "44cd468f-03e9-4a78-8cef-d93c40820991",
+            "label": "Crown Gate M1b",
+            "slotRevision": 0,
+            "checkpointSHA256": "ba51c0340887902b6af343308fc5e45b698165ee8d63bf7ba1f3d14e7f75413b",
+            "stateDigest": "5c52ba8918a203738b2b37dee45fc0dd1678d00a36f5f9dec930eca3f10b9c2a",
+            "revision": 0,
+            "session": "c2617592-95fd-4775-92f8-a88c51abcf04",
+            "saveVersion": 51,
+            "week": 1,
+            "studioName": null,
+            "foundingComplete": true,
+            "contracts": 6,
+            "released": 0,
+            "active": 0,
+            "journalCount": 0
+          }
+        ]
+      }
+    },
+    "023-load": {
+      "lane": "m1b-native-resume-be049435fd50689d4da282f632422c53a96388de",
+      "screen": "023-load.png",
+      "screenshotSHA256": "7b0f6e05a2c2ed8041289e58c36862298637d6e9e0455f43273359323e23b9cf",
+      "transcriptSHA256": "fc20b5ef53cfe4c4b62e05fbaef4456a5710d0a27e2ffa832262726cfeb8e407",
+      "state": {
+        "fileSHA256": "a7ff89eae0acd0535333073980c9d35a45d44dfc6a309c479d258da04c4a576b",
+        "catalogueRevision": 2,
+        "activeCampaignId": "44cd468f-03e9-4a78-8cef-d93c40820991",
+        "working": {
+          "checkpointSHA256": "8158b43359f23cbf4f20e6479951c3f9efa6125df4c4e4b8902f375e8992f3a6",
+          "stateDigest": "5c52ba8918a203738b2b37dee45fc0dd1678d00a36f5f9dec930eca3f10b9c2a",
+          "revision": 0,
+          "session": "110ad109-294e-43b5-bd72-9380269b34eb",
+          "saveVersion": 51,
+          "week": 1,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 6,
+          "released": 0,
+          "active": 0,
+          "journalCount": 0
+        },
+        "slots": [
+          {
+            "id": "44cd468f-03e9-4a78-8cef-d93c40820991",
+            "label": "Crown Gate M1b",
+            "slotRevision": 0,
+            "checkpointSHA256": "ba51c0340887902b6af343308fc5e45b698165ee8d63bf7ba1f3d14e7f75413b",
+            "stateDigest": "5c52ba8918a203738b2b37dee45fc0dd1678d00a36f5f9dec930eca3f10b9c2a",
+            "revision": 0,
+            "session": "c2617592-95fd-4775-92f8-a88c51abcf04",
+            "saveVersion": 51,
+            "week": 1,
+            "studioName": null,
+            "foundingComplete": true,
+            "contracts": 6,
+            "released": 0,
+            "active": 0,
+            "journalCount": 0
+          }
+        ]
+      }
+    },
+    "031-script-review": {
+      "lane": "m1b-native-resume-be049435fd50689d4da282f632422c53a96388de",
+      "screen": "031-script-review.png",
+      "screenshotSHA256": "1f85d3be4e92d49e8796ce5514256919f98cc50945174df1b9bcd2fe9ae816cb",
+      "transcriptSHA256": "70ef094adf787c4f780e9e5325c1ea62918ce3045c8346edf062c2df35a3bcba",
+      "state": {
+        "fileSHA256": "67fb58ee51b3f53bf35604071327d701c8fc45b8bdfa1ab0cf7caf12d7ccf416",
+        "catalogueRevision": 2,
+        "activeCampaignId": "44cd468f-03e9-4a78-8cef-d93c40820991",
+        "working": {
+          "checkpointSHA256": "4f2a35aec7ddfcd676bff219b2dfad36c89bcb623c7c2795ead5bdaa6e943c4c",
+          "stateDigest": "f3868494b94441bbac612dafd9cb5fccc0d5b7c1f7a44eba6098622b2712340c",
+          "revision": 2,
+          "session": "110ad109-294e-43b5-bd72-9380269b34eb",
+          "saveVersion": 51,
+          "week": 2,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 6,
+          "released": 0,
+          "active": 0,
+          "journalCount": 2
+        },
+        "slots": [
+          {
+            "id": "44cd468f-03e9-4a78-8cef-d93c40820991",
+            "label": "Crown Gate M1b",
+            "slotRevision": 0,
+            "checkpointSHA256": "ba51c0340887902b6af343308fc5e45b698165ee8d63bf7ba1f3d14e7f75413b",
+            "stateDigest": "5c52ba8918a203738b2b37dee45fc0dd1678d00a36f5f9dec930eca3f10b9c2a",
+            "revision": 0,
+            "session": "c2617592-95fd-4775-92f8-a88c51abcf04",
+            "saveVersion": 51,
+            "week": 1,
+            "studioName": null,
+            "foundingComplete": true,
+            "contracts": 6,
+            "released": 0,
+            "active": 0,
+            "journalCount": 0
+          }
+        ]
+      }
+    },
+    "044-quoted-cash": {
+      "lane": "m1b-native-resume-be049435fd50689d4da282f632422c53a96388de",
+      "screen": "044-quoted-cash.png",
+      "screenshotSHA256": "467df379cfd227b8aad38c78725425ea3f617d97d5f31edbfe7a793be1724581",
+      "transcriptSHA256": "82ed83b2fda7bc7a2fb642a2e83111c72c31e29c3ead028a22db5ed251cfa832",
+      "state": {
+        "fileSHA256": "52585e09413672b476b97daa9a735553c9322f37ac01cb73bc729439675cb76f",
+        "catalogueRevision": 2,
+        "activeCampaignId": "44cd468f-03e9-4a78-8cef-d93c40820991",
+        "working": {
+          "checkpointSHA256": "b7739ed9e6ab9ee22a06215743d4b9470db3eef34e8f2c88782fe737e84c70a6",
+          "stateDigest": "a8e964f047de7811e4fd17a422e08106f7d6eb9336036b58b335a0377f717138",
+          "revision": 3,
+          "session": "110ad109-294e-43b5-bd72-9380269b34eb",
+          "saveVersion": 51,
+          "week": 2,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 6,
+          "released": 0,
+          "active": 0,
+          "journalCount": 3
+        },
+        "slots": [
+          {
+            "id": "44cd468f-03e9-4a78-8cef-d93c40820991",
+            "label": "Crown Gate M1b",
+            "slotRevision": 0,
+            "checkpointSHA256": "ba51c0340887902b6af343308fc5e45b698165ee8d63bf7ba1f3d14e7f75413b",
+            "stateDigest": "5c52ba8918a203738b2b37dee45fc0dd1678d00a36f5f9dec930eca3f10b9c2a",
+            "revision": 0,
+            "session": "c2617592-95fd-4775-92f8-a88c51abcf04",
+            "saveVersion": 51,
+            "week": 1,
+            "studioName": null,
+            "foundingComplete": true,
+            "contracts": 6,
+            "released": 0,
+            "active": 0,
+            "journalCount": 0
+          }
+        ]
+      }
+    },
+    "045-greenlit": {
+      "lane": "m1b-native-resume-be049435fd50689d4da282f632422c53a96388de",
+      "screen": "045-greenlit.png",
+      "screenshotSHA256": "1828e4dbc9b8dfdb5397881ff60d31dc123e1c3609af965a431b483458626576",
+      "transcriptSHA256": "489a979fc41641c11ec93880b68c405b2c1d733ff7466fa2f860fa6a24a7a824",
+      "state": {
+        "fileSHA256": "7fb7cb98e8a24a8488fe6aaf2fc183278f64af2e2ec2fa8e221c407126e723a4",
+        "catalogueRevision": 2,
+        "activeCampaignId": "44cd468f-03e9-4a78-8cef-d93c40820991",
+        "working": {
+          "checkpointSHA256": "0e4578fa0003b171025cc8815202d93f3039f33cede52cd479cbf1e867abfea8",
+          "stateDigest": "149fa20cbbc3df79d6dc592fda5ab3bc206677a20f8b35f238547033b08f6ca2",
+          "revision": 4,
+          "session": "110ad109-294e-43b5-bd72-9380269b34eb",
+          "saveVersion": 51,
+          "week": 2,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 6,
+          "released": 0,
+          "active": 1,
+          "journalCount": 4
+        },
+        "slots": [
+          {
+            "id": "44cd468f-03e9-4a78-8cef-d93c40820991",
+            "label": "Crown Gate M1b",
+            "slotRevision": 0,
+            "checkpointSHA256": "ba51c0340887902b6af343308fc5e45b698165ee8d63bf7ba1f3d14e7f75413b",
+            "stateDigest": "5c52ba8918a203738b2b37dee45fc0dd1678d00a36f5f9dec930eca3f10b9c2a",
+            "revision": 0,
+            "session": "c2617592-95fd-4775-92f8-a88c51abcf04",
+            "saveVersion": 51,
+            "week": 1,
+            "studioName": null,
+            "foundingComplete": true,
+            "contracts": 6,
+            "released": 0,
+            "active": 0,
+            "journalCount": 0
+          }
+        ]
+      }
+    },
+    "048-stage": {
+      "lane": "m1b-native-resume-be049435fd50689d4da282f632422c53a96388de",
+      "screen": "048-stage.png",
+      "screenshotSHA256": "e3a4c63cc9d4b70e993631581b3d54dd04f156b7cefb652a4ce4146e5917dc10",
+      "transcriptSHA256": "fab6bfff54078426b18930494d3b0df0b2c976acce631ed00c5da0b6d6848ae0",
+      "state": {
+        "fileSHA256": "5f15633d0e9b19e616bb378d362cd0c74ba55c4967861ec0bd76c145da9287f2",
+        "catalogueRevision": 2,
+        "activeCampaignId": "44cd468f-03e9-4a78-8cef-d93c40820991",
+        "working": {
+          "checkpointSHA256": "09198cf509e5513a7efb3a4ae6fe1b8dc0e5a52a9014b0650c492c678d6f4d52",
+          "stateDigest": "87c89ae2791fddc056d7ef4d7b8068e518cb52f4f37b7f8da5f08ac66cfd39db",
+          "revision": 8,
+          "session": "110ad109-294e-43b5-bd72-9380269b34eb",
+          "saveVersion": 51,
+          "week": 6,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 6,
+          "released": 0,
+          "active": 1,
+          "journalCount": 8
+        },
+        "slots": [
+          {
+            "id": "44cd468f-03e9-4a78-8cef-d93c40820991",
+            "label": "Crown Gate M1b",
+            "slotRevision": 0,
+            "checkpointSHA256": "ba51c0340887902b6af343308fc5e45b698165ee8d63bf7ba1f3d14e7f75413b",
+            "stateDigest": "5c52ba8918a203738b2b37dee45fc0dd1678d00a36f5f9dec930eca3f10b9c2a",
+            "revision": 0,
+            "session": "c2617592-95fd-4775-92f8-a88c51abcf04",
+            "saveVersion": 51,
+            "week": 1,
+            "studioName": null,
+            "foundingComplete": true,
+            "contracts": 6,
+            "released": 0,
+            "active": 0,
+            "journalCount": 0
+          }
+        ]
+      }
+    },
+    "051-on-set": {
+      "lane": "m1b-native-resume-be049435fd50689d4da282f632422c53a96388de",
+      "screen": "051-on-set.png",
+      "screenshotSHA256": "903d6fb659ff601c6ddf08554a208d311451d80904f37a2f7d65265ab11ed8aa",
+      "transcriptSHA256": "0416f3baf90ca5d59636fe109d281d03bd138d9f4f72723b18fc9f1327299050",
+      "state": {
+        "fileSHA256": "3b732b824f2ad71d2d70b27f38918a4a333cdf20999e46dda948085157efa12e",
+        "catalogueRevision": 2,
+        "activeCampaignId": "44cd468f-03e9-4a78-8cef-d93c40820991",
+        "working": {
+          "checkpointSHA256": "ffab051312964fd7186c7c90263cde6c441ee0cadcd6bee75d5b4b9520d7111e",
+          "stateDigest": "9ccd77291d734ba519604b05aac3b3007638ff9b186da88481ba52b7e4154012",
+          "revision": 15,
+          "session": "110ad109-294e-43b5-bd72-9380269b34eb",
+          "saveVersion": 51,
+          "week": 11,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 6,
+          "released": 0,
+          "active": 1,
+          "journalCount": 15
+        },
+        "slots": [
+          {
+            "id": "44cd468f-03e9-4a78-8cef-d93c40820991",
+            "label": "Crown Gate M1b",
+            "slotRevision": 0,
+            "checkpointSHA256": "ba51c0340887902b6af343308fc5e45b698165ee8d63bf7ba1f3d14e7f75413b",
+            "stateDigest": "5c52ba8918a203738b2b37dee45fc0dd1678d00a36f5f9dec930eca3f10b9c2a",
+            "revision": 0,
+            "session": "c2617592-95fd-4775-92f8-a88c51abcf04",
+            "saveVersion": 51,
+            "week": 1,
+            "studioName": null,
+            "foundingComplete": true,
+            "contracts": 6,
+            "released": 0,
+            "active": 0,
+            "journalCount": 0
+          }
+        ]
+      }
+    },
+    "052-release-armed": {
+      "lane": "m1b-native-resume-be049435fd50689d4da282f632422c53a96388de",
+      "screen": "052-release-armed.png",
+      "screenshotSHA256": "89b12e0fca93e30d7bef41d77e7effc57856db727aabba13e6b5a8f3fd5c18d0",
+      "transcriptSHA256": "7c3e15d782fcfe9ad9ad15a443b66f50656246ccbf66b0b675c3691136656191",
+      "state": {
+        "fileSHA256": "6c1dbbff8b0ae85e7b3d44fd63c205f891ea360a5676d19fa5414e8f224c15ec",
+        "catalogueRevision": 2,
+        "activeCampaignId": "44cd468f-03e9-4a78-8cef-d93c40820991",
+        "working": {
+          "checkpointSHA256": "446ed60907e6c7c3cda1a21f260e8dffa6579f1052af0bed2c5851ced26304d4",
+          "stateDigest": "428a4e6954c5ab85f6b556ebe56b9bb0bc92a920643efa3ef2e15b37f0446d8c",
+          "revision": 17,
+          "session": "110ad109-294e-43b5-bd72-9380269b34eb",
+          "saveVersion": 51,
+          "week": 13,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 6,
+          "released": 0,
+          "active": 1,
+          "journalCount": 17
+        },
+        "slots": [
+          {
+            "id": "44cd468f-03e9-4a78-8cef-d93c40820991",
+            "label": "Crown Gate M1b",
+            "slotRevision": 0,
+            "checkpointSHA256": "ba51c0340887902b6af343308fc5e45b698165ee8d63bf7ba1f3d14e7f75413b",
+            "stateDigest": "5c52ba8918a203738b2b37dee45fc0dd1678d00a36f5f9dec930eca3f10b9c2a",
+            "revision": 0,
+            "session": "c2617592-95fd-4775-92f8-a88c51abcf04",
+            "saveVersion": 51,
+            "week": 1,
+            "studioName": null,
+            "foundingComplete": true,
+            "contracts": 6,
+            "released": 0,
+            "active": 0,
+            "journalCount": 0
+          }
+        ]
+      }
+    },
+    "053-release-commit": {
+      "lane": "m1b-native-resume-be049435fd50689d4da282f632422c53a96388de",
+      "screen": "053-release-commit.png",
+      "screenshotSHA256": "db96a4e59987e93689eba101e3e3addc45784d4b1794b1c7879b1f9e0da7c4db",
+      "transcriptSHA256": "48b3790c837c493c1e42939e75190a4fdcd0277c40805574f387fc76435023f5",
+      "state": {
+        "fileSHA256": "66d7b22ca9249fac7d436d600e07504753a98c1a6bdecdada0f0b32b7179988e",
+        "catalogueRevision": 2,
+        "activeCampaignId": "44cd468f-03e9-4a78-8cef-d93c40820991",
+        "working": {
+          "checkpointSHA256": "ac8bb97fdc2d8e55f6f08a7ade06eeb59e64fd914bb54a7389376f133618eec5",
+          "stateDigest": "e7afb0b5fe886c64245a2725ece82bcf33d500d72b4e1b1079f69ffd2686c833",
+          "revision": 18,
+          "session": "110ad109-294e-43b5-bd72-9380269b34eb",
+          "saveVersion": 51,
+          "week": 13,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 6,
+          "released": 0,
+          "active": 1,
+          "journalCount": 18
+        },
+        "slots": [
+          {
+            "id": "44cd468f-03e9-4a78-8cef-d93c40820991",
+            "label": "Crown Gate M1b",
+            "slotRevision": 0,
+            "checkpointSHA256": "ba51c0340887902b6af343308fc5e45b698165ee8d63bf7ba1f3d14e7f75413b",
+            "stateDigest": "5c52ba8918a203738b2b37dee45fc0dd1678d00a36f5f9dec930eca3f10b9c2a",
+            "revision": 0,
+            "session": "c2617592-95fd-4775-92f8-a88c51abcf04",
+            "saveVersion": 51,
+            "week": 1,
+            "studioName": null,
+            "foundingComplete": true,
+            "contracts": 6,
+            "released": 0,
+            "active": 0,
+            "journalCount": 0
+          }
+        ]
+      }
+    },
+    "054-in-theaters": {
+      "lane": "m1b-native-resume-be049435fd50689d4da282f632422c53a96388de",
+      "screen": "054-in-theaters.png",
+      "screenshotSHA256": "618fe7328377c34d017acc3e84be2869eaffd5748383c21aa988be62ba7a69c7",
+      "transcriptSHA256": "6c0b2bc903fa779cd0c2b9d46dffbd9679ed734166e925dc5439eec7da45718c",
+      "state": {
+        "fileSHA256": "9b216fec768fefa1ae0c5f0d4933edcd3fe11c82e361efc47b90b8d186eb9d6d",
+        "catalogueRevision": 2,
+        "activeCampaignId": "44cd468f-03e9-4a78-8cef-d93c40820991",
+        "working": {
+          "checkpointSHA256": "39c529f477c3559504303e6079b61ebf8133c226d91c75d9b7afa0bc8f93a425",
+          "stateDigest": "b2dfd89e6d7bdd59e1669db46cc07763b3a496ef23930c4051fc76351f80079e",
+          "revision": 19,
+          "session": "110ad109-294e-43b5-bd72-9380269b34eb",
+          "saveVersion": 51,
+          "week": 14,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 6,
+          "released": 1,
+          "active": 0,
+          "journalCount": 19
+        },
+        "slots": [
+          {
+            "id": "44cd468f-03e9-4a78-8cef-d93c40820991",
+            "label": "Crown Gate M1b",
+            "slotRevision": 0,
+            "checkpointSHA256": "ba51c0340887902b6af343308fc5e45b698165ee8d63bf7ba1f3d14e7f75413b",
+            "stateDigest": "5c52ba8918a203738b2b37dee45fc0dd1678d00a36f5f9dec930eca3f10b9c2a",
+            "revision": 0,
+            "session": "c2617592-95fd-4775-92f8-a88c51abcf04",
+            "saveVersion": 51,
+            "week": 1,
+            "studioName": null,
+            "foundingComplete": true,
+            "contracts": 6,
+            "released": 0,
+            "active": 0,
+            "journalCount": 0
+          }
+        ]
+      }
+    },
+    "057-contract-quote": {
+      "lane": "m1b-native-resume-be049435fd50689d4da282f632422c53a96388de",
+      "screen": "057-contract-quote.png",
+      "screenshotSHA256": "29c954ff86cf23e025a4659c72a3a0a14c09b21e3f4c3ece2b70437fe9834762",
+      "transcriptSHA256": "7be0fd9006757a4024c3bb110cc3f0b4d9e6f82edf1829f7e3b4f4fcd019d226",
+      "state": {
+        "fileSHA256": "9b216fec768fefa1ae0c5f0d4933edcd3fe11c82e361efc47b90b8d186eb9d6d",
+        "catalogueRevision": 2,
+        "activeCampaignId": "44cd468f-03e9-4a78-8cef-d93c40820991",
+        "working": {
+          "checkpointSHA256": "39c529f477c3559504303e6079b61ebf8133c226d91c75d9b7afa0bc8f93a425",
+          "stateDigest": "b2dfd89e6d7bdd59e1669db46cc07763b3a496ef23930c4051fc76351f80079e",
+          "revision": 19,
+          "session": "110ad109-294e-43b5-bd72-9380269b34eb",
+          "saveVersion": 51,
+          "week": 14,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 6,
+          "released": 1,
+          "active": 0,
+          "journalCount": 19
+        },
+        "slots": [
+          {
+            "id": "44cd468f-03e9-4a78-8cef-d93c40820991",
+            "label": "Crown Gate M1b",
+            "slotRevision": 0,
+            "checkpointSHA256": "ba51c0340887902b6af343308fc5e45b698165ee8d63bf7ba1f3d14e7f75413b",
+            "stateDigest": "5c52ba8918a203738b2b37dee45fc0dd1678d00a36f5f9dec930eca3f10b9c2a",
+            "revision": 0,
+            "session": "c2617592-95fd-4775-92f8-a88c51abcf04",
+            "saveVersion": 51,
+            "week": 1,
+            "studioName": null,
+            "foundingComplete": true,
+            "contracts": 6,
+            "released": 0,
+            "active": 0,
+            "journalCount": 0
+          }
+        ]
+      }
+    },
+    "059-industry": {
+      "lane": "m1b-native-resume-be049435fd50689d4da282f632422c53a96388de",
+      "screen": "059-industry.png",
+      "screenshotSHA256": "65b5750c589db28bc3d900eb7e4bc71aff894af5f78f749e65958248e8d8a0ea",
+      "transcriptSHA256": "c33ac9c388e2585f117567a6f64e2c8f3240cdf459ac2f0ace091b5b5682345f",
+      "state": {
+        "fileSHA256": "9b216fec768fefa1ae0c5f0d4933edcd3fe11c82e361efc47b90b8d186eb9d6d",
+        "catalogueRevision": 2,
+        "activeCampaignId": "44cd468f-03e9-4a78-8cef-d93c40820991",
+        "working": {
+          "checkpointSHA256": "39c529f477c3559504303e6079b61ebf8133c226d91c75d9b7afa0bc8f93a425",
+          "stateDigest": "b2dfd89e6d7bdd59e1669db46cc07763b3a496ef23930c4051fc76351f80079e",
+          "revision": 19,
+          "session": "110ad109-294e-43b5-bd72-9380269b34eb",
+          "saveVersion": 51,
+          "week": 14,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 6,
+          "released": 1,
+          "active": 0,
+          "journalCount": 19
+        },
+        "slots": [
+          {
+            "id": "44cd468f-03e9-4a78-8cef-d93c40820991",
+            "label": "Crown Gate M1b",
+            "slotRevision": 0,
+            "checkpointSHA256": "ba51c0340887902b6af343308fc5e45b698165ee8d63bf7ba1f3d14e7f75413b",
+            "stateDigest": "5c52ba8918a203738b2b37dee45fc0dd1678d00a36f5f9dec930eca3f10b9c2a",
+            "revision": 0,
+            "session": "c2617592-95fd-4775-92f8-a88c51abcf04",
+            "saveVersion": 51,
+            "week": 1,
+            "studioName": null,
+            "foundingComplete": true,
+            "contracts": 6,
+            "released": 0,
+            "active": 0,
+            "journalCount": 0
+          }
+        ]
+      }
+    },
+    "062-pulse-page2": {
+      "lane": "m1b-native-resume-be049435fd50689d4da282f632422c53a96388de",
+      "screen": "062-pulse-page2.png",
+      "screenshotSHA256": "c1b4ff551cb238325ad81af4c4d2a86c9b600b558b219020394e9d4261879f8e",
+      "transcriptSHA256": "5d0ab62115b7f3ed6273dc520a57c702fad71237c21c4b08aac6c5563ac4c4dd",
+      "state": {
+        "fileSHA256": "9b216fec768fefa1ae0c5f0d4933edcd3fe11c82e361efc47b90b8d186eb9d6d",
+        "catalogueRevision": 2,
+        "activeCampaignId": "44cd468f-03e9-4a78-8cef-d93c40820991",
+        "working": {
+          "checkpointSHA256": "39c529f477c3559504303e6079b61ebf8133c226d91c75d9b7afa0bc8f93a425",
+          "stateDigest": "b2dfd89e6d7bdd59e1669db46cc07763b3a496ef23930c4051fc76351f80079e",
+          "revision": 19,
+          "session": "110ad109-294e-43b5-bd72-9380269b34eb",
+          "saveVersion": 51,
+          "week": 14,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 6,
+          "released": 1,
+          "active": 0,
+          "journalCount": 19
+        },
+        "slots": [
+          {
+            "id": "44cd468f-03e9-4a78-8cef-d93c40820991",
+            "label": "Crown Gate M1b",
+            "slotRevision": 0,
+            "checkpointSHA256": "ba51c0340887902b6af343308fc5e45b698165ee8d63bf7ba1f3d14e7f75413b",
+            "stateDigest": "5c52ba8918a203738b2b37dee45fc0dd1678d00a36f5f9dec930eca3f10b9c2a",
+            "revision": 0,
+            "session": "c2617592-95fd-4775-92f8-a88c51abcf04",
+            "saveVersion": 51,
+            "week": 1,
+            "studioName": null,
+            "foundingComplete": true,
+            "contracts": 6,
+            "released": 0,
+            "active": 0,
+            "journalCount": 0
+          }
+        ]
+      }
+    },
+    "065-post-release-saved": {
+      "lane": "m1b-native-resume-be049435fd50689d4da282f632422c53a96388de",
+      "screen": "065-post-release-saved.png",
+      "screenshotSHA256": "698f59bd35874ee2f35b4da542e1fcc426c413165c61096fe5948f97aa24b8e9",
+      "transcriptSHA256": "8e5e61ada9f1e22cc466a077530ab6c1ca81cdef633f8e32b75830e2f505fce4",
+      "state": {
+        "fileSHA256": "c63bfe76835f10f8a4003d0b5e473641bf56d6ec31aa1471ca6a89b5a5c548bf",
+        "catalogueRevision": 3,
+        "activeCampaignId": "44cd468f-03e9-4a78-8cef-d93c40820991",
+        "working": {
+          "checkpointSHA256": "7a78e808acfeeb5d76982f3967f79452cd07f522916cf34a5e891ff0d69a14bc",
+          "stateDigest": "b2dfd89e6d7bdd59e1669db46cc07763b3a496ef23930c4051fc76351f80079e",
+          "revision": 19,
+          "session": "110ad109-294e-43b5-bd72-9380269b34eb",
+          "saveVersion": 51,
+          "week": 14,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 6,
+          "released": 1,
+          "active": 0,
+          "journalCount": 20
+        },
+        "slots": [
+          {
+            "id": "44cd468f-03e9-4a78-8cef-d93c40820991",
+            "label": "Crown Gate M1b",
+            "slotRevision": 1,
+            "checkpointSHA256": "7a78e808acfeeb5d76982f3967f79452cd07f522916cf34a5e891ff0d69a14bc",
+            "stateDigest": "b2dfd89e6d7bdd59e1669db46cc07763b3a496ef23930c4051fc76351f80079e",
+            "revision": 19,
+            "session": "110ad109-294e-43b5-bd72-9380269b34eb",
+            "saveVersion": 51,
+            "week": 14,
+            "studioName": null,
+            "foundingComplete": true,
+            "contracts": 6,
+            "released": 1,
+            "active": 0,
+            "journalCount": 20
+          }
+        ]
+      }
+    }
+  }
+}

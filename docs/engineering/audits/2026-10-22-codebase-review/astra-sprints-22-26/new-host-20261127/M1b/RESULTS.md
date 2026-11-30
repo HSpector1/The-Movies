@@ -1,5 +1,11 @@
 # M1b native qualification
 
+## Native campaign play
+
+The supervised player accepted six roster signings, then founded the studio through Administration. The studio advanced from displayed Week 1 to Week 2. Save As created **Crown Gate M1b**. After an ordinary menu quit, the newly launched player showed the same named Week 2 slot. Load selected returned “Confirmed. Selected campaign restored.” The active slot ID and saved checkpoint SHA-256 matched across processes.
+
+In that restored campaign the player commissioned **City of Reverie**, accepted its first draft, cast five roles, approved the budget, called the director to Soundstage 7 and scheduled the take. At Week 14 two distinct mouse gestures opened the release disclosure and confirmed the commitment. The picture opened in theaters the following week. Adolphe Larkin’s early-release quote displayed cash of **$16,102,315.08** before and **$15,411,963.08** afterward. The reviewer canceled the quote and saved the released picture to the named slot. Industry Pulse was opened in this live world. Its two pages at Week 15 had releases and studio announcements. A native observation of an actual people row with a null studio ID is outstanding. Both supervisor sessions exited cleanly. [Campaign receipts and screenshot hashes](CAMPAIGN-JOURNEY.json)
+
 ## Final committed pair and rebuilt player
 
 Engine `18c3e8cf` and Unity `be049435` passed full unfiltered EditMode with 1,951 passed including F12. Full PlayMode passed 227 with two pre-existing IMGUI typing skips. All 204 former setup failures passed, and all 23 previous passes remained green. The four-state production case now verifies the actual offered, waiting, refused and unavailable states across 24 combinations. A subsequent full run caught a clipped J4 refusal and collapsed context at 200% text. The Production panel now enlarges its maximum reading width within the existing viewport bound. The compact Development review passed all three F26 cases. The shipped Mac configuration was untouched by PlayMode.

@@ -931,3 +931,5 @@ No new consumer qualification results from this attempt. Focused root types and3
 2026-11-30 — M1b Unity `d3a90953`. Native focused company, set, film-result and contract layout checks passed. F26 3 passed, 0 failed. Four-state production clamp remains under investigation. [Results](astra-sprints-22-26/new-host-20261127/M1b/VIEWPORT-RUNS.json)
 
 2026-11-30 — M1b engine `18c3e8cf`, Unity `be049435`. Full EditMode 1951 passed. PlayMode 227 passed and two historical skips. CF09 emitted and verified after independent ACCEPT. macOS build succeeded. Native campaign qualification pending. [Full evidence](astra-sprints-22-26/new-host-20261127/M1b/FINAL-NATIVE-GATES.json)
+
+2026-11-30 — M1b native campaign at `be049435`. Six signings, founding, Week 2 named save/quit/relaunch/load, two-gesture film release, Week 15 in theaters, fractional contract quote and post-release save verified. Both sessions closed cleanly. Null-ID Industry activity witness pending. [Campaign journey](astra-sprints-22-26/new-host-20261127/M1b/CAMPAIGN-JOURNEY.json)

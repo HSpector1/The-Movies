@@ -4,7 +4,7 @@
 
 At engine `18c3e8cf` and published Unity `be049435`, all 1,951 EditMode tests passed including F12. PlayMode passed 227 with two original skips. All 204 previously blocked cases passed. Independent hostile verdict ACCEPT, CF09 emitted and verified, and admitted macOS player rebuild succeeded. [M1b evidence](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M1b/RESULTS.md)
 
-Next check `~/Studio-M1a/HEAVY-LANE-LOCK` and `~/Studio-M1a/evidence/m1b-native-first-be049435fd50689d4da282f632422c53a96388de`. Preserve any live supervisor session and its isolated M1b profile. Capture founding, a week advance, two-gesture release, save and native relaunch/continue, null-ID Industry rows and fractional quote through actual player input. M2 remains conditional.
+Native play is recorded in [the M1b campaign evidence](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M1b/CAMPAIGN-JOURNEY.json). Six signings, founding, Week 2 save/quit/relaunch/load, screenplay, casting, two-gesture release, Week 15 theatrical run, fractional-cash contract review and post-release slot save are verified. The Week 15 Industry Pulse had no null-studio people activity. Inspect the shared lock and any latest evidence before another native run. Finish the post-release reload and null-ID Industry witness before M2. Preserve the named campaign and its private profile.
 
 ## Historical cold start — M1a native player verified, 2026-11-30
 
