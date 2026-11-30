@@ -1,3 +1,7 @@
+## M1a native baseline and live 3D player — 2026-11-30
+
+The pinned ARM64 Editor compiled the project. EditMode recorded 1,879 passes and 70 failures. PlayMode recorded 23 passes, 204 failures and two skips. Canonical scene admission passed despite 24 unrelated GLB import failures. The diagnostic Mac player rendered the lot and applied the live Bridge snapshot. Native campaign and save verification remains open. [M1a results](astra-sprints-22-26/new-host-20261127/M1a/RESULTS.md)
+
 ## New-host setup and M1a engine baseline — 2026-11-27
 
 Engine and Unity pinned at 18c3e8cf × 4c41676 in fresh sibling checkouts on the M5 Max. CF09 verify-only and the minimum engine lane passed, including one real Chrome smoke. Genuine Save48 inputs transferred and matched their hashes. The pinned Editor is absent and the Owner handles Unity installation and licence activation. The native baseline remains open at the first cold compile. [Setup receipt](astra-sprints-22-26/new-host-20261127/SETUP-RECEIPT.md) · [M1a results](astra-sprints-22-26/new-host-20261127/M1a/RESULTS.md)

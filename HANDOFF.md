@@ -1,6 +1,16 @@
 # HANDOFF
 
-## Cold start — new-host M1a, 2026-11-27
+## Cold start — M1a native player verified, 2026-11-30
+
+Last writer: Codex coordinator. Engine `18c3e8cf` and Unity `4c41676` remain pinned in the three sibling checkouts under `~/Studio-M1a`. Records branch `wip/headless-program-20260916-ts` builds on `d426e952`.
+
+- **Outcome.** The diagnostic macOS player rendered Crown Gate Studios and applied 37 objects from the engine's initial live snapshot. EditMode had 70 failures. PlayMode had 204 failures and two skips. No native campaign, week advance or save was observed.
+- **Evidence and lesson.** [M1a results](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M1a/RESULTS.md) includes the verified Editor path, source guard stop, admission, test classes and window capture. [Independent postflight](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M1a/REVIEW.md) covers the diagnostic lanes. Preserve the PlayMode settings diff and observed assertions.
+- **Resume.** The measured r4 session closed normally. Before any work inspect `~/Studio-M1a/HEAVY-LANE-LOCK` and `~/Studio-M1a/evidence/native-r5` for the post-publication player session. A live session owns the lane until normal game quit and wrapper postflight. Preserve any Owner play. No new lane or source repair is due.
+- **Remaining.** Await a separate M1b order for the measured fixture and feedback failures, the P13A input decision, full clean EditMode evidence, independent ACCEPT, CF09 attestation and native save/reload. Browser KEEP stands. PR #20 remains draft.
+
+
+## Historical cold start — new-host M1a, 2026-11-27
 
 Last writer: Codex coordinator. The Owner authorized new-host setup and the observed M1a baseline. Engine restoration and its lane completed. The Owner reports Unity installed and activated. The resume probe could not locate the editor binary from this session.
 

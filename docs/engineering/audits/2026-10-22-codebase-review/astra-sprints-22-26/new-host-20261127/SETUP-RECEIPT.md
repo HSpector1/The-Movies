@@ -1,6 +1,12 @@
 # Studio new-host setup receipt — 2026-11-27
 
-The pinned source checkouts, engine dependencies and workflow are restored. Native setup is awaiting the Owner's installation and activation of Unity 6000.3.22f1. The M1a engine lane completed. See [M1a results](M1a/RESULTS.md).
+The pinned toolchain is operational. Hub 4.0.2 deployed Unity 6000.3.22f1 on November 29 at 18:02 EST and recorded one installed Editor on its subsequent scan. Spotlight and the installed-Editor query both found that installation. The Editor binary is arm64, reports 6000.3.22f1 and identifies revision 1c726e1fb402 in its bundle. The terminal runs under Rosetta. The lanes used native arm64. Unity Personal is active and the Editor resolved its entitlements. Built-in MacStandaloneSupport includes Mono development and release players for arm64, x86_64 and universal builds. See [M1a results](M1a/RESULTS.md).
+
+**Verified executable** `/Applications/Unity/Hub/Editor/6000.3.22f1/Unity.app/Contents/MacOS/Unity`
+
+The preserved Apple Silicon installer is 5,107,849,173 bytes. Its digest matches Unity's release API for the exact revision. SHA-256 is `a60e4a44c2463edd63a6d172361c873e7e57d4c6e7eb443da2a95602cc598d6a`. Hub passed its notarized Developer ID assessment. The saved Editor assessment identifies Unity Technologies SF and reports an unnotarized Developer ID. This session found the working Hub installation and made no changes to macOS security settings. [Official Unity release](https://unity.com/releases/editor/whats-new/6000.3.22f1)
+
+The remaining sections record the original November 27 setup.
 
 ## Host and tools
 

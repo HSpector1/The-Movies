@@ -1,6 +1,6 @@
 # M1a results — 2026-11-27
 
-**Partial.** The engine baseline and CF09 pairing completed. On resume the Owner reported Unity 6000.3.22f1 installed and activated. The pinned Editor executable could not be located from this session. There is no native compiler or test result yet.
+**M1a executed.** The pinned project compiled, produced a diagnostic macOS player and rendered the 3D lot with a live engine snapshot. Both native test suites failed. Hands-on campaign and save evidence remains open.
 
 ## Engine and pairing evidence
 
@@ -26,34 +26,54 @@ The [CF09 seal](PAIR-VERIFICATION.json) proves the static pairing of engine `18c
 
 The first local binding attempt stopped before preflight because eight tracked skill-directory symlinks were rejected by a regular-file assertion. The fresh engine-r2 attempt hashes symlink target text as well as regular file bytes, bound all 24,661 paths and exited 0. The runtime floor and launch thresholds were unchanged. The local [audit](REVIEW.md) records the evidence limits.
 
-## Native execution
+## Native execution, November 29–30
 
-| Step | Outcome |
+Hub deployed the Apple Silicon Editor on November 29. The November 27 discovery blocker is preserved at records commit `d426e952`. On November 30 the supervised player and its original lane were still live. We used their logs, the running player and its own window for postflight. The engine tests and cold import ran once.
+
+The local evidence root is `~/Studio-M1a/evidence`. The Editor executable is `/Applications/Unity/Hub/Editor/6000.3.22f1/Unity.app/Contents/MacOS/Unity`. All four native lanes ran against `~/Studio-M1a/Project Studio - Unity Production Convergence 80H`.
+
+| Lane and command | Exit and wall time | Measured outcome |
+|---|---|---|
+| r1 · `Unity -batchmode -nographics -projectPath "$P" -quit -logFile "$EV/compile.log"` | 0 in 42 s | Cold project, no Library, clean tree at 4c41676. The preflight bound all 1,608 tracked paths. UPM registered 40 packages in 10.26 s. Every registered name and version matches packages-lock.json, including CoplayDev v10.1.2. Tundra succeeded with 820 items updated. Script compilation took 12.94 s, with zero C# errors and one distinct CS8321 unused-function warning. Before/after freeze snapshots matched. |
+| r2 · `Unity -batchmode -nographics -projectPath "$P" -runTests -testPlatform EditMode` | 2 in 22 s | 1,949 cases. **1,879 passed, 70 failed, 0 skipped.** |
+| r2 · `Unity -batchmode -projectPath "$P" -runTests -testPlatform PlayMode` | 2 in 36 s | 229 cases. **23 passed, 204 failed, 2 skipped.** The subsequent source check stopped this lane before its build stage. |
+| r3 · `Studio.Editor.Automation.StudioPlayabilityBuildAdmission.VerifyAndBuildMacOS` | 0 in 103 s | The runner supplied the 24 failed imports and an external evidence root. The scene check found 240 dependencies, zero affected paths and 128 loaded character meshes. Full scene validation passed. Build report recorded 164,047,065 bytes in 97.02 s. The macOS app contains arm64 and x86_64. |
+| r4 · `npm run play` from the engine checkout | Player, supervisor and wrapper exited 0. Supervised session lasted 56,149 s across the overnight idle period. | The emitted engine served protocol 4, projection 71. Its native client applied revision 0, week 0, creating 37 objects. Metal initialized on the M5 Max. The screenshot shows Crown Gate Studios, waiting applicants, $20M and the player-facing Week 1. |
+
+The cold import reported 24 distinct character GLB failures in glTFast while reading bone weights before job completion. The admission report checked these exact paths against `Assets/Studio/Scenes/StudioLot.unity`. They remain failed imports. The pinned build output is `Builds/macOS/Project Studio Visual Spike.app`.
+
+## Test failures and coverage
+
+| EditMode cases | First observed failure | Classification |
+|---:|---|---|
+| 37 | Profile JSON serialization requires a non-null `collaborators` field. | Obsolete fixture premise. The commission suite accounts for 16 cases, roster workspace for 15 and foundation recovery for six. This confirms the predicted profile problem at the first field the serializer rejected. |
+| 27 | Snapshot supplies schema `aaafd0bd…` to a client requiring `3ce933d7…`. | Obsolete wire premise. Includes all 20 production-location cases, six Bridge protocol cases and one placement case. The location assertions remain unreached. |
+| 4 | Bridge quote union rejects casting quote examples in `StudioBridgeProtocolTests`. | Contract/fixture mismatch. The validator reports missing fields in the supplied variants. Production impact remains undetermined. |
+| 1 | `PlayerPanelSource_HidesDiagnosticsAndRoutesOnlyRenderedControlsThroughWorkflowSeam` expects three `PlayerWorkflowButton(` occurrences and finds four. | Source-count assertion differs. Whether the extra occurrence is lawful remains open. |
+| 1 | `ASnapshotMoveDisarmsVisiblyAndSendsNothing` observes “Ready · Week 8” after disarm where it requires “nothing was sent”. | Visible-feedback assertion failed. The preceding disarm assertion passed. The following pending-post assertion was unreached. |
+
+All **204 PlayMode failures across 14 test classes** rejected the embedded projection-32 schema `b3a76d19…` before exercising the intended behavior. Two IMGUI text-entry cases in the R3N2 suite were explicitly skipped by the Editor harness. Of the eight other source files, six supplied the 23 passes: casting compare navigation (3), finance gamepad navigation (5), laboratory gamepad navigation (2), production scroll return (4), production set inspection (5) and shared text size (4). Laboratory clone activation and memo GUI repaint are helper probes with no standalone NUnit cases.
+
+After PlayMode, the source guard found a tracked change to `QualitySettings.asset` (antiAliasing 4 → 0). It exited 1 before the build. The original file, the emitted file and the one-line patch survive in `native-r2`. The fresh r3 admission bound the restored pinned bytes. No setting or test expectation changed in Git.
+
+## Player evidence and remaining work
+
+The engine recorded a 559,800-byte initial snapshot. The player recorded 37 creates and a frame sample with 1,026 renderers and seven people. It also warned about a missing PanelSettings theme, logged two withheld stage rows and reported a possible prematurely finalized thread during orderly exit. The game window rendered the lot and its HUD. [Native game window](NATIVE-LOT.jpg)
+
+The observed profile had zero campaign records and no active campaign. macOS permitted capture of the player window and denied automated input. Studio founding, week advance, memo confirmation and a native save/reload remain unverified. No Bridge requests substituted for player input. The player quit normally, the supervisor shut down its engine, and the wrapper released its lock.
+
+M1b requires separate Owner authorization. Its first inputs are the measured EditMode failures above, the projection-32 fixture and missing historical P13A inputs for M1b-P. Native qualification still requires full clean EditMode evidence, independent ACCEPT and CF09 attestation, followed by the required native campaign and save/reload evidence. Browser KEEP remains scoped to the prior browser playtest.
+
+## Local evidence
+
+Lane scripts preserve full commands, including test result and log flags. Logs, NUnit XML, canonical admission reports, the original game-window PNG and the isolated profile remain outside Git. The following SHA-256 values identify the measured artifacts.
+
+| Relative to the evidence root | SHA-256 |
 |---|---|
-| Unity 6000.3.22f1 editor and module | **BLOCKED · TOOLCHAIN DISCOVERY.** The Owner reports installation and activation. The expected ARM64 executable and macOS support could not be inspected. Licence readiness remains unverified from this session. |
-| Package resolution and compile | **UNRUN.** No Editor invocation or compiler diagnostics. Package versions are committed and resolution is pending. |
-| EditMode | **UNRUN.** No NUnit XML or executed cases. Sprint 15's predicted commission-profile failures remain predictions. |
-| PlayMode | **UNRUN.** No NUnit XML or executed cases. The projection-32 embedded wire dependency affects the 14 of 22 files identified by Revision 2. Actual failures and unaffected coverage still require measurement. |
-| macOS diagnostic build | **UNRUN.** No .app in the pinned checkout. Compile and any applicable cold-import admission evidence are required first. |
-| Supervised launch, Bridge and save | **UNRUN.** The native player was unavailable. No native Bridge session, studio founding, week advance or save was observed. |
-
-## Native resume — 2026-11-27, 19:54 EST
-
-The shell reports the same Apple M5 Max and macOS 27.0 build 26A428 recorded during setup. The default editor binary, both Applications folders, the Unity Hub data directory, Spotlight, LaunchServices and package receipts supplied no editor path. The local and remote source refs still match the published checkpoints, and the two source trees were clean. No Unity command ran and no heavy lane was acquired. The completed engine evidence was reused.
-
-## Exact continuation
-
-Get the path to `Unity.app` from the installed editor in Unity Hub's Installs view or Finder's Get Info. Verify the installed ARM64 editor and Mac Standalone support at that location, then take a fresh lane and run the first cold import and compile of the pinned project. Use that verified path for `U` if Hub installed it outside the default folder. In the admitted lane use the following command with a fresh external evidence folder:
-
-```sh
-U='/Applications/Unity/Hub/Editor/6000.3.22f1/Unity.app/Contents/MacOS/Unity'
-P="$HOME/Studio-M1a/Project Studio - Unity Production Convergence 80H"
-EV="$HOME/Studio-M1a/evidence/native-r1"
-"$U" -batchmode -nographics -projectPath "$P" -quit -logFile "$EV/compile.log"
-```
-
-Read the Unity exit status and compilation lines before starting the existing NUnit runners. If compile permits, run EditMode and PlayMode, apply the documented build admission when the measured cold imports require it, then try the diagnostic .app through `npm run play`.
-
-No source repair is evidenced yet. The next prompt should resume M1a at the cold compile. Under a later M1b authorization, fix the first demonstrated compile or full-suite EditMode cause, resolve the M1b-P input with the Owner or carry the measured coverage limit, then obtain clean full EditMode evidence, independent ACCEPT review and CF09 attestation. Finish by rebuilding and verifying supervised native save and reload. The first repair file depends on the recorded Unity diagnostics.
-
-No source branches or package manifests changed. PR #20 remains draft. This checkpoint contains a static seal and the minimum engine run. Unity qualification remains open.
+| `native-r1/compile.log` | `6b0ccfafdc5020ab06ffaf093e8bc528c5e72357b601c635a1cc5baf2b03bcfe` |
+| `native-r2/editmode-m1a.xml` | `519253974fed3df47da4c3a4af24baa45439b243b916b7820d474084d0899431` |
+| `native-r2/playmode-m1a.xml` | `d7ee39910f8d1c871d687490440cf670a33d599c307f34262521aed8bc60f5cb` |
+| `native-r3/PerformanceCaptures/Unity/cold-import-admission.json` | `a115caafc8ec0d3819c5ad1ef54838766066ff78fe713c2d9b3654cfac4b690a` |
+| `native-r3/build-m1a.log` | `3d25a23015dfd3e8e2f60eeec17d8f63608eae35037a958463981f0a8baa4613` |
+| `native-r4/lane.log` | `248badd19f4823e2a58da7ed99f7b89029c403ead9c72639abcd1e3967357a63` |
+| `native-r4/player-window.png` | `68ccece0776f4acc9a2d88a7439b957c6d57047f5d5406aeef6423a5460e04d9` |
