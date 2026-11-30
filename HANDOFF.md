@@ -4,7 +4,7 @@
 
 The Owner authorized the bounded native Estates milestone in Revision 2. The coordinator verified the published engine `18c3e8cf`, Unity `486d8b56` and records `ca692db95` at entry. PR #20 is draft. The authentic R04 week-162 Save48 input matches the producer’s SHA-256 `cd11f369558e09f1d65d8e848374ea028f4c5f666c168b5527e48c098cfdfb19`. The source save stays in private staging.
 
-Private assignments under `~/Studio-M1a/evidence/m3-work` cover the R04 fixture producer, Unity bid driver and Industry workspace. The coordinator integrates, admits the single native lane, records player input and obtains one independent read-only review. Use the existing AC, source-freeze and per-project Editor safeguards. [Revision 2, Milestone 3](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-plan/NEW-LAPTOP-IMPLEMENTATION-PLAN.md). M1b and M2 remain closed.
+R04 generation passed. Unity wire `9b8e036b` passed 355 focused cases. Local integrated candidate `7d8a2deb` passed 365 focused and 2,083 full EditMode cases. Continue the displayed-intent PlayMode gate, independent review, published-pair seal, build and supervised R04 bid through closure. [M3 results and fixture provenance](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M3/RESULTS.md). The Coordinator owns the heavy lane. M1b and M2 remain closed.
 
 ## Earlier checkpoint — M1b qualified and M2 completed
 

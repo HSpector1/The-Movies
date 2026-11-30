@@ -1,0 +1,254 @@
+{
+  "kind": "m3-estate-producer/v1",
+  "engineCommit": "18c3e8cfe11d0e294bef5e64aff362907ec2c627",
+  "projectionVersion": 71,
+  "protocolVersion": 4,
+  "schemaId": "sha256:3ce933d743ecbcdd15f4eec9c6d243599957393ce3e8aab90875303923a14441",
+  "liveSaveVersion": 51,
+  "fixture": {
+    "file": "unity/Assets/Studio/Tests/EditMode/Fixtures/m3-estate-bid-quotes.json",
+    "sha256": "800961cc7e0a5ae6b042853082f0be89d24c2fc33b384a8dd416edc25a55c3d7",
+    "bytes": 54963
+  },
+  "sourceHashes": {
+    "tests/bridge-astra27-rights-estate.test.ts": "0f8cdee45b8a718c561e132bd65adf42d2dc070439ad3eeb4433e566012433d9",
+    "tests/helpers/p16-actual-estate.ts": "32ab8ba91dd8ed92c5937d9b959d6b18eee01d70a73be1f40a665c8aa0239267",
+    "tests/helpers/p15b-live.ts": "921a8e1e69f07dfc3e9d6bcaeef63e0493772adac6f3c3b3deebaa1cb0e8a060",
+    "tests/p14d1-rival-shelving-fixtures.ts": "d356f28bda30816a27457ef54627ea8b38953b542fc8872c93e6d25dc339c0fe",
+    "src/core/save.ts": "0e9d305ced66ca400c7363e86e3412365bd1475a635b1a47e9e463b1b4b06dbd",
+    "src/core/tick.ts": "57aa376ef0d67cc22760faefbf8dca58ca1df43ea1a71badd80185dd48d60333",
+    "src/core/actions.ts": "2388521153b8ddc20ed629d4f32912c4d6bf2495d38cd47689b988a956c72c98",
+    "src/core/estate.ts": "4ce0842c5ecb88ca35b1cdef9d1a7c7bc3f59387c720ce1edb305bd54053aa23",
+    "src/core/rights.ts": "c8d62d92f7b2d896df11c86cb7c5a9b95d241526dc00a95b4093ad66fd059b6b",
+    "src/core/rightsDesk.ts": "8f0e8f9786f0eb85fb3b6d4f4c670ca526a997044d9f6c02eae54769b8e1da69",
+    "src/core/rightsFinance.ts": "29d0b594a7101711dafc9cf09d94762bff302f7efcd686f90d832bafa0d305d8",
+    "src/core/studioClosure.ts": "4ab8a970e086f6fe261c9455db817f10fe29833681274f0a3de462348a87a265",
+    "bridge/session.ts": "236d995c5473385f2cab9137f107f2f191232fb605514e9a018d9b403e3b3528",
+    "bridge/rightsDesk.ts": "42e2f582e5eb4d332384c49e70c6819111c7b52089266766571bc0847b1d3577",
+    "bridge/industry.ts": "e64e7e80e59fface3fc72c0b0c1b323d7da38e5b452ab77cd03784d68c0ced12",
+    "bridge/protocol.ts": "71b920d90ce9a54214c7dd82208a168bd71cab9be60efa11d2ae3a81d7e0b7fa",
+    "bridge/schema/bridge-schema.ts": "9307063cb767faa31bf814d372df1dc178878b09ca929a93a7f024d85c178641",
+    "bridge/schema/industry-schema.ts": "8a70e394437c579d79d6a3e2d6377706d297b85160e53b4cb40f61f32215d502",
+    "bridge/schema/runtime.ts": "3dcc22f998f7b2d82490fe178bf21469c8536e178a625c116dc2680072e13ef9",
+    "bridge/runtime-checkpoint.ts": "f328de3ed218825f2efedb8fea605e2acb561a57d1eb761a45c7e41c6f34bcb1",
+    "bridge/runtime/campaign-library.ts": "6bdaf627ddf7e535480161854279e624ee0638576e617832b3afff9b323c67e4",
+    "bridge/runtime/campaign-storage-codec.ts": "0a841b9a31e04e21480fd1a64ae95d8d2fd7d9420add04a3b080fc3753031ef1"
+  },
+  "scripts": {
+    "engine-runtime.mjs": "46324049dc05fcbc6836928c0fafd9dab6a4c87ab1f1d6504240e76f308c637d",
+    "generate.mjs": "b4a9a5b8c976521439e8b583dbd7cdfeaf017414fe49bce2d5b8a558dc0ea67f",
+    "estate-producer.test.mjs": "99c923804b34c180d91da853017f794f288eed3abaa99854a23e9de8a56b259e",
+    "readback.py": "b4db2f49f9d43d402320066b2f20306b8424509ab4a68c0135827255d2ce85b5"
+  },
+  "captureBinding": {
+    "input": {
+      "name": "r04-pre162.save48.json",
+      "sha256": "cd11f369558e09f1d65d8e848374ea028f4c5f666c168b5527e48c098cfdfb19",
+      "bytes": 1124940,
+      "week": 162
+    },
+    "manifestSha256": "e7cf4625a1198ff229047460a5c25b82f50e70e5efa2523474abe2ade161a528",
+    "captureWriter": {
+      "HEAD": "67077b722e3bd477f57a5b03220e63497dc9957a",
+      "sourceTree": "476b387d65a4c427dc0f6120724e946cf22d7969",
+      "files": {
+        "tests/helpers/p15b-live.ts": "921a8e1e69f07dfc3e9d6bcaeef63e0493772adac6f3c3b3deebaa1cb0e8a060",
+        "tests/p14d1-rival-shelving-fixtures.ts": "d356f28bda30816a27457ef54627ea8b38953b542fc8872c93e6d25dc339c0fe",
+        "src/core/save.ts": "c7fbe216d86a1cf2acf971dd50d999c5797b431f24d4169b7ce7fcb3746706f7",
+        "src/core/studioClosure.ts": "f9385a431108150bb28362608992107c0b5e9468a2b144409554cfea0ad91f82"
+      }
+    },
+    "originalScope": "disclosed existingdrainedR04 transactionroute; no naturalcampaign acceptance"
+  },
+  "devices": [
+    "The capture originated from the p13a-core-causal-01 week-130 Save42. The historical fixture charged 10,000,000 to a settled R04 production, adjusting its project, film direct commitment, rival cash and closing finance period together, then advanced to the genuine week-162 Save48. This is a prepared test campaign.",
+    "The unmodified current tests/helpers/p16-actual-estate.ts validates the captured bytes, converts Save48 to the rights-era state, validates at the current makeSave boundary, ticks once and checks the actual closure handoff, lots, claims context and cash reconciliation.",
+    "The reference bid is the current-engine minimum on lot zero at week 163. Only the private alternate oracle bids at 164. Each uses a real Bridge quote and submitIntent followed by ordinary ticks through week 176. Both are producer references. Native actions require separate observation.",
+    "Raw responses retain their processingMs. Runtime profiles use engine-minted catalogue UUIDs. The pinned state and gameplay facts are deterministic; the byte hashes identify the enclosed generation."
+  ],
+  "quotes": [
+    "belowMinimum",
+    "unknownLot",
+    "unknownEstate",
+    "lawful",
+    "duplicateBid",
+    "estateClosed"
+  ],
+  "industryPages": [
+    "open",
+    "sealed",
+    "closed"
+  ],
+  "seed": "p13a-core-causal-01",
+  "player": "studio-aca408ec-player",
+  "priorDigest": "62f6fae90cdb88672cb26da8285eb187c666cc0bdfe3aa03f884721c9da5df92",
+  "estateId": "estate:studio-closure-1",
+  "lotId": "studio-closure-1:rights-lot:1",
+  "minimum": 9528,
+  "title": "Portrait of a Meridian",
+  "opensWeek": 163,
+  "closesWeek": 176,
+  "profiles": {
+    "open": {
+      "file": "profiles/open/bridge-runtime/bridge-runtime-v1.json",
+      "sha256": "bb284ea2007a66095dddbc1fd8ec57149dffefd41db8f473e69cf08242000365",
+      "bytes": 737850,
+      "week": 163,
+      "catalogueId": "a27c5108-e48f-42d6-88de-499bcfc5d639",
+      "sessionId": "m3-estates-native-open",
+      "stateDigest": "a2fc9e2b25c7c035e4532cb5294f59b24fb27bd6e148caca49f4ec2fdf5294a5",
+      "checkpointSha256": "fe3cbee9675ff5dbb78364bdda8e1124f6494153102542a17d3e26af8c29189f"
+    },
+    "sealed": {
+      "file": "profiles/sealed/bridge-runtime/bridge-runtime-v1.json",
+      "sha256": "ea7033d8f15834099fc989e0e042c38b82a11d8812a37e3b3c3d625a455dde9a",
+      "bytes": 738332,
+      "week": 163,
+      "catalogueId": "94fcb605-41c1-400e-83d6-f2f5792c8c8a",
+      "sessionId": "m3-estates-native-sealed",
+      "stateDigest": "f04a6d156fadea221b0c49989b39aaaa46515c9cd8f22d1f27a93ae39013df8e",
+      "checkpointSha256": "2860adf63093865a2208decdf3d0aee944fef36fe72ebe3b5f9ca6b0dd2237ab"
+    },
+    "closed": {
+      "file": "profiles/closed/bridge-runtime/bridge-runtime-v1.json",
+      "sha256": "278eb77273784f2ed0f916670edb1bdf58ea247d033acbcaabd70fb889f4eb88",
+      "bytes": 760904,
+      "week": 176,
+      "catalogueId": "e4d5ce7f-f1be-4b5a-a30a-9b249d056560",
+      "sessionId": "m3-estates-native-closed",
+      "stateDigest": "c6792db64df1950c268af51d27ec5b09d8f3d241d4d2a2f8e57bd1b0542b3539",
+      "checkpointSha256": "0c9911ca7c4c2a2c91084b04388e6c7e71ea093cd766b5e17261ffe08a054ce8"
+    }
+  },
+  "referenceOnly": {
+    "week163": {
+      "week": 176,
+      "stateDigest": "c6792db64df1950c268af51d27ec5b09d8f3d241d4d2a2f8e57bd1b0542b3539",
+      "estateId": "estate:studio-closure-1",
+      "lotId": "studio-closure-1:rights-lot:1",
+      "closureId": "studio-closure-1",
+      "closedWeek": 176,
+      "lotStatus": "sold",
+      "ownBid": {
+        "bidId": "estate-bid-21",
+        "amount": 9528,
+        "week": 163,
+        "status": "won",
+        "disqualification": null
+      },
+      "sale": {
+        "amount": 9528,
+        "buyerId": "studio-aca408ec-player",
+        "buyerName": "Your Studio"
+      },
+      "transactionId": "rights-tx-27",
+      "claims": [
+        {
+          "kind": "employment",
+          "count": 6,
+          "paid": 0,
+          "unpaid": 1963676
+        }
+      ],
+      "archivedLots": [
+        "studio-closure-1:rights-lot:2",
+        "studio-closure-1:rights-lot:3",
+        "studio-closure-1:rights-lot:4",
+        "studio-closure-1:rights-lot:5",
+        "studio-closure-1:rights-lot:6",
+        "studio-closure-1:rights-lot:7",
+        "studio-closure-1:rights-lot:8",
+        "studio-closure-1:rights-lot:9",
+        "studio-closure-1:rights-lot:10",
+        "studio-closure-1:rights-lot:11",
+        "studio-closure-1:rights-lot:12",
+        "studio-closure-1:rights-lot:13",
+        "studio-closure-1:rights-lot:14",
+        "studio-closure-1:rights-lot:15",
+        "studio-closure-1:rights-lot:16",
+        "studio-closure-1:rights-lot:17",
+        "studio-closure-1:rights-lot:18",
+        "studio-closure-1:rights-lot:19",
+        "studio-closure-1:rights-lot:20"
+      ]
+    },
+    "week164": {
+      "week": 176,
+      "stateDigest": "bf34f10591e4d64cf786c2fefea41e1cb7331f7cda5f8a2ec8e1e37da5a75790",
+      "estateId": "estate:studio-closure-1",
+      "lotId": "studio-closure-1:rights-lot:1",
+      "closureId": "studio-closure-1",
+      "closedWeek": 176,
+      "lotStatus": "sold",
+      "ownBid": {
+        "bidId": "estate-bid-21",
+        "amount": 9528,
+        "week": 164,
+        "status": "won",
+        "disqualification": null
+      },
+      "sale": {
+        "amount": 9528,
+        "buyerId": "studio-aca408ec-player",
+        "buyerName": "Your Studio"
+      },
+      "transactionId": "rights-tx-27",
+      "claims": [
+        {
+          "kind": "employment",
+          "count": 6,
+          "paid": 0,
+          "unpaid": 1963676
+        }
+      ],
+      "archivedLots": [
+        "studio-closure-1:rights-lot:2",
+        "studio-closure-1:rights-lot:3",
+        "studio-closure-1:rights-lot:4",
+        "studio-closure-1:rights-lot:5",
+        "studio-closure-1:rights-lot:6",
+        "studio-closure-1:rights-lot:7",
+        "studio-closure-1:rights-lot:8",
+        "studio-closure-1:rights-lot:9",
+        "studio-closure-1:rights-lot:10",
+        "studio-closure-1:rights-lot:11",
+        "studio-closure-1:rights-lot:12",
+        "studio-closure-1:rights-lot:13",
+        "studio-closure-1:rights-lot:14",
+        "studio-closure-1:rights-lot:15",
+        "studio-closure-1:rights-lot:16",
+        "studio-closure-1:rights-lot:17",
+        "studio-closure-1:rights-lot:18",
+        "studio-closure-1:rights-lot:19",
+        "studio-closure-1:rights-lot:20"
+      ]
+    }
+  },
+  "files": [
+    {
+      "file": "unity/Assets/Studio/Tests/EditMode/Fixtures/m3-estate-bid-quotes.json",
+      "sha256": "800961cc7e0a5ae6b042853082f0be89d24c2fc33b384a8dd416edc25a55c3d7",
+      "bytes": 54963
+    },
+    {
+      "file": "unity/Assets/Studio/Tests/EditMode/Fixtures/m3-estate-bid-quotes.manifest.json",
+      "sha256": "25a93c796971904eab47ca008c0909dfeddd16097f87ec4b6070ac94771ad9ba",
+      "bytes": 5440
+    },
+    {
+      "file": "profiles/open/bridge-runtime/bridge-runtime-v1.json",
+      "sha256": "bb284ea2007a66095dddbc1fd8ec57149dffefd41db8f473e69cf08242000365",
+      "bytes": 737850
+    },
+    {
+      "file": "profiles/sealed/bridge-runtime/bridge-runtime-v1.json",
+      "sha256": "ea7033d8f15834099fc989e0e042c38b82a11d8812a37e3b3c3d625a455dde9a",
+      "bytes": 738332
+    },
+    {
+      "file": "profiles/closed/bridge-runtime/bridge-runtime-v1.json",
+      "sha256": "278eb77273784f2ed0f916670edb1bdf58ea247d033acbcaabd70fb889f4eb88",
+      "bytes": 760904
+    }
+  ]
+}
