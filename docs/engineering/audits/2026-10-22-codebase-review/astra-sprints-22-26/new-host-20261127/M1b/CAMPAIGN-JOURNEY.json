@@ -768,5 +768,307 @@
         ]
       }
     }
-  }
+  },
+  "outcome": "M1b qualified",
+  "additionalObservations": {
+    "067-post-release-relaunch": {
+      "lane": "m1b-native-resume-be049435fd50689d4da282f632422c53a96388de-release",
+      "screenshot": "067-post-release-relaunch.png",
+      "sha256": "54930d97f141e624a7f563b37544ff9e72c9f2e7b2d4257a1f1ddef3664b2e20",
+      "transcriptSHA256": "40573e407c9d2ff70db11c77effc594de2039ca3937c6ca72b914b12e44b59fa",
+      "state": {
+        "fileSHA256": "c63bfe76835f10f8a4003d0b5e473641bf56d6ec31aa1471ca6a89b5a5c548bf",
+        "catalogueRevision": 3,
+        "activeCampaignId": "44cd468f-03e9-4a78-8cef-d93c40820991",
+        "working": {
+          "checkpointSHA256": "7a78e808acfeeb5d76982f3967f79452cd07f522916cf34a5e891ff0d69a14bc",
+          "stateDigest": "b2dfd89e6d7bdd59e1669db46cc07763b3a496ef23930c4051fc76351f80079e",
+          "revision": 19,
+          "session": "110ad109-294e-43b5-bd72-9380269b34eb",
+          "saveVersion": 51,
+          "week": 14,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 6,
+          "released": 1,
+          "active": 0,
+          "journalCount": 20
+        },
+        "slots": [
+          {
+            "id": "44cd468f-03e9-4a78-8cef-d93c40820991",
+            "label": "Crown Gate M1b",
+            "slotRevision": 1,
+            "checkpointSHA256": "7a78e808acfeeb5d76982f3967f79452cd07f522916cf34a5e891ff0d69a14bc",
+            "stateDigest": "b2dfd89e6d7bdd59e1669db46cc07763b3a496ef23930c4051fc76351f80079e",
+            "revision": 19,
+            "session": "110ad109-294e-43b5-bd72-9380269b34eb",
+            "saveVersion": 51,
+            "week": 14,
+            "studioName": null,
+            "foundingComplete": true,
+            "contracts": 6,
+            "released": 1,
+            "active": 0,
+            "journalCount": 20
+          }
+        ]
+      }
+    },
+    "070-post-release-loaded": {
+      "lane": "m1b-native-resume-be049435fd50689d4da282f632422c53a96388de-release",
+      "screenshot": "070-post-release-loaded.png",
+      "sha256": "90e8bcb8590101dec02402cdf3ed39f0c4dc02807ed530565844d6cedf7976f5",
+      "transcriptSHA256": "e130ab3fbf2d961199d2949ddd04c216df6019c0913ba32441c6a19be409fc50",
+      "state": {
+        "fileSHA256": "25f722e5325bc9ac2c32901e011a48f5ecc0fb0df18addf53c33d37c8ade8e25",
+        "catalogueRevision": 4,
+        "activeCampaignId": "44cd468f-03e9-4a78-8cef-d93c40820991",
+        "working": {
+          "checkpointSHA256": "a9f5bc362af89f4554a2760d7998af78a3117e624708ac86972fb225e3cdb5a3",
+          "stateDigest": "b2dfd89e6d7bdd59e1669db46cc07763b3a496ef23930c4051fc76351f80079e",
+          "revision": 0,
+          "session": "e401000a-8fa3-434b-b9a4-1d39aaac5147",
+          "saveVersion": 51,
+          "week": 14,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 6,
+          "released": 1,
+          "active": 0,
+          "journalCount": 0
+        },
+        "slots": [
+          {
+            "id": "44cd468f-03e9-4a78-8cef-d93c40820991",
+            "label": "Crown Gate M1b",
+            "slotRevision": 1,
+            "checkpointSHA256": "7a78e808acfeeb5d76982f3967f79452cd07f522916cf34a5e891ff0d69a14bc",
+            "stateDigest": "b2dfd89e6d7bdd59e1669db46cc07763b3a496ef23930c4051fc76351f80079e",
+            "revision": 19,
+            "session": "110ad109-294e-43b5-bd72-9380269b34eb",
+            "saveVersion": 51,
+            "week": 14,
+            "studioName": null,
+            "foundingComplete": true,
+            "contracts": 6,
+            "released": 1,
+            "active": 0,
+            "journalCount": 20
+          }
+        ]
+      }
+    },
+    "074-career-page4": {
+      "lane": "m1b-native-industry-be049435fd50689d4da282f632422c53a96388de",
+      "screenshot": "074-career-page4.png",
+      "sha256": "2d078d898a24ea42330c15aae389ba12d1e7c12bfbc68f312764d2d3cf0f68cb",
+      "transcriptSHA256": "79806a35da478b565300b4da61a5dd2d7f9e9da43b55041feb20dc32094130e4",
+      "state": {
+        "fileSHA256": "09123cea6a50b62f779503a777f3a40cbdb8478bd01eb525968e629e3a44c6e8",
+        "catalogueRevision": 0,
+        "activeCampaignId": "9cf4beae-055e-456e-83af-67c39e6443e7",
+        "working": {
+          "checkpointSHA256": "ad01bda896f5855bf3c435aa909eca4710c77008b86dead820634a165022d216",
+          "stateDigest": "84b8b5a9a0e824d59c9827ad25b67d3b963f194945b1083dedde1da5bc79276f",
+          "revision": 0,
+          "session": "2253096e-9186-4d3a-bd84-2dfc2b41bbb8",
+          "saveVersion": 51,
+          "week": 208,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 0,
+          "released": 3,
+          "active": 0,
+          "journalCount": 0
+        },
+        "slots": [
+          {
+            "id": "9cf4beae-055e-456e-83af-67c39e6443e7",
+            "label": "Recovered campaign \u2014 current",
+            "slotRevision": 0,
+            "checkpointSHA256": "ad01bda896f5855bf3c435aa909eca4710c77008b86dead820634a165022d216",
+            "stateDigest": "84b8b5a9a0e824d59c9827ad25b67d3b963f194945b1083dedde1da5bc79276f",
+            "revision": 0,
+            "session": "2253096e-9186-4d3a-bd84-2dfc2b41bbb8",
+            "saveVersion": 51,
+            "week": 208,
+            "studioName": null,
+            "foundingComplete": true,
+            "contracts": 0,
+            "released": 3,
+            "active": 0,
+            "journalCount": 0
+          },
+          {
+            "id": "f6315a19-ee2b-4793-9c68-f7a1db879952",
+            "label": "Recovered campaign \u2014 saved",
+            "slotRevision": 0,
+            "checkpointSHA256": "16de0976c43c2b4e94381a58a8ad99824af05014d8314c7fd53556808f1ae14a",
+            "stateDigest": "e1455655cff866e63e30acd8c1a6c0eb6cb72ca36e908386b9cb82355ebf6c90",
+            "revision": 0,
+            "session": "490c8e77-6850-4103-8b41-97b9bddef8dd",
+            "saveVersion": 51,
+            "week": 207,
+            "studioName": null,
+            "foundingComplete": true,
+            "contracts": 6,
+            "released": 3,
+            "active": 0,
+            "journalCount": 0
+          }
+        ]
+      }
+    },
+    "075-career-controls": {
+      "lane": "m1b-native-industry-be049435fd50689d4da282f632422c53a96388de",
+      "screenshot": "075-career-controls.png",
+      "sha256": "a2054e2115c27f418b890ae9f82422b9a04d3d5bdb5138a53b3e87fe86edd6a7",
+      "transcriptSHA256": "e4fd8e1ae294038cc141fe906901d9a9a7917d7897f92a4fc7789714ee55d533",
+      "state": {
+        "fileSHA256": "09123cea6a50b62f779503a777f3a40cbdb8478bd01eb525968e629e3a44c6e8",
+        "catalogueRevision": 0,
+        "activeCampaignId": "9cf4beae-055e-456e-83af-67c39e6443e7",
+        "working": {
+          "checkpointSHA256": "ad01bda896f5855bf3c435aa909eca4710c77008b86dead820634a165022d216",
+          "stateDigest": "84b8b5a9a0e824d59c9827ad25b67d3b963f194945b1083dedde1da5bc79276f",
+          "revision": 0,
+          "session": "2253096e-9186-4d3a-bd84-2dfc2b41bbb8",
+          "saveVersion": 51,
+          "week": 208,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 0,
+          "released": 3,
+          "active": 0,
+          "journalCount": 0
+        },
+        "slots": [
+          {
+            "id": "9cf4beae-055e-456e-83af-67c39e6443e7",
+            "label": "Recovered campaign \u2014 current",
+            "slotRevision": 0,
+            "checkpointSHA256": "ad01bda896f5855bf3c435aa909eca4710c77008b86dead820634a165022d216",
+            "stateDigest": "84b8b5a9a0e824d59c9827ad25b67d3b963f194945b1083dedde1da5bc79276f",
+            "revision": 0,
+            "session": "2253096e-9186-4d3a-bd84-2dfc2b41bbb8",
+            "saveVersion": 51,
+            "week": 208,
+            "studioName": null,
+            "foundingComplete": true,
+            "contracts": 0,
+            "released": 3,
+            "active": 0,
+            "journalCount": 0
+          },
+          {
+            "id": "f6315a19-ee2b-4793-9c68-f7a1db879952",
+            "label": "Recovered campaign \u2014 saved",
+            "slotRevision": 0,
+            "checkpointSHA256": "16de0976c43c2b4e94381a58a8ad99824af05014d8314c7fd53556808f1ae14a",
+            "stateDigest": "e1455655cff866e63e30acd8c1a6c0eb6cb72ca36e908386b9cb82355ebf6c90",
+            "revision": 0,
+            "session": "490c8e77-6850-4103-8b41-97b9bddef8dd",
+            "saveVersion": 51,
+            "week": 207,
+            "studioName": null,
+            "foundingComplete": true,
+            "contracts": 6,
+            "released": 3,
+            "active": 0,
+            "journalCount": 0
+          }
+        ]
+      }
+    },
+    "076-career-person": {
+      "lane": "m1b-native-industry-be049435fd50689d4da282f632422c53a96388de",
+      "screenshot": "076-career-person.png",
+      "sha256": "43dd20cda61683c04399fc36d688bc417a032af1f9a67bfb28183c2892274de4",
+      "transcriptSHA256": "b1211418bcc5e71eccae0040568e0a9ad5fcf8e6d77b9db855a0caa01e921e77",
+      "state": {
+        "fileSHA256": "09123cea6a50b62f779503a777f3a40cbdb8478bd01eb525968e629e3a44c6e8",
+        "catalogueRevision": 0,
+        "activeCampaignId": "9cf4beae-055e-456e-83af-67c39e6443e7",
+        "working": {
+          "checkpointSHA256": "ad01bda896f5855bf3c435aa909eca4710c77008b86dead820634a165022d216",
+          "stateDigest": "84b8b5a9a0e824d59c9827ad25b67d3b963f194945b1083dedde1da5bc79276f",
+          "revision": 0,
+          "session": "2253096e-9186-4d3a-bd84-2dfc2b41bbb8",
+          "saveVersion": 51,
+          "week": 208,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 0,
+          "released": 3,
+          "active": 0,
+          "journalCount": 0
+        },
+        "slots": [
+          {
+            "id": "9cf4beae-055e-456e-83af-67c39e6443e7",
+            "label": "Recovered campaign \u2014 current",
+            "slotRevision": 0,
+            "checkpointSHA256": "ad01bda896f5855bf3c435aa909eca4710c77008b86dead820634a165022d216",
+            "stateDigest": "84b8b5a9a0e824d59c9827ad25b67d3b963f194945b1083dedde1da5bc79276f",
+            "revision": 0,
+            "session": "2253096e-9186-4d3a-bd84-2dfc2b41bbb8",
+            "saveVersion": 51,
+            "week": 208,
+            "studioName": null,
+            "foundingComplete": true,
+            "contracts": 0,
+            "released": 3,
+            "active": 0,
+            "journalCount": 0
+          },
+          {
+            "id": "f6315a19-ee2b-4793-9c68-f7a1db879952",
+            "label": "Recovered campaign \u2014 saved",
+            "slotRevision": 0,
+            "checkpointSHA256": "16de0976c43c2b4e94381a58a8ad99824af05014d8314c7fd53556808f1ae14a",
+            "stateDigest": "e1455655cff866e63e30acd8c1a6c0eb6cb72ca36e908386b9cb82355ebf6c90",
+            "revision": 0,
+            "session": "490c8e77-6850-4103-8b41-97b9bddef8dd",
+            "saveVersion": 51,
+            "week": 207,
+            "studioName": null,
+            "foundingComplete": true,
+            "contracts": 6,
+            "released": 3,
+            "active": 0,
+            "journalCount": 0
+          }
+        ]
+      }
+    }
+  },
+  "industryInput": {
+    "source": "tests/fixtures/p14/genuine-v38-pre-p3/runtime53-current208-saved207.json.gz",
+    "sourceSHA256": "49aeafba1c66a16eb3a4c23eb8b57dd5af186d127f27ae5fe53b725ee8a7c175",
+    "checkpointSHA256": "968c211a79c2497646e4ef00dd705aebe90455d00af997e767fc107334233f3b",
+    "week": 208,
+    "expectedRows": [
+      {
+        "evaluationId": "transition-evaluation-0",
+        "from": "actor",
+        "id": "profession-change-0",
+        "ordinal": 0,
+        "personId": "authored-0000",
+        "to": "director",
+        "week": 208
+      },
+      {
+        "evaluationId": "transition-evaluation-1",
+        "from": "actor",
+        "id": "profession-change-1",
+        "ordinal": 1,
+        "personId": "authored-0001",
+        "to": "writer",
+        "week": 208
+      }
+    ],
+    "purpose": "Existing genuine engine fixture opened via ordinary legacy campaign migration in a fresh isolated M1b profile"
+  },
+  "industryControlObservation": "On Industry Pulse page 4, Oscar Field had Open studio and Open person. Both career-change rows below had Open person alone. Opening the director row reached that person\u2019s recorded films."
 }

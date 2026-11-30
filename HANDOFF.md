@@ -1,10 +1,10 @@
 # HANDOFF
 
-## Cold start — M1b native campaign, 2026-11-30
+## Cold start — M1b qualified, bounded M2 authorized
 
-At engine `18c3e8cf` and published Unity `be049435`, all 1,951 EditMode tests passed including F12. PlayMode passed 227 with two original skips. All 204 previously blocked cases passed. Independent hostile verdict ACCEPT, CF09 emitted and verified, and admitted macOS player rebuild succeeded. [M1b evidence](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M1b/RESULTS.md)
+Engine `18c3e8cf` and Unity `be049435` are the qualified published pair. Full EditMode 1,951 passed including F12. PlayMode 227 passed and the same two cases skipped. CF09 v2 was emitted and re-verified after independent ACCEPT. Native campaign founding, week advance, two-gesture theatrical release, fractional contract quote and named post-release save/quit/relaunch/load all passed. A separate genuine Week 208 campaign showed both null-studio career events without a studio button. All player sessions closed normally. [M1b results and source identities](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M1b/RESULTS.md)
 
-Native play is recorded in [the M1b campaign evidence](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M1b/CAMPAIGN-JOURNEY.json). Six signings, founding, Week 2 save/quit/relaunch/load, screenplay, casting, two-gesture release, Week 15 theatrical run, fractional-cash contract review and post-release slot save are verified. The Week 15 Industry Pulse had no null-studio people activity. Inspect the shared lock and any latest evidence before another native run. Finish the post-release reload and null-ID Industry witness before M2. Preserve the named campaign and its private profile.
+The Owner's conditional M2 order is active. Follow Revision 2 of NEW-LAPTOP-IMPLEMENTATION-PLAN.md for the Rights desk and its native examples. Use the pinned engine and published Unity lineage. Implementation work is staging in `~/Studio-M1a/evidence/m2-work`; do not infer completed implementation from this checkpoint. Preserve M1b's named profile and all evidence. PR #20 remains draft. No M3 or merge.
 
 ## Historical cold start — M1a native player verified, 2026-11-30
 

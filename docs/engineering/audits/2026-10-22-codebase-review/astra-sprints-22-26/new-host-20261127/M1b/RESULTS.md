@@ -1,5 +1,11 @@
 # M1b native qualification
 
+## M1b qualified
+
+All Revision 2 gates closed on published engine `18c3e8cfe11d0e294bef5e64aff362907ec2c627` and Unity `be049435fd50689d4da282f632422c53a96388de`. The full test counts are 1,951 EditMode passes and 227 PlayMode passes with two historical IMGUI typing skips. Independent hostile review accepted the pair. The engine emitted and re-verified attestation v2 with SHA-256 `c58d561998368985fc5f237352323d1deb5ce05d4b9ef8aad8f46702c5235d7c`.
+
+A third supervised process loaded **Crown Gate M1b** after the film release. The native menu confirmed the Week 15 slot and the lot still showed *City of Reverie* in theaters. The saved checkpoint hash matched the pre-quit slot. A fourth process used its own private profile and the verified, unchanged runtime53 Week 208 fixture through the engine's normal legacy campaign migration. On Industry Pulse page 4, the director and writer career-change rows each displayed **Open person** alone. The adjacent studio-linked employment event offered **Open studio** and **Open person**. Clicking the director row opened that person's film record. All four sessions exited through the native menu and passed source and lane postflight checks. The unused GLB import warnings, CS8321 and two IMGUI typing skips remain documented. [Screenshots, input identities and saved-slot hashes](CAMPAIGN-JOURNEY.json)
+
 ## Native campaign play
 
 The supervised player accepted six roster signings, then founded the studio through Administration. The studio advanced from displayed Week 1 to Week 2. Save As created **Crown Gate M1b**. After an ordinary menu quit, the newly launched player showed the same named Week 2 slot. Load selected returned “Confirmed. Selected campaign restored.” The active slot ID and saved checkpoint SHA-256 matched across processes.
