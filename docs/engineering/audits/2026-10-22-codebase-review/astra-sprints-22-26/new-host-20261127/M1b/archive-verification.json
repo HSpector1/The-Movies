@@ -1,0 +1,21 @@
+{
+  "release": "https://github.com/HSpector1/mac-archive/releases/tag/archive-2026-10-29",
+  "assets": [
+    {
+      "name": "studio-scratch-1029-g1-13xx.tar.gz.part-aa",
+      "id": 690151043,
+      "github_size": 442880000,
+      "observed_size": 442880000,
+      "github_sha256": "380362a517adb6f181fdcad83078efd59a8269567a4ed58f728ce7b4cabc9a7d",
+      "observed_sha256": "380362a517adb6f181fdcad83078efd59a8269567a4ed58f728ce7b4cabc9a7d"
+    },
+    {
+      "name": "studio-scratch-1029-g2-1370.tar.gz.part-aa",
+      "id": 690160834,
+      "github_size": 181729280,
+      "observed_size": 181729280,
+      "github_sha256": "a2fa286c49978c754b0dff5cb174ec6d39ffc2a0fd0660f8392e955b13659158",
+      "observed_sha256": "a2fa286c49978c754b0dff5cb174ec6d39ffc2a0fd0660f8392e955b13659158"
+    }
+  ]
+}

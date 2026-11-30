@@ -1,0 +1,28 @@
+{
+  "method": "Read every direct regular tar member in memory in 1 MiB chunks, including logical zeroes of sparse ranges. Confirmed the bytes hashed matched the tar header size, compared SHA-256 with all three pinned digests irrespective of filename or size, and checked every header against the retained inventory. No member bytes written to disk, links followed or nested containers expanded.",
+  "expected_sha256": {
+    "review-library checkpoint": "e65fe9c9c7da9b2c9cb42046b9c6210243139b01139f349839f2e5a17ee0f8ff",
+    "review-library manifest": "a3bf03ebdeecb6c306fd7daaea7238ad1c28dcf9df0d3062890bb34ddbe59154",
+    "research-active checkpoint": "151c8c14e1ec6f33a9d8f91c4049af00f53c15da1b11bd82e471b194923d1cff"
+  },
+  "results": [
+    {
+      "archive": "studio-scratch-1029-g1-13xx.tar.gz.part-aa",
+      "sha256": "380362a517adb6f181fdcad83078efd59a8269567a4ed58f728ce7b4cabc9a7d",
+      "listing_sha256": "37c318a3a391c9369b8365324b7374903b1a759910f5fc042bd6ccd2d2632b73",
+      "regular_members_compared": 51894,
+      "sparse_members_included": 0,
+      "regular_member_bytes_hashed": 1020529000,
+      "matches": []
+    },
+    {
+      "archive": "studio-scratch-1029-g2-1370.tar.gz.part-aa",
+      "sha256": "a2fa286c49978c754b0dff5cb174ec6d39ffc2a0fd0660f8392e955b13659158",
+      "listing_sha256": "3ed0e69388a7a06dc17ff041c26a967a5f7149042b5fd4c892d4f3d4d358ae23",
+      "regular_members_compared": 23981,
+      "sparse_members_included": 6,
+      "regular_member_bytes_hashed": 864123688,
+      "matches": []
+    }
+  ]
+}

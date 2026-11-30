@@ -1,3 +1,7 @@
+## M1b native qualification opened — 2026-11-30
+
+Four scoped Unity repairs published from the measured M1a failures. Both authorized archive inventories and full member-hash searches are complete. The Owner approved a new current-engine PlayMode fixture. Native gates and CF09 attestation remain open. [M1b results](astra-sprints-22-26/new-host-20261127/M1b/RESULTS.md)
+
 ## M1a native baseline and live 3D player — 2026-11-30
 
 The pinned ARM64 Editor compiled the project. EditMode recorded 1,879 passes and 70 failures. PlayMode recorded 23 passes, 204 failures and two skips. Canonical scene admission passed despite 24 unrelated GLB import failures. The diagnostic Mac player rendered the lot and applied the live Bridge snapshot. Native campaign and save verification remains open. [M1a results](astra-sprints-22-26/new-host-20261127/M1a/RESULTS.md)
