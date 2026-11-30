@@ -1,6 +1,12 @@
 # HANDOFF
 
-## Cold start — M1b qualified and M2 completed
+## Cold start — M3 native Estates in progress
+
+The Owner authorized the bounded native Estates milestone in Revision 2. The coordinator verified the published engine `18c3e8cf`, Unity `486d8b56` and records `ca692db95` at entry. PR #20 is draft. The authentic R04 week-162 Save48 input matches the producer’s SHA-256 `cd11f369558e09f1d65d8e848374ea028f4c5f666c168b5527e48c098cfdfb19`. The source save stays in private staging.
+
+Private assignments under `~/Studio-M1a/evidence/m3-work` cover the R04 fixture producer, Unity bid driver and Industry workspace. The coordinator integrates, admits the single native lane, records player input and obtains one independent read-only review. Use the existing AC, source-freeze and per-project Editor safeguards. [Revision 2, Milestone 3](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-plan/NEW-LAPTOP-IMPLEMENTATION-PLAN.md). M1b and M2 remain closed.
+
+## Earlier checkpoint — M1b qualified and M2 completed
 
 The published engine is `18c3e8cf`. Unity `be049435` carries the verified M1b native CF09 attestation, full 1,951 EditMode passes, 227 PlayMode passes and two historical skips. Crown Gate M1b was saved and reloaded after theatrical release. [M1b qualification](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M1b/RESULTS.md)
 
