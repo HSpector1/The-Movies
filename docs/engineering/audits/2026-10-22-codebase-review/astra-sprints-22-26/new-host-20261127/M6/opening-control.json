@@ -1,0 +1,14 @@
+{
+  "slot": "working",
+  "reference": "opening",
+  "engine": "35886986d66393f95c69021535f12013edb9c5a3",
+  "stateDigestMatch": true,
+  "librarySHA256": "1d7df234c351c6427954fc3455411eb09ca4101b267862bdde35aae3a6fbd388",
+  "checkpointSHA256": "3a0dddde2020d7c8bb0f4ae91328923200d441d27f7e5c55f50305da20d441f7",
+  "stateDigest": "abd69f3b43b72911f687c18454d3f5ba5947cb88711bd3676bb05aa6340f5a15",
+  "week": 1883,
+  "cash": 15565102.629702881,
+  "bookings": [],
+  "productions": [],
+  "franchiseEdges": []
+}

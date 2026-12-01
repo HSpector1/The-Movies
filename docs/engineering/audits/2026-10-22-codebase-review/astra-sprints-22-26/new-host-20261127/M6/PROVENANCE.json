@@ -1,0 +1,731 @@
+{
+  "kind": "m6-p17-casting-fixture/v1",
+  "engineCommit": "35886986d66393f95c69021535f12013edb9c5a3",
+  "protocolVersion": 4,
+  "projectionVersion": 72,
+  "schemaId": "sha256:0b12594dfa16eb25f247bcc26661ab67d3c6d5c689782895be7db6a5ce26201a",
+  "liveSaveVersion": 51,
+  "historical": {
+    "file": "docs/engineering/audits/2026-10-22-codebase-review/sprint16-playtest/owner-saves/p17-cameo-world.json",
+    "bytes": 453449,
+    "sha256": "95ed888717b8e4df83d354ba5f0fb695f27bbdd60630476d1a939cea6134a84f",
+    "seed": "p17-cameo-booking-01",
+    "week": 1872
+  },
+  "fixture": {
+    "file": "unity/Assets/Studio/Tests/EditMode/Fixtures/m6-featured.json",
+    "sha256": "6b6c6ac48a670cafdd86fccc664a5ff79fd056b41a7d9e75b432acc15db10651",
+    "bytes": 2584032
+  },
+  "sourceHashes": {
+    "ui/e2e/p17-continuation.spec.ts": "8c3baaf8717b54378504d2eb121f631cfb0539b9d49e71a226d549ae88d4f3b8",
+    "tests/bridge-p17-featured-appearances.test.ts": "028ae04f6dcb3269ff77895bf2533ef4340485b28110c4926122d3b6fcc0dc89",
+    "tests/bridge-p17-continuation-greenlight.test.ts": "374ddf706f560df4e039679e533b4d39ed28f62035038477e3a2de8a9073d221",
+    "tests/helpers/p17-cameo-route.ts": "ed87aa5f8f2476b979fb7a0aa8e5e55f338b07f3d247c9ce68e9336b3288ef17",
+    "tests/_m4Fixtures.ts": "a79c681ee4adf95e15be10fceb6adba125a5e0f6459fb44b0376bee078eaf852",
+    "src/core/actions.ts": "2388521153b8ddc20ed629d4f32912c4d6bf2495d38cd47689b988a956c72c98",
+    "src/core/save.ts": "0e9d305ced66ca400c7363e86e3412365bd1475a635b1a47e9e463b1b4b06dbd",
+    "src/core/tick.ts": "57aa376ef0d67cc22760faefbf8dca58ca1df43ea1a71badd80185dd48d60333",
+    "bridge/casting.ts": "51ab47bde60c5cb085236a79ea6bdf459d92f53f663a2f194472a941c93e9f91",
+    "bridge/industry.ts": "e64e7e80e59fface3fc72c0b0c1b323d7da38e5b452ab77cd03784d68c0ced12",
+    "bridge/appearances.ts": "eb112ac872a36dc5bb1296f1d38285f134caaf982cf85fe2572106c028e23c93",
+    "bridge/franchises.ts": "59018d90ea947c50cb77832cf6fe736941782d0fad21ffbac618450197709dff",
+    "bridge/session.ts": "236d995c5473385f2cab9137f107f2f191232fb605514e9a018d9b403e3b3528",
+    "bridge/runtime/campaign-library.ts": "6bdaf627ddf7e535480161854279e624ee0638576e617832b3afff9b323c67e4"
+  },
+  "scripts": {
+    "generate.mjs": "9d2a89f40c6cc28fb329c380b54343e0b976b647f1828f42a4638abcdb5cc77a",
+    "featured-producer.test.mjs": "f87fa74676829b257f72ec11027023cb39b7d393e900798d15f09027264c3a1e",
+    "engine-runtime.mjs": "e47487d6cb357542fc662b09ac3e8f79fcea24606e38ea7b2700ca3793fb975d",
+    "readback.py": "35535f3b32b005918a923677cd77c215b5de1199079233ef8f99f83f2c1ba91b"
+  },
+  "scenarios": [
+    "openingSnapshot",
+    "openingFilmsPages",
+    "openingFilms",
+    "openingFranchises",
+    "openingFeaturedPages",
+    "openingFeaturedFirst",
+    "openingFeatured",
+    "refusedQuote",
+    "acceptedQuote",
+    "bookedSnapshot",
+    "bookedFeatured",
+    "bookedFranchises",
+    "cancelledFeatured",
+    "advancedSnapshot",
+    "advancedFeatured",
+    "staleCancel"
+  ],
+  "player": "studio-a4458891-player",
+  "walk": [
+    {
+      "what": "One week from the published owner save",
+      "week": 1873,
+      "stateDigest": "f7c40bc017e3f8435d0299394b116e385c913530549253a94bccfe3da688d538"
+    },
+    {
+      "what": "Greenlight the original",
+      "week": 1873,
+      "stateDigest": "89a0fe2200e073c38fe7e39d53f7d3345bbd4ad29d8a7f655fa54b7817cd31f0"
+    },
+    {
+      "what": "Commit and release the original through the P17 route",
+      "week": 1882,
+      "stateDigest": "06d07309ccbf2156eb499c82c81afeb171308127d64a28d56d7bba2e23baa22c"
+    },
+    {
+      "what": "Enable the managed casting package door on the empty active slate",
+      "week": 1882,
+      "stateDigest": "d0c7472bb959c2accc8cd4e38ec866c84fe1efe3ae1a4de5511a1e70dd029f0b"
+    },
+    {
+      "what": "Commission the second historical concept",
+      "week": 1882,
+      "stateDigest": "32c3b84e823849466e138b4121eb40bec02b26e149714404abfab07b4efc7643"
+    },
+    {
+      "what": "Accept the second screenplay at review",
+      "week": 1883,
+      "stateDigest": "abd69f3b43b72911f687c18454d3f5ba5947cb88711bd3676bb05aa6340f5a15"
+    }
+  ],
+  "parentId": "prod-1873",
+  "projectId": "script-0000",
+  "parentAction": {
+    "kind": "greenlight",
+    "production": {
+      "conceptId": "c-00",
+      "shape": {
+        "opening": "slowSetup",
+        "midpoint": "revelation",
+        "ending": "bittersweet"
+      },
+      "promise": {
+        "genre": "crime",
+        "intendedSegments": [
+          "adult"
+        ],
+        "ranges": {
+          "intimacy": [
+            -1,
+            1
+          ],
+          "tonalWeight": [
+            -1,
+            1
+          ],
+          "kineticEnergy": [
+            -1,
+            1
+          ]
+        }
+      },
+      "writerId": "t-wri-00",
+      "directorId": "t-dir-07",
+      "craftIds": [
+        "t-cra-07"
+      ],
+      "cast": {
+        "lead": "t-act-22",
+        "antagonist": "t-act-18",
+        "support": "t-act-19"
+      },
+      "budget": {
+        "negative": 4066049.1149999998,
+        "marketing": 100000
+      }
+    }
+  },
+  "script": {
+    "conceptId": "c-01",
+    "writerId": "t-wri-00",
+    "shape": {
+      "opening": "slowSetup",
+      "midpoint": "revelation",
+      "ending": "bittersweet"
+    },
+    "promise": {
+      "genre": "drama",
+      "intendedSegments": [
+        "adult"
+      ],
+      "ranges": {
+        "intimacy": [
+          -0.5,
+          0.5
+        ],
+        "tonalWeight": [
+          -0.5,
+          0.5
+        ],
+        "kineticEnergy": [
+          -0.5,
+          0.5
+        ]
+      }
+    }
+  },
+  "picks": {
+    "draft": {
+      "kind": "greenlightPackage",
+      "projectId": "script-0000",
+      "slateLead": null,
+      "slateAntagonist": null,
+      "slateSupport": null,
+      "directorId": "t-dir-03",
+      "castLead": "t-act-12",
+      "castAntagonist": "person-cohort-1872-actor-6",
+      "castSupport": "t-act-26",
+      "craftLeadId": "person-cohort-1872-craft-2",
+      "budgetNegative": 3733514,
+      "budgetMarketing": 403789,
+      "signTalentId": null,
+      "signTermWeeks": null,
+      "continuation": {
+        "type": "directSequel",
+        "predecessorProductionId": "prod-1873"
+      },
+      "cameos": [
+        {
+          "talentId": "t-wri-09",
+          "workWeek": 1887,
+          "fee": 107249,
+          "basis": "freelance"
+        }
+      ]
+    },
+    "projectTitle": "The Bitter Inheritance",
+    "people": {
+      "directorId": "Conrad Chandra",
+      "castLead": "Sylvia Whitlock",
+      "castAntagonist": "Basil Lindqvist",
+      "castSupport": "Ava Radcliffe",
+      "craftLeadId": "Buster Zaleski"
+    },
+    "guestName": "Gary Kingsley",
+    "guestPage": 0,
+    "refusal": {
+      "name": "Lauren Ellery",
+      "page": 0,
+      "workWeek": 1884,
+      "standardShooting": false,
+      "ok": false,
+      "basis": null,
+      "refusal": "t-wri-01 is studio-a4458891-r01's employee; another studio's employee takes no appearance",
+      "readinessRisk": null,
+      "disclosures": []
+    },
+    "week": 1887
+  },
+  "quote": {
+    "intentId": "intent-v4-fa133b70a4a6b2d642aa67e1673f404d84533c0091160377deffb9355413b14c",
+    "kind": "greenlightPicture",
+    "financial": {
+      "cashBefore": 15565102.629702881,
+      "immediateCashChange": -4691234,
+      "cashAfter": 10873868.629702881,
+      "weeklyOperatingCostBefore": 126656,
+      "weeklyOperatingCostAfter": 126656,
+      "weeklyPayrollChange": 0,
+      "netWeeklyCashflowBefore": 105956.58050813348,
+      "netWeeklyCashflowAfter": 105956.58050813348,
+      "runwayAfter": "Cashflow positive at current pace",
+      "guaranteesBefore": 18650576,
+      "guaranteesAfter": 18650576,
+      "currentBasis": "After committing now; next advance 1956 · Week 12 → 1956 · Week 13. Current contracts, operational facilities and already-active theatrical receipts only.",
+      "laterBeginsWeek": null,
+      "laterOperatingCost": null,
+      "laterNetWeeklyCashflow": null,
+      "laterRunway": null,
+      "laterBasis": null,
+      "exclusions": "Guarantees are future payroll, not a second debit. Excludes future decisions, unreleased-film revenue and unmodeled Builder employment costs."
+    },
+    "commitLabel": "Greenlight picture",
+    "startsNow": true,
+    "queues": false,
+    "projectId": "script-0000",
+    "title": "The Bitter Inheritance",
+    "weekLine": null,
+    "slotLine": null,
+    "noFeeLine": null,
+    "noHoldLine": null,
+    "uniquePeople": null,
+    "negative": 3733514,
+    "marketing": 403789,
+    "freelancerFees": 553931,
+    "totalImmediate": 4691234,
+    "cashBefore": 15565103,
+    "cashAfter": 10873869,
+    "affordable": true,
+    "strongestAssignmentLine": "Strongest: Craft Buster Zaleski — Fit 57/100.",
+    "weakestAssignmentLine": "Weakest: Lead Sylvia Whitlock — Fit 46/100.",
+    "forecastLine": "Forecast profit: -$3,054,527 to $2,838,303 (expected -$527,758).",
+    "setDemandLine": "Underfunded — the film may not fully realize its ambition; execution suffers, and more so for a demanding production.",
+    "queueNote": null,
+    "signTalentName": null,
+    "signTermWeeks": null,
+    "signWeeklySalary": null,
+    "signGuaranteedComp": null,
+    "chemistry": [
+      {
+        "seatA": "director",
+        "seatB": "lead",
+        "talentIdA": "t-dir-03",
+        "talentIdB": "t-act-12",
+        "tierLabel": null,
+        "sign": 0,
+        "drivers": [],
+        "line": "No shared work yet."
+      },
+      {
+        "seatA": "director",
+        "seatB": "antagonist",
+        "talentIdA": "t-dir-03",
+        "talentIdB": "person-cohort-1872-actor-6",
+        "tierLabel": null,
+        "sign": 0,
+        "drivers": [],
+        "line": "No shared work yet."
+      },
+      {
+        "seatA": "director",
+        "seatB": "support",
+        "talentIdA": "t-dir-03",
+        "talentIdB": "t-act-26",
+        "tierLabel": null,
+        "sign": 0,
+        "drivers": [],
+        "line": "No shared work yet."
+      },
+      {
+        "seatA": "lead",
+        "seatB": "antagonist",
+        "talentIdA": "t-act-12",
+        "talentIdB": "person-cohort-1872-actor-6",
+        "tierLabel": null,
+        "sign": 0,
+        "drivers": [],
+        "line": "No shared work yet."
+      },
+      {
+        "seatA": "lead",
+        "seatB": "support",
+        "talentIdA": "t-act-12",
+        "talentIdB": "t-act-26",
+        "tierLabel": null,
+        "sign": 0,
+        "drivers": [],
+        "line": "No shared work yet."
+      },
+      {
+        "seatA": "antagonist",
+        "seatB": "support",
+        "talentIdA": "person-cohort-1872-actor-6",
+        "talentIdB": "t-act-26",
+        "tierLabel": null,
+        "sign": 0,
+        "drivers": [],
+        "line": "No shared work yet."
+      }
+    ],
+    "chemistryWarning": null,
+    "continuation": {
+      "storyPropertyId": "story-property:c-00",
+      "type": "directSequel",
+      "use": "sequel",
+      "predecessorProductionId": "prod-1873",
+      "branchId": "branch-1",
+      "branchKind": "main",
+      "subPropertyId": null,
+      "link": true,
+      "rights": {
+        "via": "title",
+        "holderStudioId": "studio-a4458891-player",
+        "licenceId": null,
+        "grantorStudioId": null,
+        "licenceEndWeekExclusive": null,
+        "coverWeek": 1891
+      },
+      "recognition": 2.487657334430473,
+      "momentum": -20.853770249133017,
+      "fatigue": 0,
+      "comparison01": 0,
+      "continuityCredit": null,
+      "inheritedAwareness01": 0.019901258675443786,
+      "band": "cooling"
+    },
+    "featuredGuests": [
+      {
+        "talentId": "t-wri-09",
+        "name": "Gary Kingsley",
+        "profession": "writer",
+        "basis": "freelance",
+        "workWeek": 1887,
+        "standardShootingWeek": true,
+        "fee": 107249,
+        "retained": 26812,
+        "refundable": 80437,
+        "readinessRisk": "Gary Kingsley works one week only: week 1887. The appearance completes only if the picture performs shooting work that week (standard schedule: weeks 1887 and 1888; a managed picture shoots only once its work is allocated). A missed or cancelled appearance retains $26,812 of the $107,249 fee and refunds $80,437.",
+        "disclosures": []
+      }
+    ]
+  },
+  "control": "Separately apply the authentic draft as a greenlightScriptProject core action, cancelCameoBooking and tick({develop:true}); compare exportCurrentState to each Bridge successor. readback.py verifies entire native working and named saves against these independent digests.",
+  "profile": {
+    "file": "profiles/opening/bridge-runtime/bridge-runtime-v1.json",
+    "sha256": "1d7df234c351c6427954fc3455411eb09ca4101b267862bdde35aae3a6fbd388",
+    "bytes": 392474,
+    "sessionId": "m6-native-p17",
+    "catalogueId": "cbb1fd6b-5332-463f-bc0b-ecd5af0757e8",
+    "checkpointSHA256": "3a0dddde2020d7c8bb0f4ae91328923200d441d27f7e5c55f50305da20d441f7"
+  },
+  "referenceOnly": {
+    "opening": {
+      "stateDigest": "abd69f3b43b72911f687c18454d3f5ba5947cb88711bd3676bb05aa6340f5a15",
+      "week": 1883,
+      "cash": 15565102.629702881,
+      "bookings": [],
+      "productions": [],
+      "franchiseEdges": []
+    },
+    "openingNext": {
+      "stateDigest": "e25f81787615aa55d348ef48c81ed136523659eaf40f8528dd05d2dbbbf70d60",
+      "week": 1884,
+      "cash": 15671059.210211014,
+      "bookings": [],
+      "productions": [],
+      "franchiseEdges": []
+    },
+    "booked": {
+      "stateDigest": "41be04680a759b01cd1661b0e877ca4b9e7341fbcc9387d016ee9da1221201f2",
+      "week": 1883,
+      "cash": 10873868.629702881,
+      "bookings": [
+        {
+          "bookingId": "cameo-1",
+          "studioId": "studio-a4458891-player",
+          "productionId": "prod-1883",
+          "talentId": "t-wri-09",
+          "workWeek": 1887,
+          "bookedWeek": 1883,
+          "basis": "freelance",
+          "profession": "writer",
+          "fee": 107249,
+          "retained": 26812,
+          "quote": {
+            "perceivedActingOVR": 6,
+            "fame": 68.420973546487,
+            "ruleVersion": "p17-cameo/v1",
+            "capabilityVersion": "p17-cameo-capability/v1",
+            "profileVersion": "p17-cameo-profile/v1"
+          },
+          "status": "reserved",
+          "completedWeek": null,
+          "completedExecution": null,
+          "cancelledWeek": null,
+          "cancelReason": null,
+          "refund": null,
+          "releasedWeek": null,
+          "careerEvent": null
+        }
+      ],
+      "productions": [
+        {
+          "id": "prod-1883",
+          "conceptId": "c-01",
+          "remainingTicks": 8
+        }
+      ],
+      "franchiseEdges": [
+        {
+          "storyPropertyId": "story-property:c-00",
+          "child": "prod-1873",
+          "parent": null,
+          "type": "origin"
+        },
+        {
+          "storyPropertyId": "story-property:c-00",
+          "child": "prod-1883",
+          "parent": "prod-1873",
+          "type": "directSequel"
+        }
+      ]
+    },
+    "cancelled": {
+      "stateDigest": "48b78386d4b6eeb2f753edb3ea9f24b86463b4e085e97cbfb46fad211dd3802a",
+      "week": 1883,
+      "cash": 10954305.629702881,
+      "bookings": [
+        {
+          "bookingId": "cameo-1",
+          "studioId": "studio-a4458891-player",
+          "productionId": "prod-1883",
+          "talentId": "t-wri-09",
+          "workWeek": 1887,
+          "bookedWeek": 1883,
+          "basis": "freelance",
+          "profession": "writer",
+          "fee": 107249,
+          "retained": 26812,
+          "quote": {
+            "perceivedActingOVR": 6,
+            "fame": 68.420973546487,
+            "ruleVersion": "p17-cameo/v1",
+            "capabilityVersion": "p17-cameo-capability/v1",
+            "profileVersion": "p17-cameo-profile/v1"
+          },
+          "status": "cancelled",
+          "completedWeek": null,
+          "completedExecution": null,
+          "cancelledWeek": 1883,
+          "cancelReason": "explicit",
+          "refund": 80437,
+          "releasedWeek": null,
+          "careerEvent": null
+        }
+      ],
+      "productions": [
+        {
+          "id": "prod-1883",
+          "conceptId": "c-01",
+          "remainingTicks": 8
+        }
+      ],
+      "franchiseEdges": [
+        {
+          "storyPropertyId": "story-property:c-00",
+          "child": "prod-1873",
+          "parent": null,
+          "type": "origin"
+        },
+        {
+          "storyPropertyId": "story-property:c-00",
+          "child": "prod-1883",
+          "parent": "prod-1873",
+          "type": "directSequel"
+        }
+      ]
+    },
+    "advanced": {
+      "stateDigest": "7523d690c8575041b6dcea2f87c41b7ad1ab7a768af5645f822d73f8195b8831",
+      "week": 1884,
+      "cash": 11060262.210211014,
+      "bookings": [
+        {
+          "bookingId": "cameo-1",
+          "studioId": "studio-a4458891-player",
+          "productionId": "prod-1883",
+          "talentId": "t-wri-09",
+          "workWeek": 1887,
+          "bookedWeek": 1883,
+          "basis": "freelance",
+          "profession": "writer",
+          "fee": 107249,
+          "retained": 26812,
+          "quote": {
+            "perceivedActingOVR": 6,
+            "fame": 68.420973546487,
+            "ruleVersion": "p17-cameo/v1",
+            "capabilityVersion": "p17-cameo-capability/v1",
+            "profileVersion": "p17-cameo-profile/v1"
+          },
+          "status": "cancelled",
+          "completedWeek": null,
+          "completedExecution": null,
+          "cancelledWeek": 1883,
+          "cancelReason": "explicit",
+          "refund": 80437,
+          "releasedWeek": null,
+          "careerEvent": null
+        }
+      ],
+      "productions": [
+        {
+          "id": "prod-1883",
+          "conceptId": "c-01",
+          "remainingTicks": 8
+        }
+      ],
+      "franchiseEdges": [
+        {
+          "storyPropertyId": "story-property:c-00",
+          "child": "prod-1873",
+          "parent": null,
+          "type": "origin"
+        },
+        {
+          "storyPropertyId": "story-property:c-00",
+          "child": "prod-1883",
+          "parent": "prod-1873",
+          "type": "directSequel"
+        }
+      ]
+    },
+    "bookedNext": {
+      "stateDigest": "70baee3c2c97dca60a840d0533bf03563fbbe9519d144461270d520e3c72216f",
+      "week": 1884,
+      "cash": 10979825.210211014,
+      "bookings": [
+        {
+          "bookingId": "cameo-1",
+          "studioId": "studio-a4458891-player",
+          "productionId": "prod-1883",
+          "talentId": "t-wri-09",
+          "workWeek": 1887,
+          "bookedWeek": 1883,
+          "basis": "freelance",
+          "profession": "writer",
+          "fee": 107249,
+          "retained": 26812,
+          "quote": {
+            "perceivedActingOVR": 6,
+            "fame": 68.420973546487,
+            "ruleVersion": "p17-cameo/v1",
+            "capabilityVersion": "p17-cameo-capability/v1",
+            "profileVersion": "p17-cameo-profile/v1"
+          },
+          "status": "reserved",
+          "completedWeek": null,
+          "completedExecution": null,
+          "cancelledWeek": null,
+          "cancelReason": null,
+          "refund": null,
+          "releasedWeek": null,
+          "careerEvent": null
+        }
+      ],
+      "productions": [
+        {
+          "id": "prod-1883",
+          "conceptId": "c-01",
+          "remainingTicks": 8
+        }
+      ],
+      "franchiseEdges": [
+        {
+          "storyPropertyId": "story-property:c-00",
+          "child": "prod-1873",
+          "parent": null,
+          "type": "origin"
+        },
+        {
+          "storyPropertyId": "story-property:c-00",
+          "child": "prod-1883",
+          "parent": "prod-1873",
+          "type": "directSequel"
+        }
+      ]
+    },
+    "cancelledAfterAdvance": {
+      "stateDigest": "d005593b7354c17e79bdb99084c04fd251da4f78d7eca548529a60320d614406",
+      "week": 1884,
+      "cash": 11060262.210211014,
+      "bookings": [
+        {
+          "bookingId": "cameo-1",
+          "studioId": "studio-a4458891-player",
+          "productionId": "prod-1883",
+          "talentId": "t-wri-09",
+          "workWeek": 1887,
+          "bookedWeek": 1883,
+          "basis": "freelance",
+          "profession": "writer",
+          "fee": 107249,
+          "retained": 26812,
+          "quote": {
+            "perceivedActingOVR": 6,
+            "fame": 68.420973546487,
+            "ruleVersion": "p17-cameo/v1",
+            "capabilityVersion": "p17-cameo-capability/v1",
+            "profileVersion": "p17-cameo-profile/v1"
+          },
+          "status": "cancelled",
+          "completedWeek": null,
+          "completedExecution": null,
+          "cancelledWeek": 1884,
+          "cancelReason": "explicit",
+          "refund": 80437,
+          "releasedWeek": null,
+          "careerEvent": null
+        }
+      ],
+      "productions": [
+        {
+          "id": "prod-1883",
+          "conceptId": "c-01",
+          "remainingTicks": 8
+        }
+      ],
+      "franchiseEdges": [
+        {
+          "storyPropertyId": "story-property:c-00",
+          "child": "prod-1873",
+          "parent": null,
+          "type": "origin"
+        },
+        {
+          "storyPropertyId": "story-property:c-00",
+          "child": "prod-1883",
+          "parent": "prod-1873",
+          "type": "directSequel"
+        }
+      ]
+    },
+    "progressAfterLateCancel": {
+      "stateDigest": "5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e",
+      "week": 1885,
+      "cash": 11042324.89384013,
+      "bookings": [
+        {
+          "bookingId": "cameo-1",
+          "studioId": "studio-a4458891-player",
+          "productionId": "prod-1883",
+          "talentId": "t-wri-09",
+          "workWeek": 1887,
+          "bookedWeek": 1883,
+          "basis": "freelance",
+          "profession": "writer",
+          "fee": 107249,
+          "retained": 26812,
+          "quote": {
+            "perceivedActingOVR": 6,
+            "fame": 68.420973546487,
+            "ruleVersion": "p17-cameo/v1",
+            "capabilityVersion": "p17-cameo-capability/v1",
+            "profileVersion": "p17-cameo-profile/v1"
+          },
+          "status": "cancelled",
+          "completedWeek": null,
+          "completedExecution": null,
+          "cancelledWeek": 1884,
+          "cancelReason": "explicit",
+          "refund": 80437,
+          "releasedWeek": null,
+          "careerEvent": null
+        }
+      ],
+      "productions": [
+        {
+          "id": "prod-1883",
+          "conceptId": "c-01",
+          "remainingTicks": 7
+        }
+      ],
+      "franchiseEdges": [
+        {
+          "storyPropertyId": "story-property:c-00",
+          "child": "prod-1873",
+          "parent": null,
+          "type": "origin"
+        },
+        {
+          "storyPropertyId": "story-property:c-00",
+          "child": "prod-1883",
+          "parent": "prod-1873",
+          "type": "directSequel"
+        }
+      ]
+    }
+  }
+}

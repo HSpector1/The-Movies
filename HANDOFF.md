@@ -2,7 +2,7 @@
 
 ## Cold start — M6 continuation and featured appearances in progress
 
-Last writer: Codex. The Owner authorized M6 on engine `35886986d66393f95c69021535f12013edb9c5a3` (projection 72, protocol 4, Save51). Unity candidate `255aca71e7ef4b6afb595d92cb3abc76e64ce85b` extends the casting draft, displayed quote and Industry booking review. This is the implementation checkpoint before the generated P17 scenario is installed. Next run the admitted fixture producer, stage its exact output, and qualify the resulting pair.
+Last writer: Codex. The Owner authorized M6 on engine `35886986d66393f95c69021535f12013edb9c5a3` (projection 72, protocol 4, Save51). Unity candidate `d928acdbe2dba27965e303633e0b37a42bc4991b` extends the casting draft, displayed quote and Industry booking review. The generated P17 fixture and native opening profile passed the producer and private readback. Run focused EditMode and P17 Bridge checks first, then the affected PlayMode class, full EditMode, CF09 seal, macOS build and supervised gameplay. Independent review and native acceptance are pending.
 
 The starting evidence is the Sprint 16 original `p17-cameo-world.json` (week 1872, SHA-256 `95ed888717b8e4df83d354ba5f0fb695f27bbdd60630476d1a939cea6134a84f`). Its native managed-casting start is a current-engine derivation. Private staged producer, runner and controls are under `~/Studio-M1a/evidence/m6-work` and `m6-tools`. Check the live heavy lock and active jobs before scheduling the next lane. PR #20 remains draft. [M5.1 qualification](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M5.1/RESULTS.md)
 
