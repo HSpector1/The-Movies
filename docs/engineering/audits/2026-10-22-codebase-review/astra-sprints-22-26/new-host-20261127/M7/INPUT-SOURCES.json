@@ -1,0 +1,12 @@
+{
+  "origin": {
+    "lane": "m7-native-aaa1e06d774738800654bc46bb37946cef049e6f-origin-r1",
+    "sha256": "5c6b0a07e97c5cf03291fa395e49806042261c145c17a7b23dbaeb2840b11d34",
+    "sessionExit": "payload=0 wrapper=0 postflight=0"
+  },
+  "return": {
+    "lane": "m7-native-aaa1e06d774738800654bc46bb37946cef049e6f-return-r1",
+    "sha256": "bbcac0600ba7608d1197f2e7ef119cc253cef2f202647b24836173290c836cdd",
+    "sessionExit": "payload=0 wrapper=0 postflight=0"
+  }
+}

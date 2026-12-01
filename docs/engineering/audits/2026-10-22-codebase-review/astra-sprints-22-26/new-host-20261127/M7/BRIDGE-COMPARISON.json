@@ -1,0 +1,190 @@
+{
+  "counts": {
+    "numTotalTests": 1186,
+    "numPassedTests": 1163,
+    "numFailedTests": 21,
+    "numPendingTests": 0,
+    "numTodoTests": 2
+  },
+  "rawSha256": "d145f3571a5ed9c7d23263473f501d82221deda15c0cd4679e2d33158969cf39",
+  "baselineCompressedSha256": "a2e1138432b5e9b6d283632d6abd0818a987f4a1514b296d91dbafa3ad2debfe",
+  "oldFailures": 21,
+  "newFailures": [],
+  "previousFailuresNowPassed": [],
+  "failures": [
+    {
+      "file": "bridge-owner-ux-projection20-migration.test.ts",
+      "test": "Owner UX outgoing projection20 migration migrates 'constructed distinct-slot envelope fr\u2026' without changing either V18 gameplay slot",
+      "inheritedIdentity": true,
+      "firstError": "AssertionError: expected 51 to be 38 // Object.is equality",
+      "previousFirstError": "AssertionError: expected 51 to be 38 // Object.is equality"
+    },
+    {
+      "file": "bridge-owner-ux-projection20-migration.test.ts",
+      "test": "Owner UX outgoing projection20 migration migrates 'frozen R12 Week106 null slot and genu\u2026' without changing either V18 gameplay slot",
+      "inheritedIdentity": true,
+      "firstError": "AssertionError: expected 51 to be 38 // Object.is equality",
+      "previousFirstError": "AssertionError: expected 51 to be 38 // Object.is equality"
+    },
+    {
+      "file": "bridge-owner-ux-projection20-migration.test.ts",
+      "test": "Owner UX outgoing projection20 migration migrates 'frozen Week105 null slot' without changing either V18 gameplay slot",
+      "inheritedIdentity": true,
+      "firstError": "AssertionError: expected 51 to be 38 // Object.is equality",
+      "previousFirstError": "AssertionError: expected 51 to be 38 // Object.is equality"
+    },
+    {
+      "file": "bridge-owner-ux-projection20-migration.test.ts",
+      "test": "Owner UX outgoing projection20 migration pins genuine prior bytes, source identity, actual journal, and constructed-case provenance",
+      "inheritedIdentity": true,
+      "firstError": "AssertionError: expected 73 to be 53 // Object.is equality",
+      "previousFirstError": "AssertionError: expected 72 to be 53 // Object.is equality"
+    },
+    {
+      "file": "bridge-p06-checkpoint-recovery.test.ts",
+      "test": "AUD-001 \u2014 frozen P06 checkpoint recovery loads 'Committed with distinct Ready save an\u2026' through the governed predecessor path",
+      "inheritedIdentity": true,
+      "firstError": "AssertionError: expected { broadcastCache: [], \u2026(3) } to deeply equal { saveVersion: 51, \u2026(3) }",
+      "previousFirstError": "AssertionError: expected { broadcastCache: [], \u2026(3) } to deeply equal { saveVersion: 51, \u2026(3) }"
+    },
+    {
+      "file": "bridge-p06-checkpoint-recovery.test.ts",
+      "test": "AUD-001 \u2014 frozen P06 checkpoint recovery loads 'Ready with no explicit save' through the governed predecessor path",
+      "inheritedIdentity": true,
+      "firstError": "AssertionError: expected { broadcastCache: [], \u2026(3) } to deeply equal { saveVersion: 51, \u2026(3) }",
+      "previousFirstError": "AssertionError: expected { broadcastCache: [], \u2026(3) } to deeply equal { saveVersion: 51, \u2026(3) }"
+    },
+    {
+      "file": "bridge-p14b2-trust.test.ts",
+      "test": "P14B.2 group3 \u2014 one bound-only newest-first history DTO on both carriers does not publish another studio\u2019s real bound history as the player\u2019s own terms",
+      "inheritedIdentity": true,
+      "firstError": "Error: P14B.2 fixture: no natural rival-only promise outcome by 240",
+      "previousFirstError": "Error: P14B.2 fixture: no natural rival-only promise outcome by 240"
+    },
+    {
+      "file": "bridge-p14b2-trust.test.ts",
+      "test": "P14B.2 group5 \u2014 independent promise attention after cases close does not require any case entry to retain a real promise reminder (explicit read-only case-carrier probe)",
+      "inheritedIdentity": true,
+      "firstError": "AssertionError: expected 208 to be 52 // Object.is equality",
+      "previousFirstError": "AssertionError: expected 208 to be 52 // Object.is equality"
+    },
+    {
+      "file": "bridge-p14b2-trust.test.ts",
+      "test": "P14B.2 group5 \u2014 independent promise attention after cases close ignores real withdrawn unbound drafts near due and never interrupts for rival-issued promises",
+      "inheritedIdentity": true,
+      "firstError": "Error: P14B.2 fixture: no natural rival-only promise outcome by 240",
+      "previousFirstError": "Error: P14B.2 fixture: no natural rival-only promise outcome by 240"
+    },
+    {
+      "file": "bridge-p14b2-trust.test.ts",
+      "test": "P14B.2 group5 \u2014 independent promise attention after cases close raises due at minus8 but not minus9 for an actual player poaching winner with no proposals",
+      "inheritedIdentity": true,
+      "firstError": "AssertionError: expected 208 to be 52 // Object.is equality",
+      "previousFirstError": "AssertionError: expected 208 to be 52 // Object.is equality"
+    },
+    {
+      "file": "bridge-p14b2-trust.test.ts",
+      "test": "P14B.2 group5 \u2014 independent promise attention after cases close raises the poaching winner\u2019s actual outcome only in its recorded week, once per cause/person",
+      "inheritedIdentity": true,
+      "firstError": "AssertionError: expected 208 to be 52 // Object.is equality",
+      "previousFirstError": "AssertionError: expected 208 to be 52 // Object.is equality"
+    },
+    {
+      "file": "bridge-p14b2-trust.test.ts",
+      "test": "P14B.2 group7 \u2014 rival terms stay private and rival outcomes stay public is semantically unchanged when only hidden terminal terms vary, retaining real outcome/event identities",
+      "inheritedIdentity": true,
+      "firstError": "Error: P14B.2 fixture: no natural rival-only promise outcome by 240",
+      "previousFirstError": "Error: P14B.2 fixture: no natural rival-only promise outcome by 240"
+    },
+    {
+      "file": "bridge-p14b2-trust.test.ts",
+      "test": "P14B.2 group7 \u2014 rival terms stay private and rival outcomes stay public keeps open rival proposal terms literal UNKNOWN across Profile and Market",
+      "inheritedIdentity": true,
+      "firstError": "Error: P14B.2 fixture: no natural rival-only promise outcome by 240",
+      "previousFirstError": "Error: P14B.2 fixture: no natural rival-only promise outcome by 240"
+    },
+    {
+      "file": "bridge-p14b2-trust.test.ts",
+      "test": "P14B.2 group7 \u2014 rival terms stay private and rival outcomes stay public publishes the real rival kept outcome and aggregate label while withholding bound history terms",
+      "inheritedIdentity": true,
+      "firstError": "Error: P14B.2 fixture: no natural rival-only promise outcome by 240",
+      "previousFirstError": "Error: P14B.2 fixture: no natural rival-only promise outcome by 240"
+    },
+    {
+      "file": "bridge-p14b5-relationships.test.ts",
+      "test": "family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) p13-public-commercial-adoption: chain digests, row counts, churn rosters empty under D1, zero exposed rows through 416; the nine frozen drop templates only",
+      "inheritedIdentity": true,
+      "firstError": "AssertionError: expected [ { week: 208, \u2026(11) }, \u2026(35) ] to have a length of 48 but got 36",
+      "previousFirstError": "AssertionError: expected [ { week: 208, \u2026(11) }, \u2026(35) ] to have a length of 48 but got 36"
+    },
+    {
+      "file": "bridge-p14b5-relationships.test.ts",
+      "test": "family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) p13a-core-causal-01: chain digests, row counts, churn rosters empty under D1, zero exposed rows through 416; the nine frozen drop templates only",
+      "inheritedIdentity": true,
+      "firstError": "AssertionError: expected [ { week: 208, \u2026(11) }, \u2026(17) ] to have a length of 40 but got 18",
+      "previousFirstError": "AssertionError: expected [ { week: 208, \u2026(11) }, \u2026(17) ] to have a length of 40 but got 18"
+    },
+    {
+      "file": "bridge-p14b5-relationships.test.ts",
+      "test": "family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) p13b-s8-bridge-probe-01: chain digests, row counts, churn rosters empty under D1, zero exposed rows through 416; the nine frozen drop templates only",
+      "inheritedIdentity": true,
+      "firstError": "AssertionError: expected [ { week: 208, \u2026(11) }, \u2026(42) ] to have a length of 48 but got 43",
+      "previousFirstError": "AssertionError: expected [ { week: 208, \u2026(11) }, \u2026(42) ] to have a length of 48 but got 43"
+    },
+    {
+      "file": "bridge-p14b5-relationships.test.ts",
+      "test": "family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) seed-b: chain digests, row counts, churn rosters empty under D1, zero exposed rows through 416; the nine frozen drop templates only",
+      "inheritedIdentity": true,
+      "firstError": "AssertionError: expected [ { week: 208, \u2026(11) }, \u2026(46) ] to have a length of 48 but got 47",
+      "previousFirstError": "AssertionError: expected [ { week: 208, \u2026(11) }, \u2026(46) ] to have a length of 48 but got 47"
+    },
+    {
+      "file": "bridge-p14b5-relationships.test.ts",
+      "test": "family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) the MOST EXPOSED shared fixture, poachingFixture (p14b2-fixtures.ts :145-211; consumers bridge-p14b2-trust, p14b2-fixture-preconditions): the week-208 reasons pin and endedWeek 208 hold, and under D1 no survivor holds a shared-take counterpart",
+      "inheritedIdentity": true,
+      "firstError": "AssertionError: expected 208 to be 52 // Object.is equality",
+      "previousFirstError": "AssertionError: expected 208 to be 52 // Object.is equality"
+    },
+    {
+      "file": "bridge-p14c2rm-retirement.test.ts",
+      "test": "C.2-RM alumni evidence and disclosure SYNTHETIC imported newer edge withholds unreconstructible retirement tier, with no hidden-counterpart notice leak",
+      "inheritedIdentity": true,
+      "firstError": "AssertionError: freeze premise: counterpart stays lawfully disclosed: expected undefined to match object { endWeekExclusive: 416 }",
+      "previousFirstError": "AssertionError: freeze premise: counterpart stays lawfully disclosed: expected undefined to match object { endWeekExclusive: 416 }"
+    },
+    {
+      "file": "bridge-p14c2rm-retirement.test.ts",
+      "test": "C.2-RM alumni evidence and disclosure natural retired tiers stay fixed across real drift while lawful current employment changes disclosure",
+      "inheritedIdentity": true,
+      "firstError": "AssertionError: freeze premise: counterpart stays lawfully disclosed: expected undefined to match object { endWeekExclusive: 416 }",
+      "previousFirstError": "AssertionError: freeze premise: counterpart stays lawfully disclosed: expected undefined to match object { endWeekExclusive: 416 }"
+    }
+  ],
+  "R8": {
+    "case": "C.3 projection53 current/save/journal and durable campaign authority R8 durable coordinator Save As branches208, saves B209, then clean-loads A207 and restarts with isolated records/journals",
+    "budgetMs": 5000,
+    "runs": {
+      "M5.1 broad": {
+        "status": "passed",
+        "durationMs": 6711.182208000002
+      },
+      "M7 first broad": {
+        "status": "failed",
+        "durationMs": 5729.919167
+      },
+      "M7 isolated complete file": {
+        "status": "passed",
+        "durationMs": 3415.724957999999
+      },
+      "M7 final broad": {
+        "status": "passed",
+        "durationMs": 6773.097958999999
+      }
+    }
+  },
+  "passesOver5000Ms": {
+    "M5.1": 22,
+    "finalM7": 21,
+    "newlyOverThreshold": []
+  }
+}

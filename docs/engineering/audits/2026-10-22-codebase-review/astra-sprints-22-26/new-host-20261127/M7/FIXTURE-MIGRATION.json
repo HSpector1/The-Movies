@@ -1,0 +1,773 @@
+{
+  "engineCommit": "b892739c39530b14c92423cc2aef422817dbd602",
+  "protocol": 4,
+  "projection": 73,
+  "schemaId": "sha256:33b1ddb1df8b5666ed8818815c51eb04eb4ab6f82b7167cb8ec175c625249e4b",
+  "recordsSourceCommit": "8aa6245d08b2924ac06f73977db9bcffe3383cc3",
+  "originalEngine": "18c3e8cfe11d0e294bef5e64aff362907ec2c627",
+  "sets": {
+    "m2": {
+      "originalProvenanceSha256": "1b8525eaa9dcfdfdf45b8f0a36da308f629ba1c2c00370028ba743b1f8b25bb7",
+      "currentProvenanceSha256": "d46db40e7af37f0db6ea723959aeb15f94c67a3182079ee1e97ed77e49006b5b",
+      "comparedReferenceStates": [
+        "saleOfferId",
+        "predicted",
+        "coreAfterTwoWeeks",
+        "unwillingOfferId",
+        "unwillingExpiresWeek",
+        "unwillingCoreTerminal",
+        "unwillingResolvedWeek"
+      ],
+      "originalProfiles": {
+        "willing": {
+          "file": "profiles/willing/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "25493f4c561da2d2bdc5faff8953b61a5636a2b37b8ed787826aa1dbf4a4d0cb",
+          "bytes": 1143728,
+          "sessionId": "m2-rights-willing",
+          "week": 428,
+          "catalogueId": "34d2af04-ec14-40ca-97ef-0a5beb6bb8de",
+          "checkpointSha256": "5446de6deec3e13e823184f698338686804fa509b101034ce0010adab5c2382f",
+          "stateDigest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d",
+          "action": "Quote at valuation, confirm, advance twice; compare the actual season."
+        },
+        "unwilling": {
+          "file": "profiles/unwilling/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "13ec24a0a7a7a3058e07afe833d6df4e73b051b676c234a55ce1d0b71e901e04",
+          "bytes": 1143730,
+          "sessionId": "m2-rights-unwilling",
+          "week": 428,
+          "catalogueId": "fbcfd1e4-a36b-41d2-ba84-00427e300cdc",
+          "checkpointSha256": "19e9dbba0b947b75b8a0f69c68d37c4df5643abe414bac3f843c59edf3862f1b",
+          "stateDigest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d",
+          "action": "Quote valuation + 1, confirm despite predicted refusal, advance through expiry."
+        },
+        "stale": {
+          "file": "profiles/stale/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "60a6834be68c8787c0d3e36e5cbed225674230ba084352ef56bc823a44daab62",
+          "bytes": 1143714,
+          "sessionId": "m2-rights-stale",
+          "week": 428,
+          "catalogueId": "e1f157d9-3ef7-4018-adc6-2a3024676273",
+          "checkpointSha256": "b9c6ee04bcc5a958a192a135576a3c5e4ae0c169c9a986974c5dc861cf64e22d",
+          "stateDigest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d",
+          "action": "Quote at valuation, advance one week in the player, test stale confirmation, re-quote."
+        },
+        "duplicate": {
+          "file": "profiles/duplicate/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "9394a2baf4ebf1367068a2f0a3063b5fffc8e1e0176a8d67b1246c112d321c6a",
+          "bytes": 1144390,
+          "sessionId": "m2-rights-duplicate",
+          "week": 428,
+          "catalogueId": "15f7a3e6-26ca-4285-bf7a-505d203c98bc",
+          "checkpointSha256": "4bf6c3f0e0f86c470be053d45cf67fe8caff1a623b453eed9a81a8ab7cd7d10f",
+          "stateDigest": "17fa930174e53ee378cfc659920193be408b3a0f633242844af326ba027f32f2",
+          "action": "One willing offer already open, created via Bridge. Quote same rival and title."
+        },
+        "unknown-studio": {
+          "file": "profiles/unknown-studio/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "a3a2b29801a9ab18cd0782f1258ec2cd55e9a476d2d6c319b254f96122f41cbd",
+          "bytes": 1143735,
+          "sessionId": "m2-rights-unknown-studio",
+          "week": 428,
+          "catalogueId": "7ceae500-cab6-4756-9a24-1fa5e6fffc9f",
+          "checkpointSha256": "144b3a27b94ca4539104185567a3e96089ac192e08779282a4ba21bd259e7cb2",
+          "stateDigest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d",
+          "action": "Unknown studio cannot be selected from a validated native counterparty list. The protocol fixture contains this refusal."
+        },
+        "accept": {
+          "file": "profiles/accept/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "3ed31d7532982c25d5856214b620c167dde1d8bf31fb49b260bb1427397683a6",
+          "bytes": 1144387,
+          "sessionId": "m2-rights-accept",
+          "week": 428,
+          "catalogueId": "ebedf259-97e3-44d0-98cc-e715537cad39",
+          "checkpointSha256": "3ccc1bfca53bd2649acfa76e428e15e222917dc9756ea38be6fe9c05982a107c",
+          "stateDigest": "30ce723941f99d8ae7a3421688885c3d9f03da099e7cf97f83e009b93d48ad51",
+          "action": "Injected rival buy offer on the player\u2019s R1. Player sells, needs quoted season disclosure."
+        },
+        "purchase": {
+          "file": "profiles/purchase/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "cbcdef268e4f64720db2426585d9b1e0fe3afdd8f559096c310a059fc230b7b6",
+          "bytes": 1144365,
+          "sessionId": "m2-rights-purchase",
+          "week": 428,
+          "catalogueId": "b02c12d9-277d-4ca1-a5d5-c6166cfb0441",
+          "checkpointSha256": "375163871a24982e9ac1646475ca1da679a680297ea1b5a2fdf43579850c7cbb",
+          "stateDigest": "f556e694fcdf26fb87f498b2c1267bfab4dbce29b76c56409d89564eae615700",
+          "action": "Injected rival sell offer on the rival R2. Player buys, two-gesture confirmation."
+        },
+        "licence": {
+          "file": "profiles/licence/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "5bfc87b3e59839542d8d8596c9287af7f9d02c5bd81fc103026ea326da526dd1",
+          "bytes": 1144460,
+          "sessionId": "m2-rights-licence",
+          "week": 428,
+          "catalogueId": "65019c0e-549e-42aa-bfcc-fb6580cc7e27",
+          "checkpointSha256": "5ed1aa2b6bcddba9169a5df33c1732c804fb84ddad0d39001dbf66ee52ca13de",
+          "stateDigest": "e370d5c333e9bb8c7eb4568d3132da959bb421b90ce462c01bd0f2e30430c71b",
+          "action": "Injected rival buy offer on an exclusive sequel licence. Player grants the licence and retains the R1 title."
+        }
+      },
+      "currentProfiles": {
+        "willing": {
+          "file": "profiles/willing/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "06cbcbcb6c95337e07399f6dd36544042b8313b435ff5f95f6969ce5ee8b5ec1",
+          "bytes": 1143728,
+          "sessionId": "m2-rights-willing",
+          "week": 428,
+          "catalogueId": "1260d04d-8455-46be-8477-c21c9d7d50d6",
+          "checkpointSha256": "a4b90de619cf083d121a391aea6f9d9d053a9a500377b94a78ca6c0ea2b5e5b7",
+          "stateDigest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d",
+          "action": "Quote at valuation, confirm, advance twice; compare the actual season."
+        },
+        "unwilling": {
+          "file": "profiles/unwilling/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "bdc1d54538cb30781d515369bcffd4865797b938c845f52b85fcf35c51246be9",
+          "bytes": 1143742,
+          "sessionId": "m2-rights-unwilling",
+          "week": 428,
+          "catalogueId": "428e42f3-9b43-4d21-8e0d-8746f7452073",
+          "checkpointSha256": "aeeed7c0e8377f146f9c17dc660fedb305dd51e5b0f8053067a634e71870ec9e",
+          "stateDigest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d",
+          "action": "Quote valuation + 1, confirm despite predicted refusal, advance through expiry."
+        },
+        "stale": {
+          "file": "profiles/stale/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "463d7a168be9e168b008fabde4ac2d258a13f093af1a07f407b8f4331866efee",
+          "bytes": 1143714,
+          "sessionId": "m2-rights-stale",
+          "week": 428,
+          "catalogueId": "225ae85f-63fe-4bb3-aae1-3cc3c842bcbd",
+          "checkpointSha256": "b963828e7db0d1a0de570180ae75d4db6889b50d0b14c73941f59dda9086ce57",
+          "stateDigest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d",
+          "action": "Quote at valuation, advance one week in the player, test stale confirmation, re-quote."
+        },
+        "duplicate": {
+          "file": "profiles/duplicate/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "e69390acc5c5c930cc7444ee4aba6e1740d2ea59b7cc2c674878dcfb785ee949",
+          "bytes": 1144402,
+          "sessionId": "m2-rights-duplicate",
+          "week": 428,
+          "catalogueId": "b008d373-fcf2-4dd1-b902-b2ca96b66d3b",
+          "checkpointSha256": "973ef703c9f59e77539c310d6bbb0a1bb67a4f6fcb2836ba0dd71bdf3365ad52",
+          "stateDigest": "17fa930174e53ee378cfc659920193be408b3a0f633242844af326ba027f32f2",
+          "action": "One willing offer already open, created via Bridge. Quote same rival and title."
+        },
+        "unknown-studio": {
+          "file": "profiles/unknown-studio/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "607ac519c492929d752c5287508bc2ffb6e12e760774f3f6a4b6a1f8e38c66a8",
+          "bytes": 1143747,
+          "sessionId": "m2-rights-unknown-studio",
+          "week": 428,
+          "catalogueId": "88b1d140-90ad-4218-ab04-c4659456c420",
+          "checkpointSha256": "1825f80bbd36cacb3806716cc7392e38b99631c981f4da66b506e7d229808cfb",
+          "stateDigest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d",
+          "action": "Unknown studio cannot be selected from a validated native counterparty list. The protocol fixture contains this refusal."
+        },
+        "accept": {
+          "file": "profiles/accept/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "2ee16a64095ed5d220b86abb0fd1d454ca8f10e23eaa0a32f860e4c2f03f1540",
+          "bytes": 1144399,
+          "sessionId": "m2-rights-accept",
+          "week": 428,
+          "catalogueId": "3ceeb2a1-1169-4d45-9049-f617e97fd4a5",
+          "checkpointSha256": "2cee3af01cc7fb517b64deba8a6c1de6d079fcd99ac05a9950bbe583a3af7c85",
+          "stateDigest": "30ce723941f99d8ae7a3421688885c3d9f03da099e7cf97f83e009b93d48ad51",
+          "action": "Injected rival buy offer on the player\u2019s R1. Player sells, needs quoted season disclosure."
+        },
+        "purchase": {
+          "file": "profiles/purchase/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "1f7efe901bc00db463c96a64b8371537b06bd8d64319a6d0a1e64166966fb730",
+          "bytes": 1144377,
+          "sessionId": "m2-rights-purchase",
+          "week": 428,
+          "catalogueId": "af7054b0-90b3-4009-b949-dc5bf9988c4e",
+          "checkpointSha256": "55918f27cab91166299b354b944f2e9388d635714cb06e49b111208248623755",
+          "stateDigest": "f556e694fcdf26fb87f498b2c1267bfab4dbce29b76c56409d89564eae615700",
+          "action": "Injected rival sell offer on the rival R2. Player buys, two-gesture confirmation."
+        },
+        "licence": {
+          "file": "profiles/licence/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "1f782bef0eabac10bb446d820c3ed7e51477f5dbd9493f0da5948d45c33f427c",
+          "bytes": 1144460,
+          "sessionId": "m2-rights-licence",
+          "week": 428,
+          "catalogueId": "aaaf376d-a03d-4c70-9812-fdda85517b07",
+          "checkpointSha256": "b5819dcc41cf95c88378de7e5be2d54a94664014bb31bb1fae9a9a4770913b0d",
+          "stateDigest": "e370d5c333e9bb8c7eb4568d3132da959bb421b90ce462c01bd0f2e30430c71b",
+          "action": "Injected rival buy offer on an exclusive sequel licence. Player grants the licence and retains the R1 title."
+        }
+      },
+      "files": {
+        "unity/Assets/Studio/Tests/EditMode/Fixtures/m2-rights-offer-quotes.json": {
+          "historical": {
+            "file": "unity/Assets/Studio/Tests/EditMode/Fixtures/m2-rights-offer-quotes.json",
+            "sha256": "6c03f417c7cf93558c6632ed0faad4eac2d216b0f9ddeceb064b4043abebf3f4",
+            "bytes": 40087
+          },
+          "current": {
+            "file": "unity/Assets/Studio/Tests/EditMode/Fixtures/m2-rights-offer-quotes.json",
+            "sha256": "7285d928290dcd24b6062164c92784c967792ce64a2996fc3f11be065a79e3a8",
+            "bytes": 40084
+          }
+        },
+        "unity/Assets/Studio/Tests/EditMode/Fixtures/m2-rights-offer-quotes.manifest.json": {
+          "historical": {
+            "file": "unity/Assets/Studio/Tests/EditMode/Fixtures/m2-rights-offer-quotes.manifest.json",
+            "sha256": "c2b8a0c7ddbe5deb0d3608a6b8c266554dddb85bf8e4ab9c489683ae739ec2be",
+            "bytes": 2433
+          },
+          "current": {
+            "file": "unity/Assets/Studio/Tests/EditMode/Fixtures/m2-rights-offer-quotes.manifest.json",
+            "sha256": "e86f754219fa13013263de7dc2c558425d6d1ce088dc3507ebd89cd3700c75cd",
+            "bytes": 2433
+          }
+        }
+      }
+    },
+    "m3": {
+      "originalProvenanceSha256": "fb3f74c7a680f174b33f86d6b26b8049dc943a5955084b68d33bdd620a4eaeb6",
+      "currentProvenanceSha256": "debd75ee3f1d6aa6c533dffb7bf8e2aeddb3be9c1081a089901996bb0ff6c9d7",
+      "comparedReferenceStates": [
+        "week163",
+        "week164"
+      ],
+      "originalProfiles": {
+        "open": {
+          "file": "profiles/open/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "bb284ea2007a66095dddbc1fd8ec57149dffefd41db8f473e69cf08242000365",
+          "bytes": 737850,
+          "week": 163,
+          "catalogueId": "a27c5108-e48f-42d6-88de-499bcfc5d639",
+          "sessionId": "m3-estates-native-open",
+          "stateDigest": "a2fc9e2b25c7c035e4532cb5294f59b24fb27bd6e148caca49f4ec2fdf5294a5",
+          "checkpointSha256": "fe3cbee9675ff5dbb78364bdda8e1124f6494153102542a17d3e26af8c29189f"
+        },
+        "sealed": {
+          "file": "profiles/sealed/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "ea7033d8f15834099fc989e0e042c38b82a11d8812a37e3b3c3d625a455dde9a",
+          "bytes": 738332,
+          "week": 163,
+          "catalogueId": "94fcb605-41c1-400e-83d6-f2f5792c8c8a",
+          "sessionId": "m3-estates-native-sealed",
+          "stateDigest": "f04a6d156fadea221b0c49989b39aaaa46515c9cd8f22d1f27a93ae39013df8e",
+          "checkpointSha256": "2860adf63093865a2208decdf3d0aee944fef36fe72ebe3b5f9ca6b0dd2237ab"
+        },
+        "closed": {
+          "file": "profiles/closed/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "278eb77273784f2ed0f916670edb1bdf58ea247d033acbcaabd70fb889f4eb88",
+          "bytes": 760904,
+          "week": 176,
+          "catalogueId": "e4d5ce7f-f1be-4b5a-a30a-9b249d056560",
+          "sessionId": "m3-estates-native-closed",
+          "stateDigest": "c6792db64df1950c268af51d27ec5b09d8f3d241d4d2a2f8e57bd1b0542b3539",
+          "checkpointSha256": "0c9911ca7c4c2a2c91084b04388e6c7e71ea093cd766b5e17261ffe08a054ce8"
+        }
+      },
+      "currentProfiles": {
+        "open": {
+          "file": "profiles/open/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "ebaafd3cabf8747689ab79383ae83485f9a36d35a6a7e36d91aaa425d0f338f2",
+          "bytes": 737862,
+          "week": 163,
+          "catalogueId": "d6e45aa1-8e74-429c-9f66-de6676782be5",
+          "sessionId": "m3-estates-native-open",
+          "stateDigest": "a2fc9e2b25c7c035e4532cb5294f59b24fb27bd6e148caca49f4ec2fdf5294a5",
+          "checkpointSha256": "288bc25d5e1b013c181e94907b7543d140532ce777d7c9895238569b23bbd99a"
+        },
+        "sealed": {
+          "file": "profiles/sealed/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "0276cef16183ceb20932852bbe398990a09c3443ecc6d83dba827995ea84a571",
+          "bytes": 738356,
+          "week": 163,
+          "catalogueId": "6ee34478-aee2-4212-861c-2cf85e952676",
+          "sessionId": "m3-estates-native-sealed",
+          "stateDigest": "f04a6d156fadea221b0c49989b39aaaa46515c9cd8f22d1f27a93ae39013df8e",
+          "checkpointSha256": "ee73636a2c7426fe145d3ce9e56e92302b6bb15e8c12b45baaa8cdbbd4455b75"
+        },
+        "closed": {
+          "file": "profiles/closed/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "0a8ef44a3c7330c45b52815d15c1930b20e4dc8ce8427e42be74fb91b5f314eb",
+          "bytes": 760928,
+          "week": 176,
+          "catalogueId": "324d6a30-9ad4-453a-b305-cca73900fd99",
+          "sessionId": "m3-estates-native-closed",
+          "stateDigest": "c6792db64df1950c268af51d27ec5b09d8f3d241d4d2a2f8e57bd1b0542b3539",
+          "checkpointSha256": "f40ec290e5b43a301b2d384771d245b293c831d032b71a2893582dd139009361"
+        }
+      },
+      "files": {
+        "unity/Assets/Studio/Tests/EditMode/Fixtures/m3-estate-bid-quotes.json": {
+          "historical": {
+            "file": "unity/Assets/Studio/Tests/EditMode/Fixtures/m3-estate-bid-quotes.json",
+            "sha256": "800961cc7e0a5ae6b042853082f0be89d24c2fc33b384a8dd416edc25a55c3d7",
+            "bytes": 54963
+          },
+          "current": {
+            "file": "unity/Assets/Studio/Tests/EditMode/Fixtures/m3-estate-bid-quotes.json",
+            "sha256": "d316b2e834f58f7509b2b2815a44e0eb30fdd5d09715905c43b196527223bc35",
+            "bytes": 54963
+          }
+        },
+        "unity/Assets/Studio/Tests/EditMode/Fixtures/m3-estate-bid-quotes.manifest.json": {
+          "historical": {
+            "file": "unity/Assets/Studio/Tests/EditMode/Fixtures/m3-estate-bid-quotes.manifest.json",
+            "sha256": "25a93c796971904eab47ca008c0909dfeddd16097f87ec4b6070ac94771ad9ba",
+            "bytes": 5440
+          },
+          "current": {
+            "file": "unity/Assets/Studio/Tests/EditMode/Fixtures/m3-estate-bid-quotes.manifest.json",
+            "sha256": "46c98b8dae9bd6d1c2a1e58d1348d845bfc84e8ced5489581fa248abe8343f1c",
+            "bytes": 5440
+          }
+        }
+      }
+    },
+    "m4": {
+      "originalProvenanceSha256": "d69b86228ebf4c3904db44aa77970c669b4fad7fd5280b715ad56950632b2237",
+      "currentProvenanceSha256": "bd7a16c43cc5cd5fda8e0bb2cfa9745d3069f1f907d95f44140bd023109340ca",
+      "comparedReferenceStates": [
+        "warning",
+        "quoted",
+        "shortcut",
+        "quoted135",
+        "industry",
+        "paid",
+        "acquired",
+        "acquired163",
+        "partial",
+        "expired"
+      ],
+      "originalProfiles": {
+        "warning": {
+          "file": "profiles/warning/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "d44d6846e8c2f5282a29768a63c48767d7321358df420ecd30530bef15292c21",
+          "bytes": 705145,
+          "week": 134,
+          "catalogueId": "c767816c-c6f9-4148-aed4-62c7e0d60c53",
+          "sessionId": "m4-native-warning",
+          "stateDigest": "acf5def0f98cd2c9739de5961f3a38dae9481654be6a62cf38c52bb7a937a3b6",
+          "checkpointSha256": "98746a81583a43606f378be0744aee7ba07be48a4254e00424d3cae9aac8f05b"
+        },
+        "industry": {
+          "file": "profiles/industry/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "ec21aebf563c6cc2bcfd6fee3c4d15e201b2d9cd173bff25d5322960db5ad6c1",
+          "bytes": 720998,
+          "week": 162,
+          "catalogueId": "4cce175b-386f-4330-826f-1d7ef9dccc1e",
+          "sessionId": "m4-native-industry",
+          "stateDigest": "62f6fae90cdb88672cb26da8285eb187c666cc0bdfe3aa03f884721c9da5df92",
+          "checkpointSha256": "bad32a4cf7a00d6f85060830237748aac77a079c2708634babc2cb333ddd2c6e"
+        },
+        "paid": {
+          "file": "profiles/paid/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "74c65023179adb03247123c06c1ba84c262b823ea8b123800dc18428030e71f1",
+          "bytes": 725590,
+          "week": 162,
+          "catalogueId": "7da93824-5eff-41ce-b210-98447b527eac",
+          "sessionId": "m4-native-paid",
+          "stateDigest": "f49a4e5a6f7f0bd55c0e5ea7d81d2fc43de03004e1e6ecf05048149de0c97c61",
+          "checkpointSha256": "b5f71aaa81b306a4ca2deb72380832e29e3ea821e3f05c48efee5c32a0621da3"
+        },
+        "partial": {
+          "file": "profiles/partial/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "8676e83b6a4c4792b7ccf3ab2d2783f671b096a2fc0764dc80259e1a337cb880",
+          "bytes": 725305,
+          "week": 162,
+          "catalogueId": "7f7ca914-d56b-44eb-ba29-61514062a598",
+          "sessionId": "m4-native-partial",
+          "stateDigest": "406e07a2a60badb0744c0c0b9d42bfb8b76e4094aa619e3531e4fda8953b3e2c",
+          "checkpointSha256": "90d2f5d699c9faa149fa96d6943338e8c1a8acbef015166ccdb4831d6532f092"
+        },
+        "expired": {
+          "file": "profiles/expired/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "b41b2ad8e354e9e522d4629d03464b3551056dcce5d4a94a39d4815b8a01aaba",
+          "bytes": 760081,
+          "week": 175,
+          "catalogueId": "c912eef4-6cbc-44f7-98f9-592bbbe9edbc",
+          "sessionId": "m4-native-expired",
+          "stateDigest": "ee0c03d946ab5a14d730f586ada532d7c9a644370f59665033f78edc281cdff7",
+          "checkpointSha256": "4647d08dc5a903572ee40da0f4b2b836699b9b48444e9e60f72d013b89c8c9c8"
+        },
+        "acquired": {
+          "file": "profiles/acquired/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "c43b0bfc52b63008415227ac47f7d345708dd601f68dd6cca5f81d77ace80c19",
+          "bytes": 741794,
+          "week": 162,
+          "catalogueId": "f8dca9a0-e22c-43e8-acd3-0f7a46451606",
+          "sessionId": "m4-native-acquired",
+          "stateDigest": "622e09c474d52415ce5ca75505c0aa7db5f9ba65dc20d257ee2eb96efbda311e",
+          "checkpointSha256": "387397b1cd9f4a732dbff4f1f50efa64aa137b45fa6f36ec7ff1d923380eb625"
+        }
+      },
+      "currentProfiles": {
+        "warning": {
+          "file": "profiles/warning/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "a158216c62b48620fdabee24ffaa8b24e54efb0a38e7c405a59c80319a2c7540",
+          "bytes": 705169,
+          "week": 134,
+          "catalogueId": "90dae913-79e6-412a-be63-9a9470076052",
+          "sessionId": "m4-native-warning",
+          "stateDigest": "acf5def0f98cd2c9739de5961f3a38dae9481654be6a62cf38c52bb7a937a3b6",
+          "checkpointSha256": "85a5a001249d0527deeb4b6e0bea238831d33dcfb57af145e8b6fa4f2e4bc1d3"
+        },
+        "industry": {
+          "file": "profiles/industry/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "c48e196ef6279ceefd9fdc1940eeaa73f55df612b7c840af2963909a4907d987",
+          "bytes": 721022,
+          "week": 162,
+          "catalogueId": "5ed41340-df48-45ec-9e50-60273e6ddf8e",
+          "sessionId": "m4-native-industry",
+          "stateDigest": "62f6fae90cdb88672cb26da8285eb187c666cc0bdfe3aa03f884721c9da5df92",
+          "checkpointSha256": "6c7dafdf4843f7953b33309a357d371a2f4ccbc473eece740e693b2e0baf662a"
+        },
+        "paid": {
+          "file": "profiles/paid/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "c7980b807ea4faa348e3c11e8f3ef3882b7e57441f357270ce489a3938d474e6",
+          "bytes": 725602,
+          "week": 162,
+          "catalogueId": "49147acc-b25f-43ec-aee9-b69496106ec1",
+          "sessionId": "m4-native-paid",
+          "stateDigest": "f49a4e5a6f7f0bd55c0e5ea7d81d2fc43de03004e1e6ecf05048149de0c97c61",
+          "checkpointSha256": "82b928282791d7703bcc2490cea6b9544c6e9c71667655fe5eb862449fc4daf3"
+        },
+        "partial": {
+          "file": "profiles/partial/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "39bc4f0e01c2652c092b1ed88de4ee18df49539c2fd522da1dbabe2e9cf79cf9",
+          "bytes": 725317,
+          "week": 162,
+          "catalogueId": "23b97f22-1304-42a2-a888-6847216923a5",
+          "sessionId": "m4-native-partial",
+          "stateDigest": "406e07a2a60badb0744c0c0b9d42bfb8b76e4094aa619e3531e4fda8953b3e2c",
+          "checkpointSha256": "36a3e378b30340373ebc27479d69527f5eb4827c2e1585755ec16f5606f17849"
+        },
+        "expired": {
+          "file": "profiles/expired/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "67c26c254d3fef4a7a9fbf2ac4ed8499a4434606daf72674a9c0bdcde4fa6472",
+          "bytes": 760105,
+          "week": 175,
+          "catalogueId": "9c6210d4-5b20-45f5-8283-ce0524b87a1b",
+          "sessionId": "m4-native-expired",
+          "stateDigest": "ee0c03d946ab5a14d730f586ada532d7c9a644370f59665033f78edc281cdff7",
+          "checkpointSha256": "df1c15e3afc5b2458222e8f68e3be18221d7b5d9430104b7864f056a38d3d689"
+        },
+        "acquired": {
+          "file": "profiles/acquired/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "6793404def03345c40c6f0aacef0ffdfc0245b02d82ea705806de5b73210e345",
+          "bytes": 741806,
+          "week": 162,
+          "catalogueId": "1bfdc153-60b7-4dba-bb6e-a605d422238e",
+          "sessionId": "m4-native-acquired",
+          "stateDigest": "622e09c474d52415ce5ca75505c0aa7db5f9ba65dc20d257ee2eb96efbda311e",
+          "checkpointSha256": "9cc32f4b6351d0f4e53abe9cc581fc8b8f54bade90cd0f67ee24d72b4ab31f29"
+        }
+      },
+      "files": {
+        "unity/Assets/Studio/Tests/EditMode/Fixtures/m4-financial-quotes.json": {
+          "historical": {
+            "file": "unity/Assets/Studio/Tests/EditMode/Fixtures/m4-financial-quotes.json",
+            "sha256": "eed48377a90c583865bf15c73e605d5c1653c2dbe199e552804ddc9812c8a1d1",
+            "bytes": 4215129
+          },
+          "current": {
+            "file": "unity/Assets/Studio/Tests/EditMode/Fixtures/m4-financial-quotes.json",
+            "sha256": "d3275353d532fd10ccb87303cbee95b3b9c958fff505080145abd92f00c209e7",
+            "bytes": 4215127
+          }
+        },
+        "unity/Assets/Studio/Tests/EditMode/Fixtures/m4-financial-quotes.manifest.json": {
+          "historical": {
+            "file": "unity/Assets/Studio/Tests/EditMode/Fixtures/m4-financial-quotes.manifest.json",
+            "sha256": "62f128324dba28b7486372c7bf168737641496416f8fcc4f8ed58a804ca40e50",
+            "bytes": 10600
+          },
+          "current": {
+            "file": "unity/Assets/Studio/Tests/EditMode/Fixtures/m4-financial-quotes.manifest.json",
+            "sha256": "56c6f2ab817a2788240f1a12d5207f5eeef1534956298e5b6b1dff6437cdd61f",
+            "bytes": 10600
+          }
+        }
+      }
+    },
+    "m4-extra": {
+      "originalProvenanceSha256": "ac526af7b3b47ac4b43f4acab53407d1dbc7dce29da2b05474d484ed80a73a21",
+      "currentProvenanceSha256": "d353c0976d05510e91518c86ba93bca5a9e781a2bd5a538135f45b2fc9f4dec0",
+      "comparedReferenceStates": [],
+      "originalProfiles": {},
+      "currentProfiles": {},
+      "files": {
+        "unity/Assets/Studio/Tests/EditMode/Fixtures/m4-financial-refusals.json": {
+          "historical": {
+            "file": "unity/Assets/Studio/Tests/EditMode/Fixtures/m4-financial-refusals.json",
+            "sha256": "f05f07b1ead661b8a555359c2ee9f58d5bb08ef4c81d2dff07e26b77f4b44313",
+            "bytes": 4545
+          },
+          "current": {
+            "file": "unity/Assets/Studio/Tests/EditMode/Fixtures/m4-financial-refusals.json",
+            "sha256": "80342c23dd62820222e0a1d45b491adc995e9ab9bec683f676ce1b033f98011c",
+            "bytes": 4546
+          }
+        }
+      }
+    },
+    "m5": {
+      "originalProvenanceSha256": "b8597c01a1d450bd654e14df874e38a6bb3144b55202396b04cefeeb862cfa8d",
+      "currentProvenanceSha256": "9d886c96a25cd7fbe76f665760c43d53c0ded8079b9fbcf94b94bbc5c7d905cc",
+      "comparedReferenceStates": [
+        "opening",
+        "live",
+        "openingNext",
+        "progress",
+        "cancelled",
+        "progressNext",
+        "broke",
+        "payable",
+        "settled",
+        "payableNext"
+      ],
+      "originalProfiles": {
+        "opening": {
+          "file": "profiles/opening/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "7009b047cb0378e87c19ff23d2b2a8a5b8320148769c3ea712f1692ef12e2539",
+          "bytes": 1138621,
+          "week": 428,
+          "stateDigest": "60f3006adca1283f4d7b7481f19fc2f5bee928e8f311f89215fd9f369d5f58c1",
+          "catalogueId": "9b210db9-19fb-4dec-bd3a-3ec8f340ead5",
+          "sessionId": "m5-native-opening",
+          "checkpointSha256": "7af55a5e11fb1425a7de1cf64d864d63f4b52bdb94372bad636e8177a38a33a4"
+        },
+        "payable": {
+          "file": "profiles/payable/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "7ee399396485595fd506c6b58cf4b06c20c25aabaa0308640c35b316968cac6b",
+          "bytes": 1145185,
+          "week": 429,
+          "stateDigest": "05e41c5b6377a46a399ddcecb4f9da9ed2fcba1b7ebd73a62948fa18a480d982",
+          "catalogueId": "8b9340f9-39e3-4b46-ad27-0c9a7cac2d6a",
+          "sessionId": "m5-native-payable",
+          "checkpointSha256": "7ece724aaa9084af8292ca3302eba9d6e2268ac1457665888fa7f137900c1ca1"
+        }
+      },
+      "currentProfiles": {
+        "opening": {
+          "file": "profiles/opening/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "8b547531f3b41ed27307695f5237e9815127482fe45112d6a663a69e00cbe835",
+          "bytes": 1138633,
+          "week": 428,
+          "stateDigest": "60f3006adca1283f4d7b7481f19fc2f5bee928e8f311f89215fd9f369d5f58c1",
+          "catalogueId": "11a64acd-190a-4a7a-8766-3b9ed8fb5741",
+          "sessionId": "m5-native-opening",
+          "checkpointSha256": "6f328cb8f4f3adf65e44ce6b5fd16b03ca921e3fce7da2cd896323b967b4ebc0"
+        },
+        "payable": {
+          "file": "profiles/payable/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "5bdd194da0122c66ccad3684863c7b88824e815e339f9f146159349120ccd16e",
+          "bytes": 1145197,
+          "week": 429,
+          "stateDigest": "05e41c5b6377a46a399ddcecb4f9da9ed2fcba1b7ebd73a62948fa18a480d982",
+          "catalogueId": "7504b4b6-f28d-47aa-93d5-5feab8e752e3",
+          "sessionId": "m5-native-payable",
+          "checkpointSha256": "0d4499e3b954776936e0ffe83a2e5bcb5e9117a0e24ee5cb6f9ef438fae8a86d"
+        }
+      },
+      "files": {
+        "unity/Assets/Studio/Tests/EditMode/Fixtures/m5-television.json": {
+          "historical": {
+            "file": "unity/Assets/Studio/Tests/EditMode/Fixtures/m5-television.json",
+            "sha256": "f8cb13259fb5cdd35614a884262725aa0e311641f43bd47553327f3a98af01a9",
+            "bytes": 10113269
+          },
+          "current": {
+            "file": "unity/Assets/Studio/Tests/EditMode/Fixtures/m5-television.json",
+            "sha256": "49ea615a3e900d60ee760f98aa5521f362be466ac967bdec36383a2c31984ffe",
+            "bytes": 10134106
+          }
+        },
+        "unity/Assets/Studio/Tests/EditMode/Fixtures/m5-television.manifest.json": {
+          "historical": {
+            "file": "unity/Assets/Studio/Tests/EditMode/Fixtures/m5-television.manifest.json",
+            "sha256": "fe473bc8cdceaf1fb80e90ef4adc1173722a1507ac378f4e18996e3fed9fad2f",
+            "bytes": 6679
+          },
+          "current": {
+            "file": "unity/Assets/Studio/Tests/EditMode/Fixtures/m5-television.manifest.json",
+            "sha256": "2e7009109f4b25dc7f35c77dc7e7a0cfe8de9118d904c021ee3ba06be1d4a32b",
+            "bytes": 7881
+          }
+        }
+      }
+    },
+    "m5-lab": {
+      "originalProvenanceSha256": "799cb9b9c06e5f9faa6a5d9e93c3c656db987da6a079f55292393a1a4012ae7e",
+      "currentProvenanceSha256": "ece08afd78c31a24174c699619b95c12119e9fe3dc580f03474037f9139d3e73",
+      "comparedReferenceStates": [
+        "laboratory",
+        "laboratoryNext",
+        "live",
+        "progress",
+        "progressNext",
+        "cancelled"
+      ],
+      "originalProfiles": {
+        "laboratory": {
+          "file": "profiles/laboratory/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "71e05c3f9697515301941ac5617947cc0aaf749e2ff85dd135ab19d0ed1dc348",
+          "bytes": 1152988,
+          "week": 440,
+          "stateDigest": "1ea8c8254a23994803b110919d393ae7969794e140414a3c28e6d672df306720",
+          "catalogueId": "2c2cce9b-50e8-43bc-9a6e-4f23a46a6e21",
+          "sessionId": "m5-native-laboratory",
+          "checkpointSha256": "ee2d4f60eaf2dc2f97ae99e754d2c8cfd24fe83805ab7394e5c95a01b3b92dd0"
+        }
+      },
+      "currentProfiles": {
+        "laboratory": {
+          "file": "profiles/laboratory/bridge-runtime/bridge-runtime-v1.json",
+          "sha256": "64473016817b23bd2d2c185e886b1f2960c51e5df90fca04e8302db9b4f15266",
+          "bytes": 1153000,
+          "week": 440,
+          "stateDigest": "1ea8c8254a23994803b110919d393ae7969794e140414a3c28e6d672df306720",
+          "catalogueId": "e5d230fb-9140-466a-9a2b-ef561260c75e",
+          "sessionId": "m5-native-laboratory",
+          "checkpointSha256": "410bf2c3f67e9ac529b6d3641eabec847fe61854ebfbb38196f8a11c1d263805"
+        }
+      },
+      "files": {
+        "unity/Assets/Studio/Tests/EditMode/Fixtures/m5-television-laboratory.json": {
+          "historical": {
+            "file": "unity/Assets/Studio/Tests/EditMode/Fixtures/m5-television-laboratory.json",
+            "sha256": "82e638118b3354a39c6df355697cf9190ff83cdd02c39f6c0f06c6b1cb28565e",
+            "bytes": 7730660
+          },
+          "current": {
+            "file": "unity/Assets/Studio/Tests/EditMode/Fixtures/m5-television-laboratory.json",
+            "sha256": "8dc6db1eb71c7011be20e26f720756b5b3dab1ab1e3fc92ba14abeec6100dd19",
+            "bytes": 7741897
+          }
+        }
+      }
+    },
+    "m6": {
+      "baselineProvenanceSha256": "42c782837f731c64b7623f335eeb2366f3dbfc4448f2169d21095e8a775b509e",
+      "currentProvenanceSha256": "50ae29059c15e4f6af3209e500310c35063e9f82b9b7ac810dbbd1a9cc7d5a64",
+      "comparedReferenceStates": [
+        "opening",
+        "openingNext",
+        "booked",
+        "cancelled",
+        "advanced",
+        "bookedNext",
+        "cancelledAfterAdvance",
+        "progressAfterLateCancel"
+      ],
+      "files": {
+        "Assets/Studio/Tests/EditMode/Fixtures/m6-featured.json": {
+          "old": "6b6c6ac48a670cafdd86fccc664a5ff79fd056b41a7d9e75b432acc15db10651",
+          "new": "b21d9ddab411e2449e43da08de523592a49e4a3a9b9d80449917b790ea16c4b8"
+        },
+        "Assets/Studio/Tests/EditMode/Fixtures/m6-featured.manifest.json": {
+          "old": "5c38394d01c546124fcd17c73b31efbe1807cb15c0b87e4ecfbfa2a388843550",
+          "new": "152843196aea10fa2147da6d4affa3725a7990132b3f0f66ea291e73913dbfeb"
+        }
+      }
+    }
+  },
+  "baselineRecordsCommit": "2c7977b9e2d6a46df84de0f386500ab7c0a4a73a",
+  "producerInputs": {
+    "m2/generate.mjs": {
+      "qualified": "863325fa54636854862a4df574e28a4e44ca0b145dd34f33bd3783e1cc02d875",
+      "current": "863325fa54636854862a4df574e28a4e44ca0b145dd34f33bd3783e1cc02d875"
+    },
+    "m2/engine-runtime.mjs": {
+      "qualified": "2c7b4cb61181e96c69a8b8ed6a51c8079428dc78785607803d59e108dce09806",
+      "current": "403b24a7767ee69f4d171ce898781358d61ade187474cd24ed15c28be204701a"
+    },
+    "m2/read-season.mjs": {
+      "qualified": "54ed1fed5742a20191b1e44e381697e0cd99534d71c7e9b7a387eb10c2c34905",
+      "current": "54ed1fed5742a20191b1e44e381697e0cd99534d71c7e9b7a387eb10c2c34905"
+    },
+    "m3/engine-runtime.mjs": {
+      "qualified": "2e21d256353da7a269ef1ac9387263a1269da06a01ad97b264f8155d9b7ec62b",
+      "current": "c88bbfe9aae7677fba8f4e9ceaa110609418bd776b5bc4792170044096d437ff"
+    },
+    "m3/generate.mjs": {
+      "qualified": "b4a9a5b8c976521439e8b583dbd7cdfeaf017414fe49bce2d5b8a558dc0ea67f",
+      "current": "b4a9a5b8c976521439e8b583dbd7cdfeaf017414fe49bce2d5b8a558dc0ea67f"
+    },
+    "m3/estate-producer.test.mjs": {
+      "qualified": "99c923804b34c180d91da853017f794f288eed3abaa99854a23e9de8a56b259e",
+      "current": "99c923804b34c180d91da853017f794f288eed3abaa99854a23e9de8a56b259e"
+    },
+    "m3/readback.py": {
+      "qualified": "6a2926e8442697aacbbd1fcbe371801ce3408d45a28be3c2dc8df429af1faa3c",
+      "current": "6a2926e8442697aacbbd1fcbe371801ce3408d45a28be3c2dc8df429af1faa3c"
+    },
+    "m4/generate.mjs": {
+      "qualified": "a4e74ed810de12b6d3ae516c26ed505713be2ab08dd0a3e1c2f7a6c366a30d45",
+      "current": "a4e74ed810de12b6d3ae516c26ed505713be2ab08dd0a3e1c2f7a6c366a30d45"
+    },
+    "m4/engine-runtime.mjs": {
+      "qualified": "2e21d256353da7a269ef1ac9387263a1269da06a01ad97b264f8155d9b7ec62b",
+      "current": "c88bbfe9aae7677fba8f4e9ceaa110609418bd776b5bc4792170044096d437ff"
+    },
+    "m4/financial-producer.test.mjs": {
+      "qualified": "ea27ddbdfab14b325bf9a1977c1475f83190ddc3fe813d0a64516fd6b5e4e7d8",
+      "current": "ea27ddbdfab14b325bf9a1977c1475f83190ddc3fe813d0a64516fd6b5e4e7d8"
+    },
+    "m4/readback.py": {
+      "qualified": "7d271db2df79e0aab0086baca42ad51ca5f19132f21c7556276d17595e1908f2",
+      "current": "7d271db2df79e0aab0086baca42ad51ca5f19132f21c7556276d17595e1908f2"
+    },
+    "m4-extra/generate.mjs": {
+      "qualified": "87f4e6e3a2aea33faf2f704e560dd8f3abd60eba727938096d98e9564d663d95",
+      "current": "fa429806d76d967c5d79081007b3ca9877827a5dc7de0700ce365a87b070cf73"
+    },
+    "m4-extra/engine-runtime.mjs": {
+      "qualified": "2c7b4cb61181e96c69a8b8ed6a51c8079428dc78785607803d59e108dce09806",
+      "current": "403b24a7767ee69f4d171ce898781358d61ade187474cd24ed15c28be204701a"
+    },
+    "m5/generate.mjs": {
+      "qualified": "94f58853195dd8faa569b2e8e26e8a5b5c33c3d38f014b942aefe71d41321e24",
+      "current": "94f58853195dd8faa569b2e8e26e8a5b5c33c3d38f014b942aefe71d41321e24"
+    },
+    "m5/television-producer.test.mjs": {
+      "qualified": "51009c1edc9a5d35ea7c1167198dfdaa6f486aa7a3ddffc349cf9a6428f33fa5",
+      "current": "c92c9202485116eb3ffb6781199be732e4f506844819dc8204bf6bc8e0cb5fad"
+    },
+    "m5/engine-runtime.mjs": {
+      "qualified": "2e21d256353da7a269ef1ac9387263a1269da06a01ad97b264f8155d9b7ec62b",
+      "current": "c88bbfe9aae7677fba8f4e9ceaa110609418bd776b5bc4792170044096d437ff"
+    },
+    "m5/readback.py": {
+      "qualified": "5cbc53c8c08a505917bea4d0d4d6aaf1cdc46c7b7743db470d16c1df16b74630",
+      "current": "5cbc53c8c08a505917bea4d0d4d6aaf1cdc46c7b7743db470d16c1df16b74630"
+    },
+    "m5-lab/generate.mjs": {
+      "qualified": "982ed19276c718e0273f42c44ab04280bc1da96bf3d8e392c7ff7048f13aebdf",
+      "current": "982ed19276c718e0273f42c44ab04280bc1da96bf3d8e392c7ff7048f13aebdf"
+    },
+    "m5-lab/laboratory-producer.test.mjs": {
+      "qualified": "5628c49fcd0d05cf73686c70430df8a25eb319fec27151d76b27d60fb825dc04",
+      "current": "d67d108def4e747ca8a56ce369d2c617f0df104dd69b4808e2c11b073ef9e8e3"
+    },
+    "m5-lab/engine-runtime.mjs": {
+      "qualified": "2e21d256353da7a269ef1ac9387263a1269da06a01ad97b264f8155d9b7ec62b",
+      "current": "c88bbfe9aae7677fba8f4e9ceaa110609418bd776b5bc4792170044096d437ff"
+    },
+    "m5-lab/readback.py": {
+      "qualified": "5cbc53c8c08a505917bea4d0d4d6aaf1cdc46c7b7743db470d16c1df16b74630",
+      "current": "5cbc53c8c08a505917bea4d0d4d6aaf1cdc46c7b7743db470d16c1df16b74630"
+    },
+    "m6/engine-runtime.mjs": {
+      "qualified": "e47487d6cb357542fc662b09ac3e8f79fcea24606e38ea7b2700ca3793fb975d",
+      "current": "b0e97588f42fb1238ac8b3031dfda62536f88c0b89c153c88d329ccd89175312"
+    },
+    "m6/featured-producer.test.mjs": {
+      "qualified": "f87fa74676829b257f72ec11027023cb39b7d393e900798d15f09027264c3a1e",
+      "current": "80d05f9a5c7e54b5bc803a229f25f1afa3d2ff009503cb0a72be8b9ac9680158"
+    },
+    "m6/readback.py": {
+      "qualified": "35535f3b32b005918a923677cd77c215b5de1199079233ef8f99f83f2c1ba91b",
+      "current": "82e8efeca4adabe61d6fa2e56b564391b4425be534c829b8a181f55ce2674706"
+    }
+  }
+}

@@ -1,10 +1,14 @@
 # HANDOFF
 
-## Cold start — M7 cross-platform saves in progress
+## Cold start — M7 cross-platform Save51 parity closed
 
-Engine `42c0e651968829346f6c3ac6cc883c6ceded452a` on `m7-cross-platform-saves` and Unity `aaa1e06d774738800654bc46bb37946cef049e6f` on `sprint15-consumer-20261028` are the current candidates. Both actual player exchanges and native named reloads completed. Independent replay from genuine native and Chrome-origin saves matched 14 prints byte-for-byte; Node founding independently from the same seed has last-bit numeric differences. The intermediate broad run has the 21 baseline failures, a sorted-test-list placement error and a new 5.73 s miss of the 5 s durable Save As budget. Final delta corrects the test ordering and one browser help label. Recheck both full affected files and original budgets, then issue exact-pair CF09 after the independent verdict.
+Codex completed both supervised player journeys. The original M6 campaign transferred from Unity at week 1885 to Chrome, advanced to week 1886, returned to Unity and reloaded at week 1887. A separately founded Chrome studio transferred to Unity at week 1, saved and reloaded at week 2, returned to Chrome and continued to week 3. All 14 Save51 comparisons from real starting worlds matched the independent controls byte-for-byte. The original named record and source library survived. [Gameplay, screenshots and digests](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M7/JOURNEYS.md)
 
-The coordinator owns the sole execution lane. Inspect both heavy locks and the matching evidence directory before continuing. The original week-1885 M6 named campaign and its private source library remain preserved. PR #20 remains draft. [M7 scope and source assignments](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M7/ENTRY.md)
+Published engine `42c0e651968829346f6c3ac6cc883c6ceded452a` on `m7-cross-platform-saves` and Unity `aaa1e06d774738800654bc46bb37946cef049e6f` on `sprint15-consumer-20261028` use protocol 4, projection 73, Save51. Full EditMode passed 2,252/2,252, full PlayMode passed 231 with two existing skips and macOS build passed. One independent reviewer accepted the exact pair. CF09 was emitted and reverified. [Qualified results](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M7/RESULTS.md) · [Attestation](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M7/CF09-ATTESTATION.json)
+
+The broad Bridge result was 1,163 pass, 21 inherited failures and two TODO. R8 durable Save As timed out on the first broad run, passed in 3.416 s in its complete file and reported pass at 6.773 s on final broad against a 5 s budget. No waiver. Fresh world generation from the same seed can differ between Node and Chrome. Save exchange and continued gameplay from those files matched. Native file transfer uses a JSON path, an 8 MiB cap and the existing Hollywood authority requirement. [Timing comparison](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M7/BRIDGE-COMPARISON.json)
+
+Both heavy-lane locks are absent. The supervised players and isolated Chrome journeys closed. PR #20 remains draft and unmerged on its original head. M7 is complete and control is with the Owner.
 
 ## Previous checkpoint — M6 continuation and featured appearances qualified
 

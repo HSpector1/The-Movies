@@ -1,0 +1,16 @@
+{
+  "generatedContractSha256": "d88201a2181412ca50e31698a47e0731eead4f29158c8f6583a36794faa2f9a6",
+  "generatorSourceSha256": "8e7dd85b870f965bcbd4265bed0fa3b041819d43be8168ac674128da6e45e56e",
+  "generatorVersion": 1,
+  "projectionVersion": 73,
+  "protocolVersion": 4,
+  "result": "PASS",
+  "schemaId": "sha256:33b1ddb1df8b5666ed8818815c51eb04eb4ab6f82b7167cb8ec175c625249e4b",
+  "typescriptCommit": "42c0e651968829346f6c3ac6cc883c6ceded452a",
+  "typescriptGeneratedContractGitBlob": "7336ee39f6f88c43fa72c24cf7e64958152f092c",
+  "typescriptRepository": "HSpector1/The-Movies",
+  "unityCommit": "aaa1e06d774738800654bc46bb37946cef049e6f",
+  "unityGeneratedContractGitBlob": "7336ee39f6f88c43fa72c24cf7e64958152f092c",
+  "unityRepository": "HSpector1/project-studio-unity-visual-spike",
+  "verificationMode": "seal"
+}

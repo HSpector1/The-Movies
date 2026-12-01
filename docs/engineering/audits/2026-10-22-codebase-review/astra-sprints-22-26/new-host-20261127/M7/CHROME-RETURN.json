@@ -1,0 +1,104 @@
+[
+  {
+    "event": "click",
+    "detail": "lot-return-dashboard"
+  },
+  {
+    "event": "click",
+    "detail": "open-saves"
+  },
+  {
+    "event": "click",
+    "detail": "saves-open-file"
+  },
+  {
+    "event": "choose file",
+    "detail": "B-return.json"
+  },
+  {
+    "event": "click",
+    "detail": "saves-import"
+  },
+  {
+    "event": "click",
+    "detail": "lot-return-dashboard"
+  },
+  {
+    "event": "click",
+    "detail": "open-saves"
+  },
+  {
+    "event": "click",
+    "detail": "download-save"
+  },
+  {
+    "event": "download",
+    "detail": {
+      "tag": "B-returned-chrome",
+      "downloadName": "project-studio-m7-chrome-studio-week2.json",
+      "seed": "m7-chrome-studio",
+      "week": "2"
+    }
+  },
+  {
+    "event": "click",
+    "detail": "lot-return-dashboard"
+  },
+  {
+    "event": "click",
+    "detail": "open-saves"
+  },
+  {
+    "event": "click",
+    "detail": "download-save"
+  },
+  {
+    "event": "download",
+    "detail": {
+      "tag": "B-reloaded-chrome",
+      "downloadName": "project-studio-m7-chrome-studio-week2.json",
+      "seed": "m7-chrome-studio",
+      "week": "2"
+    }
+  },
+  {
+    "event": "click",
+    "detail": "saves-back"
+  },
+  {
+    "event": "click",
+    "detail": "lot-return-dashboard"
+  },
+  {
+    "event": "click",
+    "detail": "advance-week"
+  },
+  {
+    "event": "click",
+    "detail": "lot-return-dashboard"
+  },
+  {
+    "event": "advanced",
+    "detail": {
+      "before": 2,
+      "after": 3
+    }
+  },
+  {
+    "event": "click",
+    "detail": "open-saves"
+  },
+  {
+    "event": "click",
+    "detail": "download-save"
+  },
+  {
+    "event": "download",
+    "detail": {
+      "tag": "B-finished",
+      "downloadName": "project-studio-m7-chrome-studio-week3.json",
+      "seed": "m7-chrome-studio",
+      "week": "3"
+    }
+  }
+]

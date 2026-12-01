@@ -1,0 +1,50 @@
+{
+  "native-export.jpg": {
+    "source": "m7-native-aaa1e06d774738800654bc46bb37946cef049e6f-origin-r1/origin-1796094247197561000-07-exported-view.jpg",
+    "sha256": "028914c4e2514754b67c4b0ae42f056c799911ac24bed68fe5fb7b742f2baeea"
+  },
+  "native-rejection.jpg": {
+    "source": "m7-native-aaa1e06d774738800654bc46bb37946cef049e6f-return-r1/reject-1796094317406448000-07-receipt-view.jpg",
+    "sha256": "d2ab53d0e8a4223af542a18313610c2c27323df5bc16822138dab179e4855777"
+  },
+  "native-week1887.jpg": {
+    "source": "m7-native-aaa1e06d774738800654bc46bb37946cef049e6f-return-r1/A-week-1796094443238617000-05-week-advanced-view.jpg",
+    "sha256": "6bf65887c373e1e500db47108583c4a42f565c69fabe2d8d4feb9240e91b3ec7"
+  },
+  "native-browser-import.jpg": {
+    "source": "m7-native-aaa1e06d774738800654bc46bb37946cef049e6f-return-r1/B-import-1796094487403503000-06-receipt-view.jpg",
+    "sha256": "24d33182bdea830637ce9fdec6cf9f9e7d003ce59f55d73bfccbd147ef40ec80"
+  },
+  "native-browser-reload.jpg": {
+    "source": "m7-native-aaa1e06d774738800654bc46bb37946cef049e6f-return-r1/B-reload-1796094544935384000-04-receipt-view.jpg",
+    "sha256": "da02c7872a5578febb2e77a26f22e4d51b235353208ae4cfb14b15001d7b7445"
+  },
+  "chrome-import-review.png": {
+    "source": "m7-chrome-first-r1/A-in-chrome-review.png",
+    "sha256": "1619e2b9fbbdd3da15eb1edd870adeb70f4101b697238cb282071353c8945f12"
+  },
+  "chrome-rejection.png": {
+    "source": "m7-chrome-first-r1/browser-rejected.png",
+    "sha256": "d85ed7be96da851108747399fb96ffd82872dd0f195892239440f7b8ca145cc8"
+  },
+  "chrome-week1886.png": {
+    "source": "m7-chrome-first-r1/A-return.png",
+    "sha256": "7436eb61e354681c88366aa14906992b47b8c8fe9038ca442d230279ba917fba"
+  },
+  "chrome-reload.png": {
+    "source": "m7-chrome-return-r1/B-reloaded-chrome.png",
+    "sha256": "40632518d102d646bffa500cc470e3a6b0e532a01951ead3efd4b37c1bacd3ad"
+  },
+  "chrome-week3.png": {
+    "source": "m7-chrome-return-r1/B-finished.png",
+    "sha256": "028ffdb0f5ea204c0831b8aaf750cdfe30daabd244b22e6a208f9a21509409d5"
+  },
+  "final-chrome-review.png": {
+    "source": "m7-chrome-final-r1/final-native-B-to-chrome-review.png",
+    "sha256": "a20e6ea65f1a94c922029c0d778dbf68364aa0d203929ac5708963d998843211"
+  },
+  "final-native-export.jpg": {
+    "source": "m7-native-aaa1e06d774738800654bc46bb37946cef049e6f-final-r1/pair-export-1796095121908136000-07-exported-view.jpg",
+    "sha256": "a766f21e02b43041bddea326267b3c71688a4ce6d101cbd1238e6d7061ccb819"
+  }
+}

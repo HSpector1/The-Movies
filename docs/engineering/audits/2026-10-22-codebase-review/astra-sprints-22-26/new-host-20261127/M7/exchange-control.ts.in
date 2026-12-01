@@ -1,0 +1,59 @@
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import path from 'node:path'
+import { createHash } from 'node:crypto'
+import { gunzipSync } from 'node:zlib'
+import { generateWorld } from '@ENGINE@/src/core/worldgen.ts'
+import { beginFounding } from '@ENGINE@/src/core/employment.ts'
+import { applyActions } from '@ENGINE@/src/core/actions.ts'
+import { tick } from '@ENGINE@/src/core/tick.ts'
+import { exportCurrentState, importSave, migrateToLive } from '@ENGINE@/src/core/save.ts'
+import { authoritativeDigest } from '@ENGINE@/bridge/session.ts'
+const ev=path.dirname(process.env.run!), ex=path.join(ev,'m7-work/exchange')
+const get=(name:string)=>fs.readFileSync(path.join(ex,name+'.json'),'utf8')
+const hash=(data:string|Buffer)=>createHash('sha256').update(data).digest('hex')
+const current=(bytes:string)=>migrateToLive(importSave(bytes)).state
+const next=(s:ReturnType<typeof current>)=>tick(s,{develop:true})
+const library=JSON.parse(fs.readFileSync(path.join(ev,'m6-native-d928acdbe2dba27965e303633e0b37a42bc4991b-p17-r1/profile/bridge-runtime/bridge-runtime-v1.json'),'utf8'))
+const old=JSON.parse(gunzipSync(Buffer.from(library.workingCheckpointJson.data,'base64')).toString())
+const a=current(old.currentSaveJson)
+assert.equal(authoritativeDigest(a),'5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e')
+const events=JSON.parse(fs.readFileSync(path.join(ev,process.env.CHROME_SOURCE!,'browser-input.json'),'utf8'))
+const signed=events.filter(({event})=>event==='founding sign').map(({detail})=>{
+ const match=detail.match(/^founding-sign-(.+)-(\d+)$/); assert(match);return {kind:'signContract',talentId:match[1],termWeeks:Number(match[2])}
+})
+assert.equal(signed.length,7)
+let b=beginFounding(generateWorld('m7-chrome-studio'))
+for(const action of signed)b=applyActions(b,[action])
+b=applyActions(b,[{kind:'foundStudio'},{kind:'activateStudioOperations'},{kind:'activateScriptDevelopment'},{kind:'activateCastingSessions'}])
+const browserFounder=current(get('B-founder'))
+assert.equal(browserFounder.seed,b.seed)
+assert.equal(browserFounder.market.tick,0)
+const firstEvents=JSON.parse(fs.readFileSync(path.join(ev,'m7-chrome-founding-r1/browser-input.json'),'utf8'))
+assert.deepEqual(firstEvents.filter(({event})=>event==='founding sign').map(x=>x.detail),events.filter(({event})=>event==='founding sign').map(x=>x.detail))
+assert.equal(get('B-founder-week1'),get('B-origin'),'replayed Chrome founding and its first advance must reproduce original Chrome export byte-for-byte')
+const seedOnly={test:'Independent fresh-seed origin comparison, separate from Save51 transfer',nodeDigest:authoritativeDigest(b),chromeDigest:authoritativeDigest(browserFounder),equal:exportCurrentState(b)===get('B-founder')}
+const b1=next(browserFounder), b2=next(b1),a1=next(a)
+const expected={'B-founder':browserFounder,'B-founder-week1':b1,'A-origin':a,'A-imported-chrome':a,'A-return':a1,'A-returned-unity':a1,'A-finished':next(a1),'B-origin':b1,'B-after-rejection':b1,'B-imported-unity':b1,'B-return':b2,'B-returned-chrome':b2,'B-reloaded-chrome':b2,'B-finished':next(b2)}
+const result=[]
+for(const [tag,state] of Object.entries(expected)){
+ const raw=get(tag),serialized=exportCurrentState(state),accepted=current(raw)
+ const digest=authoritativeDigest(accepted),control=authoritativeDigest(state)
+ if (digest!==control) {
+   const differences=[]
+   const compare=(x,y,where)=>{
+     if(differences.length>=15||x===y)return
+     if(x&&y&&typeof x==='object'&&typeof y==='object'){
+       for(const k of new Set([...Object.keys(x),...Object.keys(y)]))compare(x[k],y[k],where+'.'+k)
+     }else differences.push({where,expected:x,received:y})
+   }
+   compare(JSON.parse(serialized),JSON.parse(raw),'save')
+   fs.writeFileSync(path.join(process.env.run!,tag+'-diagnostic.json'),JSON.stringify(differences,null,2))
+ }
+ const item={tag,saveVersion:importSave(raw).saveVersion,seed:state.seed,week:state.market.tick,cash:state.studio.cash,bytes:Buffer.byteLength(raw),fileSha256:hash(raw),controlDigest:control,digest,equalBytes:raw===serialized,studio:state.hollywood?.playerStudioId,studioName:state.hollywood?.identities.find(i=>i.studioId===state.hollywood.playerStudioId)?.name,bookings:state.cameos?.bookings?.length??0,industryRecords:state.hollywood?.receipts.length,activeFilms:state.studio.activeProductions.length,released:state.studio.releasedFilms.length,industryFilms:state.hollywood?.films.length,ledgerEntries:Array.isArray(state.ledger)?state.ledger.length:null,contracts:state.contracts.length,sections:Object.fromEntries(['studio','ledger','cameos','rights','hollywood','franchises','contracts','market'].map(k=>[k,Object.hasOwn(accepted,k)?hash(JSON.stringify((accepted as any)[k])):null]))}
+ result.push(item)
+ fs.writeFileSync(path.join(process.env.run!,'comparisons.json'),JSON.stringify({signed,seedOnly,cases:result},null,2)+'\n')
+
+}
+assert(result.every(r=>r.equalBytes && r.controlDigest===r.digest), 'See comparisons.json and private diagnostic paths')
+console.log('All '+result.length+' exported prints match independent core replay and Save51 bytes.')

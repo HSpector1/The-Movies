@@ -1,0 +1,1121 @@
+{
+  "originalM6Library": {
+    "relativeSource": "m6-native-d928acdbe2dba27965e303633e0b37a42bc4991b-p17-r1/profile/bridge-runtime/bridge-runtime-v1.json",
+    "beforeSha256": "3efda936eaaf7b7cf6030df6b0bf207d852f8d9d4126548f45e1ed9be9594a3d",
+    "afterSha256": "3efda936eaaf7b7cf6030df6b0bf207d852f8d9d4126548f45e1ed9be9594a3d",
+    "namedId": "cbb1fd6b-5332-463f-bc0b-ecd5af0757e8",
+    "namedRevision": 1
+  },
+  "returnedLibraryPrivate": {
+    "path": "m7-native-aaa1e06d774738800654bc46bb37946cef049e6f-return-r1/profile/bridge-runtime/bridge-runtime-v1.json",
+    "sha256": "6608cb29df077889ff14590d3ec96a2c82f034fbbcf40ea442f77bd4c7f04da2"
+  },
+  "receipts": [
+    {
+      "operation": "save",
+      "catalogueRevision": 1,
+      "commandId": "c3ad8133-8e92-40e1-8aa4-f110de35897b",
+      "originatingSessionId": "m6-native-p17",
+      "requestSha256": "1a46a36daa6bc122fdf5d8a0ee52afde91ed335da2d005050964dcd01eab0493"
+    },
+    {
+      "operation": "load",
+      "catalogueRevision": 2,
+      "commandId": "5cd2ffe5-8207-45cb-b4b2-42fd40bf2b14",
+      "originatingSessionId": "m6-native-p17",
+      "requestSha256": "4e9e3937106e46fd79abac16e512fcd6297afe63418d00a4134636c082c58802"
+    },
+    {
+      "operation": "importCopy",
+      "catalogueRevision": 3,
+      "commandId": "8ffd8f82-b2d4-4b4d-9515-49abb2a19159",
+      "originatingSessionId": "c0c59560-d803-445c-835d-e388db16225c",
+      "requestSha256": "ed0031f7d14b5ec872619a07aeb125ca9db1a6bb668ff7f3d069e57426d538ae"
+    },
+    {
+      "operation": "load",
+      "catalogueRevision": 4,
+      "commandId": "f432076e-e7b0-4cf6-a4db-ccecfc062701",
+      "originatingSessionId": "c0c59560-d803-445c-835d-e388db16225c",
+      "requestSha256": "98ce7f6bb645affe2c1af339b7109656d4ed1c5bacedc9ae31295ca011b028d4"
+    },
+    {
+      "operation": "save",
+      "catalogueRevision": 5,
+      "commandId": "820ef3c9-b371-4347-9b16-5a354ec81249",
+      "originatingSessionId": "1c5be086-fa48-4271-8e1f-578b37ff85a0",
+      "requestSha256": "a47440c986d659e25060064806d2b6c19c67fdacb50065d13558b4d5297c1f98"
+    },
+    {
+      "operation": "load",
+      "catalogueRevision": 6,
+      "commandId": "3dfcae03-9bd4-420a-91f9-28362c887962",
+      "originatingSessionId": "1c5be086-fa48-4271-8e1f-578b37ff85a0",
+      "requestSha256": "13086445c373edaaeb0c42eecff13fe223d61a1541c30dbcf47870204a7134b0"
+    },
+    {
+      "operation": "importCopy",
+      "catalogueRevision": 7,
+      "commandId": "d7383410-99ee-4888-ad83-8a023dbc5143",
+      "originatingSessionId": "6f4cf7af-7da4-40e3-a05e-cb225b92235c",
+      "requestSha256": "b682d3ea0a8234d3c5a6e3854958d80946e3b526764e10448945c4844ec5e605"
+    },
+    {
+      "operation": "load",
+      "catalogueRevision": 8,
+      "commandId": "27bdcb77-a9a3-4291-8734-37ac4a9e1cab",
+      "originatingSessionId": "6f4cf7af-7da4-40e3-a05e-cb225b92235c",
+      "requestSha256": "af2295c48598ecfd41c827e7563e682f3626d5cfb83b6c6868a38804a127019a"
+    },
+    {
+      "operation": "save",
+      "catalogueRevision": 9,
+      "commandId": "3a2f9ac4-ce9b-4458-8a3f-3f0aad787ee9",
+      "originatingSessionId": "30ba1912-e355-42c3-8999-7bc26f0a44e1",
+      "requestSha256": "2a03c4ff999f06893e33cf7baa8ef6a1650d8e863508aa0d54db3793c1c440a9"
+    },
+    {
+      "operation": "load",
+      "catalogueRevision": 10,
+      "commandId": "ced2264c-7625-417f-9ce4-5d579ad92bdb",
+      "originatingSessionId": "30ba1912-e355-42c3-8999-7bc26f0a44e1",
+      "requestSha256": "a379a0304815414ba5a530d8f97b0f897ddb3f6c76bca3eb6a3cad2f681f18c2"
+    }
+  ],
+  "afterEachPlayerAction": {
+    "A-export": {
+      "working": {
+        "checkpointSHA256": "fc7f1f8b744adf28c439052d100e72e3821dbdef62dfa9eb8feb9f1528c324af",
+        "stateDigest": "e78281ed1643d62b3ba24382f28dedb89ce84e9f35aaa1518c59808c9c6e05cd",
+        "revision": 0,
+        "session": "1c5be086-fa48-4271-8e1f-578b37ff85a0",
+        "saveVersion": 51,
+        "week": 1886,
+        "studioName": null,
+        "foundingComplete": true,
+        "contracts": 11,
+        "released": 1,
+        "active": 1,
+        "journalCount": 0
+      },
+      "activeCampaignId": "c0f47edc-94d9-4051-9494-0640c087fae0",
+      "catalogueRevision": 4,
+      "sourceLibrarySha256": "849b891ad592fe733002da12ad2cd0279eb9e74774541b190d1add7c5f5eaa0f",
+      "named": [
+        {
+          "id": "cbb1fd6b-5332-463f-bc0b-ecd5af0757e8",
+          "label": "M6 P17 Casting",
+          "slotRevision": 1,
+          "checkpointSHA256": "8ec5f68fb25aee7d83aee64b8518e9289b9975b25e7fee263be515528fb7a47a",
+          "stateDigest": "5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e",
+          "revision": 0,
+          "session": "b1a22ff9-9251-494a-98b3-9abdfe62c82f",
+          "saveVersion": 51,
+          "week": 1885,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 11,
+          "released": 1,
+          "active": 1,
+          "journalCount": 0
+        },
+        {
+          "id": "c0f47edc-94d9-4051-9494-0640c087fae0",
+          "label": "M7 Return A",
+          "slotRevision": 0,
+          "checkpointSHA256": "6161c824d8b0c5d2106c76ac24f02a210eddb1f55b8cec3bf6d163b301035972",
+          "stateDigest": "e78281ed1643d62b3ba24382f28dedb89ce84e9f35aaa1518c59808c9c6e05cd",
+          "revision": 0,
+          "session": "8253521a-948d-49b9-b7c1-8f657738b426",
+          "saveVersion": 51,
+          "week": 1886,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 11,
+          "released": 1,
+          "active": 1,
+          "journalCount": 0
+        }
+      ]
+    },
+    "A-final": {
+      "working": {
+        "checkpointSHA256": "003fe0d1372a3ebddec101f49b6634796b24ff201c0b81c5e515aaa48779f86a",
+        "stateDigest": "e38de23354f38247fd11fa093498847dbd6934c0e072b710974a35d251675fa4",
+        "revision": 0,
+        "session": "6f4cf7af-7da4-40e3-a05e-cb225b92235c",
+        "saveVersion": 51,
+        "week": 1887,
+        "studioName": null,
+        "foundingComplete": true,
+        "contracts": 11,
+        "released": 1,
+        "active": 1,
+        "journalCount": 0
+      },
+      "activeCampaignId": "c0f47edc-94d9-4051-9494-0640c087fae0",
+      "catalogueRevision": 6,
+      "sourceLibrarySha256": "ddf0d266447b89d6055e7f34b9f68cfc85e771e013a56153860f0f903c9719ae",
+      "named": [
+        {
+          "id": "cbb1fd6b-5332-463f-bc0b-ecd5af0757e8",
+          "label": "M6 P17 Casting",
+          "slotRevision": 1,
+          "checkpointSHA256": "8ec5f68fb25aee7d83aee64b8518e9289b9975b25e7fee263be515528fb7a47a",
+          "stateDigest": "5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e",
+          "revision": 0,
+          "session": "b1a22ff9-9251-494a-98b3-9abdfe62c82f",
+          "saveVersion": 51,
+          "week": 1885,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 11,
+          "released": 1,
+          "active": 1,
+          "journalCount": 0
+        },
+        {
+          "id": "c0f47edc-94d9-4051-9494-0640c087fae0",
+          "label": "M7 Return A",
+          "slotRevision": 1,
+          "checkpointSHA256": "b2dd2ffa59650bffffe90d09c3184590646e9de9c96e306171191b518e01e1fe",
+          "stateDigest": "e38de23354f38247fd11fa093498847dbd6934c0e072b710974a35d251675fa4",
+          "revision": 1,
+          "session": "1c5be086-fa48-4271-8e1f-578b37ff85a0",
+          "saveVersion": 51,
+          "week": 1887,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 11,
+          "released": 1,
+          "active": 1,
+          "journalCount": 2
+        }
+      ]
+    },
+    "A-import": {
+      "working": {
+        "checkpointSHA256": "cb8fc5e67123883e172b81598c3391c3aecc4fade7918a0b1d20ae354cc48839",
+        "stateDigest": "5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e",
+        "revision": 0,
+        "session": "c0c59560-d803-445c-835d-e388db16225c",
+        "saveVersion": 51,
+        "week": 1885,
+        "studioName": null,
+        "foundingComplete": true,
+        "contracts": 11,
+        "released": 1,
+        "active": 1,
+        "journalCount": 0
+      },
+      "activeCampaignId": "cbb1fd6b-5332-463f-bc0b-ecd5af0757e8",
+      "catalogueRevision": 3,
+      "sourceLibrarySha256": "4cccb3afa7314d00f9fc707946e75274cb017356c8dec83a9e5312495524d719",
+      "named": [
+        {
+          "id": "cbb1fd6b-5332-463f-bc0b-ecd5af0757e8",
+          "label": "M6 P17 Casting",
+          "slotRevision": 1,
+          "checkpointSHA256": "8ec5f68fb25aee7d83aee64b8518e9289b9975b25e7fee263be515528fb7a47a",
+          "stateDigest": "5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e",
+          "revision": 0,
+          "session": "b1a22ff9-9251-494a-98b3-9abdfe62c82f",
+          "saveVersion": 51,
+          "week": 1885,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 11,
+          "released": 1,
+          "active": 1,
+          "journalCount": 0
+        },
+        {
+          "id": "c0f47edc-94d9-4051-9494-0640c087fae0",
+          "label": "M7 Return A",
+          "slotRevision": 0,
+          "checkpointSHA256": "6161c824d8b0c5d2106c76ac24f02a210eddb1f55b8cec3bf6d163b301035972",
+          "stateDigest": "e78281ed1643d62b3ba24382f28dedb89ce84e9f35aaa1518c59808c9c6e05cd",
+          "revision": 0,
+          "session": "8253521a-948d-49b9-b7c1-8f657738b426",
+          "saveVersion": 51,
+          "week": 1886,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 11,
+          "released": 1,
+          "active": 1,
+          "journalCount": 0
+        }
+      ]
+    },
+    "A-load": {
+      "working": {
+        "checkpointSHA256": "fc7f1f8b744adf28c439052d100e72e3821dbdef62dfa9eb8feb9f1528c324af",
+        "stateDigest": "e78281ed1643d62b3ba24382f28dedb89ce84e9f35aaa1518c59808c9c6e05cd",
+        "revision": 0,
+        "session": "1c5be086-fa48-4271-8e1f-578b37ff85a0",
+        "saveVersion": 51,
+        "week": 1886,
+        "studioName": null,
+        "foundingComplete": true,
+        "contracts": 11,
+        "released": 1,
+        "active": 1,
+        "journalCount": 0
+      },
+      "activeCampaignId": "c0f47edc-94d9-4051-9494-0640c087fae0",
+      "catalogueRevision": 4,
+      "sourceLibrarySha256": "849b891ad592fe733002da12ad2cd0279eb9e74774541b190d1add7c5f5eaa0f",
+      "named": [
+        {
+          "id": "cbb1fd6b-5332-463f-bc0b-ecd5af0757e8",
+          "label": "M6 P17 Casting",
+          "slotRevision": 1,
+          "checkpointSHA256": "8ec5f68fb25aee7d83aee64b8518e9289b9975b25e7fee263be515528fb7a47a",
+          "stateDigest": "5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e",
+          "revision": 0,
+          "session": "b1a22ff9-9251-494a-98b3-9abdfe62c82f",
+          "saveVersion": 51,
+          "week": 1885,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 11,
+          "released": 1,
+          "active": 1,
+          "journalCount": 0
+        },
+        {
+          "id": "c0f47edc-94d9-4051-9494-0640c087fae0",
+          "label": "M7 Return A",
+          "slotRevision": 0,
+          "checkpointSHA256": "6161c824d8b0c5d2106c76ac24f02a210eddb1f55b8cec3bf6d163b301035972",
+          "stateDigest": "e78281ed1643d62b3ba24382f28dedb89ce84e9f35aaa1518c59808c9c6e05cd",
+          "revision": 0,
+          "session": "8253521a-948d-49b9-b7c1-8f657738b426",
+          "saveVersion": 51,
+          "week": 1886,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 11,
+          "released": 1,
+          "active": 1,
+          "journalCount": 0
+        }
+      ]
+    },
+    "A-reload": {
+      "working": {
+        "checkpointSHA256": "003fe0d1372a3ebddec101f49b6634796b24ff201c0b81c5e515aaa48779f86a",
+        "stateDigest": "e38de23354f38247fd11fa093498847dbd6934c0e072b710974a35d251675fa4",
+        "revision": 0,
+        "session": "6f4cf7af-7da4-40e3-a05e-cb225b92235c",
+        "saveVersion": 51,
+        "week": 1887,
+        "studioName": null,
+        "foundingComplete": true,
+        "contracts": 11,
+        "released": 1,
+        "active": 1,
+        "journalCount": 0
+      },
+      "activeCampaignId": "c0f47edc-94d9-4051-9494-0640c087fae0",
+      "catalogueRevision": 6,
+      "sourceLibrarySha256": "ddf0d266447b89d6055e7f34b9f68cfc85e771e013a56153860f0f903c9719ae",
+      "named": [
+        {
+          "id": "cbb1fd6b-5332-463f-bc0b-ecd5af0757e8",
+          "label": "M6 P17 Casting",
+          "slotRevision": 1,
+          "checkpointSHA256": "8ec5f68fb25aee7d83aee64b8518e9289b9975b25e7fee263be515528fb7a47a",
+          "stateDigest": "5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e",
+          "revision": 0,
+          "session": "b1a22ff9-9251-494a-98b3-9abdfe62c82f",
+          "saveVersion": 51,
+          "week": 1885,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 11,
+          "released": 1,
+          "active": 1,
+          "journalCount": 0
+        },
+        {
+          "id": "c0f47edc-94d9-4051-9494-0640c087fae0",
+          "label": "M7 Return A",
+          "slotRevision": 1,
+          "checkpointSHA256": "b2dd2ffa59650bffffe90d09c3184590646e9de9c96e306171191b518e01e1fe",
+          "stateDigest": "e38de23354f38247fd11fa093498847dbd6934c0e072b710974a35d251675fa4",
+          "revision": 1,
+          "session": "1c5be086-fa48-4271-8e1f-578b37ff85a0",
+          "saveVersion": 51,
+          "week": 1887,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 11,
+          "released": 1,
+          "active": 1,
+          "journalCount": 2
+        }
+      ]
+    },
+    "A-save": {
+      "working": {
+        "checkpointSHA256": "b2dd2ffa59650bffffe90d09c3184590646e9de9c96e306171191b518e01e1fe",
+        "stateDigest": "e38de23354f38247fd11fa093498847dbd6934c0e072b710974a35d251675fa4",
+        "revision": 1,
+        "session": "1c5be086-fa48-4271-8e1f-578b37ff85a0",
+        "saveVersion": 51,
+        "week": 1887,
+        "studioName": null,
+        "foundingComplete": true,
+        "contracts": 11,
+        "released": 1,
+        "active": 1,
+        "journalCount": 2
+      },
+      "activeCampaignId": "c0f47edc-94d9-4051-9494-0640c087fae0",
+      "catalogueRevision": 5,
+      "sourceLibrarySha256": "7a441896e5d6d53b23dd36816911a05ef30d4f49ef1e0e3a029013eab1e482c2",
+      "named": [
+        {
+          "id": "cbb1fd6b-5332-463f-bc0b-ecd5af0757e8",
+          "label": "M6 P17 Casting",
+          "slotRevision": 1,
+          "checkpointSHA256": "8ec5f68fb25aee7d83aee64b8518e9289b9975b25e7fee263be515528fb7a47a",
+          "stateDigest": "5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e",
+          "revision": 0,
+          "session": "b1a22ff9-9251-494a-98b3-9abdfe62c82f",
+          "saveVersion": 51,
+          "week": 1885,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 11,
+          "released": 1,
+          "active": 1,
+          "journalCount": 0
+        },
+        {
+          "id": "c0f47edc-94d9-4051-9494-0640c087fae0",
+          "label": "M7 Return A",
+          "slotRevision": 1,
+          "checkpointSHA256": "b2dd2ffa59650bffffe90d09c3184590646e9de9c96e306171191b518e01e1fe",
+          "stateDigest": "e38de23354f38247fd11fa093498847dbd6934c0e072b710974a35d251675fa4",
+          "revision": 1,
+          "session": "1c5be086-fa48-4271-8e1f-578b37ff85a0",
+          "saveVersion": 51,
+          "week": 1887,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 11,
+          "released": 1,
+          "active": 1,
+          "journalCount": 2
+        }
+      ]
+    },
+    "A-week": {
+      "working": {
+        "checkpointSHA256": "01062e27838843a23231e2eaec383dc368ad027bf6dfcf31b9249dd885f70626",
+        "stateDigest": "e38de23354f38247fd11fa093498847dbd6934c0e072b710974a35d251675fa4",
+        "revision": 1,
+        "session": "1c5be086-fa48-4271-8e1f-578b37ff85a0",
+        "saveVersion": 51,
+        "week": 1887,
+        "studioName": null,
+        "foundingComplete": true,
+        "contracts": 11,
+        "released": 1,
+        "active": 1,
+        "journalCount": 1
+      },
+      "activeCampaignId": "c0f47edc-94d9-4051-9494-0640c087fae0",
+      "catalogueRevision": 4,
+      "sourceLibrarySha256": "f8e596361ac2dd1d380a189397aeae82942c714c468ef3838cd990055ea236d2",
+      "named": [
+        {
+          "id": "cbb1fd6b-5332-463f-bc0b-ecd5af0757e8",
+          "label": "M6 P17 Casting",
+          "slotRevision": 1,
+          "checkpointSHA256": "8ec5f68fb25aee7d83aee64b8518e9289b9975b25e7fee263be515528fb7a47a",
+          "stateDigest": "5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e",
+          "revision": 0,
+          "session": "b1a22ff9-9251-494a-98b3-9abdfe62c82f",
+          "saveVersion": 51,
+          "week": 1885,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 11,
+          "released": 1,
+          "active": 1,
+          "journalCount": 0
+        },
+        {
+          "id": "c0f47edc-94d9-4051-9494-0640c087fae0",
+          "label": "M7 Return A",
+          "slotRevision": 0,
+          "checkpointSHA256": "6161c824d8b0c5d2106c76ac24f02a210eddb1f55b8cec3bf6d163b301035972",
+          "stateDigest": "e78281ed1643d62b3ba24382f28dedb89ce84e9f35aaa1518c59808c9c6e05cd",
+          "revision": 0,
+          "session": "8253521a-948d-49b9-b7c1-8f657738b426",
+          "saveVersion": 51,
+          "week": 1886,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 11,
+          "released": 1,
+          "active": 1,
+          "journalCount": 0
+        }
+      ]
+    },
+    "B-export": {
+      "working": {
+        "checkpointSHA256": "09b90e06487743ffb7c53a97c4503bd05e3409c15973050efcb64b07a75e7ef5",
+        "stateDigest": "49fe3611c6fef857361e570be59380acf8829b925ca056ee3ed058cfda1b34ef",
+        "revision": 0,
+        "session": "30ba1912-e355-42c3-8999-7bc26f0a44e1",
+        "saveVersion": 51,
+        "week": 1,
+        "studioName": null,
+        "foundingComplete": true,
+        "contracts": 7,
+        "released": 0,
+        "active": 0,
+        "journalCount": 0
+      },
+      "activeCampaignId": "7461c67c-f683-414a-9035-4607a2e240b0",
+      "catalogueRevision": 8,
+      "sourceLibrarySha256": "06d91ba6aa42cced8ead6f72cfb0729ffb8623d3c4c70540d8e9c71de9945445",
+      "named": [
+        {
+          "id": "cbb1fd6b-5332-463f-bc0b-ecd5af0757e8",
+          "label": "M6 P17 Casting",
+          "slotRevision": 1,
+          "checkpointSHA256": "8ec5f68fb25aee7d83aee64b8518e9289b9975b25e7fee263be515528fb7a47a",
+          "stateDigest": "5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e",
+          "revision": 0,
+          "session": "b1a22ff9-9251-494a-98b3-9abdfe62c82f",
+          "saveVersion": 51,
+          "week": 1885,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 11,
+          "released": 1,
+          "active": 1,
+          "journalCount": 0
+        },
+        {
+          "id": "c0f47edc-94d9-4051-9494-0640c087fae0",
+          "label": "M7 Return A",
+          "slotRevision": 1,
+          "checkpointSHA256": "b2dd2ffa59650bffffe90d09c3184590646e9de9c96e306171191b518e01e1fe",
+          "stateDigest": "e38de23354f38247fd11fa093498847dbd6934c0e072b710974a35d251675fa4",
+          "revision": 1,
+          "session": "1c5be086-fa48-4271-8e1f-578b37ff85a0",
+          "saveVersion": 51,
+          "week": 1887,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 11,
+          "released": 1,
+          "active": 1,
+          "journalCount": 2
+        },
+        {
+          "id": "7461c67c-f683-414a-9035-4607a2e240b0",
+          "label": "M7 Browser B",
+          "slotRevision": 0,
+          "checkpointSHA256": "342d0385bbbf802c57c6427b0cbce6af4c5f1f03ac5ddee5b8d0e1e498fcfd6a",
+          "stateDigest": "49fe3611c6fef857361e570be59380acf8829b925ca056ee3ed058cfda1b34ef",
+          "revision": 0,
+          "session": "c4295666-9c0b-42d9-a57f-e8d49e5aa2f1",
+          "saveVersion": 51,
+          "week": 1,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 7,
+          "released": 0,
+          "active": 0,
+          "journalCount": 0
+        }
+      ]
+    },
+    "B-final": {
+      "working": {
+        "checkpointSHA256": "122f44ed45bc2a997ada3415cbef1b4066d7cc66dfdf43d4c718de2210e25683",
+        "stateDigest": "56e2ef6375d589c54cb2ab9efe0f31eef0e43f8e659563202405d5a87e462027",
+        "revision": 0,
+        "session": "e7f0e1f5-15ed-4138-9b2e-70705cc328f9",
+        "saveVersion": 51,
+        "week": 2,
+        "studioName": null,
+        "foundingComplete": true,
+        "contracts": 7,
+        "released": 0,
+        "active": 0,
+        "journalCount": 0
+      },
+      "activeCampaignId": "7461c67c-f683-414a-9035-4607a2e240b0",
+      "catalogueRevision": 10,
+      "sourceLibrarySha256": "6608cb29df077889ff14590d3ec96a2c82f034fbbcf40ea442f77bd4c7f04da2",
+      "named": [
+        {
+          "id": "cbb1fd6b-5332-463f-bc0b-ecd5af0757e8",
+          "label": "M6 P17 Casting",
+          "slotRevision": 1,
+          "checkpointSHA256": "8ec5f68fb25aee7d83aee64b8518e9289b9975b25e7fee263be515528fb7a47a",
+          "stateDigest": "5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e",
+          "revision": 0,
+          "session": "b1a22ff9-9251-494a-98b3-9abdfe62c82f",
+          "saveVersion": 51,
+          "week": 1885,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 11,
+          "released": 1,
+          "active": 1,
+          "journalCount": 0
+        },
+        {
+          "id": "c0f47edc-94d9-4051-9494-0640c087fae0",
+          "label": "M7 Return A",
+          "slotRevision": 1,
+          "checkpointSHA256": "b2dd2ffa59650bffffe90d09c3184590646e9de9c96e306171191b518e01e1fe",
+          "stateDigest": "e38de23354f38247fd11fa093498847dbd6934c0e072b710974a35d251675fa4",
+          "revision": 1,
+          "session": "1c5be086-fa48-4271-8e1f-578b37ff85a0",
+          "saveVersion": 51,
+          "week": 1887,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 11,
+          "released": 1,
+          "active": 1,
+          "journalCount": 2
+        },
+        {
+          "id": "7461c67c-f683-414a-9035-4607a2e240b0",
+          "label": "M7 Browser B",
+          "slotRevision": 1,
+          "checkpointSHA256": "5e9f3bd03ecbbe9fe402d2bee6d737cb6309982b8c20eb1789ba72bfc3ea7848",
+          "stateDigest": "56e2ef6375d589c54cb2ab9efe0f31eef0e43f8e659563202405d5a87e462027",
+          "revision": 1,
+          "session": "30ba1912-e355-42c3-8999-7bc26f0a44e1",
+          "saveVersion": 51,
+          "week": 2,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 7,
+          "released": 0,
+          "active": 0,
+          "journalCount": 2
+        }
+      ]
+    },
+    "B-import": {
+      "working": {
+        "checkpointSHA256": "003fe0d1372a3ebddec101f49b6634796b24ff201c0b81c5e515aaa48779f86a",
+        "stateDigest": "e38de23354f38247fd11fa093498847dbd6934c0e072b710974a35d251675fa4",
+        "revision": 0,
+        "session": "6f4cf7af-7da4-40e3-a05e-cb225b92235c",
+        "saveVersion": 51,
+        "week": 1887,
+        "studioName": null,
+        "foundingComplete": true,
+        "contracts": 11,
+        "released": 1,
+        "active": 1,
+        "journalCount": 0
+      },
+      "activeCampaignId": "c0f47edc-94d9-4051-9494-0640c087fae0",
+      "catalogueRevision": 7,
+      "sourceLibrarySha256": "815d80f7a368d0da5300bc04b7968274191fdfcf62a585d391bd75a31689b60f",
+      "named": [
+        {
+          "id": "cbb1fd6b-5332-463f-bc0b-ecd5af0757e8",
+          "label": "M6 P17 Casting",
+          "slotRevision": 1,
+          "checkpointSHA256": "8ec5f68fb25aee7d83aee64b8518e9289b9975b25e7fee263be515528fb7a47a",
+          "stateDigest": "5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e",
+          "revision": 0,
+          "session": "b1a22ff9-9251-494a-98b3-9abdfe62c82f",
+          "saveVersion": 51,
+          "week": 1885,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 11,
+          "released": 1,
+          "active": 1,
+          "journalCount": 0
+        },
+        {
+          "id": "c0f47edc-94d9-4051-9494-0640c087fae0",
+          "label": "M7 Return A",
+          "slotRevision": 1,
+          "checkpointSHA256": "b2dd2ffa59650bffffe90d09c3184590646e9de9c96e306171191b518e01e1fe",
+          "stateDigest": "e38de23354f38247fd11fa093498847dbd6934c0e072b710974a35d251675fa4",
+          "revision": 1,
+          "session": "1c5be086-fa48-4271-8e1f-578b37ff85a0",
+          "saveVersion": 51,
+          "week": 1887,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 11,
+          "released": 1,
+          "active": 1,
+          "journalCount": 2
+        },
+        {
+          "id": "7461c67c-f683-414a-9035-4607a2e240b0",
+          "label": "M7 Browser B",
+          "slotRevision": 0,
+          "checkpointSHA256": "342d0385bbbf802c57c6427b0cbce6af4c5f1f03ac5ddee5b8d0e1e498fcfd6a",
+          "stateDigest": "49fe3611c6fef857361e570be59380acf8829b925ca056ee3ed058cfda1b34ef",
+          "revision": 0,
+          "session": "c4295666-9c0b-42d9-a57f-e8d49e5aa2f1",
+          "saveVersion": 51,
+          "week": 1,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 7,
+          "released": 0,
+          "active": 0,
+          "journalCount": 0
+        }
+      ]
+    },
+    "B-load": {
+      "working": {
+        "checkpointSHA256": "09b90e06487743ffb7c53a97c4503bd05e3409c15973050efcb64b07a75e7ef5",
+        "stateDigest": "49fe3611c6fef857361e570be59380acf8829b925ca056ee3ed058cfda1b34ef",
+        "revision": 0,
+        "session": "30ba1912-e355-42c3-8999-7bc26f0a44e1",
+        "saveVersion": 51,
+        "week": 1,
+        "studioName": null,
+        "foundingComplete": true,
+        "contracts": 7,
+        "released": 0,
+        "active": 0,
+        "journalCount": 0
+      },
+      "activeCampaignId": "7461c67c-f683-414a-9035-4607a2e240b0",
+      "catalogueRevision": 8,
+      "sourceLibrarySha256": "06d91ba6aa42cced8ead6f72cfb0729ffb8623d3c4c70540d8e9c71de9945445",
+      "named": [
+        {
+          "id": "cbb1fd6b-5332-463f-bc0b-ecd5af0757e8",
+          "label": "M6 P17 Casting",
+          "slotRevision": 1,
+          "checkpointSHA256": "8ec5f68fb25aee7d83aee64b8518e9289b9975b25e7fee263be515528fb7a47a",
+          "stateDigest": "5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e",
+          "revision": 0,
+          "session": "b1a22ff9-9251-494a-98b3-9abdfe62c82f",
+          "saveVersion": 51,
+          "week": 1885,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 11,
+          "released": 1,
+          "active": 1,
+          "journalCount": 0
+        },
+        {
+          "id": "c0f47edc-94d9-4051-9494-0640c087fae0",
+          "label": "M7 Return A",
+          "slotRevision": 1,
+          "checkpointSHA256": "b2dd2ffa59650bffffe90d09c3184590646e9de9c96e306171191b518e01e1fe",
+          "stateDigest": "e38de23354f38247fd11fa093498847dbd6934c0e072b710974a35d251675fa4",
+          "revision": 1,
+          "session": "1c5be086-fa48-4271-8e1f-578b37ff85a0",
+          "saveVersion": 51,
+          "week": 1887,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 11,
+          "released": 1,
+          "active": 1,
+          "journalCount": 2
+        },
+        {
+          "id": "7461c67c-f683-414a-9035-4607a2e240b0",
+          "label": "M7 Browser B",
+          "slotRevision": 0,
+          "checkpointSHA256": "342d0385bbbf802c57c6427b0cbce6af4c5f1f03ac5ddee5b8d0e1e498fcfd6a",
+          "stateDigest": "49fe3611c6fef857361e570be59380acf8829b925ca056ee3ed058cfda1b34ef",
+          "revision": 0,
+          "session": "c4295666-9c0b-42d9-a57f-e8d49e5aa2f1",
+          "saveVersion": 51,
+          "week": 1,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 7,
+          "released": 0,
+          "active": 0,
+          "journalCount": 0
+        }
+      ]
+    },
+    "B-reload": {
+      "working": {
+        "checkpointSHA256": "122f44ed45bc2a997ada3415cbef1b4066d7cc66dfdf43d4c718de2210e25683",
+        "stateDigest": "56e2ef6375d589c54cb2ab9efe0f31eef0e43f8e659563202405d5a87e462027",
+        "revision": 0,
+        "session": "e7f0e1f5-15ed-4138-9b2e-70705cc328f9",
+        "saveVersion": 51,
+        "week": 2,
+        "studioName": null,
+        "foundingComplete": true,
+        "contracts": 7,
+        "released": 0,
+        "active": 0,
+        "journalCount": 0
+      },
+      "activeCampaignId": "7461c67c-f683-414a-9035-4607a2e240b0",
+      "catalogueRevision": 10,
+      "sourceLibrarySha256": "6608cb29df077889ff14590d3ec96a2c82f034fbbcf40ea442f77bd4c7f04da2",
+      "named": [
+        {
+          "id": "cbb1fd6b-5332-463f-bc0b-ecd5af0757e8",
+          "label": "M6 P17 Casting",
+          "slotRevision": 1,
+          "checkpointSHA256": "8ec5f68fb25aee7d83aee64b8518e9289b9975b25e7fee263be515528fb7a47a",
+          "stateDigest": "5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e",
+          "revision": 0,
+          "session": "b1a22ff9-9251-494a-98b3-9abdfe62c82f",
+          "saveVersion": 51,
+          "week": 1885,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 11,
+          "released": 1,
+          "active": 1,
+          "journalCount": 0
+        },
+        {
+          "id": "c0f47edc-94d9-4051-9494-0640c087fae0",
+          "label": "M7 Return A",
+          "slotRevision": 1,
+          "checkpointSHA256": "b2dd2ffa59650bffffe90d09c3184590646e9de9c96e306171191b518e01e1fe",
+          "stateDigest": "e38de23354f38247fd11fa093498847dbd6934c0e072b710974a35d251675fa4",
+          "revision": 1,
+          "session": "1c5be086-fa48-4271-8e1f-578b37ff85a0",
+          "saveVersion": 51,
+          "week": 1887,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 11,
+          "released": 1,
+          "active": 1,
+          "journalCount": 2
+        },
+        {
+          "id": "7461c67c-f683-414a-9035-4607a2e240b0",
+          "label": "M7 Browser B",
+          "slotRevision": 1,
+          "checkpointSHA256": "5e9f3bd03ecbbe9fe402d2bee6d737cb6309982b8c20eb1789ba72bfc3ea7848",
+          "stateDigest": "56e2ef6375d589c54cb2ab9efe0f31eef0e43f8e659563202405d5a87e462027",
+          "revision": 1,
+          "session": "30ba1912-e355-42c3-8999-7bc26f0a44e1",
+          "saveVersion": 51,
+          "week": 2,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 7,
+          "released": 0,
+          "active": 0,
+          "journalCount": 2
+        }
+      ]
+    },
+    "B-save": {
+      "working": {
+        "checkpointSHA256": "5e9f3bd03ecbbe9fe402d2bee6d737cb6309982b8c20eb1789ba72bfc3ea7848",
+        "stateDigest": "56e2ef6375d589c54cb2ab9efe0f31eef0e43f8e659563202405d5a87e462027",
+        "revision": 1,
+        "session": "30ba1912-e355-42c3-8999-7bc26f0a44e1",
+        "saveVersion": 51,
+        "week": 2,
+        "studioName": null,
+        "foundingComplete": true,
+        "contracts": 7,
+        "released": 0,
+        "active": 0,
+        "journalCount": 2
+      },
+      "activeCampaignId": "7461c67c-f683-414a-9035-4607a2e240b0",
+      "catalogueRevision": 9,
+      "sourceLibrarySha256": "fef6a5de7481f4c1242a91fb9dc3246ee59ab86f452a2cb2c21c56324573cc9d",
+      "named": [
+        {
+          "id": "cbb1fd6b-5332-463f-bc0b-ecd5af0757e8",
+          "label": "M6 P17 Casting",
+          "slotRevision": 1,
+          "checkpointSHA256": "8ec5f68fb25aee7d83aee64b8518e9289b9975b25e7fee263be515528fb7a47a",
+          "stateDigest": "5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e",
+          "revision": 0,
+          "session": "b1a22ff9-9251-494a-98b3-9abdfe62c82f",
+          "saveVersion": 51,
+          "week": 1885,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 11,
+          "released": 1,
+          "active": 1,
+          "journalCount": 0
+        },
+        {
+          "id": "c0f47edc-94d9-4051-9494-0640c087fae0",
+          "label": "M7 Return A",
+          "slotRevision": 1,
+          "checkpointSHA256": "b2dd2ffa59650bffffe90d09c3184590646e9de9c96e306171191b518e01e1fe",
+          "stateDigest": "e38de23354f38247fd11fa093498847dbd6934c0e072b710974a35d251675fa4",
+          "revision": 1,
+          "session": "1c5be086-fa48-4271-8e1f-578b37ff85a0",
+          "saveVersion": 51,
+          "week": 1887,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 11,
+          "released": 1,
+          "active": 1,
+          "journalCount": 2
+        },
+        {
+          "id": "7461c67c-f683-414a-9035-4607a2e240b0",
+          "label": "M7 Browser B",
+          "slotRevision": 1,
+          "checkpointSHA256": "5e9f3bd03ecbbe9fe402d2bee6d737cb6309982b8c20eb1789ba72bfc3ea7848",
+          "stateDigest": "56e2ef6375d589c54cb2ab9efe0f31eef0e43f8e659563202405d5a87e462027",
+          "revision": 1,
+          "session": "30ba1912-e355-42c3-8999-7bc26f0a44e1",
+          "saveVersion": 51,
+          "week": 2,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 7,
+          "released": 0,
+          "active": 0,
+          "journalCount": 2
+        }
+      ]
+    },
+    "B-week": {
+      "working": {
+        "checkpointSHA256": "51d91a9ce2c6846ffa89d63e9868d5dceff507fa6d1e0f706e7ce308641752e8",
+        "stateDigest": "56e2ef6375d589c54cb2ab9efe0f31eef0e43f8e659563202405d5a87e462027",
+        "revision": 1,
+        "session": "30ba1912-e355-42c3-8999-7bc26f0a44e1",
+        "saveVersion": 51,
+        "week": 2,
+        "studioName": null,
+        "foundingComplete": true,
+        "contracts": 7,
+        "released": 0,
+        "active": 0,
+        "journalCount": 1
+      },
+      "activeCampaignId": "7461c67c-f683-414a-9035-4607a2e240b0",
+      "catalogueRevision": 8,
+      "sourceLibrarySha256": "3278f6bd078407160d4d25540191ba09a5de027f96519ea3d6f7cd09d5cef708",
+      "named": [
+        {
+          "id": "cbb1fd6b-5332-463f-bc0b-ecd5af0757e8",
+          "label": "M6 P17 Casting",
+          "slotRevision": 1,
+          "checkpointSHA256": "8ec5f68fb25aee7d83aee64b8518e9289b9975b25e7fee263be515528fb7a47a",
+          "stateDigest": "5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e",
+          "revision": 0,
+          "session": "b1a22ff9-9251-494a-98b3-9abdfe62c82f",
+          "saveVersion": 51,
+          "week": 1885,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 11,
+          "released": 1,
+          "active": 1,
+          "journalCount": 0
+        },
+        {
+          "id": "c0f47edc-94d9-4051-9494-0640c087fae0",
+          "label": "M7 Return A",
+          "slotRevision": 1,
+          "checkpointSHA256": "b2dd2ffa59650bffffe90d09c3184590646e9de9c96e306171191b518e01e1fe",
+          "stateDigest": "e38de23354f38247fd11fa093498847dbd6934c0e072b710974a35d251675fa4",
+          "revision": 1,
+          "session": "1c5be086-fa48-4271-8e1f-578b37ff85a0",
+          "saveVersion": 51,
+          "week": 1887,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 11,
+          "released": 1,
+          "active": 1,
+          "journalCount": 2
+        },
+        {
+          "id": "7461c67c-f683-414a-9035-4607a2e240b0",
+          "label": "M7 Browser B",
+          "slotRevision": 0,
+          "checkpointSHA256": "342d0385bbbf802c57c6427b0cbce6af4c5f1f03ac5ddee5b8d0e1e498fcfd6a",
+          "stateDigest": "49fe3611c6fef857361e570be59380acf8829b925ca056ee3ed058cfda1b34ef",
+          "revision": 0,
+          "session": "c4295666-9c0b-42d9-a57f-e8d49e5aa2f1",
+          "saveVersion": 51,
+          "week": 1,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 7,
+          "released": 0,
+          "active": 0,
+          "journalCount": 0
+        }
+      ]
+    },
+    "reject": {
+      "working": {
+        "checkpointSHA256": "cb8fc5e67123883e172b81598c3391c3aecc4fade7918a0b1d20ae354cc48839",
+        "stateDigest": "5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e",
+        "revision": 0,
+        "session": "c0c59560-d803-445c-835d-e388db16225c",
+        "saveVersion": 51,
+        "week": 1885,
+        "studioName": null,
+        "foundingComplete": true,
+        "contracts": 11,
+        "released": 1,
+        "active": 1,
+        "journalCount": 0
+      },
+      "activeCampaignId": "cbb1fd6b-5332-463f-bc0b-ecd5af0757e8",
+      "catalogueRevision": 2,
+      "sourceLibrarySha256": "b472df5ed8df81aad76bdaf6149471ca146bc9a868de9daa20789d40ef6f14a3",
+      "named": [
+        {
+          "id": "cbb1fd6b-5332-463f-bc0b-ecd5af0757e8",
+          "label": "M6 P17 Casting",
+          "slotRevision": 1,
+          "checkpointSHA256": "8ec5f68fb25aee7d83aee64b8518e9289b9975b25e7fee263be515528fb7a47a",
+          "stateDigest": "5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e",
+          "revision": 0,
+          "session": "b1a22ff9-9251-494a-98b3-9abdfe62c82f",
+          "saveVersion": 51,
+          "week": 1885,
+          "studioName": null,
+          "foundingComplete": true,
+          "contracts": 11,
+          "released": 1,
+          "active": 1,
+          "journalCount": 0
+        }
+      ]
+    }
+  },
+  "prints": {
+    "A-finished.json": {
+      "bytes": 595904,
+      "sha256": "e38de23354f38247fd11fa093498847dbd6934c0e072b710974a35d251675fa4"
+    },
+    "A-imported-chrome.json": {
+      "bytes": 571852,
+      "sha256": "5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e"
+    },
+    "A-origin.json": {
+      "bytes": 571852,
+      "sha256": "5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e"
+    },
+    "A-return.json": {
+      "bytes": 593127,
+      "sha256": "e78281ed1643d62b3ba24382f28dedb89ce84e9f35aaa1518c59808c9c6e05cd"
+    },
+    "A-returned-unity.json": {
+      "bytes": 593127,
+      "sha256": "e78281ed1643d62b3ba24382f28dedb89ce84e9f35aaa1518c59808c9c6e05cd"
+    },
+    "B-after-rejection.json": {
+      "bytes": 413435,
+      "sha256": "49fe3611c6fef857361e570be59380acf8829b925ca056ee3ed058cfda1b34ef"
+    },
+    "B-final-pair-chrome.json": {
+      "bytes": 420487,
+      "sha256": "56e2ef6375d589c54cb2ab9efe0f31eef0e43f8e659563202405d5a87e462027"
+    },
+    "B-final-pair-native.json": {
+      "bytes": 420487,
+      "sha256": "56e2ef6375d589c54cb2ab9efe0f31eef0e43f8e659563202405d5a87e462027"
+    },
+    "B-final-pair-reload.json": {
+      "bytes": 420487,
+      "sha256": "56e2ef6375d589c54cb2ab9efe0f31eef0e43f8e659563202405d5a87e462027"
+    },
+    "B-finished.json": {
+      "bytes": 421201,
+      "sha256": "5bfb37187c7430e983bf1a49e1f226071550e1ec1d8111fd89f249a2be14bc0d"
+    },
+    "B-founder-week1.json": {
+      "bytes": 413435,
+      "sha256": "49fe3611c6fef857361e570be59380acf8829b925ca056ee3ed058cfda1b34ef"
+    },
+    "B-founder.json": {
+      "bytes": 407901,
+      "sha256": "f12390da8ec6700b93293fade9020045e651b61085b6ab3c385c3cf9afa10600"
+    },
+    "B-imported-unity.json": {
+      "bytes": 413435,
+      "sha256": "49fe3611c6fef857361e570be59380acf8829b925ca056ee3ed058cfda1b34ef"
+    },
+    "B-origin.json": {
+      "bytes": 413435,
+      "sha256": "49fe3611c6fef857361e570be59380acf8829b925ca056ee3ed058cfda1b34ef"
+    },
+    "B-reloaded-chrome.json": {
+      "bytes": 420487,
+      "sha256": "56e2ef6375d589c54cb2ab9efe0f31eef0e43f8e659563202405d5a87e462027"
+    },
+    "B-return.json": {
+      "bytes": 420487,
+      "sha256": "56e2ef6375d589c54cb2ab9efe0f31eef0e43f8e659563202405d5a87e462027"
+    },
+    "B-returned-chrome.json": {
+      "bytes": 420487,
+      "sha256": "56e2ef6375d589c54cb2ab9efe0f31eef0e43f8e659563202405d5a87e462027"
+    },
+    "truncated.json": {
+      "bytes": 206717,
+      "sha256": "363a0fd87e58239387888d98080fb32e61e5b39118254a22df9a8614b4c5c0c0"
+    }
+  },
+  "freshSeedControl": {
+    "failedLane": "m7-exchange-control-r1",
+    "seed": "m7-chrome-studio",
+    "firstDifferences": [
+      {
+        "where": "save.state.concepts.2.baselineStrength",
+        "expected": 46.71414676019539,
+        "received": 46.7141467601954
+      },
+      {
+        "where": "save.state.concepts.6.baselineStrength",
+        "expected": 38.81435308010258,
+        "received": 38.814353080102585
+      },
+      {
+        "where": "save.state.concepts.9.originalityRaw",
+        "expected": 38.445194965534284,
+        "received": 38.44519496553429
+      }
+    ],
+    "originalBrowserReproduced": true
+  },
+  "finalPair": {
+    "engine": "42c0e651968829346f6c3ac6cc883c6ceded452a",
+    "unity": "aaa1e06d774738800654bc46bb37946cef049e6f",
+    "native": "m7-native-aaa1e06d774738800654bc46bb37946cef049e6f-final-r1",
+    "chrome": "m7-chrome-final-r1",
+    "printHashes": {
+      "B-final-pair-native.json": "56e2ef6375d589c54cb2ab9efe0f31eef0e43f8e659563202405d5a87e462027",
+      "B-final-pair-chrome.json": "56e2ef6375d589c54cb2ab9efe0f31eef0e43f8e659563202405d5a87e462027",
+      "B-final-pair-reload.json": "56e2ef6375d589c54cb2ab9efe0f31eef0e43f8e659563202405d5a87e462027"
+    }
+  }
+}

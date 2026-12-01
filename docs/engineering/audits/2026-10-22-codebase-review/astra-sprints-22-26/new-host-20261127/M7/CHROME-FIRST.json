@@ -1,0 +1,184 @@
+[
+  {
+    "event": "click",
+    "detail": "new-game"
+  },
+  {
+    "event": "click",
+    "detail": "founding-tab-actor"
+  },
+  {
+    "event": "founding sign",
+    "detail": "founding-sign-t-act-21-52"
+  },
+  {
+    "event": "founding sign",
+    "detail": "founding-sign-t-act-22-52"
+  },
+  {
+    "event": "founding sign",
+    "detail": "founding-sign-t-act-23-52"
+  },
+  {
+    "event": "click",
+    "detail": "founding-tab-director"
+  },
+  {
+    "event": "founding sign",
+    "detail": "founding-sign-t-dir-01-52"
+  },
+  {
+    "event": "click",
+    "detail": "founding-tab-writer"
+  },
+  {
+    "event": "founding sign",
+    "detail": "founding-sign-t-wri-03-52"
+  },
+  {
+    "event": "founding sign",
+    "detail": "founding-sign-t-wri-11-52"
+  },
+  {
+    "event": "click",
+    "detail": "founding-tab-craft"
+  },
+  {
+    "event": "founding sign",
+    "detail": "founding-sign-t-cra-07-52"
+  },
+  {
+    "event": "click",
+    "detail": "found-studio"
+  },
+  {
+    "event": "click",
+    "detail": "lot-return-dashboard"
+  },
+  {
+    "event": "click",
+    "detail": "advance-week"
+  },
+  {
+    "event": "click",
+    "detail": "lot-return-dashboard"
+  },
+  {
+    "event": "advanced",
+    "detail": {
+      "before": 0,
+      "after": 1
+    }
+  },
+  {
+    "event": "click",
+    "detail": "open-saves"
+  },
+  {
+    "event": "click",
+    "detail": "download-save"
+  },
+  {
+    "event": "download",
+    "detail": {
+      "tag": "B-origin",
+      "downloadName": "project-studio-m7-chrome-studio-week1.json",
+      "seed": "m7-chrome-studio",
+      "week": "1"
+    }
+  },
+  {
+    "event": "click",
+    "detail": "saves-open-file"
+  },
+  {
+    "event": "choose file",
+    "detail": "truncated.json"
+  },
+  {
+    "event": "click",
+    "detail": "download-save"
+  },
+  {
+    "event": "download",
+    "detail": {
+      "tag": "B-after-rejection",
+      "downloadName": "project-studio-m7-chrome-studio-week1.json",
+      "seed": "m7-chrome-studio",
+      "week": "1"
+    }
+  },
+  {
+    "event": "click",
+    "detail": "saves-open-file"
+  },
+  {
+    "event": "choose file",
+    "detail": "A-origin.json"
+  },
+  {
+    "event": "click",
+    "detail": "saves-import"
+  },
+  {
+    "event": "click",
+    "detail": "lot-return-dashboard"
+  },
+  {
+    "event": "click",
+    "detail": "open-saves"
+  },
+  {
+    "event": "click",
+    "detail": "download-save"
+  },
+  {
+    "event": "download",
+    "detail": {
+      "tag": "A-imported-chrome",
+      "downloadName": "project-studio-p17-cameo-booking-01-week1885.json",
+      "seed": "p17-cameo-booking-01",
+      "week": "1885"
+    }
+  },
+  {
+    "event": "click",
+    "detail": "saves-back"
+  },
+  {
+    "event": "click",
+    "detail": "lot-return-dashboard"
+  },
+  {
+    "event": "click",
+    "detail": "advance-week"
+  },
+  {
+    "event": "click",
+    "detail": "lot-return-dashboard"
+  },
+  {
+    "event": "advanced",
+    "detail": {
+      "before": 1885,
+      "after": 1886
+    }
+  },
+  {
+    "event": "click",
+    "detail": "open-saves"
+  },
+  {
+    "event": "click",
+    "detail": "download-save"
+  },
+  {
+    "event": "download",
+    "detail": {
+      "tag": "A-return",
+      "downloadName": "project-studio-p17-cameo-booking-01-week1886.json",
+      "seed": "p17-cameo-booking-01",
+      "week": "1886"
+    }
+  }
+]

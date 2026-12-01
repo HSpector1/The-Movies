@@ -1,0 +1,395 @@
+{
+  "engine": "42c0e651968829346f6c3ac6cc883c6ceded452a",
+  "unity": "aaa1e06d774738800654bc46bb37946cef049e6f",
+  "protocol": 4,
+  "projection": 73,
+  "save": 51,
+  "lanes": {
+    "m7-contract-r1": {
+      "engine": "3278a246f3678a8718eeae938531dd21936a0be0",
+      "unity": "4630efc98e62bd3580a92a303b005a1cd4489059",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "freezeEqual": true
+    },
+    "m7-standard-r1": {
+      "engine": "b892739c39530b14c92423cc2aef422817dbd602",
+      "unity": "adb260fc768bba40262a176ec50d5cb50cae0f31",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "freezeEqual": true
+    },
+    "m7-scenarios-r1": {
+      "engine": "b892739c39530b14c92423cc2aef422817dbd602",
+      "unity": "adb260fc768bba40262a176ec50d5cb50cae0f31",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "freezeEqual": true
+    },
+    "m7-engine-aaa1e06d774738800654bc46bb37946cef049e6f": {
+      "engine": "3dc178a52aa91804886288fa7922a2efb364f636",
+      "unity": "aaa1e06d774738800654bc46bb37946cef049e6f",
+      "outcome": "payload=1 wrapper=1 postflight=0",
+      "freezeEqual": true,
+      "core.json": {
+        "sha256": "709f753fc72a5e79cac80da070c3da1e84062c9ae3ea0779ef9f522633bd530d",
+        "counts": {
+          "numTotalTests": 194,
+          "numPassedTests": 192,
+          "numFailedTests": 2,
+          "numPendingTests": 0,
+          "numTodoTests": 0
+        },
+        "failures": [
+          "M7 portable campaign files imports a file as a separate named copy, preserves dirty progress, and replays one receipt after restart",
+          "prior protocol-4 acceptance boundary pins contains exactly the independently pinned historical protocol-4 identities"
+        ]
+      },
+      "ui.json": {
+        "sha256": "e1ec0c33dce27ee3fe81713da524f2cd347ec7974e7521451a8ac6c2dc081c70",
+        "counts": {
+          "numTotalTests": 76,
+          "numPassedTests": 75,
+          "numFailedTests": 1,
+          "numPendingTests": 0,
+          "numTodoTests": 0
+        },
+        "failures": [
+          "saves: migration disclosure through real App navigation retains the active autosave when a reviewed file is left and replaces it only on explicit confirmation"
+        ]
+      },
+      "typecheck": {
+        "result": "passed",
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "typecheck:bridge": {
+        "result": "passed",
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "check:bridge-contract": {
+        "result": "passed",
+        "logSha256": "bd974213adadd9fa1436e3ad7991ee54d38fc4b2a2b36a93b38e812e10be5e14"
+      },
+      "check:bridge-contract:fixtures": {
+        "result": "passed",
+        "logSha256": "3283d8208692130b457c74518aa724849c8020e8bdb48339e9572881e40e3b7b"
+      }
+    },
+    "m7-focused-aaa1e06d774738800654bc46bb37946cef049e6f": {
+      "engine": "53bfe87513440dab2e29607afe0f52cfe41c0bad",
+      "unity": "aaa1e06d774738800654bc46bb37946cef049e6f",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "freezeEqual": true,
+      "focused.xml": {
+        "sha256": "edad117ae67f3b52f60bf191c05910d85789776f0bfcadf35f3405af7399ed51",
+        "counts": {
+          "total": 103,
+          "passed": 103,
+          "failed": 0,
+          "skipped": 0,
+          "inconclusive": 0
+        },
+        "failed": [],
+        "skips": [],
+        "compressedFile": "m7-focused-aaa1e06d774738800654bc46bb37946cef049e6f-focused.xml.gz"
+      }
+    },
+    "m7-full-aaa1e06d774738800654bc46bb37946cef049e6f": {
+      "engine": "53bfe87513440dab2e29607afe0f52cfe41c0bad",
+      "unity": "aaa1e06d774738800654bc46bb37946cef049e6f",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "freezeEqual": true,
+      "contract-gate-editmode.xml": {
+        "sha256": "7ba0b503fb8b13e1694df70fc55586645406b13cb2e465ff7d32b189d19624db",
+        "counts": {
+          "total": 2252,
+          "passed": 2252,
+          "failed": 0,
+          "skipped": 0,
+          "inconclusive": 0
+        },
+        "failed": [],
+        "skips": [],
+        "compressedFile": "m7-full-aaa1e06d774738800654bc46bb37946cef049e6f-contract-gate-editmode.xml.gz"
+      },
+      "sentinels": [
+        "Studio.Tests.EditMode.StudioBridgeGeneratedUnionFixtureTests.F12_DiscriminatorRejectsUnknownAndDuplicateStates",
+        "Studio.Tests.EditMode.StudioBridgeGeneratedUnionFixtureTests.F12_ProductionStateUnionRoundTripsAllMembers"
+      ],
+      "fullLogSha256": "303092e7582fe7ed32b56c3244c98e7f975b81856fe78705ee8dac490fc66301"
+    },
+    "m7-playmode-aaa1e06d774738800654bc46bb37946cef049e6f": {
+      "engine": "53bfe87513440dab2e29607afe0f52cfe41c0bad",
+      "unity": "aaa1e06d774738800654bc46bb37946cef049e6f",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "freezeEqual": true,
+      "playmode-m1b.xml": {
+        "sha256": "874d9b2d3fe4a13845325deb3e30d701fab648991333d472a47fbae88ac51acb",
+        "counts": {
+          "total": 233,
+          "passed": 231,
+          "failed": 0,
+          "skipped": 2,
+          "inconclusive": 0
+        },
+        "failed": [],
+        "skips": [
+          "Studio.Tests.PlayMode.StudioR3N2NativeFindingRegressionTests14.ClickIntoSearchField_MovesTheRingOnce_ALaterKeyPressNeverRecapturesIt_F21",
+          "Studio.Tests.PlayMode.StudioR3N2NativeFindingRegressionTests14.MouseDownIntoSearchField_ThenTyping_ReconcilesTheRingOnTheNextKeyDown_F17b"
+        ],
+        "compressedFile": "m7-playmode-aaa1e06d774738800654bc46bb37946cef049e6f-playmode-m1b.xml.gz"
+      },
+      "playmode-clone-changes.json": "4a44df6dfd1192705af1be755c5d097c4e5fb3fa821b40e4fbcc058457a5704e"
+    },
+    "m7-build-aaa1e06d774738800654bc46bb37946cef049e6f": {
+      "engine": "53bfe87513440dab2e29607afe0f52cfe41c0bad",
+      "unity": "aaa1e06d774738800654bc46bb37946cef049e6f",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "freezeEqual": true
+    },
+    "m7-seal-aaa1e06d774738800654bc46bb37946cef049e6f": {
+      "engine": "53bfe87513440dab2e29607afe0f52cfe41c0bad",
+      "unity": "aaa1e06d774738800654bc46bb37946cef049e6f",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "freezeEqual": true,
+      "pair.json": "ae4ca50642cdfecf69a4c7eadd76f7cf6cb420f4712667f06e82a721f161abd1"
+    },
+    "m7-native-aaa1e06d774738800654bc46bb37946cef049e6f-origin-r1": {
+      "engine": "53bfe87513440dab2e29607afe0f52cfe41c0bad",
+      "unity": "aaa1e06d774738800654bc46bb37946cef049e6f",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "freezeEqual": true
+    },
+    "m7-chrome-first-r1": {
+      "engine": "53bfe87513440dab2e29607afe0f52cfe41c0bad",
+      "unity": "aaa1e06d774738800654bc46bb37946cef049e6f",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "freezeEqual": true
+    },
+    "m7-native-aaa1e06d774738800654bc46bb37946cef049e6f-return-r1": {
+      "engine": "53bfe87513440dab2e29607afe0f52cfe41c0bad",
+      "unity": "aaa1e06d774738800654bc46bb37946cef049e6f",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "freezeEqual": true
+    },
+    "m7-chrome-return-r1": {
+      "engine": "53bfe87513440dab2e29607afe0f52cfe41c0bad",
+      "unity": "aaa1e06d774738800654bc46bb37946cef049e6f",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "freezeEqual": true
+    },
+    "m7-exchange-control-r1": {
+      "engine": "53bfe87513440dab2e29607afe0f52cfe41c0bad",
+      "unity": "aaa1e06d774738800654bc46bb37946cef049e6f",
+      "outcome": "payload=1 wrapper=1 postflight=0",
+      "freezeEqual": true,
+      "comparisons.json": "c4a87109c26bc417c2d52ec2c4402ca4e149c9e4e18baee66dc9a82011201cea"
+    },
+    "m7-chrome-founding-r1": {
+      "engine": "53bfe87513440dab2e29607afe0f52cfe41c0bad",
+      "unity": "aaa1e06d774738800654bc46bb37946cef049e6f",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "freezeEqual": true
+    },
+    "m7-exchange-control-r2": {
+      "engine": "53bfe87513440dab2e29607afe0f52cfe41c0bad",
+      "unity": "aaa1e06d774738800654bc46bb37946cef049e6f",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "freezeEqual": true,
+      "comparisons.json": "cc5f925e22d2e8638e1d2c7090c0ded3f951c05c0ad8d995c92a250833638258"
+    },
+    "m7-corrected-aaa1e06d774738800654bc46bb37946cef049e6f": {
+      "engine": "53bfe87513440dab2e29607afe0f52cfe41c0bad",
+      "unity": "aaa1e06d774738800654bc46bb37946cef049e6f",
+      "outcome": "payload=1 wrapper=1 postflight=0",
+      "freezeEqual": true,
+      "core.json": {
+        "sha256": "7c37f36f0d8df18a1e650a65137ffd2e3243e3113ae67f8c19f30314262f8a49",
+        "counts": {
+          "numTotalTests": 121,
+          "numPassedTests": 120,
+          "numFailedTests": 1,
+          "numPendingTests": 0,
+          "numTodoTests": 0
+        },
+        "failures": [
+          "prior protocol-4 acceptance boundary pins contains exactly the independently pinned historical protocol-4 identities"
+        ]
+      }
+    },
+    "m7-broad-aaa1e06d774738800654bc46bb37946cef049e6f": {
+      "engine": "53bfe87513440dab2e29607afe0f52cfe41c0bad",
+      "unity": "aaa1e06d774738800654bc46bb37946cef049e6f",
+      "outcome": "payload=1 wrapper=1 postflight=0",
+      "freezeEqual": true,
+      "bridge-tests.json": {
+        "sha256": "2920824e8c97b15d18e94dfafbb71401f5c0b1cdd3f5c52d115c7f98c73c3c8b",
+        "counts": {
+          "numTotalTests": 1186,
+          "numPassedTests": 1161,
+          "numFailedTests": 23,
+          "numPendingTests": 0,
+          "numTodoTests": 2
+        },
+        "failures": [
+          "Owner UX outgoing projection20 migration pins genuine prior bytes, source identity, actual journal, and constructed-case provenance",
+          "Owner UX outgoing projection20 migration migrates 'frozen Week105 null slot' without changing either V18 gameplay slot",
+          "Owner UX outgoing projection20 migration migrates 'frozen R12 Week106 null slot and genu\u2026' without changing either V18 gameplay slot",
+          "Owner UX outgoing projection20 migration migrates 'constructed distinct-slot envelope fr\u2026' without changing either V18 gameplay slot",
+          "AUD-001 \u2014 frozen P06 checkpoint recovery loads 'Ready with no explicit save' through the governed predecessor path",
+          "AUD-001 \u2014 frozen P06 checkpoint recovery loads 'Committed with distinct Ready save an\u2026' through the governed predecessor path",
+          "P14B.2 group3 \u2014 one bound-only newest-first history DTO on both carriers does not publish another studio\u2019s real bound history as the player\u2019s own terms",
+          "P14B.2 group5 \u2014 independent promise attention after cases close raises due at minus8 but not minus9 for an actual player poaching winner with no proposals",
+          "P14B.2 group5 \u2014 independent promise attention after cases close raises the poaching winner\u2019s actual outcome only in its recorded week, once per cause/person",
+          "P14B.2 group5 \u2014 independent promise attention after cases close does not require any case entry to retain a real promise reminder (explicit read-only case-carrier probe)",
+          "P14B.2 group5 \u2014 independent promise attention after cases close ignores real withdrawn unbound drafts near due and never interrupts for rival-issued promises",
+          "P14B.2 group7 \u2014 rival terms stay private and rival outcomes stay public keeps open rival proposal terms literal UNKNOWN across Profile and Market",
+          "P14B.2 group7 \u2014 rival terms stay private and rival outcomes stay public publishes the real rival kept outcome and aggregate label while withholding bound history terms",
+          "P14B.2 group7 \u2014 rival terms stay private and rival outcomes stay public is semantically unchanged when only hidden terminal terms vary, retaining real outcome/event identities",
+          "family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) p13a-core-causal-01: chain digests, row counts, churn rosters empty under D1, zero exposed rows through 416; the nine frozen drop templates only",
+          "family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) seed-b: chain digests, row counts, churn rosters empty under D1, zero exposed rows through 416; the nine frozen drop templates only",
+          "family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) p13b-s8-bridge-probe-01: chain digests, row counts, churn rosters empty under D1, zero exposed rows through 416; the nine frozen drop templates only",
+          "family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) p13-public-commercial-adoption: chain digests, row counts, churn rosters empty under D1, zero exposed rows through 416; the nine frozen drop templates only",
+          "family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) the MOST EXPOSED shared fixture, poachingFixture (p14b2-fixtures.ts :145-211; consumers bridge-p14b2-trust, p14b2-fixture-preconditions): the week-208 reasons pin and endedWeek 208 hold, and under D1 no survivor holds a shared-take counterpart",
+          "C.2-RM alumni evidence and disclosure natural retired tiers stay fixed across real drift while lawful current employment changes disclosure",
+          "C.2-RM alumni evidence and disclosure SYNTHETIC imported newer edge withholds unreconstructible retirement tier, with no hidden-counterpart notice leak",
+          "C.3 projection53 current/save/journal and durable campaign authority R8 durable coordinator Save As branches208, saves B209, then clean-loads A207 and restarts with isolated records/journals",
+          "prior protocol-4 acceptance boundary pins contains exactly the independently pinned historical protocol-4 identities"
+        ]
+      }
+    },
+    "m7-corrected-aaa1e06d774738800654bc46bb37946cef049e6f-r2": {
+      "engine": "42c0e651968829346f6c3ac6cc883c6ceded452a",
+      "unity": "aaa1e06d774738800654bc46bb37946cef049e6f",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "freezeEqual": true,
+      "core.json": {
+        "sha256": "0ed53ef31915085fc6b9d1cb95aaf48874cf859547d0b3d7f02c4998cf466a70",
+        "counts": {
+          "numTotalTests": 121,
+          "numPassedTests": 121,
+          "numFailedTests": 0,
+          "numPendingTests": 0,
+          "numTodoTests": 0
+        },
+        "failures": []
+      },
+      "ui.json": {
+        "sha256": "f4c3ad4e524639ffe9a8ea2e74f8e47ed2d18b77f8b39f4eded55b623ac12a16",
+        "counts": {
+          "numTotalTests": 19,
+          "numPassedTests": 19,
+          "numFailedTests": 0,
+          "numPendingTests": 0,
+          "numTodoTests": 0
+        },
+        "failures": []
+      }
+    },
+    "m7-full-aaa1e06d774738800654bc46bb37946cef049e6f-r2": {
+      "engine": "42c0e651968829346f6c3ac6cc883c6ceded452a",
+      "unity": "aaa1e06d774738800654bc46bb37946cef049e6f",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "freezeEqual": true,
+      "contract-gate-editmode.xml": {
+        "sha256": "2669e68de71a4d683993f5f2e43b0386c8f523300044e39b1e28e5411625ed60",
+        "counts": {
+          "total": 2252,
+          "passed": 2252,
+          "failed": 0,
+          "skipped": 0,
+          "inconclusive": 0
+        },
+        "failed": [],
+        "skips": [],
+        "compressedFile": "m7-full-aaa1e06d774738800654bc46bb37946cef049e6f-r2-contract-gate-editmode.xml.gz"
+      },
+      "sentinels": [
+        "Studio.Tests.EditMode.StudioBridgeGeneratedUnionFixtureTests.F12_DiscriminatorRejectsUnknownAndDuplicateStates",
+        "Studio.Tests.EditMode.StudioBridgeGeneratedUnionFixtureTests.F12_ProductionStateUnionRoundTripsAllMembers"
+      ],
+      "fullLogSha256": "30e5f10505573043f1703bf35f04d5caa4394eb4d88df44a32ba961e2f48c2d3"
+    },
+    "m7-seal-aaa1e06d774738800654bc46bb37946cef049e6f-r2": {
+      "engine": "42c0e651968829346f6c3ac6cc883c6ceded452a",
+      "unity": "aaa1e06d774738800654bc46bb37946cef049e6f",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "freezeEqual": true,
+      "pair.json": "f10634c16530b7f790ef9e7f66aed5200bc5e686bfc95e04e65cc5c510360e9b"
+    },
+    "m7-chrome-final-r1": {
+      "engine": "42c0e651968829346f6c3ac6cc883c6ceded452a",
+      "unity": "aaa1e06d774738800654bc46bb37946cef049e6f",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "freezeEqual": true
+    },
+    "m7-r8-file-r1": {
+      "engine": "42c0e651968829346f6c3ac6cc883c6ceded452a",
+      "unity": "aaa1e06d774738800654bc46bb37946cef049e6f",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "freezeEqual": true,
+      "core.json": {
+        "sha256": "8a553bf249e767799bdfa967c571203f20e4446abcb46d11ad7a899c7a0d5830",
+        "counts": {
+          "numTotalTests": 8,
+          "numPassedTests": 8,
+          "numFailedTests": 0,
+          "numPendingTests": 0,
+          "numTodoTests": 0
+        },
+        "failures": []
+      }
+    },
+    "m7-broad-aaa1e06d774738800654bc46bb37946cef049e6f-r2": {
+      "engine": "42c0e651968829346f6c3ac6cc883c6ceded452a",
+      "unity": "aaa1e06d774738800654bc46bb37946cef049e6f",
+      "outcome": "payload=1 wrapper=1 postflight=0",
+      "freezeEqual": true,
+      "bridge-tests.json": {
+        "sha256": "d145f3571a5ed9c7d23263473f501d82221deda15c0cd4679e2d33158969cf39",
+        "counts": {
+          "numTotalTests": 1186,
+          "numPassedTests": 1163,
+          "numFailedTests": 21,
+          "numPendingTests": 0,
+          "numTodoTests": 2
+        },
+        "failures": [
+          "Owner UX outgoing projection20 migration pins genuine prior bytes, source identity, actual journal, and constructed-case provenance",
+          "Owner UX outgoing projection20 migration migrates 'frozen Week105 null slot' without changing either V18 gameplay slot",
+          "Owner UX outgoing projection20 migration migrates 'frozen R12 Week106 null slot and genu\u2026' without changing either V18 gameplay slot",
+          "Owner UX outgoing projection20 migration migrates 'constructed distinct-slot envelope fr\u2026' without changing either V18 gameplay slot",
+          "AUD-001 \u2014 frozen P06 checkpoint recovery loads 'Ready with no explicit save' through the governed predecessor path",
+          "AUD-001 \u2014 frozen P06 checkpoint recovery loads 'Committed with distinct Ready save an\u2026' through the governed predecessor path",
+          "P14B.2 group3 \u2014 one bound-only newest-first history DTO on both carriers does not publish another studio\u2019s real bound history as the player\u2019s own terms",
+          "P14B.2 group5 \u2014 independent promise attention after cases close raises due at minus8 but not minus9 for an actual player poaching winner with no proposals",
+          "P14B.2 group5 \u2014 independent promise attention after cases close raises the poaching winner\u2019s actual outcome only in its recorded week, once per cause/person",
+          "P14B.2 group5 \u2014 independent promise attention after cases close does not require any case entry to retain a real promise reminder (explicit read-only case-carrier probe)",
+          "P14B.2 group5 \u2014 independent promise attention after cases close ignores real withdrawn unbound drafts near due and never interrupts for rival-issued promises",
+          "P14B.2 group7 \u2014 rival terms stay private and rival outcomes stay public keeps open rival proposal terms literal UNKNOWN across Profile and Market",
+          "P14B.2 group7 \u2014 rival terms stay private and rival outcomes stay public publishes the real rival kept outcome and aggregate label while withholding bound history terms",
+          "P14B.2 group7 \u2014 rival terms stay private and rival outcomes stay public is semantically unchanged when only hidden terminal terms vary, retaining real outcome/event identities",
+          "family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) p13a-core-causal-01: chain digests, row counts, churn rosters empty under D1, zero exposed rows through 416; the nine frozen drop templates only",
+          "family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) seed-b: chain digests, row counts, churn rosters empty under D1, zero exposed rows through 416; the nine frozen drop templates only",
+          "family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) p13b-s8-bridge-probe-01: chain digests, row counts, churn rosters empty under D1, zero exposed rows through 416; the nine frozen drop templates only",
+          "family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) p13-public-commercial-adoption: chain digests, row counts, churn rosters empty under D1, zero exposed rows through 416; the nine frozen drop templates only",
+          "family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) the MOST EXPOSED shared fixture, poachingFixture (p14b2-fixtures.ts :145-211; consumers bridge-p14b2-trust, p14b2-fixture-preconditions): the week-208 reasons pin and endedWeek 208 hold, and under D1 no survivor holds a shared-take counterpart",
+          "C.2-RM alumni evidence and disclosure natural retired tiers stay fixed across real drift while lawful current employment changes disclosure",
+          "C.2-RM alumni evidence and disclosure SYNTHETIC imported newer edge withholds unreconstructible retirement tier, with no hidden-counterpart notice leak"
+        ]
+      }
+    },
+    "m7-native-aaa1e06d774738800654bc46bb37946cef049e6f-final-r1": {
+      "engine": "42c0e651968829346f6c3ac6cc883c6ceded452a",
+      "unity": "aaa1e06d774738800654bc46bb37946cef049e6f",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "freezeEqual": true
+    },
+    "m7-cf09-aaa1e06d774738800654bc46bb37946cef049e6f": {
+      "engine": "42c0e651968829346f6c3ac6cc883c6ceded452a",
+      "unity": "aaa1e06d774738800654bc46bb37946cef049e6f",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "freezeEqual": true,
+      "pair.json": "f10634c16530b7f790ef9e7f66aed5200bc5e686bfc95e04e65cc5c510360e9b",
+      "cf09.json": "949a280a0909bf0687f418ffd036858ee22171a0575c0e2848881df427e46cde",
+      "reverify.log": "949a280a0909bf0687f418ffd036858ee22171a0575c0e2848881df427e46cde"
+    }
+  }
+}
