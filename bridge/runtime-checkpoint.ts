@@ -58,6 +58,8 @@ const R05_NATIVE_FOUNDING_SCHEMA_ID =
 // that window would carry the earlier hash, and this map is keyed on the
 // hash, not the label.
 export const SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS: ReadonlyMap<string, string> = new Map<string, string>([
+  // M5.1: projection 71 used protocol 4 and live Save51. Preserve both save slots and reset its prior journal.
+  ['sha256:3ce933d743ecbcdd15f4eec9c6d243599957393ce3e8aab90875303923a14441', 'projection-v71'],
   // Projection71 (ASTRA Sprint 27): the outgoing70 identity (projection 70, the immutable snapshot 6ddeeb00, tag
   // p18-sprint26-candidate-20261030), prior beneath current71. The Rights desk and the estates join the wire (two quote
   // families, two Industry views, five intent kinds); protocol 4 and Save51 are unchanged, so each slot is already live and

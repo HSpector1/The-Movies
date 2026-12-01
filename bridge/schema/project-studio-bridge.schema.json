@@ -961,7 +961,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 71,
+          "const": 72,
           "type": "integer"
         },
         "stateDigest": {
@@ -1078,7 +1078,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 71,
+          "const": 72,
           "type": "integer"
         },
         "stateDigest": {
@@ -1639,7 +1639,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 71,
+          "const": 72,
           "type": "integer"
         },
         "stateDigest": {
@@ -1718,7 +1718,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 71,
+          "const": 72,
           "type": "integer"
         },
         "stateDigest": {
@@ -2043,7 +2043,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 71,
+          "const": 72,
           "type": "integer"
         },
         "stateDigest": {
@@ -22220,6 +22220,170 @@
       "type": "object",
       "x-csharp-name": "StudioTelevisionCancellation"
     },
+    "StudioTelevisionCommissionAdoption": {
+      "additionalProperties": false,
+      "properties": {
+        "adoptionId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "operational": {
+          "type": "boolean"
+        },
+        "postFacilityId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "postName": {
+          "type": "string"
+        },
+        "stageFacilityId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "stageName": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "adoptionId",
+        "operational",
+        "postFacilityId",
+        "postName",
+        "stageFacilityId",
+        "stageName"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioTelevisionCommissionAdoption"
+    },
+    "StudioTelevisionCommissionChoices": {
+      "additionalProperties": false,
+      "properties": {
+        "adoptions": {
+          "items": {
+            "$ref": "#/$defs/StudioTelevisionCommissionAdoption"
+          },
+          "type": "array"
+        },
+        "people": {
+          "$ref": "#/$defs/StudioTelevisionCommissionPeople"
+        },
+        "properties": {
+          "items": {
+            "$ref": "#/$defs/StudioTelevisionCommissionProperty"
+          },
+          "type": "array"
+        },
+        "week": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "adoptions",
+        "people",
+        "properties",
+        "week"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioTelevisionCommissionChoices"
+    },
+    "StudioTelevisionCommissionPeople": {
+      "additionalProperties": false,
+      "properties": {
+        "actor": {
+          "items": {
+            "$ref": "#/$defs/StudioTelevisionCommissionPerson"
+          },
+          "type": "array"
+        },
+        "craft": {
+          "items": {
+            "$ref": "#/$defs/StudioTelevisionCommissionPerson"
+          },
+          "type": "array"
+        },
+        "director": {
+          "items": {
+            "$ref": "#/$defs/StudioTelevisionCommissionPerson"
+          },
+          "type": "array"
+        },
+        "writer": {
+          "items": {
+            "$ref": "#/$defs/StudioTelevisionCommissionPerson"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "actor",
+        "craft",
+        "director",
+        "writer"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioTelevisionCommissionPeople"
+    },
+    "StudioTelevisionCommissionPerson": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "talentId": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "talentId"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioTelevisionCommissionPerson"
+    },
+    "StudioTelevisionCommissionProperty": {
+      "additionalProperties": false,
+      "properties": {
+        "permitted": {
+          "type": "boolean"
+        },
+        "propertyId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "refusal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "permitted",
+        "propertyId",
+        "refusal",
+        "title"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioTelevisionCommissionProperty"
+    },
     "StudioTelevisionDistribution": {
       "additionalProperties": false,
       "properties": {
@@ -22299,6 +22463,9 @@
     "StudioTelevisionPage": {
       "additionalProperties": false,
       "properties": {
+        "commissionChoices": {
+          "$ref": "#/$defs/StudioTelevisionCommissionChoices"
+        },
         "notice": {
           "minLength": 1,
           "type": "string"
@@ -22326,6 +22493,7 @@
         }
       },
       "required": [
+        "commissionChoices",
         "notice",
         "seasons",
         "series",
@@ -23556,7 +23724,7 @@
       "x-csharp-name": "StudioWrapReceiptSnapshot"
     }
   },
-  "$id": "urn:project-studio:bridge:protocol-4:projection-71",
+  "$id": "urn:project-studio:bridge:protocol-4:projection-72",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Canonical wire contract owned by the authoritative TypeScript runtime.",
   "oneOf": [
@@ -23612,7 +23780,7 @@
   "title": "Project Studio TypeScript to Unity Bridge",
   "x-project-studio": {
     "contractId": "project-studio-current-game-unity-bridge",
-    "projectionVersion": 71,
+    "projectionVersion": 72,
     "protocolVersion": 4,
     "routes": {
       "command": "POST /command",

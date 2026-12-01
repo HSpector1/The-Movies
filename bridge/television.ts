@@ -4,7 +4,7 @@
  * which revalidate everything at commit. Rivals produce no seasons; the view is the player's own record. */
 import { applyActions } from '../src/core/actions.js'
 import { tvCommissionPreview } from '../src/core/tvCommission.js'
-import { tvView, TV_BLOCK_LABEL } from '../src/core/tvView.js'
+import { tvCommissionChoices, tvView, TV_BLOCK_LABEL } from '../src/core/tvView.js'
 import type { CommissionTvSeasonRequest } from '../src/core/tvTypes.js'
 import type { Action, GameState } from '../src/core/types.js'
 import type { AvailableIntent } from './protocol.ts'
@@ -89,6 +89,6 @@ export function televisionPage(state: GameState, targetId: string | null, page: 
     title: 'Television',
     notice: 'The studio\'s own limited-series seasons: each figure is the engine\'s record of the agreement. A season earns its milestones by paid work; '
       + 'cancelling before delivery returns the unearned advance and pays the cancellation charge, refund first, from the cash available.',
-    week: state.market.tick, series: view.series, seasons,
+    week: state.market.tick, commissionChoices: tvCommissionChoices(state), series: view.series, seasons,
   } }
 }

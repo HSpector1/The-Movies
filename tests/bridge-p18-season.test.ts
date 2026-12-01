@@ -9,6 +9,8 @@
 // (P14B.2's cash set, one ledger row so the money reconciles), which sets the cash a settle or closure case needs.
 import { describe, expect, it } from 'vitest'
 import { applyActions } from '../src/core/actions.js'
+import { tvProductionPermission } from '../src/core/tvCommission.js'
+import { tvCommissionChoices } from '../src/core/tvView.js'
 import { tick } from '../src/core/tick.js'
 import type { GameState } from '../src/core/types.js'
 import { closuresOf } from './helpers/p17-cameo-route.js'
@@ -16,7 +18,7 @@ import { BRIDGE_SCHEMA, PROTOCOL_VERSION, SCHEMA_ID, validateIndustry, validateQ
 import { BridgeSession } from '../bridge/session.ts'
 import type { IndustryQuery } from '../bridge/schema/industry-schema.ts'
 import { parseWireValue } from '../bridge/schema/runtime.ts'
-import { FIGURES, agreement, attempt, request, season, seasonRoute, television, tickUntil, withCash, type CommissionLocal } from './helpers/p18-route.js'
+import { FIGURES, agreement, attempt, request, rosterIds, season, seasonRoute, television, tickUntil, withCash, type CommissionLocal } from './helpers/p18-route.js'
 
 const route = seasonRoute()
 const C = route.state.market.tick
@@ -52,17 +54,19 @@ function quoteSeason(session: BridgeSession, commandId: string, draft: Commissio
   return response.quote
 }
 
-function televisionPage(session: BridgeSession) {
+function queryIndustry(session: BridgeSession, view: IndustryQuery['view'], targetId: string | null) {
   const parsed = validateIndustry({ protocolVersion: PROTOCOL_VERSION, schemaId: SCHEMA_ID, sessionId: session.sessionId, requestId: 'p18-television',
-    expectedStateRevision: session.stateRevision, type: 'industryQuery', view: 'television', targetId: null, page: 0, pageSize: 50, lane: 'recent', period: 'all' } as IndustryQuery)
-  expect(parsed, 'the closed Industry parser admits the television view').toMatchObject({ ok: true })
+    expectedStateRevision: session.stateRevision, type: 'industryQuery', view, targetId, page: 0, pageSize: 50, lane: 'recent', period: 'all' } as IndustryQuery)
+  expect(parsed).toMatchObject({ ok: true })
   if (!parsed.ok) throw new Error('unreachable after the assertion above')
-  const result = session.industry(parsed.request)
-  expect(result).toHaveProperty('television')
+  return session.industry(parsed.request)
+}
+
+function televisionPage(session: BridgeSession) {
+  const result = queryIndustry(session, 'television', null)
   expect(parseWireValue(BRIDGE_SCHEMA.$defs.StudioIndustryResponse, result)).toEqual(result)
-  const page = (result as { television: unknown }).television as { series: Array<Record<string, unknown>>; seasons: Array<Record<string, unknown> & {
-    cancelIntent: { intentId: string; kind: string } | null; settleIntent: { intentId: string; kind: string } | null }> }
-  return page
+  if (!('television' in result) || result.television === null) throw new Error('expected the player television page')
+  return result.television
 }
 
 const command = (session: BridgeSession, commandId: string, intentId: string) => session.command({ protocolVersion: PROTOCOL_VERSION,
@@ -70,6 +74,43 @@ const command = (session: BridgeSession, commandId: string, intentId: string) =>
 const offered = (session: BridgeSession, kind: string) => session.snapshot().availableIntents.filter((intent) => intent.kind === kind)
 
 describe('P18 Sprint 13 slice B — the season on the Bridge (projection 68)', () => {
+  it('publishes the core commission catalog on the player television page, including idle people and the chain status', () => {
+    const session = new BridgeSession(route.state, 'm51-catalog')
+    const { commissionChoices: choices, seasons } = televisionPage(session)
+    expect(seasons).toEqual([])
+    expect(choices).toEqual(tvCommissionChoices(route.state))
+    expect(choices.week).toBe(C)
+    expect(choices.properties).toContainEqual(expect.objectContaining({ propertyId: route.propertyId, permitted: true, refusal: null }))
+    expect(choices.adoptions).toContainEqual(expect.objectContaining({ adoptionId: route.adoptionId, operational: true }))
+    const installing = televisionPage(new BridgeSession(route.installing, 'm51-installing')).commissionChoices
+    expect(installing).toEqual(tvCommissionChoices(route.installing))
+    expect(installing.adoptions).toContainEqual(expect.objectContaining({ adoptionId: route.adoptionId, operational: false }))
+    expect(choices.people.writer.map(person => person.talentId)).toContain(route.roster.writerId)
+    expect(choices.people.director.map(person => person.talentId)).toContain(route.roster.directorId)
+    expect(choices.people.craft.map(person => person.talentId)).toContain(route.roster.craftId)
+    expect(choices.people.actor.map(person => person.talentId)).toEqual(expect.arrayContaining(Object.values(route.roster.cast)))
+    expect(session.gameState).toBe(route.state)
+  })
+
+  it('withdraws the six occupied people from the live season catalog and refuses a rival television query', () => {
+    const session = new BridgeSession(live, 'm51-private-catalog')
+    const { commissionChoices } = televisionPage(session)
+    expect(commissionChoices).toEqual(tvCommissionChoices(live))
+    const offeredPeople = Object.values(commissionChoices.people).flat().map(person => person.talentId)
+    for (const id of rosterIds(route.roster)) expect(offeredPeople).not.toContain(id)
+    const player = live.hollywood!.playerStudioId
+    const rivalProperty = live.rights.properties.find(property => property.creatorStudioId !== player &&
+      tvProductionPermission(live, property.propertyId, live.market.tick).kind !== 'permitted')
+    expect(rivalProperty).toBeDefined()
+    expect(commissionChoices.properties.map(property => property.propertyId)).not.toContain(rivalProperty!.propertyId)
+    const rivalChain = live.technology.adoptions.find(adoption => adoption.studioId !== player && adoption.technologyId === 'synchronized-sound')
+    expect(rivalChain).toBeDefined()
+    expect(commissionChoices.adoptions.map(adoption => adoption.adoptionId)).not.toContain(rivalChain!.id)
+    const rival = live.hollywood!.identities.find(identity => identity.studioId !== live.hollywood!.playerStudioId)!
+    expect(queryIndustry(session, 'television', rival.studioId)).toMatchObject({ accepted: false, reasonCode: 'INVALID_CONTROL' })
+    expect(queryIndustry(session, 'studio', rival.studioId)).toMatchObject({ television: null })
+  })
+
   it('quotes the core admission for a lawful commission and commits it through the minted intent, exactly as the core action does', () => {
     const session = new BridgeSession(route.state, 'p18-season-quote')
     const quote = quoteSeason(session, 'p18-season-quote-1', request(route))

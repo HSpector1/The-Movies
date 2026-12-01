@@ -320,7 +320,8 @@ export const PROTOCOL_VERSION = 4 as const
 // intents map to the core actions; the read-only `rights` and `estates` Industry views list the player's desk. The
 // outgoing70 identity (6ddeeb00, tag p18-sprint26-candidate-20261030) is registered prior. Protocol4 and Save51 are
 // unchanged, so a projection-70 checkpoint's slots are already live and its prior lift is identity.
-export const PROJECTION_VERSION = 71 as const
+// Projection72 (M5.1): the player television page carries the property, roster and sound-chain choices from tvCommissionChoices.
+export const PROJECTION_VERSION = 72 as const
 
 const nonEmptyText = () => text({ minLength: 1 })
 const nonNegativeInteger = () => integer({ minimum: 0 })

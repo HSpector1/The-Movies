@@ -183,8 +183,8 @@ describe('P14 1308-C: the outgoing projection55 runtime checkpoint migrates to c
 
     // The schema/projection literals the migration target must already carry.
     expect(PROTOCOL_VERSION).toBe(4)
-    expect(PROJECTION_VERSION).toBe(71)
-    expect(BRIDGE_SCHEMA.$id).toBe('urn:project-studio:bridge:protocol-4:projection-71')
+    expect(PROJECTION_VERSION).toBe(72)
+    expect(BRIDGE_SCHEMA.$id).toBe('urn:project-studio:bridge:protocol-4:projection-72')
     expect([...SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS].filter(([id]) => id === OLD_SCHEMA)).toEqual([[OLD_SCHEMA, 'projection-v55']])
     expect(SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS.has(SCHEMA_ID)).toBe(false)
     // 1308-D required change 1 / 1308-F item 1 (B55-3-style older-roster pin, mirrored from
@@ -215,8 +215,9 @@ describe('P14 1308-C: the outgoing projection55 runtime checkpoint migrates to c
     // Projection70 (ASTRA Sprint 20) adds only outgoing69; same method, which reproduces 56/4cd2f948 on the parent map.
     // Projection71 (ASTRA Sprint 27) adds only outgoing70; same method, run standalone over the registry before this pin was
     // written (sprint27/local/s27-fix1-older-roster-measure.txt), which reproduces 57/47e4ec5e on the parent map.
-    expect(older).toHaveLength(58)
-    expect(sha(canonicalJson(older))).toBe('37f425ff69d48bb90a27116f9b2e770dc89e9f153ace50217c4faa79a299630f')
+    // M5.1 adds outgoing71. Compact sorted pairs reproduce the previous digest when that entry is excluded.
+    expect(older).toHaveLength(59)
+    expect(sha(canonicalJson(older))).toBe('2f4e49c6408f31f3314472c5155a2e17d7425963bbcbe8d0afbaf5114187f973')
 
     const loaded = loadBridgeRuntimeCheckpoint(old.raw, undefined, factory)
     expect(loaded.migratedFromProtocolVersion).toBe(4)
