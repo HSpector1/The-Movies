@@ -21,7 +21,9 @@ const DEFAULT_SEED = 'studio-001'
 
 export function StartScreen({
   onStart,
+  replacesUnreadableSave = false,
 }: {
+  replacesUnreadableSave?: boolean
   onStart: (state: GameState, details: { converted: boolean }) => void
 }) {
   const [seed, setSeed] = useState(DEFAULT_SEED)
@@ -61,6 +63,9 @@ export function StartScreen({
       <div className="front-door">
         <div className="card stack">
           <h2>New studio</h2>
+          {replacesUnreadableSave && (
+            <p role="status">Opening a studio or loading a print here will replace your unreadable browser autosave.</p>
+          )}
           <p className="hint">
             The seed sets the whole world — talent, concepts, market. The same seed always
             produces the same world.
@@ -77,7 +82,7 @@ export function StartScreen({
           </div>
           <div>
             <button className="accent" onClick={handleNew} data-testid="new-game">
-              Open the studio
+              {replacesUnreadableSave ? 'Replace unreadable autosave with new studio' : 'Open the studio'}
             </button>
           </div>
         </div>
@@ -103,7 +108,7 @@ export function StartScreen({
           />
           <div>
             <button onClick={handleImport} data-testid="import-save" disabled={importText.trim().length === 0}>
-              Load save
+              {replacesUnreadableSave ? 'Replace unreadable autosave with this print' : 'Load save'}
             </button>
           </div>
         </div>

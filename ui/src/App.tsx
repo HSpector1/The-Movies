@@ -116,7 +116,7 @@ import { FilmRecord } from './screens/FilmRecord.tsx'
 import { NewspaperReveal } from './screens/NewspaperReveal.tsx'
 import { WeeklySummary } from './screens/WeeklySummary.tsx'
 import { StudioRunRecap } from './screens/StudioRunRecap.tsx'
-import { saveActiveSession, loadActiveSession, clearActiveSession } from './engine/session.ts'
+import { saveActiveSession, loadActiveSession, clearActiveSession, hasActiveSession } from './engine/session.ts'
 import { operationHollywoodEnabled, studioLotOverviewEnabled } from './flags.ts'
 import type { LotRoute } from './lot/navigation.ts'
 // PF1-M3 shell. Settings is a modal component, never a Screen — a Screen switch would
@@ -4346,7 +4346,7 @@ export function App() {
         {saveMigrationBanner}
         {persistenceBanner}
         {appNoticeBanner}
-        <StartScreen onStart={startGame} />
+        <StartScreen onStart={startGame} replacesUnreadableSave={!restore.ok && restore.reason === 'corrupt' && hasActiveSession()} />
         {newGameConfirmDialog}
       </DevErrorBoundary>
     )

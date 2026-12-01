@@ -18,7 +18,7 @@ import { ConfirmDialog } from '../../shell/ConfirmDialog.tsx'
 import { PERSISTENCE_FAILURE_MESSAGE } from '../../shell/AppNotice.tsx'
 import { advanceWeek, exportSaveJson } from '../../engine/adapter.ts'
 import type { GameState } from '../../engine/adapter.ts'
-import { saveActiveSession } from '../../engine/session.ts'
+import { ACTIVE_SESSION_KEY, ACTIVE_SESSION_CORRUPT_KEY, saveActiveSession } from '../../engine/session.ts'
 import { setStudioLotOverviewOverride } from '../../flags.ts'
 import { newFoundedGame } from '../founding.ts'
 
@@ -124,6 +124,19 @@ describe('REDTEAM — hostile file import through the ONE accept path', () => {
     expect(exportSaveJson(loaded)).toBe(exportSaveJson(other))
   })
 
+  it('rejects malformed UTF-8 after a valid file preview and withdraws the earlier candidate', async () => {
+    const view = renderSaves(state)
+    await importFile(view, exportSaveJson(advanceWeek(state).next))
+    const bytes = new Uint8Array([0x7B, 0x22, 0xC0, 0xAF, 0x22, 0x3A, 0x30, 0x7D])
+    const file = new File([bytes], 'bad-encoding.json')
+    fireEvent.change(view.getByTestId('saves-import-file'), { target: { files: [file] } })
+    await waitFor(() => expect(view.getByRole('alert')).toHaveTextContent(/not valid UTF-8/i))
+    expect(view.getByTestId('saves-import-text')).toHaveValue('')
+    expect(view.getByTestId('saves-import')).toBeDisabled()
+    expect(view.getByTestId('export-text')).toHaveValue(exportSaveJson(state))
+    expect(view.onLoad).not.toHaveBeenCalled()
+  })
+
   it('a file far larger than any print is refused WITHOUT being opened', async () => {
     // FIXED (PF1-M4). This pinned the defect: there was no size guard at all, so every
     // byte of a hostile file became a controlled React value and a rendered textarea
@@ -135,16 +148,16 @@ describe('REDTEAM — hostile file import through the ONE accept path', () => {
       type: 'application/json',
     })
     const reads: string[] = []
-    const originalRead = FileReader.prototype.readAsText
-    FileReader.prototype.readAsText = function readAsText(this: FileReader, blob: Blob) {
+    const originalRead = FileReader.prototype.readAsArrayBuffer
+    FileReader.prototype.readAsArrayBuffer = function readAsArrayBuffer(this: FileReader, blob: Blob) {
       reads.push('read')
       return originalRead.call(this, blob)
-    } as typeof FileReader.prototype.readAsText
+    } as typeof FileReader.prototype.readAsArrayBuffer
     try {
       fireEvent.change(view.getByTestId('saves-import-file'), { target: { files: [oversize] } })
       await waitFor(() => expect(view.getByText(/was not opened/)).toBeInTheDocument())
     } finally {
-      FileReader.prototype.readAsText = originalRead
+      FileReader.prototype.readAsArrayBuffer = originalRead
     }
     expect(reads, 'the refusal happens before a single byte is read').toEqual([])
     expect(
@@ -166,10 +179,10 @@ describe('REDTEAM — hostile file import through the ONE accept path', () => {
 
   it('a file the reader itself cannot read says so, and does not claim a rejection', async () => {
     const view = renderSaves(state)
-    const originalRead = FileReader.prototype.readAsText
-    FileReader.prototype.readAsText = function readAsText(this: FileReader) {
+    const originalRead = FileReader.prototype.readAsArrayBuffer
+    FileReader.prototype.readAsArrayBuffer = function readAsArrayBuffer(this: FileReader) {
       queueMicrotask(() => this.onerror?.(new ProgressEvent('error') as ProgressEvent<FileReader>))
-    } as typeof FileReader.prototype.readAsText
+    } as typeof FileReader.prototype.readAsArrayBuffer
     try {
       const file = new File(['whatever'], 'unreadable.json')
       fireEvent.change(view.getByTestId('saves-import-file'), { target: { files: [file] } })
@@ -177,7 +190,7 @@ describe('REDTEAM — hostile file import through the ONE accept path', () => {
         expect(view.getByText(/That file could not be read/)).toBeInTheDocument(),
       )
     } finally {
-      FileReader.prototype.readAsText = originalRead
+      FileReader.prototype.readAsArrayBuffer = originalRead
     }
     expect(view.onLoad).not.toHaveBeenCalled()
   })
@@ -211,6 +224,32 @@ describe('REDTEAM — hostile file import through the ONE accept path', () => {
     expect(view.onLoad).toHaveBeenCalledTimes(1)
     expect(exportSaveJson(view.onLoad.mock.calls[0]![0])).toBe(exportSaveJson(other))
   })
+})
+
+it('keeps replacement explicit at Start when a full store prevented backup of the unreadable active save', () => {
+  const original = '{"saveVersion":51,"state":'
+  const incoming = exportSaveJson(newFoundedGame('m7-recovered-from-file'))
+  localStorage.setItem(ACTIVE_SESSION_KEY, original)
+  const write = localStorage.setItem.bind(localStorage)
+  const writes = vi.spyOn(localStorage, 'setItem').mockImplementation((key, value) => {
+    if (key === ACTIVE_SESSION_CORRUPT_KEY) throw new DOMException('Storage is full', 'QuotaExceededError')
+    write(key, value)
+  })
+  render(<App />)
+  expect(writes).toHaveBeenCalledWith(ACTIVE_SESSION_CORRUPT_KEY, original)
+  expect(localStorage.getItem(ACTIVE_SESSION_CORRUPT_KEY)).toBeNull()
+  fireEvent.click(screen.getByTestId('recovery-dismiss'))
+  expect(screen.queryByTestId('recovery-notice')).toBeNull()
+  expect(screen.getByTestId('new-game')).toHaveAccessibleName(/replace/i)
+  expect(screen.getByTestId('import-save')).toHaveAccessibleName(/replace/i)
+  fireEvent.change(screen.getByTestId('import-text'), { target: { value: '{ invalid' } })
+  fireEvent.click(screen.getByTestId('import-save'))
+  expect(screen.getByRole('alert')).toHaveTextContent(/could not load/i)
+  expect(localStorage.getItem(ACTIVE_SESSION_KEY)).toBe(original)
+  fireEvent.change(screen.getByTestId('import-text'), { target: { value: incoming } })
+  expect(localStorage.getItem(ACTIVE_SESSION_KEY)).toBe(original)
+  fireEvent.click(screen.getByTestId('import-save'))
+  expect(localStorage.getItem(ACTIVE_SESSION_KEY)).toBe(incoming)
 })
 
 describe('REDTEAM — the mounted-textarea contract', () => {

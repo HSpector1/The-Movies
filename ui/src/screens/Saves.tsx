@@ -120,7 +120,14 @@ export function Saves({
     const reader = new FileReader()
     reader.onload = () => {
       if (generation !== readGeneration.current) return
-      const text = typeof reader.result === 'string' ? reader.result : ''
+      let text: string
+      try {
+        if (reader.result === null || typeof reader.result === 'string') throw new Error()
+        text = new TextDecoder('utf-8', { fatal: true }).decode(reader.result)
+      } catch {
+        setError('This save was rejected: the file is not valid UTF-8. Your studio is unchanged.')
+        return
+      }
       setImportText(text)
       acceptSaveText(text, true)
     }
@@ -128,7 +135,7 @@ export function Saves({
       if (generation !== readGeneration.current) return
       setError('That file could not be read. Open it and paste its contents instead.')
     }
-    reader.readAsText(file)
+    reader.readAsArrayBuffer(file)
   }
 
   function handleDrop(event: DragEvent<HTMLDivElement>) {
