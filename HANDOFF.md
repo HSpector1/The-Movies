@@ -2,7 +2,9 @@
 
 ## Cold start — M7 cross-platform saves in progress
 
-The Owner authorized M7 on published engine `35886986d66393f95c69021535f12013edb9c5a3`, Unity `d928acdbe2dba27965e303633e0b37a42bc4991b` and records `2c7977b9e2d6a46df84de0f386500ab7c0a4a73a`. Codex is coordinating one heavy lane. The engine candidate branch is `m7-cross-platform-saves`. The starting M6 private library is intact. Both producer and consumer changes and independent tests are in progress. Read the [M7 entry](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M7/ENTRY.md) and inspect both lane locks before scheduling a run. Next checkpoint is the outgoing projection capture and official contract generation. PR #20 remains draft.
+Engine `3278a246f3678a8718eeae938531dd21936a0be0` on `m7-cross-platform-saves` and Unity `4630efc98e62bd3580a92a303b005a1cd4489059` on `sprint15-consumer-20261028` are the current candidates. Transfer implementation and initial regression tests are committed locally. Next, capture the outgoing projection 72 and generate projection 73 with the official tools. Campaign libraries, browser profiles and prints stay outside Git.
+
+The coordinator owns the sole execution lane. Inspect both heavy locks and the matching evidence directory before continuing. The original week-1885 M6 named campaign and its private source library remain preserved. PR #20 remains draft. [M7 scope and source assignments](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M7/ENTRY.md)
 
 ## Previous checkpoint — M6 continuation and featured appearances qualified
 
