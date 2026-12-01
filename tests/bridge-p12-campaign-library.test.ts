@@ -325,7 +325,8 @@ describe('M7 portable campaign files', () => {
       expect((await runtime.campaign(await request(runtime, 'save', {confirmDestructive: true}))).accepted).toBe(true)
       expect((await runtime.campaign(await request(runtime, 'load', {campaignId: copy.id}))).accepted).toBe(true)
       expect(await runtime.read(s => s.exportSaveJson())).toBe(bytes)
-      expect(state(store)).toEqual(incoming)
+      // Save51 canonicalizes signed zero when writing JSON. Compare the complete live states restored from the exchanged bytes.
+      expect(state(store)).toEqual(migrateToLive(importSave(bytes)).state)
     } finally { await runtime.close() }
   }, 20_000)
 

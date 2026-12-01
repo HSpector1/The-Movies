@@ -1047,6 +1047,7 @@ describe('prior protocol-4 acceptance boundary pins', () => {
       // Relationship slice B: outgoing56, 349b2d3e… (OUTGOING_56 above).
       OUTGOING_56,
       'sha256:3ce933d743ecbcdd15f4eec9c6d243599957393ce3e8aab90875303923a14441', // M5.1 outgoing projection 71, captured at 18c3e8cf
+      'sha256:0b12594dfa16eb25f247bcc26661ab67d3c6d5c689782895be7db6a5ce26201a', // M7 outgoing projection 72, captured at 35886986d
       'sha256:510f08e4a551827a30e0f3d93bbe09fa5ddadbd39366b4dcfa93530500c7979c',
       // Sprint 11 (review S1): the P16 build's current64, prior beneath current65 (its genuine capture below).
       'sha256:57f12ee28d21aa47c7514afa1c058105a10f10a9e76d400d664e97c23dc90272',

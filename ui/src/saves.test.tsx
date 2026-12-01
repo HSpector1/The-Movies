@@ -321,7 +321,6 @@ describe('saves: migration disclosure through real App navigation', () => {
   })
 
   it('retains the active autosave when a reviewed file is left and replaces it only on explicit confirmation', async () => {
-    localStorage.clear()
     openCurrentStudioThroughStart('m7-browser-original')
     const original = localStorage.getItem(ACTIVE_SESSION_KEY)
     expect(original).toBe(exportSaveJson(newFoundedGame('m7-browser-original')))
