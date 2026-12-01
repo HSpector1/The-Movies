@@ -1,0 +1,147 @@
+{
+  "recordsCommit": "8aa6245d08b2924ac06f73977db9bcffe3383cc3",
+  "engineCommit": "18c3e8cfe11d0e294bef5e64aff362907ec2c627",
+  "sets": {
+    "m2": {
+      "historicalLane": "m2-fixture-r2",
+      "originalProvenanceSha256": "1b8525eaa9dcfdfdf45b8f0a36da308f629ba1c2c00370028ba743b1f8b25bb7",
+      "files": {
+        "generate.mjs": {
+          "path": "docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M2/fixture-producer/generate.mjs",
+          "sha256": "863325fa54636854862a4df574e28a4e44ca0b145dd34f33bd3783e1cc02d875",
+          "stagedSha256": "863325fa54636854862a4df574e28a4e44ca0b145dd34f33bd3783e1cc02d875"
+        },
+        "engine-runtime.mjs": {
+          "path": "docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M2/fixture-producer/engine-runtime.mjs",
+          "sha256": "f8cea54c5fd7f91c1dde0b60752086f8d0f60d559ec8b3515411863b6b1bbc54",
+          "stagedSha256": "2c7b4cb61181e96c69a8b8ed6a51c8079428dc78785607803d59e108dce09806"
+        },
+        "read-season.mjs": {
+          "path": "docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M2/fixture-producer/read-season.mjs",
+          "sha256": "54ed1fed5742a20191b1e44e381697e0cd99534d71c7e9b7a387eb10c2c34905",
+          "stagedSha256": "54ed1fed5742a20191b1e44e381697e0cd99534d71c7e9b7a387eb10c2c34905"
+        }
+      }
+    },
+    "m3": {
+      "historicalLane": "m3-fixture-r1",
+      "originalProvenanceSha256": "fb3f74c7a680f174b33f86d6b26b8049dc943a5955084b68d33bdd620a4eaeb6",
+      "files": {
+        "engine-runtime.mjs": {
+          "path": "docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M3/fixture-producer/engine-runtime.mjs",
+          "sha256": "46324049dc05fcbc6836928c0fafd9dab6a4c87ab1f1d6504240e76f308c637d",
+          "stagedSha256": "2e21d256353da7a269ef1ac9387263a1269da06a01ad97b264f8155d9b7ec62b"
+        },
+        "generate.mjs": {
+          "path": "docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M3/fixture-producer/generate.mjs",
+          "sha256": "b4a9a5b8c976521439e8b583dbd7cdfeaf017414fe49bce2d5b8a558dc0ea67f",
+          "stagedSha256": "b4a9a5b8c976521439e8b583dbd7cdfeaf017414fe49bce2d5b8a558dc0ea67f"
+        },
+        "estate-producer.test.mjs": {
+          "path": "docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M3/fixture-producer/estate-producer.test.mjs",
+          "sha256": "99c923804b34c180d91da853017f794f288eed3abaa99854a23e9de8a56b259e",
+          "stagedSha256": "99c923804b34c180d91da853017f794f288eed3abaa99854a23e9de8a56b259e"
+        },
+        "readback.py": {
+          "path": "docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M3/fixture-producer/readback.py",
+          "sha256": "b4db2f49f9d43d402320066b2f20306b8424509ab4a68c0135827255d2ce85b5",
+          "stagedSha256": "6a2926e8442697aacbbd1fcbe371801ce3408d45a28be3c2dc8df429af1faa3c"
+        }
+      }
+    },
+    "m4": {
+      "historicalLane": "m4-fixture-r1",
+      "originalProvenanceSha256": "d69b86228ebf4c3904db44aa77970c669b4fad7fd5280b715ad56950632b2237",
+      "files": {
+        "generate.mjs": {
+          "path": "docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M4/fixture-producer/generate.mjs",
+          "sha256": "a4e74ed810de12b6d3ae516c26ed505713be2ab08dd0a3e1c2f7a6c366a30d45",
+          "stagedSha256": "a4e74ed810de12b6d3ae516c26ed505713be2ab08dd0a3e1c2f7a6c366a30d45"
+        },
+        "engine-runtime.mjs": {
+          "path": "docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M4/fixture-producer/engine-runtime.mjs",
+          "sha256": "46324049dc05fcbc6836928c0fafd9dab6a4c87ab1f1d6504240e76f308c637d",
+          "stagedSha256": "2e21d256353da7a269ef1ac9387263a1269da06a01ad97b264f8155d9b7ec62b"
+        },
+        "financial-producer.test.mjs": {
+          "path": "docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M4/fixture-producer/financial-producer.test.mjs",
+          "sha256": "ea27ddbdfab14b325bf9a1977c1475f83190ddc3fe813d0a64516fd6b5e4e7d8",
+          "stagedSha256": "ea27ddbdfab14b325bf9a1977c1475f83190ddc3fe813d0a64516fd6b5e4e7d8"
+        },
+        "readback.py": {
+          "path": "docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M4/fixture-producer/readback.py",
+          "sha256": "ade0bf31035fcaee97de461adbb9904f86d043ac452595b5f5eed82e871d4cbf",
+          "stagedSha256": "7d271db2df79e0aab0086baca42ad51ca5f19132f21c7556276d17595e1908f2"
+        }
+      }
+    },
+    "m4-extra": {
+      "historicalLane": "m4-fixture-extra-r2",
+      "originalProvenanceSha256": "ac526af7b3b47ac4b43f4acab53407d1dbc7dce29da2b05474d484ed80a73a21",
+      "files": {
+        "generate.mjs": {
+          "path": "docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M4/fixture-producer/supplement/generate.mjs",
+          "sha256": "b85231798f8d3ca8402e131bf1b40622648b63eb5976f7db09fa079e9683153e",
+          "stagedSha256": "87f4e6e3a2aea33faf2f704e560dd8f3abd60eba727938096d98e9564d663d95"
+        },
+        "engine-runtime.mjs": {
+          "path": "docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M4/fixture-producer/supplement/engine-runtime.mjs",
+          "sha256": "c9898a6bcf0d7bd0fdd36f81a5b6955d8497b0474d7d341e5735257a7bb9334b",
+          "stagedSha256": "2c7b4cb61181e96c69a8b8ed6a51c8079428dc78785607803d59e108dce09806"
+        }
+      }
+    },
+    "m5": {
+      "historicalLane": "m5-fixture-r1",
+      "originalProvenanceSha256": "b8597c01a1d450bd654e14df874e38a6bb3144b55202396b04cefeeb862cfa8d",
+      "files": {
+        "generate.mjs": {
+          "path": "docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M5/fixture-producer/generate.mjs",
+          "sha256": "94f58853195dd8faa569b2e8e26e8a5b5c33c3d38f014b942aefe71d41321e24",
+          "stagedSha256": "94f58853195dd8faa569b2e8e26e8a5b5c33c3d38f014b942aefe71d41321e24"
+        },
+        "television-producer.test.mjs": {
+          "path": "docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M5/fixture-producer/television-producer.test.mjs",
+          "sha256": "a4b13dfc278964b0d810bdd3d1597d1b9c63c7143c78c8c443d375c007d5ee21",
+          "stagedSha256": "51009c1edc9a5d35ea7c1167198dfdaa6f486aa7a3ddffc349cf9a6428f33fa5"
+        },
+        "engine-runtime.mjs": {
+          "path": "docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M5/fixture-producer/engine-runtime.mjs",
+          "sha256": "46324049dc05fcbc6836928c0fafd9dab6a4c87ab1f1d6504240e76f308c637d",
+          "stagedSha256": "2e21d256353da7a269ef1ac9387263a1269da06a01ad97b264f8155d9b7ec62b"
+        },
+        "readback.py": {
+          "path": "docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M5/fixture-producer/readback.py",
+          "sha256": "ce6905c1ac11c4e9c39d5f895d59d1dd6cbdb806bcdfb880c17fef49033ae247",
+          "stagedSha256": "5cbc53c8c08a505917bea4d0d4d6aaf1cdc46c7b7743db470d16c1df16b74630"
+        }
+      }
+    },
+    "m5-lab": {
+      "historicalLane": "m5-lab-fixture-r1",
+      "originalProvenanceSha256": "799cb9b9c06e5f9faa6a5d9e93c3c656db987da6a079f55292393a1a4012ae7e",
+      "files": {
+        "generate.mjs": {
+          "path": "docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M5/fixture-producer/laboratory/generate.mjs",
+          "sha256": "982ed19276c718e0273f42c44ab04280bc1da96bf3d8e392c7ff7048f13aebdf",
+          "stagedSha256": "982ed19276c718e0273f42c44ab04280bc1da96bf3d8e392c7ff7048f13aebdf"
+        },
+        "laboratory-producer.test.mjs": {
+          "path": "docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M5/fixture-producer/laboratory/laboratory-producer.test.mjs",
+          "sha256": "06c200585e93048d766d5682c1ff42b02db169f7feb0905b1790a88d55e124c0",
+          "stagedSha256": "5628c49fcd0d05cf73686c70430df8a25eb319fec27151d76b27d60fb825dc04"
+        },
+        "engine-runtime.mjs": {
+          "path": "docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M5/fixture-producer/laboratory/engine-runtime.mjs",
+          "sha256": "46324049dc05fcbc6836928c0fafd9dab6a4c87ab1f1d6504240e76f308c637d",
+          "stagedSha256": "2e21d256353da7a269ef1ac9387263a1269da06a01ad97b264f8155d9b7ec62b"
+        },
+        "readback.py": {
+          "path": "docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M5/fixture-producer/laboratory/readback.py",
+          "sha256": "ce6905c1ac11c4e9c39d5f895d59d1dd6cbdb806bcdfb880c17fef49033ae247",
+          "stagedSha256": "5cbc53c8c08a505917bea4d0d4d6aaf1cdc46c7b7743db470d16c1df16b74630"
+        }
+      }
+    }
+  }
+}

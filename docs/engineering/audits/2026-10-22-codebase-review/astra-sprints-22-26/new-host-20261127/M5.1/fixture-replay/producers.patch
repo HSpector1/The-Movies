@@ -1,0 +1,362 @@
+--- a/m2/engine-runtime.mjs
++++ b/m2/engine-runtime.mjs
+@@ -5,7 +5,8 @@
+ import { basename, dirname, join, resolve } from 'node:path'
+ import { pathToFileURL } from 'node:url'
+ 
+-export const engineCommit = '18c3e8cfe11d0e294bef5e64aff362907ec2c627'
++export const engineCommit = process.env.M51_ENGINE_SHA
++assert.match(engineCommit ?? '', /^[0-9a-f]{40}$/, 'pin M51_ENGINE_SHA to the selected projection-72 engine commit')
+ export const sha = bytes => createHash('sha256').update(bytes).digest('hex')
+ export const json = value => JSON.stringify(value, null, 2) + '\n'
+ 
+@@ -29,8 +30,8 @@
+ 
+ export async function withEngine(enginePath, output, task) {
+   const engine = realpathSync(enginePath)
+-  const git = (...args) => execFileSync('/Library/Developer/CommandLineTools/usr/bin/git',
+-    ['-c','gc.auto=0','-c','maintenance.auto=0','--no-optional-locks','-C',engine,...args], {encoding:'utf8'}).trim()
++  const git = (...args) => execFileSync('/usr/bin/arch',
++    ['-arm64','/Library/Developer/CommandLineTools/usr/bin/git','-c','gc.auto=0','-c','maintenance.auto=0','--no-optional-locks','-C',engine,...args], {encoding:'utf8'}).trim()
+   assert.equal(git('rev-parse', 'HEAD'), engineCommit)
+   assert.equal(git('status', '--porcelain'), '')
+   assert.equal(process.version + ' ' + process.arch, 'v20.20.2 arm64')
+--- a/m3/engine-runtime.mjs
++++ b/m3/engine-runtime.mjs
+@@ -3,7 +3,8 @@
+ import {mkdirSync, realpathSync, writeFileSync} from 'node:fs'
+ import {basename, dirname, join, resolve} from 'node:path'
+ 
+-export const engineCommit = '18c3e8cfe11d0e294bef5e64aff362907ec2c627'
++export const engineCommit = process.env.M51_ENGINE_SHA
++assert.match(engineCommit ?? '', /^[0-9a-f]{40}$/, 'pin M51_ENGINE_SHA to the selected projection-72 engine commit')
+ export const sha = bytes => createHash('sha256').update(bytes).digest('hex')
+ export const json = value => JSON.stringify(value, null, 2) + '\n'
+ 
+--- a/m3/readback.py
++++ b/m3/readback.py
+@@ -1,5 +1,7 @@
+ """Read a frozen M3 working or named checkpoint and compare public closing facts to the producer."""
+ import argparse
++import os
++import re
+ import base64
+ import gzip
+ import hashlib
+@@ -48,7 +50,8 @@
+ if not __debug__:
+     raise RuntimeError("Run with normal Python assertions enabled")
+ provenance = json.loads(read_limited(args.provenance))
+-assert provenance["engineCommit"] == "18c3e8cfe11d0e294bef5e64aff362907ec2c627"
++assert provenance["engineCommit"] == os.environ["M51_ENGINE_SHA"]
++assert re.fullmatch("[0-9a-f]{40}", os.environ["M51_ENGINE_SHA"])
+ expected = provenance["referenceOnly"]["week" + str(args.bid_week)]
+ library_bytes = read_limited(args.library)
+ library = json.loads(library_bytes)
+--- a/m4/engine-runtime.mjs
++++ b/m4/engine-runtime.mjs
+@@ -3,7 +3,8 @@
+ import {mkdirSync, realpathSync, writeFileSync} from 'node:fs'
+ import {basename, dirname, join, resolve} from 'node:path'
+ 
+-export const engineCommit = '18c3e8cfe11d0e294bef5e64aff362907ec2c627'
++export const engineCommit = process.env.M51_ENGINE_SHA
++assert.match(engineCommit ?? '', /^[0-9a-f]{40}$/, 'pin M51_ENGINE_SHA to the selected projection-72 engine commit')
+ export const sha = bytes => createHash('sha256').update(bytes).digest('hex')
+ export const json = value => JSON.stringify(value, null, 2) + '\n'
+ 
+--- a/m4/readback.py
++++ b/m4/readback.py
+@@ -1,5 +1,7 @@
+ """Read a frozen M4 working or named checkpoint and compare its financial transactions and game-state digest to a producer reference."""
+ import argparse
++import os
++import re
+ import base64
+ import gzip
+ import hashlib
+@@ -50,7 +52,8 @@
+     raise RuntimeError("Run with normal Python assertions enabled")
+ provenance = json.loads(read_limited(args.provenance))
+ assert provenance["kind"] == "m4-financial-producer/v1"
+-assert provenance["engineCommit"] == "18c3e8cfe11d0e294bef5e64aff362907ec2c627"
++assert provenance["engineCommit"] == os.environ["M51_ENGINE_SHA"]
++assert re.fullmatch("[0-9a-f]{40}", os.environ["M51_ENGINE_SHA"])
+ expected = provenance["referenceOnly"][args.reference]
+ library_bytes = read_limited(args.library)
+ library = json.loads(library_bytes)
+--- a/m4-extra/generate.mjs
++++ b/m4-extra/generate.mjs
+@@ -4,18 +4,25 @@
+ import {fileURLToPath} from 'node:url'
+ import {engineCommit,freshOutput,json,sha,withEngine,write} from './engine-runtime.mjs'
+ 
+-const [engine,outputDir,originalDir] = process.argv.slice(2)
+-assert(engine && outputDir && originalDir,'node generate.mjs <engine> <fresh-output> <m4-fixture-r1/generated>')
++const [engine,outputDir,originalDir,currentDir] = process.argv.slice(2)
++assert(engine && outputDir && originalDir && currentDir,'node generate.mjs <engine> <fresh-output> <historical-primary> <current-primary>')
+ const original=realpathSync(originalDir)
+ const output=freshOutput(outputDir)
+ const originalBytes=readFileSync(join(original,'PROVENANCE.json'))
+ const originalSha=sha(originalBytes)
+ assert.equal(originalSha,'d69b86228ebf4c3904db44aa77970c669b4fad7fd5280b715ad56950632b2237')
+ const provenance=JSON.parse(originalBytes)
+-assert.equal(provenance.engineCommit,engineCommit)
++assert.equal(provenance.engineCommit,'18c3e8cfe11d0e294bef5e64aff362907ec2c627')
++const currentBytes=readFileSync(join(currentDir,'PROVENANCE.json')), current=JSON.parse(currentBytes)
++assert.equal(current.engineCommit,engineCommit)
++assert.equal(current.projectionVersion,72)
++assert.equal(current.kind,provenance.kind)
+ const primaryBytes=readFileSync(join(original,provenance.fixture.file))
+ assert.equal(sha(primaryBytes),provenance.fixture.sha256)
+-const primary=JSON.parse(primaryBytes)
++const historical=JSON.parse(primaryBytes)
++const freshBytes=readFileSync(join(currentDir,current.fixture.file))
++assert.equal(sha(freshBytes),current.fixture.sha256)
++const primary=JSON.parse(freshBytes)
+ const scenarios=[
+   ['absorptionPartialDefault','partial','partialDiligenceDetail','absorptionPartial','disclosureScope'],
+   ['absorptionExpiredDefault','expired','expiredDiligenceDetail','absorptionExpired','quoteTooOld'],
+@@ -38,6 +45,8 @@
+     const session=new BridgeSession(restored.gameState,page.sessionId,null,{revision:page.stateRevision})
+     // Query the original Industry page against this same state/session/revision to prove the full origin.
+     assert.deepEqual(session.industry(primary[pageName].request),page)
++    assert.equal(page.stateDigest,historical[pageName].response.stateDigest)
++    assert.deepEqual(previous.draft,historical[reviewName].request.draft)
+     const {draft}=previous
+     const consideration=profileName==='paid' ? 12.50 : draft.consideration
+     const request={...previous,commandId:'m4-extra-'+name,draft:{...draft,consideration,retention:{kind:'default'}}}
+@@ -70,5 +79,6 @@
+   const scripts=Object.fromEntries(['generate.mjs','engine-runtime.mjs'].map(name=>
+     [name,sha(readFileSync(fileURLToPath(new URL(name,import.meta.url))))]))
+   write(output,'PROVENANCE.json',json({kind:'m4-default-retention-refusals/v1',engineCommit,originalSha,
+-    primaryFixture:provenance.fixture,inputs,scripts,files:[data,meta]}))
++    originalFixture:provenance.fixture,currentProvenanceSha256:sha(currentBytes),primaryFixture:current.fixture,
++    protocolVersion:current.protocolVersion,projectionVersion:current.projectionVersion,schemaId:current.schemaId,inputs,scripts,files:[data,meta]}))
+ })
+--- a/m4-extra/engine-runtime.mjs
++++ b/m4-extra/engine-runtime.mjs
+@@ -5,7 +5,8 @@
+ import { basename, dirname, join, resolve } from 'node:path'
+ import { pathToFileURL } from 'node:url'
+ 
+-export const engineCommit = '18c3e8cfe11d0e294bef5e64aff362907ec2c627'
++export const engineCommit = process.env.M51_ENGINE_SHA
++assert.match(engineCommit ?? '', /^[0-9a-f]{40}$/, 'pin M51_ENGINE_SHA to the selected projection-72 engine commit')
+ export const sha = bytes => createHash('sha256').update(bytes).digest('hex')
+ export const json = value => JSON.stringify(value, null, 2) + '\n'
+ 
+--- a/m5/television-producer.test.mjs
++++ b/m5/television-producer.test.mjs
+@@ -3,6 +3,7 @@
+ import {basename, join} from 'node:path'
+ import {test} from 'vitest'
+ import {FIGURES, SEED, request as commissionRequest, season, seasonRoute, tickUntil, withCash} from '@m5-engine/tests/helpers/p18-route.ts'
++import {tvCommissionChoices} from '@m5-engine/src/core/tvView.ts'
+ import {applyActions} from '@m5-engine/src/core/actions.ts'
+ import {tick} from '@m5-engine/src/core/tick.ts'
+ import {exportCurrentState, LIVE_SAVE_VERSION} from '@m5-engine/src/core/save.ts'
+@@ -48,6 +49,11 @@
+   const response=s.industry(checked.request)
+   wire('StudioIndustryResponse',response);assert.equal(response.view,view)
+   assert.equal(response.stateDigest,authoritativeDigest(s.gameState))
++  if (view==='television') {
++    assert.equal(PROTOCOL_VERSION,4)
++    assert.equal(PROJECTION_VERSION,72)
++    assert.deepEqual(response.television.commissionChoices,tvCommissionChoices(s.gameState))
++  }
+   return {request,response}
+ }
+ function snapshot(s) {
+@@ -110,12 +116,32 @@
+ test('capture authentic P18 Television previews and compare committed campaigns to the core',async()=>{
+   const {M5_ENGINE:engine,M5_OUTPUT:output,M5_PRODUCER:producer,M5_RECORDS:records}=process.env
+   const history=historic(records),route=seasonRoute(),draft=commissionRequest(route)
+-  const f={},w={opening:route.state},session=new BridgeSession(w.opening,'m5-season')
++  const root=process.env.M51_M5_ORIGINAL
++  const originalBytes=readFileSync(join(root,'PROVENANCE.json')), original=JSON.parse(originalBytes)
++  assert.equal(sha(originalBytes),'b8597c01a1d450bd654e14df874e38a6bb3144b55202396b04cefeeb862cfa8d')
++  assert.equal(original.engineCommit,'18c3e8cfe11d0e294bef5e64aff362907ec2c627')
++  const restoreOriginal=name=>{
++    const profile=original.profiles[name], bytes=readFileSync(join(root,profile.file))
++    assert.equal(sha(bytes),profile.sha256)
++    const {session}=loadCampaignLibrary(bytes.toString('utf8'),limits)
++    assert.equal(authoritativeDigest(session.gameState),profile.stateDigest)
++    return session.gameState
++  }
++  const opening=restoreOriginal('opening')
++  assert.equal(exportCurrentState(opening),exportCurrentState(route.state))
++  assert.deepEqual(draft,original.draft)
++  assert.equal(opening.market.tick,428)
++  const f={},w={opening},session=new BridgeSession(opening,'m5-season')
+   f.openingSnapshot=snapshot(session)
+   f.openingPage=page(session,'opening')
+   f.openingRightsPage=page(session,'opening-rights','rights')
+   const lab=w.opening.placement.facilities.find(p=>p.blueprintId==='research-laboratory' && p.installation===undefined)
+   if(lab)f.openingLaboratoryPage=page(session,'opening-laboratory','laboratory','placed-'+lab.id)
++  const choices=f.openingPage.response.television.commissionChoices
++  assert(choices.properties.some(p=>p.propertyId===draft.propertyId && p.permitted))
++  assert(choices.adoptions.some(a=>a.adoptionId===draft.adoptionId && a.operational))
++  for (const [role,ids] of Object.entries({writer:[draft.roster.writerId],director:[draft.roster.directorId],actor:Object.values(draft.roster.cast),craft:[draft.roster.craftId]}))
++    for (const id of ids) assert(choices.people[role].some(p=>p.talentId===id),role+' '+id)
+   f.commissionRefused=quote(session,'untitled',{...draft,seriesTitle:'   '},'a new series needs a non-empty title')
+   f.commissionDoubled=quote(session,'doubled',{...draft,roster:{...draft.roster,directorId:draft.roster.writerId}},'the six roster people must be distinct')
+   f.commissionLawful=quote(session,'lawful',draft)
+@@ -141,7 +167,8 @@
+   f.brokePage=page(new BridgeSession(w.broke,'m5-broke'),'broke')
+   assert.deepEqual(f.brokePage.response.television.seasons[0].settlePreview,{outstanding:190000,payableNow:0})
+   assert.equal(f.brokePage.response.television.seasons[0].settleIntent,null)
+-  w.payable=withCash(w.broke,100000)
++  w.payable=restoreOriginal('payable')
++  assert.equal(exportCurrentState(w.payable),exportCurrentState(withCash(w.broke,100000)))
+   const settle=new BridgeSession(w.payable,'m5-payable')
+   f.payableSnapshot=snapshot(settle);f.payablePage=page(settle,'payable')
+   const row=f.payablePage.response.television.seasons[0]
+@@ -163,9 +190,9 @@
+   const fixture=write(output,dir+file,json(f))
+   const devices=['The published P18 season builder creates the seeded campaign through lawful week advances, contracts, greenlight and cancellation, and sound-chain purchase and adoption. Its two disclosed P14B.2 funding rows set campaign cash to $30 million at inception and again on completion of the route.',
+     'The commission, first credited unit and full cancellation use this route directly. The separate payable campaign reproduces the Bridge test that sets cash to $50,000 before cancelling the first-unit season and $100,000 after cancellation. Each set includes the original balancing ledger entry. Native users can load that campaign to exercise partial repayment.',
+-    'The producer uses the pinned historical test helpers, validates the actual requests and responses against projection 71 and compares every accepted financial command to a separate core action.']
++    'The producer uses the pinned historical test helpers, validates the actual requests and responses against projection 72 and compares every accepted financial command to a separate core action.']
+   const binding={kind:'native-television-fixture/v1',engineCommit,protocolVersion:PROTOCOL_VERSION,projectionVersion:PROJECTION_VERSION,schemaId:SCHEMA_ID,
+-    liveSaveVersion:LIVE_SAVE_VERSION,fixture,sourceHashes,scripts,historic:history,seed:SEED,devices,scenarios:Object.keys(f)}
++    liveSaveVersion:LIVE_SAVE_VERSION,originalEngine:original.engineCommit,originalProvenanceSHA256:sha(originalBytes),originalProfiles:original.profiles,fixture,sourceHashes,scripts,historic:history,seed:SEED,devices,scenarios:Object.keys(f)}
+   const bindingFile=write(output,dir+manifest,json(binding)),metas=[]
+   for(const [name,guid] of [[file,'5f87347e758940e388b32747fd8de89d'],[manifest,'0ab035695e904b34aaf934dc8308ac06']])
+     metas.push(write(output,dir+name+'.meta','fileFormatVersion: 2\nguid: '+guid+'\nTextScriptImporter:\n  externalObjects: {}\n  userData:\n  assetBundleName:\n  assetBundleVariant:\n'))
+--- a/m5/engine-runtime.mjs
++++ b/m5/engine-runtime.mjs
+@@ -3,7 +3,8 @@
+ import {mkdirSync, realpathSync, writeFileSync} from 'node:fs'
+ import {basename, dirname, join, resolve} from 'node:path'
+ 
+-export const engineCommit = '18c3e8cfe11d0e294bef5e64aff362907ec2c627'
++export const engineCommit = process.env.M51_ENGINE_SHA
++assert.match(engineCommit ?? '', /^[0-9a-f]{40}$/, 'pin M51_ENGINE_SHA to the selected projection-72 engine commit')
+ export const sha = bytes => createHash('sha256').update(bytes).digest('hex')
+ export const json = value => JSON.stringify(value, null, 2) + '\n'
+ 
+--- a/m5/readback.py
++++ b/m5/readback.py
+@@ -1,5 +1,7 @@
+ """Verify the working or active campaign against an independent P18 control, including every Television work, agreement, receipt, cash ledger row and the full state digest."""
+ import argparse
++import os
++import re
+ import base64
+ import gzip
+ import hashlib
+@@ -48,7 +50,8 @@
+     raise RuntimeError("Run with normal Python assertions enabled")
+ p = json.loads(read_limited(args.provenance))
+ assert p["kind"] == "m5-television-producer/v1"
+-assert p["engineCommit"] == "18c3e8cfe11d0e294bef5e64aff362907ec2c627"
++assert p["engineCommit"] == os.environ["M51_ENGINE_SHA"]
++assert re.fullmatch("[0-9a-f]{40}", os.environ["M51_ENGINE_SHA"])
+ expected = p["referenceOnly"][args.reference]
+ library_bytes = read_limited(args.library)
+ library = json.loads(library_bytes)
+--- a/m5-lab/laboratory-producer.test.mjs
++++ b/m5-lab/laboratory-producer.test.mjs
+@@ -4,6 +4,7 @@
+ import {test} from 'vitest'
+ import {FIGURES, season, tickUntil} from '@m5-engine/tests/helpers/p18-route.ts'
+ import {queryPlacement} from '@m5-engine/src/core/placement.ts'
++import {tvCommissionChoices} from '@m5-engine/src/core/tvView.ts'
+ import {applyActions} from '@m5-engine/src/core/actions.ts'
+ import {tick} from '@m5-engine/src/core/tick.ts'
+ import {exportCurrentState, LIVE_SAVE_VERSION} from '@m5-engine/src/core/save.ts'
+@@ -49,6 +50,11 @@
+   const response=s.industry(checked.request)
+   wire('StudioIndustryResponse',response);assert.equal(response.view,view)
+   assert.equal(response.stateDigest,authoritativeDigest(s.gameState))
++  if (view==='television') {
++    assert.equal(PROTOCOL_VERSION,4)
++    assert.equal(PROJECTION_VERSION,72)
++    assert.deepEqual(response.television.commissionChoices,tvCommissionChoices(s.gameState))
++  }
+   return {request,response}
+ }
+ function snapshot(s) {
+@@ -90,7 +96,8 @@
+ test('pay for and operate a Laboratory from the unmodified P18 opening, then quote and exercise its discoverable season chain',async()=>{
+   const {M5_ENGINE:engine,M5_OUTPUT:output,M5_PRODUCER:producer,M5_PRIMARY:primary}=process.env
+   const originalBytes=readFileSync(join(primary,'PROVENANCE.json')),original=JSON.parse(originalBytes)
+-  assert.equal(original.engineCommit,engineCommit);assert.equal(original.kind,'m5-television-producer/v1')
++  assert.equal(sha(originalBytes),'b8597c01a1d450bd654e14df874e38a6bb3144b55202396b04cefeeb862cfa8d')
++  assert.equal(original.engineCommit,'18c3e8cfe11d0e294bef5e64aff362907ec2c627');assert.equal(original.kind,'m5-television-producer/v1')
+   assert.equal(sha(readFileSync(join(primary,original.fixture.file))),'f8cb13259fb5cdd35614a884262725aa0e311641f43bd47553327f3a98af01a9')
+   const source=original.profiles.opening, bytes=readFileSync(join(primary,source.file))
+   assert.equal(sha(bytes),'7009b047cb0378e87c19ff23d2b2a8a5b8320148769c3ea712f1692ef12e2539')
+@@ -118,6 +125,17 @@
+   const operational=ready.placement.facilities.find(r=>r.id===placementRow.id)
+   assert.equal(operational.status,'operational')
+   assert(ready.operations.facilities.some(r=>r.id===operational.facilityId))
++  const oldLab=process.env.M51_M5_LAB_ORIGINAL
++  const labManifestBytes=readFileSync(join(oldLab,'PROVENANCE.json')),labManifest=JSON.parse(labManifestBytes)
++  assert.equal(sha(labManifestBytes),'799cb9b9c06e5f9faa6a5d9e93c3c656db987da6a079f55292393a1a4012ae7e')
++  assert.equal(labManifest.engineCommit,original.engineCommit)
++  const historicalLab=labManifest.profiles.laboratory, labBytes=readFileSync(join(oldLab,historicalLab.file))
++  assert.equal(sha(labBytes),historicalLab.sha256)
++  const restoredLab=loadCampaignLibrary(labBytes.toString('utf8'),limits).session.gameState
++  assert.equal(restoredLab.market.tick,440)
++  assert.equal(authoritativeDigest(restoredLab),historicalLab.stateDigest)
++  assert.equal(exportCurrentState(ready),exportCurrentState(restoredLab))
++  ready=restoredLab
+   w.laboratory=ready;w.laboratoryNext=tick(ready)
+   const s=new BridgeSession(ready,'m5-laboratory-season'), draft=original.draft
+   f.openingSnapshot=snapshot(s);f.openingPage=page(s,'opening')
+@@ -125,6 +143,11 @@
+   f.openingRightsPage=page(s,'rights','rights')
+   const equipment=f.openingLaboratoryPage.response.laboratory.equipment
+   assert(equipment.some(r=>r.holderAdoptionId===draft.adoptionId))
++  const choices=f.openingPage.response.television.commissionChoices
++  assert(choices.properties.some(p=>p.propertyId===draft.propertyId && p.permitted))
++  assert(choices.adoptions.some(a=>a.adoptionId===draft.adoptionId && a.operational))
++  for (const [role,ids] of Object.entries({writer:[draft.roster.writerId],director:[draft.roster.directorId],actor:Object.values(draft.roster.cast),craft:[draft.roster.craftId]}))
++    for (const id of ids) assert(choices.people[role].some(p=>p.talentId===id),role+' '+id)
+   f.commissionRefused=quote(s,'blank-lab',{...draft,seriesTitle:'   '},'a new series needs a non-empty title')
+   f.commissionLawful=quote(s,'lab-season',draft)
+   const q=f.commissionLawful.response.quote
+@@ -147,7 +170,8 @@
+     'bridge/television.ts','bridge/session.ts','src/core/tvCommission.ts','src/core/tvView.ts','tests/helpers/p18-route.ts','tests/helpers/p18-season-world.ts','src/harness/p13a/fixtures.ts']
+   const sourceHashes=Object.fromEntries(paths.map(path=>[path,sha(readFileSync(join(engine,path)))]))
+   const scripts=Object.fromEntries(['generate.mjs','laboratory-producer.test.mjs','engine-runtime.mjs','readback.py'].map(path=>[path,sha(readFileSync(join(producer,path)))]))
+-  const binding={kind:'m5-legal-laboratory-variant/v1',engineCommit,fixture,sourceHashes,scripts,seed:initial.seed,
++  const binding={kind:'m5-legal-laboratory-variant/v1',engineCommit,protocolVersion:PROTOCOL_VERSION,projectionVersion:PROJECTION_VERSION,schemaId:SCHEMA_ID,
++    originalLabEngine:labManifest.engineCommit,originalLabProvenanceSHA256:sha(labManifestBytes),originalLabProfile:historicalLab,fixture,sourceHashes,scripts,seed:initial.seed,
+     campaignLabel:'M5 laboratory',originalFixtureSHA256:original.fixture.sha256,originalProvenanceSHA256:sha(originalBytes),
+     originalOpeningProfileSHA256:sha(bytes),originalOpeningDigest:inputDigest,placementQuote:{request,response},
+     placement:placementRow,capex,completed:operational,weekBefore:initial.market.tick,weekOpened:ready.market.tick,
+--- a/m5-lab/engine-runtime.mjs
++++ b/m5-lab/engine-runtime.mjs
+@@ -3,7 +3,8 @@
+ import {mkdirSync, realpathSync, writeFileSync} from 'node:fs'
+ import {basename, dirname, join, resolve} from 'node:path'
+ 
+-export const engineCommit = '18c3e8cfe11d0e294bef5e64aff362907ec2c627'
++export const engineCommit = process.env.M51_ENGINE_SHA
++assert.match(engineCommit ?? '', /^[0-9a-f]{40}$/, 'pin M51_ENGINE_SHA to the selected projection-72 engine commit')
+ export const sha = bytes => createHash('sha256').update(bytes).digest('hex')
+ export const json = value => JSON.stringify(value, null, 2) + '\n'
+ 
+--- a/m5-lab/readback.py
++++ b/m5-lab/readback.py
+@@ -1,5 +1,7 @@
+ """Verify the working or active campaign against an independent P18 control, including every Television work, agreement, receipt, cash ledger row and the full state digest."""
+ import argparse
++import os
++import re
+ import base64
+ import gzip
+ import hashlib
+@@ -48,7 +50,8 @@
+     raise RuntimeError("Run with normal Python assertions enabled")
+ p = json.loads(read_limited(args.provenance))
+ assert p["kind"] == "m5-television-producer/v1"
+-assert p["engineCommit"] == "18c3e8cfe11d0e294bef5e64aff362907ec2c627"
++assert p["engineCommit"] == os.environ["M51_ENGINE_SHA"]
++assert re.fullmatch("[0-9a-f]{40}", os.environ["M51_ENGINE_SHA"])
+ expected = p["referenceOnly"][args.reference]
+ library_bytes = read_limited(args.library)
+ library = json.loads(library_bytes)

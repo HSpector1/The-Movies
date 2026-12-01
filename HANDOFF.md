@@ -6,6 +6,8 @@ Codex verified the M5 source pair and records. The Owner authorized an additive 
 
 Engine candidate `35886986d66393f95c69021535f12013edb9c5a3` is published on `m51-native-television-choices`. The projection-71 save capture and project generators passed under lane admission. Generated projection 72 uses protocol 4 and Save51. Fixture replay, Unity integration, full gates, independent review, native routes and CF09 remain pending.
 
+Unity candidate `eac76351a908110409c9fb38a05af4d30edae5c4` consumes the generated Television catalog. Engine and Unity candidates are published. Six fixture producers replayed their original scenarios and matched the prior independent control states. The Unity gates and both new player journeys remain outstanding.
+
 ## Previous checkpoint — M5 Television published with a commission-choice limitation, 2026-11-30
 
 Last writer: Codex. Engine `18c3e8cf` and Unity `b2b39a7a` passed 539 focused EditMode, 159 displayed PlayMode and 2,219 full EditMode tests, CF09 pair verification and the macOS build. One independent reviewer accepted the measured native routes. On the original M4 world the player entered Industry at 100%, 150% and 200% text. [M5 results](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M5/RESULTS.md) · [Independent review](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M5/REVIEW.md)
