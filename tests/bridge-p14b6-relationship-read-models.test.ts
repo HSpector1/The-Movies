@@ -123,7 +123,7 @@ const OUTGOING_70 = 'sha256:aaafd0bdf597d3538acc5cb77568dd38de43dd50c7f052767ee4
 const OUTGOING_71 = 'sha256:3ce933d743ecbcdd15f4eec9c6d243599957393ce3e8aab90875303923a14441'
 const OUTGOING_72 = 'sha256:0b12594dfa16eb25f247bcc26661ab67d3c6d5c689782895be7db6a5ce26201a'
 const OUTGOING_73 = 'sha256:33b1ddb1df8b5666ed8818815c51eb04eb4ab6f82b7167cb8ec175c625249e4b'
-const INCOMING_PROJECTION = 73 // M7 campaign file exchange.
+const INCOMING_PROJECTION = 74 // M8 player-owned production autopsy.
 // The 36 accepted prior literals as they stand today (tests/bridge-p14b4-runtime47-compatibility.test.ts
 // :40-80, exact-count pin at :162). B.6 took this roster to 37 by adding OUTGOING_48;
 // B.8 takes it to 38 by adding OUTGOING_49.

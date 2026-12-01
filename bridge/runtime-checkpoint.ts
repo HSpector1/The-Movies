@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto'
 
 import {
-  exportSave,
+  stableStringify,
   importSave,
   LIVE_SAVE_VERSION,
   migrateToLive,
@@ -593,7 +593,9 @@ function validateCanonicalCurrentSave(
   if (imported.saveVersion !== LIVE_SAVE_VERSION) {
     fail(path, `must be a current V${LIVE_SAVE_VERSION} save, received V${String(imported.saveVersion)}`)
   }
-  if (exportSave(imported) !== saveJson) {
+  // importSave just validated this local JSON object. Compare its exact canonical
+  // bytes using the same serializer as exportSave, without a second validation.
+  if (stableStringify(imported) !== saveJson) {
     fail(path, `must preserve the canonical V${LIVE_SAVE_VERSION} save bytes exactly`)
   }
   const current = imported as CurrentEnvelopeSave

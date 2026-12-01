@@ -35,12 +35,15 @@ export function normalizeCampaignLabel(value:string):string {
 }
 const labelKey=(label:string)=>label.toLowerCase()
 function encodeSession(session:BridgeSession,limits:BridgeRuntimeCheckpointLimits):string{return session.exportRuntimeCheckpointEncoded(limits).encoded}
+function readNativeCheckpoint(json:string,limits:BridgeRuntimeCheckpointLimits) {
+  const loaded=loadBridgeRuntimeCheckpoint(json,limits)
+  const {currentSave,savedSave}=loaded.hydrated
+  if(!currentSave.state.hollywood)throw new Error('Historical control saves cannot be opened as native campaigns: Hollywood authority is missing')
+  if(savedSave!==null&&!sameNativeCampaignOrigin(currentSave.state,savedSave.state))throw new Error('Native current and saved slots have different world origins or missing Hollywood authority')
+  return loaded
+}
 function hydrate(json:string,limits:BridgeRuntimeCheckpointLimits):BridgeSession{
-  const hydrated=loadBridgeRuntimeCheckpoint(json,limits).hydrated
-  const session=BridgeSession.fromRuntimeCheckpoint(hydrated,limits)
-  if(!session.gameState.hollywood)throw new Error('Historical control saves cannot be opened as native campaigns: Hollywood authority is missing')
-  if(hydrated.savedSave!==null&&!sameNativeCampaignOrigin(session.gameState,hydrated.savedSave.state))throw new Error('Native current and saved slots have different world origins or missing Hollywood authority')
-  return session
+  return BridgeSession.fromRuntimeCheckpoint(readNativeCheckpoint(json,limits).hydrated,limits)
 }
 function summary(record:CampaignRecord):CampaignLibraryResponse['campaigns'][number] {
   const cached=summaries.get(record);if(cached)return cached
@@ -62,17 +65,21 @@ function recordForCheckpoint(checkpointJson:string,label:string,id:string=random
 export function initialCampaignLibrary(session:BridgeSession,limits:BridgeRuntimeCheckpointLimits,legacyOriginal:string|null):CampaignLibrary {
   if(!session.gameState.hollywood)throw new Error('Native campaigns require Hollywood authority')
   // Import is a native boundary too; validate both slots before publishing any record.
-  const checked=loadBridgeRuntimeCheckpoint(encodeSession(session,limits),limits).hydrated
-  const checkpoint=session.exportRuntimeCheckpoint()
+  let encoded=encodeSession(session,limits)
+  const checked=loadBridgeRuntimeCheckpoint(encoded,limits).hydrated
+  const checkpoint=checked.checkpoint
   const mixedOrigins=checked.savedSave!==null&&!sameNativeCampaignOrigin(session.gameState,checked.savedSave.state)
   if(mixedOrigins&&legacyOriginal===null)throw new Error('Native current and saved slots have different world origins or missing Hollywood authority')
   // Old single-profile storage could retain a saved slot from another game.
   // Recover both as independent named records; the untouched outer bytes retain
   // the original slots/journal. A native record never inherits that mixed scope.
-  if(mixedOrigins)session=BridgeSession.fromSaveJson(checkpoint.currentSaveJson,undefined,limits)
+  if(mixedOrigins) {
+    session=BridgeSession.fromSaveJson(checkpoint.currentSaveJson,undefined,limits)
+    encoded=encodeSession(session,limits)
+  }
   const records:CampaignRecord[]=[]
   if(legacyOriginal!==null) {
-    const current=recordFor(session,'Recovered campaign — current',limits)
+    const current=recordForCheckpoint(encoded,'Recovered campaign — current')
     records.push(current)
     if(checkpoint.savedSaveJson!==null&&checkpoint.savedSaveJson!==checkpoint.currentSaveJson) {
       const saved=BridgeSession.fromSaveJson(checkpoint.savedSaveJson,undefined,limits)
@@ -80,7 +87,7 @@ export function initialCampaignLibrary(session:BridgeSession,limits:BridgeRuntim
     }
   }
   return {format:CAMPAIGN_LIBRARY_FORMAT,libraryVersion:1,catalogueRevision:0,activeCampaignId:records[0]?.id??null,
-    workingCheckpointJson:encodeSession(session,limits),records,receipts:[],legacyCheckpointJson:legacyOriginal}
+    workingCheckpointJson:encoded,records,receipts:[],legacyCheckpointJson:legacyOriginal}
 }
 export function encodeCampaignLibrary(library:CampaignLibrary):Promise<string> {
   return encodeCampaignStorage(library,CAMPAIGN_LIBRARY_MAX_BYTES)
@@ -107,8 +114,12 @@ export function loadCampaignLibrary(json:string,limits:BridgeRuntimeCheckpointLi
     if(typeof raw.label!=='string'||normalizeCampaignLabel(raw.label)!==raw.label||typeof raw.checkpointJson!=='string')throw new Error('Malformed campaign record')
     if(ids.has(raw.id)||labels.has(labelKey(raw.label)))throw new Error('Duplicated campaign identity or label')
     ids.add(raw.id);labels.add(labelKey(raw.label))
-    const session=hydrate(raw.checkpointJson,limits)
-    return recordFor(session,raw.label,limits,raw.id,raw.revision)
+    const loaded=readNativeCheckpoint(raw.checkpointJson,limits)
+    // The decoder has proved both slots, the complete journal and exact canonical
+    // bytes. Only a migrated checkpoint needs a new persisted representation.
+    if(loaded.migratedFromProtocolVersion===null)
+      return recordForCheckpoint(raw.checkpointJson,raw.label,raw.id,raw.revision)
+    return recordFor(BridgeSession.fromRuntimeCheckpoint(loaded.hydrated,limits),raw.label,limits,raw.id,raw.revision)
   })
   if(value.activeCampaignId!==null&&!ids.has(value.activeCampaignId))throw new Error('Active campaign record is missing')
   const receipts:CampaignReceipt[]=[];const commands=new Set<string>()
@@ -127,7 +138,8 @@ export function loadCampaignLibrary(json:string,limits:BridgeRuntimeCheckpointLi
     if(expectedRequestJson!==raw.requestJson||request.commandId!==raw.commandId||response.commandId!==raw.commandId||request.sessionId!==response.originatingSessionId||request.operation!==response.operation||response.catalogueRevision>value.catalogueRevision)throw new Error('Campaign receipt/request correlation failed')
     receipts.push({commandId:raw.commandId,requestJson:raw.requestJson,response})
   }
-  const session=hydrate(value.workingCheckpointJson,limits)
+  const working=readNativeCheckpoint(value.workingCheckpointJson,limits)
+  const session=BridgeSession.fromRuntimeCheckpoint(working.hydrated,limits)
   const active=records.find(r=>r.id===value.activeCampaignId)
   if(active) {
     const checkpoint=JSON.parse(active.checkpointJson)
@@ -138,7 +150,8 @@ export function loadCampaignLibrary(json:string,limits:BridgeRuntimeCheckpointLi
     }
   }
   const library:CampaignLibrary={format:CAMPAIGN_LIBRARY_FORMAT,libraryVersion:1,catalogueRevision:value.catalogueRevision,
-    activeCampaignId:value.activeCampaignId as string|null,workingCheckpointJson:encodeSession(session,limits),records,receipts,
+    activeCampaignId:value.activeCampaignId as string|null,
+    workingCheckpointJson:working.migratedFromProtocolVersion===null?value.workingCheckpointJson:encodeSession(session,limits),records,receipts,
     legacyCheckpointJson:value.legacyCheckpointJson as string|null}
   const sourceRecords=value.records as CampaignRecord[]
   const changed=encodedValue.libraryVersion!==2 || canonicalJson(encodedValue)!==json || library.workingCheckpointJson!==value.workingCheckpointJson || records.some((r,i)=>r.checkpointJson!==sourceRecords[i]!.checkpointJson)
