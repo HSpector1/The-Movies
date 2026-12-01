@@ -14,6 +14,7 @@ import {
   type BridgeSubmitIntentCommand,
   type BridgeQuoteRequest,
   type CampaignRequest,
+  type CampaignImportRequest,
 } from './schema/bridge-schema.ts'
 import { schemaIdentity } from './schema/canonical.ts'
 import { BridgeSchemaError, parseWireValue } from './schema/runtime.ts'
@@ -157,6 +158,21 @@ export function validateCampaign(value:unknown):{ok:true;request:CampaignRequest
   if(failed!==null)return failed
   try{return {ok:true,request:parseWireValue(BRIDGE_SCHEMA.$defs.StudioCampaignRequest,value)}}
   catch(error){return invalidEnvelope(error,'INVALID_CONTROL',commandIdOf(value))}
+}
+
+export function validateCampaignImport(value: unknown): {ok:true; envelope:CampaignImportRequest} | ValidationFailure {
+  const request = isRecord(value) ? value.request : undefined
+  const failed = validateVersionedRecord(request, 'INVALID_CONTROL')
+  if (failed) return failed
+  try {
+    const envelope = parseWireValue(BRIDGE_SCHEMA.$defs.StudioCampaignImportRequest, value)
+    if (envelope.request.operation !== 'importCopy') {
+      return {ok:false, reasonCode:'INVALID_CONTROL', commandId:envelope.request.commandId, message:'Only import as a new campaign is supported here.'}
+    }
+    return {ok:true, envelope}
+  } catch (error) {
+    return invalidEnvelope(error, 'INVALID_CONTROL', commandIdOf(request))
+  }
 }
 
 export function validateIndustry(value:unknown):{ok:true;request:IndustryQuery}|ValidationFailure {

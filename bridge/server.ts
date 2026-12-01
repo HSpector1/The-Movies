@@ -4,7 +4,7 @@ import {performance} from 'node:perf_hooks'
 import {BRIDGE_CONTRACT,PROTOCOL_VERSION,SCHEMA_ID,SNAPSHOT_VERSION} from './protocol.ts'
 import {canonicalJson} from './schema/canonical.ts'
 import {createRuntimeWorker,type RuntimeWorkerClient} from './runtime/worker-client.ts'
-import {WORKER_MAX_REQUEST_BYTES,WORKER_RESPONSE_TIMEOUT_MS,type RuntimeWorkerRoute} from './runtime/worker-contract.ts'
+import {requestByteLimit,WORKER_RESPONSE_TIMEOUT_MS,type RuntimeWorkerRoute} from './runtime/worker-contract.ts'
 import {prepareRuntimeWorkerEntry} from './runtime/worker-entry-path.ts'
 import {POST_COMMIT_RESPONSE_TEST_ENV} from './testing/post-commit-response-gate.ts'
 const host = '127.0.0.1'
@@ -118,9 +118,9 @@ function rejectAtBoundary(
   json(response, rejection.status, { error: 'Request rejected.' })
 }
 
-async function readBody(request:IncomingMessage):Promise<Uint8Array> {
+async function readBody(request:IncomingMessage,route:string):Promise<Uint8Array> {
  const chunks:Buffer[]=[];let length=0
- for await(const chunk of request){const buffer=Buffer.isBuffer(chunk)?chunk:Buffer.from(chunk);length+=buffer.length;if(length>WORKER_MAX_REQUEST_BYTES)throw new Error('Request body exceeds 2 MB.');chunks.push(buffer)}
+ for await(const chunk of request){const buffer=Buffer.isBuffer(chunk)?chunk:Buffer.from(chunk);length+=buffer.length;if(length>requestByteLimit(route))throw new Error(route==='/campaigns/import'?'Campaign import request exceeds its size limit.':'Request body exceeds 2 MB.');chunks.push(buffer)}
  return Buffer.concat(chunks)
 }
 function createHttpServer(runtime:RuntimeWorkerClient,boundary:HttpBoundary):Server {
@@ -132,11 +132,11 @@ function createHttpServer(runtime:RuntimeWorkerClient,boundary:HttpBoundary):Ser
    if(expectContinue){rejectAtBoundary(request,response,{status:403});return}
    const url=new URL(request.url??'/',`http://${host}`)
    if(request.method==='GET'&&url.pathname==='/contract'){json(response,200,{schemaId:SCHEMA_ID,contractJson:canonicalJson(BRIDGE_CONTRACT)});return}
-   const getRoutes=['/health','/session','/snapshot','/campaigns']
-   const postRoutes=['/industry','/campaigns','/command','/quote','/save','/load']
+   const getRoutes=['/health','/session','/snapshot','/campaigns','/campaigns/export']
+   const postRoutes=['/industry','/campaigns','/campaigns/import','/command','/quote','/save','/load']
    if(!((request.method==='GET'&&getRoutes.includes(url.pathname))||(request.method==='POST'&&postRoutes.includes(url.pathname)))){json(response,404,{error:'Not found.'});return}
    let bytes:Uint8Array|undefined,bodyError:string|undefined
-   if(request.method==='POST'){try{bytes=await readBody(request)}catch(error){bodyError=(error as Error).message}}
+   if(request.method==='POST'){try{bytes=await readBody(request,url.pathname)}catch(error){bodyError=(error as Error).message}}
    // Body/header deadlines stay bounded at15s; a completed authenticated request may await a durable worker receipt for60s.
    request.socket.setTimeout(WORKER_RESPONSE_TIMEOUT_MS)
    const reply=await runtime.request({route:url.pathname as RuntimeWorkerRoute,method:request.method as 'GET'|'POST',startedEpochMs,...(bytes?{body:bytes,requestUtf8Sha256:createHash('sha256').update(bytes).digest('hex')}:{ }),...(bodyError?{bodyError}:{})})

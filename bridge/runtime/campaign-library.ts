@@ -1,5 +1,6 @@
 import {encodeCampaignStorage,decodeCampaignStorage} from './campaign-storage-codec.ts'
-import {randomUUID} from 'node:crypto'
+import {createHash,randomUUID} from 'node:crypto'
+import {CAMPAIGN_PRINT_MAX_BYTES} from './worker-contract.ts'
 import {campaignDate} from '../../src/core/calendar.js'
 import type {FoundingRegime} from '../../src/core/types.js'
 import {importSave,migrateToLive} from '../../src/core/index.js'
@@ -115,9 +116,15 @@ export function loadCampaignLibrary(json:string,limits:BridgeRuntimeCheckpointLi
     object(raw,['commandId','requestJson','response'])
     if(typeof raw.commandId!=='string'||typeof raw.requestJson!=='string'||commands.has(raw.commandId))throw new Error('Malformed or duplicate campaign receipt')
     commands.add(raw.commandId)
-    const request=parseWireValue(BRIDGE_SCHEMA.$defs.StudioCampaignRequest,JSON.parse(raw.requestJson))
+    // Portable imports bind exact source bytes without retaining a second copy of
+    // a private campaign in every receipt. All older requests retain their form.
+    const storedRequest=JSON.parse(raw.requestJson)
+    const isPrint=storedRequest?.request?.operation==='importCopy'
+    const request=parseWireValue(BRIDGE_SCHEMA.$defs.StudioCampaignRequest,isPrint?storedRequest.request:storedRequest)
+    if(request.operation==='importCopy'&&(!isPrint||typeof storedRequest.sourceSha256!=='string'||!/^[a-f0-9]{64}$/.test(storedRequest.sourceSha256)))throw new Error('Campaign import receipt is missing its source digest')
+    const expectedRequestJson=canonicalJson(isPrint?{request,sourceSha256:storedRequest.sourceSha256}:request)
     const response=parseWireValue(BRIDGE_SCHEMA.$defs.StudioCampaignAcceptedResponse,raw.response)
-    if(canonicalJson(request)!==raw.requestJson||request.commandId!==raw.commandId||response.commandId!==raw.commandId||request.sessionId!==response.originatingSessionId||request.operation!==response.operation||response.catalogueRevision>value.catalogueRevision)throw new Error('Campaign receipt/request correlation failed')
+    if(expectedRequestJson!==raw.requestJson||request.commandId!==raw.commandId||response.commandId!==raw.commandId||request.sessionId!==response.originatingSessionId||request.operation!==response.operation||response.catalogueRevision>value.catalogueRevision)throw new Error('Campaign receipt/request correlation failed')
     receipts.push({commandId:raw.commandId,requestJson:raw.requestJson,response})
   }
   const session=hydrate(value.workingCheckpointJson,limits)
@@ -152,9 +159,13 @@ export function campaignLibrarySnapshot(library:CampaignLibrary,session:BridgeSe
 }
 export type CampaignProposal={library:CampaignLibrary;session:BridgeSession;response:CampaignAcceptedResponse;replayed:boolean}|{response:RejectedResponse}
 /** Pure prospective transaction. The coordinator publishes ONLY after its atomic durable write. */
-export function proposeCampaign(library:CampaignLibrary,session:BridgeSession,request:CampaignRequest,limits:BridgeRuntimeCheckpointLimits,regime:FoundingRegime):CampaignProposal {
-  const started=performance.now(),requestJson=canonicalJson(request)
+export function proposeCampaign(library:CampaignLibrary,session:BridgeSession,request:CampaignRequest,limits:BridgeRuntimeCheckpointLimits,regime:FoundingRegime,importSaveJson?:string):CampaignProposal {
+  const started=performance.now()
   const reject=(code:RejectionCode,message:string):CampaignProposal=>({response:session.protocolReject(request.commandId,code,message,started)})
+  const isPrint=request.operation==='importCopy'
+  if(isPrint!==(importSaveJson!==undefined))return reject('INVALID_CONTROL','A portable import requires the selected file and a new campaign name.')
+  if(importSaveJson!==undefined&&Buffer.byteLength(importSaveJson,'utf8')>CAMPAIGN_PRINT_MAX_BYTES)return reject('SAVE_REJECTED','This save exceeds the 8 MiB print import limit.')
+  const requestJson=canonicalJson(importSaveJson===undefined?request:{request,sourceSha256:createHash('sha256').update(importSaveJson,'utf8').digest('hex')})
   const receipt=library.receipts.find(r=>r.commandId===request.commandId)
   if(receipt)return receipt.requestJson===requestJson?{library,session,response:receipt.response,replayed:true}:reject('COMMAND_ID_REUSE','That campaign operation ID already names different request bytes.')
   if(request.sessionId!==session.sessionId)return reject('SESSION_MISMATCH','The active campaign changed. Refresh the library before trying again.')
@@ -162,12 +173,13 @@ export function proposeCampaign(library:CampaignLibrary,session:BridgeSession,re
   if(request.expectedCatalogueRevision!==library.catalogueRevision||request.expectedActiveCampaignId!==library.activeCampaignId)return reject('CAMPAIGN_CONFLICT','The campaign library or active record changed. Refresh and select the target again.')
   const operation=request.operation
   if(library.catalogueRevision>=2147483647)return reject('STORAGE_UNAVAILABLE','The campaign catalogue revision bound has been reached; preserve and recover this library before further writes.')
-  if((operation==='save'||operation==='newGame'||operation==='saveAs'||operation==='discard')&&request.campaignId!==null)return reject('INVALID_CONTROL','This operation does not accept a selected campaign target.')
+  if(isPrint&&(request.confirmDestructive||request.unsavedDisposition!=='requireClean'))return reject('INVALID_CONTROL','Import only adds a new named campaign. It cannot discard or overwrite progress.')
+  if((operation==='save'||operation==='newGame'||operation==='saveAs'||operation==='discard'||isPrint)&&request.campaignId!==null)return reject('INVALID_CONTROL','This operation does not accept a selected campaign target.')
   if(!['saveAs'].includes(operation)&&request.overwriteCampaignId!==null)return reject('INVALID_CONTROL','An overwrite target is allowed only for an explicit Save As.')
   if(['save','load','delete','discard'].includes(operation)&&request.label!==null)return reject('INVALID_CONTROL','This operation does not change a campaign name.')
   if(operation==='discard'&&!request.confirmDestructive)return reject('CAMPAIGN_CONFLICT','Confirm discarding current unsaved progress.')
   let label:string|null=null
-  if(['newGame','saveAs','rename'].includes(operation)) {
+  if(['newGame','saveAs','rename','importCopy'].includes(operation)) {
     if(request.label===null)return reject('INVALID_CAMPAIGN_LABEL','Enter a campaign name.')
     try{label=normalizeCampaignLabel(request.label)}catch(error){return reject('INVALID_CAMPAIGN_LABEL',(error as Error).message)}
   }
@@ -179,7 +191,7 @@ export function proposeCampaign(library:CampaignLibrary,session:BridgeSession,re
   const collision=label===null?undefined:library.records.find(r=>labelKey(r.label)===labelKey(label!))
   if(collision&&!(operation==='rename'&&collision.id===selected!.id)&&!(operation==='saveAs'&&collision.id===overwrite?.id))return reject('CAMPAIGN_CONFLICT','That name already belongs to another campaign. Choose a new name or an explicit overwrite target.')
   if(operation==='saveAs'&&overwrite?.id===library.activeCampaignId)return reject('CAMPAIGN_CONFLICT','Save updates the active record. Save As must preserve the original record.')
-  if((operation==='newGame'||operation==='saveAs')&&!overwrite&&library.records.length>=CAMPAIGN_LIBRARY_MAX_RECORDS)return reject('STORAGE_UNAVAILABLE','The campaign library is full. Delete a deliberately selected record before creating another.')
+  if((operation==='newGame'||operation==='saveAs'||isPrint)&&!overwrite&&library.records.length>=CAMPAIGN_LIBRARY_MAX_RECORDS)return reject('STORAGE_UNAVAILABLE','The campaign library is full. Delete a deliberately selected record before creating another.')
   let records=[...library.records],activeId=library.activeCampaignId
   // Catalogue-only operations keep the unchanged authority and its pending
   // quotes. Replacement operations construct their own session below. Fork
@@ -216,6 +228,14 @@ export function proposeCampaign(library:CampaignLibrary,session:BridgeSession,re
     if(request.unsavedDisposition==='save'&&!saveActive())return reject('UNSAVED_PROGRESS','Name this unsaved campaign with Save As before leaving it.')
   }
   switch(operation) {
+    case 'importCopy': {
+      // No working campaign switch, named overwrite, RNG draw or gameplay operation.
+      // Load is a separate player decision with the existing unsaved-progress checks.
+      const imported=BridgeSession.fromSaveJson(importSaveJson!,undefined,limits)
+      if(!imported.gameState.hollywood)return reject('SAVE_REJECTED','This historical print has no Hollywood studio authority for native play.')
+      records.push(recordFor(imported,label!,limits))
+      break
+    }
     case 'discard': {
       const active=records.find(r=>r.id===activeId)
       prospective=active?hydrate(active.checkpointJson,limits).rolloverRuntime(limits):BridgeSession.createRuntime(limits,regime)
@@ -252,7 +272,7 @@ export function proposeCampaign(library:CampaignLibrary,session:BridgeSession,re
   const response:CampaignAcceptedResponse={protocolVersion:PROTOCOL_VERSION,schemaId:SCHEMA_ID,type:'campaignAccepted',accepted:true,
     commandId:request.commandId,originatingSessionId:request.sessionId,operation,campaignId:activeId,sessionId:prospective.sessionId,
     stateRevision:prospective.stateRevision,gameWeek:prospective.gameState.market.tick,stateDigest:checkpoint.currentStateDigest,
-    catalogueRevision:library.catalogueRevision+1,message:{newGame:'New independent campaign created.',save:'Campaign saved.',saveAs:'Current campaign copied; the copy is now active.',load:'Selected campaign restored.',rename:'Campaign renamed.',delete:'Selected campaign deleted.',discard:'Unsaved progress discarded; named records are preserved.'}[operation],processingMs:performance.now()-started}
+    catalogueRevision:library.catalogueRevision+1,message:{importCopy:'Print imported as a new named campaign. Select Load to play it.',newGame:'New independent campaign created.',save:'Campaign saved.',saveAs:'Current campaign copied; the copy is now active.',load:'Selected campaign restored.',rename:'Campaign renamed.',delete:'Selected campaign deleted.',discard:'Unsaved progress discarded; named records are preserved.'}[operation],processingMs:performance.now()-started}
   parseWireValue(BRIDGE_SCHEMA.$defs.StudioCampaignAcceptedResponse,response)
   const next:CampaignLibrary={...library,catalogueRevision:response.catalogueRevision,activeCampaignId:activeId,records,
     workingCheckpointJson:finalCheckpoint.encoded,receipts:[...library.receipts,{commandId:request.commandId,requestJson,response}].slice(-MAX_RECEIPTS)}

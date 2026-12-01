@@ -13,7 +13,7 @@
 // so the collapsed state clips it out of sight and marks it inert rather than removing it.
 //
 // A file picker and a drop target join the paste box. All three feed the SAME import
-// handler, because there is exactly one way a save is accepted and it is the engine's.
+// validator. Selecting a file previews it; replacing the running studio takes an explicit click.
 
 import { useMemo, useRef, useState } from 'react'
 import type { DragEvent } from 'react'
@@ -50,6 +50,8 @@ export function Saves({
   const [error, setError] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
   const [rawOpen, setRawOpen] = useState(false)
+  const [preview, setPreview] = useState<ReturnType<typeof deriveSaveCard> | null>(null)
+  const readGeneration = useRef(0)
   const [dropArmed, setDropArmed] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
@@ -77,12 +79,16 @@ export function Saves({
   // The ONE acceptance path. The picker and the drop target fill the same box and call
   // this same function: a save is accepted by the engine or it is not, and there is no
   // second, weaker route in for a file that arrived a different way.
-  function acceptSaveText(text: string) {
+  function acceptSaveText(text: string, previewOnly = false) {
     setError(null)
     const result = importSaveJson(text)
     if (!result.ok) {
       // ASTRA Sprint 19: the refusal names its cause; the line after it tells the player what still stands and what to keep.
       setError(`This save was rejected: ${result.error.replace(/\.?\s*$/, '.')} Your studio is unchanged. Keep the file; it may be a newer or differently written print than this build accepts.`)
+      return
+    }
+    if (previewOnly) {
+      setPreview(deriveSaveCard(result.state))
       return
     }
     // App owns the post-navigation notice. A local notice would unmount in this same
@@ -96,6 +102,9 @@ export function Saves({
 
   function readFile(file: File | null | undefined) {
     if (!file) return
+    const generation = ++readGeneration.current
+    setPreview(null)
+    setImportText('')
     setError(null)
     // PF1-M4 — refuse an oversized print BEFORE reading it. A save this studio wrote is a
     // few hundred kilobytes; anything past the ceiling is not one, and reading it whole
@@ -110,11 +119,13 @@ export function Saves({
     }
     const reader = new FileReader()
     reader.onload = () => {
+      if (generation !== readGeneration.current) return
       const text = typeof reader.result === 'string' ? reader.result : ''
       setImportText(text)
-      acceptSaveText(text)
+      acceptSaveText(text, true)
     }
     reader.onerror = () => {
+      if (generation !== readGeneration.current) return
       setError('That file could not be read. Open it and paste its contents instead.')
     }
     reader.readAsText(file)
@@ -232,8 +243,8 @@ export function Saves({
         <div className="card stack">
           <h2>Import</h2>
           <p className="hint">
-            Open a print, drop one here, or paste it below. Malformed or unsupported saves are
-            rejected clearly.
+            Open, drop or paste a print. Replacing your active studio also replaces its browser
+            autosave. Use “Export a print” above to keep a copy of your current studio first.
           </p>
           <div
             className={`save-dropzone stack${dropArmed ? ' is-armed' : ''}`}
@@ -267,7 +278,12 @@ export function Saves({
           </div>
           <textarea
             value={importText}
-            onChange={(e) => setImportText(e.target.value)}
+            onChange={(e) => {
+              ++readGeneration.current
+              setPreview(null)
+              setError(null)
+              setImportText(e.target.value)
+            }}
             rows={8}
             style={{
               fontFamily: 'monospace',
@@ -280,6 +296,11 @@ export function Saves({
             }}
             data-testid="saves-import-text"
           />
+          {preview && (
+            <p role="status" data-testid="saves-import-preview">
+              Ready to load {preview.studioName} · {preview.seed} · Week {preview.week}.
+            </p>
+          )}
           {error && <ErrorBox message={error} />}
           <div className="btn-row">
             <button
@@ -288,7 +309,7 @@ export function Saves({
               disabled={importText.trim().length === 0}
               data-testid="saves-import"
             >
-              Load save
+              Replace active studio
             </button>
             <button
               className="ghost"
@@ -297,7 +318,7 @@ export function Saves({
               data-testid="saves-import-legacy"
               title="Convert an older (V1) save to the current format"
             >
-              Import legacy V1 save
+              Convert V1 and replace this studio
             </button>
           </div>
           <p className="hint" style={{ fontSize: 11 }}>

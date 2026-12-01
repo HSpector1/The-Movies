@@ -1541,6 +1541,10 @@ export class BridgeSession {
     catch(error){return this.protocolReject(request.requestId,'INVALID_CONTROL',(error as Error).message)}
   }
 
+  exportSaveJson(): string {
+    return snapshotBuildContextFor(this.state).saveJson()
+  }
+
   exportRuntimeCheckpoint(): BridgeRuntimeCheckpointV1 {
     return this.exportRuntimeCheckpointEncoded().checkpoint
   }

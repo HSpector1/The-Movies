@@ -1,6 +1,6 @@
 import { Worker } from 'node:worker_threads'
 import {PROTOCOL_VERSION,SCHEMA_ID,SNAPSHOT_VERSION} from '../protocol.ts'
-import { WORKER_MAX_PENDING_REQUESTS, WORKER_MAX_REQUEST_BYTES, WORKER_MAX_RESPONSE_BYTES, WORKER_RESPONSE_TIMEOUT_MS, type RuntimeWorkerConfiguration, type RuntimeWorkerOutput, type RuntimeWorkerReady, type RuntimeWorkerReply, type RuntimeWorkerRequest } from './worker-contract.ts'
+import { WORKER_MAX_PENDING_REQUESTS, requestByteLimit, WORKER_MAX_RESPONSE_BYTES, WORKER_RESPONSE_TIMEOUT_MS, type RuntimeWorkerConfiguration, type RuntimeWorkerOutput, type RuntimeWorkerReady, type RuntimeWorkerReply, type RuntimeWorkerRequest } from './worker-contract.ts'
 
 export type RuntimeWorkerOptions = RuntimeWorkerConfiguration & { entryUrl: URL; fatal: (error: Error) => void }
 export type RuntimeWorkerClient = { ready: RuntimeWorkerReady; request: (request: RuntimeWorkerRequest) => Promise<RuntimeWorkerReply>; close: () => Promise<void> }
@@ -63,7 +63,7 @@ export async function createRuntimeWorker(options: RuntimeWorkerOptions): Promis
     request(request) {
       if (failure || closing || exited) return Promise.reject(failure ?? new Error('Runtime worker is closing.'))
       if (pending.size >= WORKER_MAX_PENDING_REQUESTS) return Promise.reject(new Error('Runtime worker request capacity reached; retain unresolved commands for exact retry.'))
-      if (request.body && request.body.byteLength > WORKER_MAX_REQUEST_BYTES) return Promise.reject(new Error('Runtime request body exceeds 2 MB.'))
+      if (request.body && request.body.byteLength > requestByteLimit(request.route)) return Promise.reject(new Error('Runtime request body exceeds the route size limit.'))
       const id = ++serial
       // Copy the bounded input once into an owned transferable allocation; the caller may retain its exact retry bytes.
       const body = request.body ? new Uint8Array(request.body) : undefined

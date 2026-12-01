@@ -6,7 +6,7 @@
 //     surfaced to the UI, never a crash.
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
-import { render, screen, fireEvent, cleanup } from '@testing-library/react'
+import { render, screen, fireEvent, cleanup, waitFor } from '@testing-library/react'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { gunzipSync } from 'node:zlib'
@@ -318,6 +318,34 @@ describe('saves: migration disclosure through real App navigation', () => {
     fireEvent.click(screen.getByTestId('open-saves'))
     fireEvent.click(screen.getByTestId('saves-back'))
     expect(screen.queryByTestId('save-migration-notice')).not.toBeInTheDocument()
+  })
+
+  it('retains the active autosave when a reviewed file is left and replaces it only on explicit confirmation', async () => {
+    localStorage.clear()
+    openCurrentStudioThroughStart('m7-browser-original')
+    const original = localStorage.getItem(ACTIVE_SESSION_KEY)
+    expect(original).toBe(exportSaveJson(newFoundedGame('m7-browser-original')))
+    const candidate = exportSaveJson(advanceWeek(newFoundedGame('m7-browser-arrival')).next)
+    const file = new File([candidate], 'incoming.json', { type: 'application/json' })
+    async function reviewFile() {
+      fireEvent.click(screen.getByTestId('open-saves'))
+      fireEvent.change(screen.getByTestId('saves-import-file'), { target: { files: [file] } })
+      await waitFor(() => expect(screen.getByTestId('saves-import-text')).toHaveValue(candidate))
+      expect(screen.getByTestId('export-text')).toHaveValue(original)
+      expect(localStorage.getItem(ACTIVE_SESSION_KEY)).toBe(original)
+    }
+    await reviewFile()
+    fireEvent.click(screen.getByTestId('saves-back'))
+    cleanup()
+    render(<App />)
+    expect(localStorage.getItem(ACTIVE_SESSION_KEY)).toBe(original)
+    await reviewFile()
+    fireEvent.click(screen.getByRole('button', { name: /replace active studio/i }))
+    expect(localStorage.getItem(ACTIVE_SESSION_KEY)).toBe(candidate)
+    cleanup()
+    render(<App />)
+    fireEvent.click(screen.getByTestId('open-saves'))
+    expect(screen.getByTestId('export-text')).toHaveValue(candidate)
   })
 
   it('keeps the live studio and emits no success notice when App rejects an import', () => {

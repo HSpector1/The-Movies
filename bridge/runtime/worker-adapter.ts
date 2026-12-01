@@ -1,12 +1,12 @@
 import {createHash} from 'node:crypto'
 import {performance} from 'node:perf_hooks'
-import {BRIDGE_CONTRACT, PROTOCOL_VERSION, SCHEMA_ID, SNAPSHOT_VERSION, validateCommand, validateControl, validateCampaign, validateIndustry, validateQuote, type RejectionCode} from '../protocol.ts'
+import {BRIDGE_CONTRACT, PROTOCOL_VERSION, SCHEMA_ID, SNAPSHOT_VERSION, validateCommand, validateControl, validateCampaign, validateCampaignImport, validateIndustry, validateQuote, type RejectionCode} from '../protocol.ts'
 import {canonicalJson} from '../schema/canonical.ts'
 import type {BridgeContractResponse, BridgeHealthResponse, BridgeSessionResponse} from '../schema/bridge-schema.ts'
 import type {CommandResponse, QuoteResponse, RejectedResponse, SaveResponse} from '../session.ts'
 import type {BridgeRuntimeCoordinator, BridgeRuntimeDispatchResult} from './runtime-coordinator.ts'
 import type {PostCommitResponseTestGate} from '../testing/post-commit-response-gate.ts'
-import {WORKER_MAX_REQUEST_BYTES, WORKER_MAX_RESPONSE_BYTES, type RuntimeWorkerRequest, type RuntimeWorkerReply} from './worker-contract.ts'
+import {requestByteLimit, WORKER_MAX_RESPONSE_BYTES, type RuntimeWorkerRequest, type RuntimeWorkerReply} from './worker-contract.ts'
 type ServerResponse = { reply: RuntimeWorkerReply | null; destroy: () => void }
 function encodedJson(response: ServerResponse, status: number, encoded: string): void {
  if (Buffer.byteLength(encoded, 'utf8') > WORKER_MAX_RESPONSE_BYTES) throw new Error('Runtime response exceeds the bounded transfer allowance.')
@@ -16,11 +16,11 @@ function json(response:ServerResponse,status:number,body:unknown):void { encoded
 async function readJson(request:RuntimeWorkerRequest):Promise<{body:unknown;utf8Sha256:string}> {
  if(request.bodyError)throw new Error(request.bodyError)
  const body=request.body??new Uint8Array()
- if(body.byteLength>WORKER_MAX_REQUEST_BYTES)throw new Error('Request body exceeds 2 MB.')
+ if(body.byteLength>requestByteLimit(request.route))throw new Error(request.route==='/campaigns/import'?'Campaign import request exceeds its size limit.':'Request body exceeds 2 MB.')
  const bytes=Buffer.from(body.buffer,body.byteOffset,body.byteLength)
  const utf8Sha256=createHash('sha256').update(bytes).digest('hex')
  if(request.requestUtf8Sha256!==undefined&&utf8Sha256!==request.requestUtf8Sha256)throw new Error('Request transport digest differs from the original body.')
- try{return {body:JSON.parse(bytes.toString('utf8')),utf8Sha256}}catch{throw new Error('Request body is not valid JSON.')}
+ try{return {body:JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)),utf8Sha256}}catch{throw new Error('Request body is not valid JSON.')}
 }
 async function postCommitResponseDisposition(
   gate: PostCommitResponseTestGate,
@@ -127,6 +127,21 @@ export async function executeRuntimeWorkerRequest(runtime:BridgeRuntimeCoordinat
       if(request.method==='GET' && url.pathname==='/campaigns') {
         const library=await runtime.campaignLibrary()
         json(response,library?200:503,library??{error:'Campaign library unavailable'})
+        return
+      }
+      if(request.method==='GET' && url.pathname==='/campaigns/export') {
+        encodedJson(response,200,await runtime.read(session => session.exportSaveJson()))
+        return
+      }
+      if(request.method==='POST' && url.pathname==='/campaigns/import') {
+        let body:unknown
+        try{body=(await readJson(request)).body}
+        catch(error){json(response,400,await validationRejection(runtime,null,'INVALID_JSON',(error as Error).message,started));return}
+        const validation=validateCampaignImport(body)
+        if(!validation.ok){json(response,400,await validationRejection(runtime,validation.commandId,validation.reasonCode,validation.message,started));return}
+        const {request:campaign,saveJson}=validation.envelope
+        const result=await runtime.campaign(campaign,saveJson)
+        json(response,result.accepted?200:409,result)
         return
       }
       if(request.method==='POST' && url.pathname==='/industry') {

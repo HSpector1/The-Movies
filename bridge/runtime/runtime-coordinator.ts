@@ -33,7 +33,7 @@ export type BridgeRuntimeDispatchResult<Response extends BridgeRuntimeResponse =
 
 export type BridgeRuntimeReadView = Pick<
   BridgeSession,
-  'sessionId' | 'stateRevision' | 'runtimeJournalSize' | 'snapshot' | 'protocolReject' | 'quote' | 'industry'
+  'sessionId' | 'stateRevision' | 'runtimeJournalSize' | 'exportSaveJson' | 'snapshot' | 'protocolReject' | 'quote' | 'industry'
 >
 
 export type BridgeRuntimeCoordinatorOptions = {
@@ -57,7 +57,7 @@ export class BridgeRuntimeCoordinatorError extends Error {
 
 export interface BridgeRuntimeCoordinator {
   campaignLibrary():Promise<CampaignLibraryResponse|null>
-  campaign(request:CampaignRequest):Promise<CampaignAcceptedResponse|RejectedResponse>
+  campaign(request:CampaignRequest,importSaveJson?:string):Promise<CampaignAcceptedResponse|RejectedResponse>
   read<Result>(reader: (session: BridgeRuntimeReadView) => Result | PromiseLike<Result>): Promise<Result>
   dispatch(
     route: 'command',
@@ -103,11 +103,11 @@ class SerializedBridgeRuntimeCoordinator implements BridgeRuntimeCoordinator {
     return this.enqueue(()=>this.library?campaignLibrarySnapshot(this.library,this.session,this.campaignOptions?.durable??false):null)
   }
 
-  campaign(request:CampaignRequest):Promise<CampaignAcceptedResponse|RejectedResponse> {
+  campaign(request:CampaignRequest,importSaveJson?:string):Promise<CampaignAcceptedResponse|RejectedResponse> {
     return this.enqueue(async()=>{
       if(!this.library||!this.campaignOptions)return this.session.protocolReject(request.commandId,'STORAGE_UNAVAILABLE','This runtime has no campaign library.')
       let proposal
-      try{proposal=proposeCampaign(this.library,this.session,request,this.checkpointLimits,this.campaignOptions.regime)}
+      try{proposal=proposeCampaign(this.library,this.session,request,this.checkpointLimits,this.campaignOptions.regime,importSaveJson)}
       catch(error){return this.session.protocolReject(request.commandId,'SAVE_REJECTED',`Campaign validation failed: ${(error as Error).message}`)}
       if(!('library' in proposal)||proposal.replayed)return proposal.response
       try{await this.store.writeAtomic(await encodeCampaignLibrary(proposal.library))}

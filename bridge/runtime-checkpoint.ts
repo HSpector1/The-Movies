@@ -58,6 +58,8 @@ const R05_NATIVE_FOUNDING_SCHEMA_ID =
 // that window would carry the earlier hash, and this map is keyed on the
 // hash, not the label.
 export const SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS: ReadonlyMap<string, string> = new Map<string, string>([
+  // M7: retain both Save51 slots of the outgoing native projection 72 checkpoint.
+  ['sha256:0b12594dfa16eb25f247bcc26661ab67d3c6d5c689782895be7db6a5ce26201a', 'projection-v72'],
   // M5.1: projection 71 used protocol 4 and live Save51. Preserve both save slots and reset its prior journal.
   ['sha256:3ce933d743ecbcdd15f4eec9c6d243599957393ce3e8aab90875303923a14441', 'projection-v71'],
   // Projection71 (ASTRA Sprint 27): the outgoing70 identity (projection 70, the immutable snapshot 6ddeeb00, tag

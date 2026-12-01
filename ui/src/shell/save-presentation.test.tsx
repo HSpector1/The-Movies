@@ -120,7 +120,9 @@ describe('PF1-M3 — the save surface leads with the studio, not the envelope', 
     const file = new File([exportSaveJson(state)], 'studio.json', { type: 'application/json' })
     fireEvent.change(screen.getByTestId('saves-import-file'), { target: { files: [file] } })
 
-    await waitFor(() => expect(loaded).not.toBeNull())
+    await waitFor(() => expect(screen.getByTestId('saves-import-text')).toHaveValue(exportSaveJson(state)))
+    expect(loaded).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: /replace active studio/i }))
     expect(exportSaveJson(loaded!)).toBe(exportSaveJson(state))
   })
 
@@ -152,11 +154,15 @@ describe('PF1-M3 — the save surface leads with the studio, not the envelope', 
         onBack={() => {}}
       />,
     )
-    const good = new File([exportSaveJson(newGame('save-drop-good'))], 'good.json', {
+    const goodBytes = exportSaveJson(newGame('save-drop-good'))
+    const good = new File([goodBytes], 'good.json', {
       type: 'application/json',
     })
     fireEvent.drop(screen.getByTestId('saves-dropzone'), { dataTransfer: { files: [good] } })
-    await waitFor(() => expect(loaded).not.toBeNull())
+    await waitFor(() => expect(screen.getByTestId('saves-import-text')).toHaveValue(goodBytes))
+    expect(loaded).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: /replace active studio/i }))
+    expect(exportSaveJson(loaded!)).toBe(goodBytes)
   })
 
   it('gives the Lot a way to the vault (the route existed; nothing emitted it)', async () => {

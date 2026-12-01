@@ -11,7 +11,9 @@ import {PROTOCOL_VERSION,SCHEMA_ID} from '../bridge/protocol.ts'
 import type {CampaignRequest} from '../bridge/schema/bridge-schema.ts'
 import {loadCampaignLibrary,type CampaignLibrary} from '../bridge/runtime/campaign-library.ts'
 import {DEFAULT_BRIDGE_RUNTIME_CHECKPOINT_LIMITS,loadBridgeRuntimeCheckpoint} from '../bridge/runtime-checkpoint.ts'
-import {importSave,migrateToLive,exportSave,makeSaveV18,generateWorld} from '../src/core/index.js'
+import {importSave,migrateToLive,exportSave,makeSaveV18,generateWorld,exportCurrentState} from '../src/core/index.js'
+import {genuineV45Raw} from './helpers/p16-fixtures.js'
+
 class Store implements BridgeCheckpointStore {
   checkpointPath='/synthetic/campaign-library.json';fail=false;closed=false
   constructor(public contents:string|null=null){}
@@ -269,4 +271,107 @@ describe('R05 independent named campaign transactions',()=>{
       await runtime.close()
   },20000)
 
+})
+
+
+describe('M7 portable campaign files', () => {
+  it('exports the current working studio without saving over its named checkpoint', async () => {
+    const store = new Store(), runtime = await createBridgeRuntimeCoordinator(options(store))
+    try {
+      expect((await runtime.campaign(await request(runtime, 'saveAs', {label: 'Original'}))).accepted).toBe(true)
+      const named = library(store).records[0]!
+      await advance(runtime)
+      const before = store.contents
+      const bytes = await runtime.read(s => s.exportSaveJson())
+      expect(bytes).toBe(working(store).currentSaveJson)
+      expect(JSON.parse(bytes).saveVersion).toBe(51)
+      expect(createHash('sha256').update(bytes).digest('hex')).toBe((await runtime.campaignLibrary())!.stateDigest)
+      expect(bytes).not.toBe(JSON.parse(named.checkpointJson).currentSaveJson)
+      expect(store.contents).toBe(before)
+      expect((await runtime.campaignLibrary())!.dirty).toBe(true)
+    } finally { await runtime.close() }
+  })
+
+  it('imports a file as a separate named copy, preserves dirty progress, and replays one receipt after restart', async () => {
+    const store = new Store()
+    let runtime = await createBridgeRuntimeCoordinator(options(store))
+    try {
+      const incoming = createBridgeInitialState('m7-browser-origin')
+      const bytes = exportCurrentState(incoming)
+      expect((await runtime.campaign(await request(runtime, 'saveAs', {label: 'Original'}))).accepted).toBe(true)
+      const original = library(store).records[0]!
+      await advance(runtime)
+      const prior = library(store), active = await runtime.campaignLibrary()
+      const cmd = await request(runtime, 'importCopy', {label: 'From Chrome'})
+      const received = await runtime.campaign(cmd, bytes)
+      expect(received.accepted).toBe(true)
+      const saved = library(store)
+      expect(saved.activeCampaignId).toBe(prior.activeCampaignId)
+      expect(saved.workingCheckpointJson).toBe(prior.workingCheckpointJson)
+      expect(saved.records).toContainEqual(original)
+      expect(saved.records).toHaveLength(2)
+      expect(await runtime.campaignLibrary()).toMatchObject({
+        sessionId: active!.sessionId, stateRevision: active!.stateRevision, stateDigest: active!.stateDigest, dirty: true,
+      })
+      const copy = saved.records.find(r => r.label === 'From Chrome')!
+      expect(copy.id).not.toBe(original.id)
+      expect(JSON.parse(copy.checkpointJson)).toMatchObject({currentSaveJson: bytes, savedSaveJson: bytes, journal: []})
+      await runtime.close()
+      runtime = await createBridgeRuntimeCoordinator(options(store))
+      const persisted = store.contents
+      expect(await runtime.campaign(cmd, bytes)).toEqual(received)
+      expect((await runtime.campaign(cmd, bytes + '\n')).accepted).toBe(false)
+      expect(store.contents).toBe(persisted)
+      expect((await runtime.campaign(await request(runtime, 'save', {confirmDestructive: true}))).accepted).toBe(true)
+      expect((await runtime.campaign(await request(runtime, 'load', {campaignId: copy.id}))).accepted).toBe(true)
+      expect(await runtime.read(s => s.exportSaveJson())).toBe(bytes)
+      expect(state(store)).toEqual(incoming)
+    } finally { await runtime.close() }
+  }, 20_000)
+
+  it('migrates a genuine Save45 print by the same official chain as the browser', async () => {
+    const raw = genuineV45Raw('week53')
+    expect(JSON.parse(raw).saveVersion).toBe(45)
+    const expected = exportCurrentState(migrateToLive(importSave(raw)).state)
+    const store = new Store(), runtime = await createBridgeRuntimeCoordinator(options(store))
+    try {
+      const cmd = await request(runtime, 'importCopy', {label: 'Historical print'})
+      const response = await runtime.campaign(cmd, raw)
+      expect(response.accepted, response.message).toBe(true)
+      const stored = JSON.parse(library(store).records[0]!.checkpointJson)
+      expect(stored.currentSaveJson).toBe(expected)
+      expect(stored.savedSaveJson).toBe(expected)
+      expect(JSON.parse(expected)).toMatchObject({saveVersion: 51, state: {market: {tick: 53}}})
+    } finally { await runtime.close() }
+  }, 20_000)
+
+  it('preserves the full library on malformed, stale, oversized, conflicting or unwritable imports', async () => {
+    const store = new Store(), runtime = await createBridgeRuntimeCoordinator(options(store))
+    try {
+      expect((await runtime.campaign(await request(runtime, 'saveAs', {label: 'Original'}))).accepted).toBe(true)
+      const cmd = await request(runtime, 'importCopy', {label: 'Candidate'})
+      const bytes = await runtime.read(s => s.exportSaveJson())
+      const before = store.contents
+      const authority = await runtime.campaignLibrary()
+      const mismatchedVersion = JSON.stringify({...JSON.parse(bytes), saveVersion: 52})
+      const corrupt = JSON.parse(bytes)
+      corrupt.state.studio.cash = 'corrupt'
+      for (const input of ['', bytes.slice(0, -1), mismatchedVersion, JSON.stringify(corrupt), bytes.padEnd(8 * 1024 * 1024 + 1)]) {
+        expect((await runtime.campaign(cmd, input)).accepted).toBe(false)
+        expect(store.contents).toBe(before)
+      }
+      for (const args of [{expectedCatalogueRevision: -1}, {expectedStateRevision: -1}, {sessionId: 'stale'},
+        {label: 'Original'}, {overwriteCampaignId: authority!.activeCampaignId, confirmDestructive: true}]) {
+        expect((await runtime.campaign({...cmd, ...args}, bytes)).accepted).toBe(false)
+        expect(store.contents).toBe(before)
+      }
+      store.fail = true
+      expect((await runtime.campaign(cmd, bytes)).accepted).toBe(false)
+      expect(store.contents).toBe(before)
+      expect(await runtime.campaignLibrary()).toEqual(authority)
+      store.fail = false
+      expect((await runtime.campaign(cmd, bytes)).accepted).toBe(true)
+      expect(library(store).records).toHaveLength(2)
+    } finally { await runtime.close() }
+  }, 20_000)
 })

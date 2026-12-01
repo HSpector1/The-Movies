@@ -321,7 +321,8 @@ export const PROTOCOL_VERSION = 4 as const
 // outgoing70 identity (6ddeeb00, tag p18-sprint26-candidate-20261030) is registered prior. Protocol4 and Save51 are
 // unchanged, so a projection-70 checkpoint's slots are already live and its prior lift is identity.
 // Projection72 (M5.1): the player television page carries the property, roster and sound-chain choices from tvCommissionChoices.
-export const PROJECTION_VERSION = 72 as const
+// Projection 73 adds native campaign print import and export. The portable file remains the engine save.
+export const PROJECTION_VERSION = 73 as const
 
 const nonEmptyText = () => text({ minLength: 1 })
 const nonNegativeInteger = () => integer({ minimum: 0 })
@@ -3726,7 +3727,7 @@ const StudioBridgeControlRequest = object('StudioBridgeControlRequest', {
 })
 
 // P12A storage operations have an explicit authority-switch receipt. They do not impersonate /load.
-export const CAMPAIGN_OPERATIONS = ['newGame','save','saveAs','load','rename','delete','discard'] as const
+export const CAMPAIGN_OPERATIONS = ['newGame','save','saveAs','load','rename','delete','discard','importCopy'] as const
 const StudioCampaignSummary = object('StudioCampaignSummary', {
   id:nonEmptyText(),label:nonEmptyText(),revision:nonNegativeInteger(),gameWeek:nonNegativeInteger(),
   year:integer({minimum:1920}),weekOfYear:integer({minimum:1,maximum:52}),dateLabel:nonEmptyText(),studioName:nullable(nonEmptyText()),
@@ -3742,6 +3743,10 @@ const StudioCampaignRequest = object('StudioCampaignRequest', {
   type:literal('campaign'),operation:enumeration(CAMPAIGN_OPERATIONS),expectedCatalogueRevision:nonNegativeInteger(),
   expectedActiveCampaignId:nullable(nonEmptyText()),campaignId:nullable(nonEmptyText()),label:nullable(nonEmptyText()),
   overwriteCampaignId:nullable(nonEmptyText()),confirmDestructive:bool(),unsavedDisposition:enumeration(['requireClean','save','discard']),
+})
+const StudioCampaignImportRequest = object('StudioCampaignImportRequest', {
+  request: reference('StudioCampaignRequest', StudioCampaignRequest),
+  saveJson: nonEmptyText(),
 })
 const StudioCampaignAcceptedResponse = object('StudioCampaignAcceptedResponse', {
   protocolVersion:literal(PROTOCOL_VERSION),schemaId:nonEmptyText(),type:literal('campaignAccepted'),accepted:literal(true),
@@ -4103,7 +4108,7 @@ const definitions = {
   StudioBridgeIntentPayload,
   StudioBridgeIntentRequest,
   StudioBridgeControlRequest,
-  StudioCampaignSummary,StudioCampaignLibraryResponse,StudioCampaignRequest,StudioCampaignAcceptedResponse,
+  StudioCampaignSummary,StudioCampaignLibraryResponse,StudioCampaignRequest,StudioCampaignImportRequest,StudioCampaignAcceptedResponse,
   StudioBridgeSnapshotResponse,
   StudioBridgeAcceptedCommandResponse,
   StudioBridgeSaveResponse,
@@ -4123,6 +4128,7 @@ export const BRIDGE_SCHEMA = {
     { $ref: '#/$defs/StudioBridgeIntentRequest' },
     { $ref: '#/$defs/StudioBridgeControlRequest' },
     { $ref: '#/$defs/StudioCampaignRequest' },
+    { $ref: '#/$defs/StudioCampaignImportRequest' },
     { $ref: '#/$defs/StudioIndustryRequest' },
     { $ref: '#/$defs/StudioIndustryResponse' },
     { $ref: '#/$defs/StudioCampaignLibraryResponse' },
@@ -4150,6 +4156,8 @@ export const BRIDGE_SCHEMA = {
       snapshot: 'GET /snapshot',
       command: 'POST /command',
       quote: 'POST /quote',
+      campaignExport: 'GET /campaigns/export',
+      campaignImport: 'POST /campaigns/import',
       save: 'POST /save',
       load: 'POST /load',
     },
@@ -4242,6 +4250,7 @@ export const AVAILABLE_INTENT_KEYS = Object.keys(
 ) as Array<keyof BridgeAvailableIntent>
 
 export type CampaignRequest=InferSchema<typeof StudioCampaignRequest>
+export type CampaignImportRequest=InferSchema<typeof StudioCampaignImportRequest>
 export type BridgePersonLifecycle = InferSchema<typeof StudioPersonLifecycle>
 export type BridgeProfessionRetirement = InferSchema<typeof StudioProfessionRetirement>
 export type BridgeProfessionChange = InferSchema<typeof StudioProfessionChange>

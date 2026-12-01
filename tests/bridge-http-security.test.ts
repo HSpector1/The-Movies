@@ -307,6 +307,10 @@ it('denies cross-origin and unauthenticated reads and mutations before runtime a
     }
     const attacks: Array<RequestSpec & { expectedStatus: number }> = [
       { pathname: '/snapshot', expectedStatus: 401 },
+      { pathname: '/campaigns/export', expectedStatus: 401 },
+      { pathname: '/campaigns/import', method: 'POST', expectedStatus: 401 },
+      { pathname: '/campaigns/export', headers: authorizedHeaders(bridge, { origin: 'http://other.invalid' }), expectedStatus: 403 },
+      { pathname: '/campaigns/import', method: 'POST', headers: authorizedHeaders(bridge, { origin: 'http://other.invalid' }), expectedStatus: 403 },
       {
         pathname: '/contract',
         headers: { [CAPABILITY_HEADER]: randomBytes(32).toString('base64url') },

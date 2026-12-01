@@ -117,7 +117,9 @@ describe('REDTEAM — hostile file import through the ONE accept path', () => {
     const other = advanceWeek(newFoundedGame('rt-save-other')).next
     const view = renderSaves(state)
     await importFile(view, exportSaveJson(other))
-    await waitFor(() => expect(view.onLoad).toHaveBeenCalledTimes(1))
+    expect(view.onLoad).not.toHaveBeenCalled()
+    fireEvent.click(view.getByRole('button', { name: /replace active studio/i }))
+    expect(view.onLoad).toHaveBeenCalledTimes(1)
     const [loaded] = view.onLoad.mock.calls[0] as [GameState, { converted: boolean }]
     expect(exportSaveJson(loaded)).toBe(exportSaveJson(other))
   })
@@ -203,7 +205,11 @@ describe('REDTEAM — hostile file import through the ONE accept path', () => {
     const view = renderSaves(state)
     const file = new File([exportSaveJson(other)], 'dropped.json')
     fireEvent.drop(view.getByTestId('saves-dropzone'), { dataTransfer: { files: [file] } })
-    await waitFor(() => expect(view.onLoad).toHaveBeenCalledTimes(1))
+    await waitFor(() => expect(view.getByTestId('saves-import-text')).toHaveValue(exportSaveJson(other)))
+    expect(view.onLoad).not.toHaveBeenCalled()
+    fireEvent.click(view.getByRole('button', { name: /replace active studio/i }))
+    expect(view.onLoad).toHaveBeenCalledTimes(1)
+    expect(exportSaveJson(view.onLoad.mock.calls[0]![0])).toBe(exportSaveJson(other))
   })
 })
 
