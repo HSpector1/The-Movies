@@ -961,7 +961,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 72,
+          "const": 73,
           "type": "integer"
         },
         "stateDigest": {
@@ -1078,7 +1078,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 72,
+          "const": 73,
           "type": "integer"
         },
         "stateDigest": {
@@ -1639,7 +1639,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 72,
+          "const": 73,
           "type": "integer"
         },
         "stateDigest": {
@@ -1718,7 +1718,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 72,
+          "const": 73,
           "type": "integer"
         },
         "stateDigest": {
@@ -1899,7 +1899,8 @@
             "load",
             "rename",
             "delete",
-            "discard"
+            "discard",
+            "importCopy"
           ],
           "type": "string"
         },
@@ -1994,6 +1995,24 @@
       "type": "object",
       "x-csharp-name": "StudioCampaignDate"
     },
+    "StudioCampaignImportRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "request": {
+          "$ref": "#/$defs/StudioCampaignRequest"
+        },
+        "saveJson": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "request",
+        "saveJson"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioCampaignImportRequest"
+    },
     "StudioCampaignLibraryResponse": {
       "additionalProperties": false,
       "properties": {
@@ -2043,7 +2062,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 72,
+          "const": 73,
           "type": "integer"
         },
         "stateDigest": {
@@ -2139,7 +2158,8 @@
             "load",
             "rename",
             "delete",
-            "discard"
+            "discard",
+            "importCopy"
           ],
           "type": "string"
         },
@@ -23724,7 +23744,7 @@
       "x-csharp-name": "StudioWrapReceiptSnapshot"
     }
   },
-  "$id": "urn:project-studio:bridge:protocol-4:projection-72",
+  "$id": "urn:project-studio:bridge:protocol-4:projection-73",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Canonical wire contract owned by the authoritative TypeScript runtime.",
   "oneOf": [
@@ -23736,6 +23756,9 @@
     },
     {
       "$ref": "#/$defs/StudioCampaignRequest"
+    },
+    {
+      "$ref": "#/$defs/StudioCampaignImportRequest"
     },
     {
       "$ref": "#/$defs/StudioIndustryRequest"
@@ -23780,9 +23803,11 @@
   "title": "Project Studio TypeScript to Unity Bridge",
   "x-project-studio": {
     "contractId": "project-studio-current-game-unity-bridge",
-    "projectionVersion": 72,
+    "projectionVersion": 73,
     "protocolVersion": 4,
     "routes": {
+      "campaignExport": "GET /campaigns/export",
+      "campaignImport": "POST /campaigns/import",
       "command": "POST /command",
       "contract": "GET /contract",
       "health": "GET /health",

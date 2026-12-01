@@ -1654,3 +1654,39 @@ describe('C17 shipped projection57 carry-forward', () => {
     expect(shipped47Save.stableStringify(saved47)).toBe(before47[1])
   })
 })
+
+describe('M7 projection 73', () => {
+  it('opens the actual projection-72 public save in a fresh session, preserving each Save51 slot and retiring the old journal', () => {
+    const schema72 = 'sha256:0b12594dfa16eb25f247bcc26661ab67d3c6d5c689782895be7db6a5ce26201a'
+    const compressed = readFileSync(new URL('./fixtures/bridge/genuine-projection72-runtime/outgoing72.checkpoint.json.gz', import.meta.url))
+    expect(createHash('sha256').update(compressed).digest('hex')).toBe('6249cc1eb76d7f03b99333708243d09834f3061e2c22f6e4b8d35e4274833491')
+    const raw = gunzipSync(compressed).toString('utf8')
+    expect(sha256(raw)).toBe('93d07146d7e3b9e5db13b30733a603651f56e9b0387b3e72d6b605df1012dfe2')
+    const original = JSON.parse(raw) as BridgeRuntimeCheckpointV1
+    expect(original).toMatchObject({ schemaId: schema72, protocolVersion: 4, sessionId: 'p18-authentic-outgoing72-session' })
+    expect(original.journal).toHaveLength(1)
+    expect(original.journal[0]).toMatchObject({ route: 'save', commandId: 'outgoing72-real-save' })
+    expect(JSON.parse(original.journal[0]!.responseJson)).toMatchObject({ accepted: true, schemaId: schema72 })
+    for (const slot of [original.currentSaveJson, original.savedSaveJson!]) {
+      expect(sha256(slot)).toBe('df448723e5a7cb5818426e8122c2ef1979434fcdacfe0c2c505c2b9910721a57')
+      expect(JSON.parse(slot)).toMatchObject({ saveVersion: 51, state: { market: { tick: 0 } } })
+    }
+
+    expect(SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS.get(schema72)).toBe('projection-v72')
+    const loaded = loadBridgeRuntimeCheckpoint(raw, undefined, () => 'm7-reopened')
+    expect(loaded.migratedFromProtocolVersion).toBe(4)
+    const migrated = loaded.hydrated.checkpoint
+    expect(migrated).toMatchObject({
+      protocolVersion: 4, schemaId: SCHEMA_ID, sessionId: 'm7-reopened', stateRevision: 0, journal: [], journalDigest: sha256('[]'),
+      currentSaveJson: original.currentSaveJson, savedSaveJson: original.savedSaveJson,
+      currentStateDigest: original.currentStateDigest, savedStateDigest: original.savedStateDigest,
+    })
+    const encoded = encodeBridgeRuntimeCheckpoint(migrated)
+    const reopened = loadBridgeRuntimeCheckpoint(encoded, undefined, () => { throw new Error('a current checkpoint must use its recorded session') })
+    expect(reopened.migratedFromProtocolVersion).toBeNull()
+    expect(encodeBridgeRuntimeCheckpoint(reopened.hydrated.checkpoint)).toBe(encoded)
+    const restored = BridgeSession.fromRuntimeCheckpoint(reopened.hydrated)
+    expect(restored.runtimeJournalSize).toBe(0)
+    expect(restored.exportRuntimeCheckpoint().currentStateDigest).toBe(original.currentStateDigest)
+  })
+})

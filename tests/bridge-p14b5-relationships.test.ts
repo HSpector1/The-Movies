@@ -434,8 +434,8 @@ describe('P14B.5 frozen side — the OUTGOING wire identities (R-VERSION class, 
     // generator regenerated it on the slice commit aa4c335f; outgoing69 is prior (its genuine capture, bridge-runtime-checkpoint.test.ts).
     // Current71 (ASTRA Sprint 27): the Rights desk and the estates on the wire; the checked-in manifest's schemaId after the
     // generator regenerated it on the slice tree; outgoing70 is prior (its genuine capture, bridge-runtime-checkpoint.test.ts).
-    // M5.1 projection 72: schemaId from the generated contract manifest.
-    expect(SCHEMA_ID).toBe('sha256:0b12594dfa16eb25f247bcc26661ab67d3c6d5c689782895be7db6a5ce26201a')
+    // M7 projection 73: schemaId from the generated contract manifest.
+    expect(SCHEMA_ID).toBe('sha256:33b1ddb1df8b5666ed8818815c51eb04eb4ab6f82b7167cb8ec175c625249e4b')
     expect(SCHEMA_ID).not.toBe(OUTGOING_72)
     expect(SCHEMA_ID).not.toBe(OUTGOING_70)
     expect(SCHEMA_ID).not.toBe(OUTGOING_69)

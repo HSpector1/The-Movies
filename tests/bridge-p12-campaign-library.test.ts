@@ -329,6 +329,39 @@ describe('M7 portable campaign files', () => {
     } finally { await runtime.close() }
   }, 20_000)
 
+  it('upgrades an older named library once and keeps previously accepted campaign command IDs reserved', async () => {
+    // Constructed library layout and receipt around genuine projection-72 save bytes: no private saves are checked in.
+    const old = gunzipSync(readFileSync(new URL('./fixtures/bridge/genuine-projection72-runtime/outgoing72.checkpoint.json.gz', import.meta.url))).toString('utf8')
+    const checkpoint = JSON.parse(old)
+    const campaignId = randomUUID(), commandId = randomUUID()
+    const req = {protocolVersion: 4, schemaId: checkpoint.schemaId, type: 'campaign', operation: 'saveAs',
+      sessionId: 'old-origin', commandId, expectedCatalogueRevision: 0, expectedStateRevision: 0, expectedActiveCampaignId: null,
+      campaignId: null, label: 'Previous campaign', overwriteCampaignId: null, confirmDestructive: false, unsavedDisposition: 'requireClean'}
+    const receipt = {commandId, requestJson: canonicalJson(req), response: {protocolVersion: 4, schemaId: checkpoint.schemaId,
+      type: 'campaignAccepted', accepted: true, commandId, originatingSessionId: req.sessionId, operation: 'saveAs', campaignId,
+      sessionId: checkpoint.sessionId, stateRevision: checkpoint.stateRevision, gameWeek: 0, stateDigest: checkpoint.currentStateDigest,
+      catalogueRevision: 1, message: 'Current campaign copied; the copy is now active.', processingMs: 2}}
+    const store = new Store(canonicalJson({format: 'project-studio-campaign-library', libraryVersion: 1, catalogueRevision: 1,
+      workingCheckpointJson: old, activeCampaignId: campaignId, legacyCheckpointJson: null,
+      records: [{id: campaignId, label: req.label, revision: 0, checkpointJson: old}], receipts: [receipt]}))
+    let runtime = await createBridgeRuntimeCoordinator(options(store))
+    try {
+      expect(working(store)).toMatchObject({schemaId: SCHEMA_ID, currentSaveJson: checkpoint.currentSaveJson,
+        savedSaveJson: checkpoint.savedSaveJson, journal: []})
+      expect(library(store).receipts).toEqual([receipt])
+      expect(library(store).records[0]).toMatchObject({id: campaignId, label: req.label, revision: 0})
+      expect(JSON.parse(library(store).records[0]!.checkpointJson).currentSaveJson).toBe(checkpoint.currentSaveJson)
+      const migrated = store.contents
+      await runtime.close()
+      runtime = await createBridgeRuntimeCoordinator(options(store))
+      expect(store.contents).toBe(migrated)
+      const collision = await request(runtime, 'importCopy', {commandId, label: 'Duplicate'})
+      const refused = await runtime.campaign(collision, checkpoint.currentSaveJson)
+      expect(refused).toMatchObject({accepted: false, reasonCode: 'COMMAND_ID_REUSE'})
+      expect(store.contents).toBe(migrated)
+    } finally { await runtime.close() }
+  }, 20_000)
+
   it('migrates a genuine Save45 print by the same official chain as the browser', async () => {
     const raw = genuineV45Raw('week53')
     expect(JSON.parse(raw).saveVersion).toBe(45)

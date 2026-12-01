@@ -1,0 +1,19 @@
+{
+  "status": "ACTUAL-PUBLIC-RUNTIME-CAPTURE",
+  "sourceHead": "35886986d66393f95c69021535f12013edb9c5a3",
+  "producerSha256": "f75dc57e18552766fa8d8b5bd5d38cf4d5d03d2b3c475e9cafddd50c5244c046",
+  "schemaId": "sha256:0b12594dfa16eb25f247bcc26661ab67d3c6d5c689782895be7db6a5ce26201a",
+  "protocolVersion": 4,
+  "projectionVersion": 72,
+  "saveVersion": 51,
+  "generatedDtoSha256": "57bd0e28264a7549980444805c892cc3cafd64af805fa67d04f96439f8f03a9f",
+  "decodedSha256": "93d07146d7e3b9e5db13b30733a603651f56e9b0387b3e72d6b605df1012dfe2",
+  "compressedSha256": "6249cc1eb76d7f03b99333708243d09834f3061e2c22f6e4b8d35e4274833491",
+  "compressedBytes": 164394,
+  "currentSaveSha256": "df448723e5a7cb5818426e8122c2ef1979434fcdacfe0c2c505c2b9910721a57",
+  "savedSaveSha256": "df448723e5a7cb5818426e8122c2ef1979434fcdacfe0c2c505c2b9910721a57",
+  "journalEntries": 1,
+  "publicRoute": "BridgeSession.dispatchWithRuntimeCheckpoint(save)",
+  "actualTicks": 0,
+  "node": "v20.20.2"
+}
