@@ -2,7 +2,7 @@
 
 ## Cold start — M7 cross-platform saves in progress
 
-Engine `3dc178a52aa91804886288fa7922a2efb364f636` on `m7-cross-platform-saves` and Unity `aaa1e06d774738800654bc46bb37946cef049e6f` on `sprint15-consumer-20261028` are the current candidates. Published candidate includes an explicit browser replacement decision, strict UTF-8 import, new inactive native records, and regenerated projection-73 scenarios. The seven milestone scenario producers and M1b-P current fixture ran against b892739c3. The final engine delta is limited to browser file handling, recovery copy and its tests. Next run the focused engine, full native qualification and both supervised exchanges.
+Engine `53bfe87513440dab2e29607afe0f52cfe41c0bad` on `m7-cross-platform-saves` and Unity `aaa1e06d774738800654bc46bb37946cef049e6f` on `sprint15-consumer-20261028` are the current candidates. Initial focused run passed 192 engine and 75 browser cases. Two engine assertions and one browser navigation premise failed. Test-only follow-up retains exact byte equality, compares the loaded state with the official decoded save, includes outgoing 72 in the historical-key list, and preserves the test’s dashboard setup. Original results retained. Next verify affected full files, full EditMode, PlayMode, build and two client journeys.
 
 The coordinator owns the sole execution lane. Inspect both heavy locks and the matching evidence directory before continuing. The original week-1885 M6 named campaign and its private source library remain preserved. PR #20 remains draft. [M7 scope and source assignments](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M7/ENTRY.md)
 
