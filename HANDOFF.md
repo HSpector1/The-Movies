@@ -8,6 +8,8 @@ M8 remains in progress. The primary journey exposed a misdirected first-picture 
 
 The first candidate passed 251 focused EditMode, 173 engine and 24 browser save tests. Affected PlayMode retained 56 passes and two prior skips. Its new case measured the memo details hit target at 21 pixels against the 24-pixel minimum. Unity 38a3e1dd01ce07bdecdd58deb5162a453dae4da7 uses the existing taller memo-action style for both layout and input. Next run the affected PlayMode regression, full EditMode, exact build, live repaired route and CF09.
 
+The first broad run had the original 21 failures plus two outdated projection references in the relationship read-model suite and R8 timing out at 6.237 seconds. Engine 055ececbc5d238a72dfaaecb47357562517cf2e3 removes duplicate canonical validation and encoding after admission, and updates the test’s shared current projection pin. Keep the original timings and full-state validation. Run the four complete save regression files, compare the new broad result, and verify the latest exact pair.
+
 ## Previous checkpoint — M7 cross-platform Save51 parity closed
 
 Codex completed both supervised player journeys. The original M6 campaign transferred from Unity at week 1885 to Chrome, advanced to week 1886, returned to Unity and reloaded at week 1887. A separately founded Chrome studio transferred to Unity at week 1, saved and reloaded at week 2, returned to Chrome and continued to week 3. All 14 Save51 comparisons from real starting worlds matched the independent controls byte-for-byte. The original named record and source library survived. [Gameplay, screenshots and digests](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M7/JOURNEYS.md)
