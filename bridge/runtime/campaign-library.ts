@@ -4,7 +4,7 @@ import {CAMPAIGN_PRINT_MAX_BYTES} from './worker-contract.ts'
 import {campaignDate} from '../../src/core/calendar.js'
 import type {FoundingRegime} from '../../src/core/types.js'
 import {importSave,migrateToLive} from '../../src/core/index.js'
-import {BridgeSession,type RejectedResponse} from '../session.ts'
+import {authoritativeDigest,BridgeSession,type RejectedResponse} from '../session.ts'
 import {sameNativeCampaignOrigin} from '../campaign-origin.ts'
 import {PROTOCOL_VERSION,SCHEMA_ID,SNAPSHOT_VERSION,type ControlEnvelope,type RejectionCode} from '../protocol.ts'
 import {canonicalJson} from '../schema/canonical.ts'
@@ -161,12 +161,12 @@ export function campaignDirty(library:CampaignLibrary,session:BridgeSession):boo
   const active=library.records.find(r=>r.id===library.activeCampaignId)
   // An unnamed draft has no named savepoint, including after session/journal rollover.
   if(!active)return true
-  return JSON.parse(active.checkpointJson).currentStateDigest!==session.snapshot().stateDigest
+  return JSON.parse(active.checkpointJson).currentStateDigest!==authoritativeDigest(session.gameState)
 }
 export function campaignLibrarySnapshot(library:CampaignLibrary,session:BridgeSession,durable:boolean):CampaignLibraryResponse {
-  const snap=session.snapshot()
+  const state=session.gameState
   return {protocolVersion:PROTOCOL_VERSION,schemaId:SCHEMA_ID,snapshotVersion:SNAPSHOT_VERSION,type:'campaignLibrary',
-    sessionId:session.sessionId,stateRevision:session.stateRevision,gameWeek:snap.gameWeek,stateDigest:snap.stateDigest,
+    sessionId:session.sessionId,stateRevision:session.stateRevision,gameWeek:state.market.tick,stateDigest:authoritativeDigest(state),
     catalogueRevision:library.catalogueRevision,activeCampaignId:library.activeCampaignId,dirty:campaignDirty(library,session),durable,
     campaigns:library.records.map(summary)}
 }
@@ -261,7 +261,7 @@ export function proposeCampaign(library:CampaignLibrary,session:BridgeSession,re
     case 'save':if(!saveActive())return reject('NO_SAVE','Use Save As to name this campaign first.');break
     case 'saveAs': {
       // Current complete state, seed, RNG and identities; only session/storage scopes are new.
-      prospective=BridgeSession.fromSaveJson(session.exportRuntimeCheckpoint().currentSaveJson,undefined,limits)
+      prospective=BridgeSession.fromSaveJson(session.exportSaveJson(),undefined,limits)
       const record=recordForCheckpoint(prepare().encoded,label!,overwrite?.id??randomUUID(),overwrite?overwrite.revision+1:0)
       if(overwrite)records=records.map(r=>r.id===overwrite.id?record:r);else records.push(record)
       activeId=record.id;break
