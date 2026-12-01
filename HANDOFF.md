@@ -2,7 +2,7 @@
 
 ## Cold start — M7 cross-platform saves in progress
 
-Engine `3278a246f3678a8718eeae938531dd21936a0be0` on `m7-cross-platform-saves` and Unity `4630efc98e62bd3580a92a303b005a1cd4489059` on `sprint15-consumer-20261028` are the current candidates. Transfer implementation and initial regression tests are committed locally. Next, capture the outgoing projection 72 and generate projection 73 with the official tools. Campaign libraries, browser profiles and prints stay outside Git.
+Engine `b892739c39530b14c92423cc2aef422817dbd602` on `m7-cross-platform-saves` and Unity `adb260fc768bba40262a176ec50d5cb50cae0f31` on `sprint15-consumer-20261028` are the current candidates. The new engine branch is published. Official contract generation and the authentic outgoing projection-72 capture passed. Current projection 73 schema is 33b1ddb1df8b5666ed8818815c51eb04eb4ab6f82b7167cb8ec175c625249e4b. Next, generate the current scenario, P11 and PlayMode fixtures, then run qualification and supervised gameplay.
 
 The coordinator owns the sole execution lane. Inspect both heavy locks and the matching evidence directory before continuing. The original week-1885 M6 named campaign and its private source library remain preserved. PR #20 remains draft. [M7 scope and source assignments](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M7/ENTRY.md)
 
