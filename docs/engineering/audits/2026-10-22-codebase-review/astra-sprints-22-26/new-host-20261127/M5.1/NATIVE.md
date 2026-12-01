@@ -1,0 +1,15 @@
+# Native Television commission journeys
+
+The supervised macOS player opened a copy of the original week-428 campaign. The input file hashes to `7009b047cb0378e87c19ff23d2b2a8a5b8320148769c3ea712f1692ef12e2539`. The working and named campaigns both opened at $30,000,000 with full-state SHA-256 `60f3006adca1283f4d7b7481f19fc2f5bee928e8f311f89215fd9f369d5f58c1`.
+
+Through Administration → Industry → Television, the player selected *The Fading Impresario* and **Soundstage 7 with Post Building**. The six selections were Ada Rowe (writer), Leon Ash (director), Sylvia Lane (lead), Daniel Frost (antagonist), Agnes Wren (support) and Hugh Marlow (craft). No Laboratory was built. [Sound chain picker](screens/opening-pick-chain-options-0.jpg)
+
+A blank title returned the engine’s refusal. Back from that refusal and from a lawful quote preserved the opening digest. The fresh review for *The Long Night* showed required cash of $6,303,940, the $600,000 commission fee and the $120,000 advance. Confirm posted one season. Its $120,000 ledger entry brought cash to $30,120,000. [Refusal](screens/opening-blank-review.jpg) · [Fresh quote](screens/opening-fresh-reviewed.jpg) · [Commissioned season](screens/opening-commissioned.jpg) · [Bridge actions](opening-bridge-actions.txt)
+
+The player advanced exactly one week. At week 429 the live season had one of twelve script units and cash was $29,800,803. The player saved the active campaign, selected it, loaded it and resumed. Both saved slots and both reloaded slots matched the independent P18 control through every byte of the underlying Save51 state, including the television agreements, receipts and financial rows. Full-state SHA-256 was `4ac1d3047605d462acdaf8cd817626365f853ec4515f1b7eafc528db714e488f`. [Week 429](screens/opening-progress.jpg) · [Save and reload controls](opening-control-comparison.json) · [Native journal](opening-journey.json)
+
+The first opening attempt reached the lawful quote. A screenshot-reader interruption ended its supervisor before submission. Its campaign remained at the full opening digest. The original evidence was retained and the complete run started again from the unchanged input. [Incomplete attempt](INTERRUPTED-OPENING.json)
+
+## Laboratory campaign
+
+The original Laboratory input hashes to `71e05c3f9697515301941ac5617947cc0aaf749e2ff85dd135ab19d0ed1dc348`. At week 440 the player selected the same property, operational chain and six participants. Confirm commissioned the season and cash rose from $25,569,636 to $25,689,636. At week 441 the player had earned the first script unit and held $25,367,439. Both the working campaign and the named save matched the full independent digest `e0218dac8dd72d9c18dbaadb2881e4834a9cc56eddfe06cddadbb7c34c803f4e` after save, load and resume. Both complete player runs exited normally. [Laboratory review](screens/laboratory-named-reviewed.jpg) · [Week 441](screens/laboratory-progress.jpg) · [Save and reload controls](laboratory-control-comparison.json) · [Native journal](laboratory-journey.json)

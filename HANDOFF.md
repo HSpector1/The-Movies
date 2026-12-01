@@ -2,11 +2,9 @@
 
 ## Cold start — M5.1 Television commission choices in progress
 
-Codex verified the M5 source pair and records. The Owner authorized an additive Television catalog from the existing core, its outgoing identity registration and qualification through native week-428 commissioning and save/reload. The coordinator owns the only execution lane. [M5.1 entry](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M5.1/ENTRY.md)
+On engine `35886986d66393f95c69021535f12013edb9c5a3` and Unity `eac76351a908110409c9fb38a05af4d30edae5c4`, the original week-428 player commissioned *The Long Night* without a Laboratory using Soundstage 7 with Post Building, then advanced and reloaded at $29,800,803. The week-440 Laboratory player commissioned, advanced and reloaded at $25,367,439. All four reloaded slots match the independent full-state controls. Both qualifying supervisors closed normally. [Native receipts and screens](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M5.1/NATIVE.md)
 
-Engine candidate `35886986d66393f95c69021535f12013edb9c5a3` is published on `m51-native-television-choices`. The projection-71 save capture and project generators passed under lane admission. Generated projection 72 uses protocol 4 and Save51. Fixture replay, Unity integration, full gates, independent review, native routes and CF09 remain pending.
-
-Unity candidate `eac76351a908110409c9fb38a05af4d30edae5c4` consumes the generated Television catalog. Engine and Unity candidates are published. Six fixture producers replayed their original scenarios and matched the prior independent control states. The Unity gates and both new player journeys remain outstanding.
+Full EditMode passed 2,232/2,232 (both F12 cases). Full PlayMode passed 227 with two historical skips. Focused EditMode passed 552/552, macOS build and projection-72 pair seal passed. Engine typechecks, contract generators and eight focused suites passed. The verifier fixture created throwaway Git repositories with its own fabricated author, refused by the host hooks. A fresh affected-file run with the Owner Git identity, full classified Bridge lane, independent verdict and native CF09 attestation remain pending. PR #20 is draft and unmerged.
 
 ## Previous checkpoint — M5 Television published with a commission-choice limitation, 2026-11-30
 

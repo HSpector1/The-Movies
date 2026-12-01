@@ -1,0 +1,12 @@
+{
+  "lane": "m51-native-eac76351a908110409c9fb38a05af4d30edae5c4-opening-r1",
+  "disposition": "Incomplete supervised attempt. The screenshot driver stopped on a misread name after a valid quote. Its original process group ended before submission. The preserved player was closed; the owner lane marker was archived after the freeze, PID and admission checks.",
+  "processedQuotes": 2,
+  "submissions": 0,
+  "week": 428,
+  "cash": 30000000,
+  "stateAfterBack": "60f3006adca1283f4d7b7481f19fc2f5bee928e8f311f89215fd9f369d5f58c1",
+  "rawQuoteScreenshotSHA256": "477f46eee2d9b6820b3d67ed361a3c24681584ded0a1247e5e7ff910d4d211bc",
+  "engineLogSHA256": "5854760d2cf4a98003f41cdf91c5ead53aa5470e74ad925a5750264a054479f1",
+  "retirementFreezeSHA256": "5347e257ef90868252ec683b69959210d4923b18b88552c73d1f14dc68ad7f50"
+}

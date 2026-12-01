@@ -1,0 +1,160 @@
+{
+  "engine": "35886986d66393f95c69021535f12013edb9c5a3",
+  "unity": "eac76351a908110409c9fb38a05af4d30edae5c4",
+  "profile": "opening",
+  "controlProvenanceSHA256": "858f1ee3fa059dd8bb8d79615c4983dde307b3898468f646e91ae9a7355d322e",
+  "checks": {
+    "opening-arrival-active-readback.json": {
+      "slot": "active",
+      "stateDigest": "60f3006adca1283f4d7b7481f19fc2f5bee928e8f311f89215fd9f369d5f58c1",
+      "cash": 30000000,
+      "week": 428,
+      "reference": "opening",
+      "receiptSHA256": "553435ef42a89a623c17a26b816c9dd315a1230855fa536f6d6e002416f77a8d"
+    },
+    "opening-arrival-working-readback.json": {
+      "slot": "working",
+      "stateDigest": "60f3006adca1283f4d7b7481f19fc2f5bee928e8f311f89215fd9f369d5f58c1",
+      "cash": 30000000,
+      "week": 428,
+      "reference": "opening",
+      "receiptSHA256": "8732d51397f74c470fd24bc44c676a657c2c7d7a80da5d71959df651efc9f240"
+    },
+    "opening-before-confirm-working-readback.json": {
+      "slot": "working",
+      "stateDigest": "60f3006adca1283f4d7b7481f19fc2f5bee928e8f311f89215fd9f369d5f58c1",
+      "cash": 30000000,
+      "week": 428,
+      "reference": "opening",
+      "receiptSHA256": "8732d51397f74c470fd24bc44c676a657c2c7d7a80da5d71959df651efc9f240"
+    },
+    "opening-before-progress-working-readback.json": {
+      "slot": "working",
+      "stateDigest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d",
+      "cash": 30120000,
+      "week": 428,
+      "reference": "live",
+      "receiptSHA256": "1e57ebe632af3a84725af16b30bacb26c92ed1f9eca12a326f0f1aa627273809"
+    },
+    "opening-before-save-working-readback.json": {
+      "slot": "working",
+      "stateDigest": "4ac1d3047605d462acdaf8cd817626365f853ec4515f1b7eafc528db714e488f",
+      "cash": 29800803,
+      "week": 429,
+      "reference": "progress",
+      "receiptSHA256": "faa3d58d63094e21ab668e7a3157193efd2541c30142064ce171d5dbb586fe13"
+    },
+    "opening-blank-back-working-readback.json": {
+      "slot": "working",
+      "stateDigest": "60f3006adca1283f4d7b7481f19fc2f5bee928e8f311f89215fd9f369d5f58c1",
+      "cash": 30000000,
+      "week": 428,
+      "reference": "opening",
+      "receiptSHA256": "8732d51397f74c470fd24bc44c676a657c2c7d7a80da5d71959df651efc9f240"
+    },
+    "opening-blank-refused-working-readback.json": {
+      "slot": "working",
+      "stateDigest": "60f3006adca1283f4d7b7481f19fc2f5bee928e8f311f89215fd9f369d5f58c1",
+      "cash": 30000000,
+      "week": 428,
+      "reference": "opening",
+      "receiptSHA256": "8732d51397f74c470fd24bc44c676a657c2c7d7a80da5d71959df651efc9f240"
+    },
+    "opening-choices-working-readback.json": {
+      "slot": "working",
+      "stateDigest": "60f3006adca1283f4d7b7481f19fc2f5bee928e8f311f89215fd9f369d5f58c1",
+      "cash": 30000000,
+      "week": 428,
+      "reference": "opening",
+      "receiptSHA256": "8732d51397f74c470fd24bc44c676a657c2c7d7a80da5d71959df651efc9f240"
+    },
+    "opening-commissioned-working-readback.json": {
+      "slot": "working",
+      "stateDigest": "2dd80d00e982f71c00cecc23540d8c46a0f169a2b8a42589ab1050d8df756f7d",
+      "cash": 30120000,
+      "week": 428,
+      "reference": "live",
+      "receiptSHA256": "1e57ebe632af3a84725af16b30bacb26c92ed1f9eca12a326f0f1aa627273809"
+    },
+    "opening-fresh-reviewed-working-readback.json": {
+      "slot": "working",
+      "stateDigest": "60f3006adca1283f4d7b7481f19fc2f5bee928e8f311f89215fd9f369d5f58c1",
+      "cash": 30000000,
+      "week": 428,
+      "reference": "opening",
+      "receiptSHA256": "8732d51397f74c470fd24bc44c676a657c2c7d7a80da5d71959df651efc9f240"
+    },
+    "opening-named-back-working-readback.json": {
+      "slot": "working",
+      "stateDigest": "60f3006adca1283f4d7b7481f19fc2f5bee928e8f311f89215fd9f369d5f58c1",
+      "cash": 30000000,
+      "week": 428,
+      "reference": "opening",
+      "receiptSHA256": "8732d51397f74c470fd24bc44c676a657c2c7d7a80da5d71959df651efc9f240"
+    },
+    "opening-named-reviewed-working-readback.json": {
+      "slot": "working",
+      "stateDigest": "60f3006adca1283f4d7b7481f19fc2f5bee928e8f311f89215fd9f369d5f58c1",
+      "cash": 30000000,
+      "week": 428,
+      "reference": "opening",
+      "receiptSHA256": "8732d51397f74c470fd24bc44c676a657c2c7d7a80da5d71959df651efc9f240"
+    },
+    "opening-progress-working-readback.json": {
+      "slot": "working",
+      "stateDigest": "4ac1d3047605d462acdaf8cd817626365f853ec4515f1b7eafc528db714e488f",
+      "cash": 29800803,
+      "week": 429,
+      "reference": "progress",
+      "receiptSHA256": "faa3d58d63094e21ab668e7a3157193efd2541c30142064ce171d5dbb586fe13"
+    },
+    "opening-reloaded-active-readback.json": {
+      "slot": "active",
+      "stateDigest": "4ac1d3047605d462acdaf8cd817626365f853ec4515f1b7eafc528db714e488f",
+      "cash": 29800803,
+      "week": 429,
+      "reference": "progress",
+      "receiptSHA256": "1c8b54a1f79da6117436fc77516fb8f8e1ce8b1ed65a07a1f7512234af12c8b8"
+    },
+    "opening-reloaded-working-readback.json": {
+      "slot": "working",
+      "stateDigest": "4ac1d3047605d462acdaf8cd817626365f853ec4515f1b7eafc528db714e488f",
+      "cash": 29800803,
+      "week": 429,
+      "reference": "progress",
+      "receiptSHA256": "35846fa6db35bc41b2c9f133afcf2b63ae437babafab08f8a914739dc16883a6"
+    },
+    "opening-save-reload-restored-active-readback.json": {
+      "slot": "active",
+      "stateDigest": "4ac1d3047605d462acdaf8cd817626365f853ec4515f1b7eafc528db714e488f",
+      "cash": 29800803,
+      "week": 429,
+      "reference": "progress",
+      "receiptSHA256": "1c8b54a1f79da6117436fc77516fb8f8e1ce8b1ed65a07a1f7512234af12c8b8"
+    },
+    "opening-save-reload-restored-working-readback.json": {
+      "slot": "working",
+      "stateDigest": "4ac1d3047605d462acdaf8cd817626365f853ec4515f1b7eafc528db714e488f",
+      "cash": 29800803,
+      "week": 429,
+      "reference": "progress",
+      "receiptSHA256": "35846fa6db35bc41b2c9f133afcf2b63ae437babafab08f8a914739dc16883a6"
+    },
+    "opening-save-reload-saved-active-readback.json": {
+      "slot": "active",
+      "stateDigest": "4ac1d3047605d462acdaf8cd817626365f853ec4515f1b7eafc528db714e488f",
+      "cash": 29800803,
+      "week": 429,
+      "reference": "progress",
+      "receiptSHA256": "8359e234c1e6f52cb01b0c0128493da0e21c7d075444a9f614bcf85c3281660c"
+    },
+    "opening-save-reload-saved-working-readback.json": {
+      "slot": "working",
+      "stateDigest": "4ac1d3047605d462acdaf8cd817626365f853ec4515f1b7eafc528db714e488f",
+      "cash": 29800803,
+      "week": 429,
+      "reference": "progress",
+      "receiptSHA256": "ec0c0a395a4f37db140b02b15e118385fa7c288deb05abc2a7d92f0afe7806f9"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "slot": "active",
+  "reference": "opening",
+  "librarySHA256": "14eae6d5dfd1af686be4643c49a362954d863b14e5218ebef4432f41ceb297db",
+  "checkpointSHA256": "f168f4fae7a3b917b2f700a11ece9cc7161f529b9750aabf6253849159999ed4",
+  "stateDigest": "60f3006adca1283f4d7b7481f19fc2f5bee928e8f311f89215fd9f369d5f58c1",
+  "referenceStateDigest": "60f3006adca1283f4d7b7481f19fc2f5bee928e8f311f89215fd9f369d5f58c1",
+  "stateDigestMatch": true,
+  "week": 428,
+  "cash": 30000000,
+  "series": [],
+  "seasons": [],
+  "agreements": [],
+  "receipts": [],
+  "financeRows": []
+}

@@ -1,0 +1,16 @@
+{
+  "slot": "working",
+  "reference": "laboratory",
+  "librarySHA256": "cef0024dd84d85ad1f7b9742da47bf781705367230afd7abec466667cc28445c",
+  "checkpointSHA256": "c4a75954a2014d75982a5de1a8ecb1b9990225aa43e223c8bc2690165946f8e8",
+  "stateDigest": "1ea8c8254a23994803b110919d393ae7969794e140414a3c28e6d672df306720",
+  "referenceStateDigest": "1ea8c8254a23994803b110919d393ae7969794e140414a3c28e6d672df306720",
+  "stateDigestMatch": true,
+  "week": 440,
+  "cash": 25569636,
+  "series": [],
+  "seasons": [],
+  "agreements": [],
+  "receipts": [],
+  "financeRows": []
+}
