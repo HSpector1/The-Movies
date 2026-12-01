@@ -1,0 +1,375 @@
+{
+  "lane": "m8-native-aaa1e06d774738800654bc46bb37946cef049e6f-primary-r1",
+  "outcome": "payload=0 wrapper=0 postflight=0",
+  "restart": [
+    {
+      "engine": 83305,
+      "unity": 83331,
+      "supervisor": 83298,
+      "fixedPort": 60298,
+      "engineRestarts": 0
+    },
+    {
+      "engine": 84101,
+      "unity": 83331,
+      "supervisor": 83298,
+      "fixedPort": 60298,
+      "engineRestarts": 1
+    }
+  ],
+  "stages": {
+    "a01-arrival": {
+      "screenshot": "screens/a01-arrival.jpg",
+      "screenshotSHA256": "f5c1d7593c613715bfb2fafa50994a56e28dc12d9fdbc437c4d260c4a3ab10c6",
+      "working": {
+        "checkpointSHA256": "45f0e614dedf7c52644a20f7d9b58b4e04bfa4faf5556a74103297860d0c499a",
+        "stateDigest": "1aa73935f7c4576d1b75e7fd3532875d78df280c2a9d01645bb4aee0a1484a2f",
+        "revision": 0,
+        "session": "f5e6eacc-b37f-4b38-8eeb-bf277ccd332a",
+        "saveVersion": 51,
+        "week": 0,
+        "studioName": null,
+        "foundingComplete": false,
+        "contracts": 0,
+        "released": 0,
+        "active": 0,
+        "journalCount": 0
+      },
+      "named": []
+    },
+    "a04-founded": {
+      "screenshot": "screens/a04-founded.jpg",
+      "screenshotSHA256": "28a9bb19fd984c43f8b833575ef21d38e50cc2a5088de01eb4318b00bd6d8841",
+      "working": {
+        "checkpointSHA256": "f93c9b87640ca6e2754a26fb0fb2bbda40f6789b9fdd43b750855b0571812af3",
+        "stateDigest": "0b2e349011b7c5e1f4a00813c503c13d575d7a7b9f382d52c44ec333668ce6af",
+        "revision": 7,
+        "session": "f5e6eacc-b37f-4b38-8eeb-bf277ccd332a",
+        "saveVersion": 51,
+        "week": 0,
+        "studioName": null,
+        "foundingComplete": true,
+        "contracts": 6,
+        "released": 0,
+        "active": 0,
+        "journalCount": 7
+      },
+      "named": []
+    },
+    "a05-annex": {
+      "screenshot": "screens/a05-annex.jpg",
+      "screenshotSHA256": "6cd0c3c75f65d80ff404a59140be1b4d5326c1612b6d0e5ee7ca2546cb576311",
+      "working": {
+        "checkpointSHA256": "a767b75d08a6bfd7792d2acc9f32729504b2ede677acd68f4b00f65b19097955",
+        "stateDigest": "00fb0ba7b266d5d55de7a9c7c633f2cc8ce4b5797c9d83750e810dc4caf71acb",
+        "revision": 8,
+        "session": "f5e6eacc-b37f-4b38-8eeb-bf277ccd332a",
+        "saveVersion": 51,
+        "week": 0,
+        "studioName": null,
+        "foundingComplete": true,
+        "contracts": 6,
+        "released": 0,
+        "active": 0,
+        "journalCount": 8
+      },
+      "named": []
+    },
+    "a13-commission": {
+      "screenshot": "screens/a13-commission.jpg",
+      "screenshotSHA256": "adf94d91a45a9a5f6a4937f4c4eb1649dac8389e4d4d9e33197776880f0a5df7",
+      "working": {
+        "checkpointSHA256": "a767b75d08a6bfd7792d2acc9f32729504b2ede677acd68f4b00f65b19097955",
+        "stateDigest": "00fb0ba7b266d5d55de7a9c7c633f2cc8ce4b5797c9d83750e810dc4caf71acb",
+        "revision": 8,
+        "session": "f5e6eacc-b37f-4b38-8eeb-bf277ccd332a",
+        "saveVersion": 51,
+        "week": 0,
+        "studioName": null,
+        "foundingComplete": true,
+        "contracts": 6,
+        "released": 0,
+        "active": 0,
+        "journalCount": 8
+      },
+      "named": []
+    },
+    "a17-accepted": {
+      "screenshot": "screens/a17-accepted.jpg",
+      "screenshotSHA256": "8744ac91294eeed307a8d0cb020cb9ae4564f5aaa8bbf9153e93810b64149b4c",
+      "working": {
+        "checkpointSHA256": "a42ed9b51f22219c3d6ef7f1ae0701bfca64fa917b85e7d027ff30da4a57ed2e",
+        "stateDigest": "7d18125dd3bd5fff2f9e71d3bb670e50d5d78c4bc01a6e29f9b5ec5e94eb3c36",
+        "revision": 11,
+        "session": "f5e6eacc-b37f-4b38-8eeb-bf277ccd332a",
+        "saveVersion": 51,
+        "week": 1,
+        "studioName": null,
+        "foundingComplete": true,
+        "contracts": 6,
+        "released": 0,
+        "active": 0,
+        "journalCount": 11
+      },
+      "named": []
+    },
+    "a26-greenlight": {
+      "screenshot": "screens/a26-greenlight.jpg",
+      "screenshotSHA256": "113d38938ae5b8f926dc9af1bd4c6223b8e7e13b00baf9fe38a69806ca702c94",
+      "working": {
+        "checkpointSHA256": "a42ed9b51f22219c3d6ef7f1ae0701bfca64fa917b85e7d027ff30da4a57ed2e",
+        "stateDigest": "7d18125dd3bd5fff2f9e71d3bb670e50d5d78c4bc01a6e29f9b5ec5e94eb3c36",
+        "revision": 11,
+        "session": "f5e6eacc-b37f-4b38-8eeb-bf277ccd332a",
+        "saveVersion": 51,
+        "week": 1,
+        "studioName": null,
+        "foundingComplete": true,
+        "contracts": 6,
+        "released": 0,
+        "active": 0,
+        "journalCount": 11
+      },
+      "named": []
+    },
+    "a27-greenlit": {
+      "screenshot": "screens/a27-greenlit.jpg",
+      "screenshotSHA256": "1facc1f48389aaccf8bf22f8a5197990cc791c4d75705f59f192a6a0ed290c7d",
+      "working": {
+        "checkpointSHA256": "16757f1fdb9542fb2addfbab64e80d51791e676a8a66af4ef82be54f945ee2e0",
+        "stateDigest": "31218fa98541379b6424e05ccfafa488cab65126410dad4e44833e2ae3bb170c",
+        "revision": 12,
+        "session": "f5e6eacc-b37f-4b38-8eeb-bf277ccd332a",
+        "saveVersion": 51,
+        "week": 1,
+        "studioName": null,
+        "foundingComplete": true,
+        "contracts": 6,
+        "released": 0,
+        "active": 1,
+        "journalCount": 12
+      },
+      "named": []
+    },
+    "a35-dispatched": {
+      "screenshot": "screens/a35-dispatched.jpg",
+      "screenshotSHA256": "c9752fdf78bd3f2228d83b78c848a0245036fd63e0302e1d24bf0d17480a949e",
+      "working": {
+        "checkpointSHA256": "a739696a7dc38efe24b1418b9ed701e29b5741792f74e30aa3e4c73cd9c165b7",
+        "stateDigest": "a6b2d2250ba4d652a3336b412fb607a7e2add044a59d67952eb0bfecae1f6f65",
+        "revision": 17,
+        "session": "f5e6eacc-b37f-4b38-8eeb-bf277ccd332a",
+        "saveVersion": 51,
+        "week": 5,
+        "studioName": null,
+        "foundingComplete": true,
+        "contracts": 6,
+        "released": 0,
+        "active": 1,
+        "journalCount": 17
+      },
+      "named": []
+    },
+    "a39-review-release": {
+      "screenshot": "screens/a39-review-release.jpg",
+      "screenshotSHA256": "8684ac174e3232b2617ca4b51baef9b1b1418edd3193e6e7a96cd5a62bed16a0",
+      "working": {
+        "checkpointSHA256": "872060366e23944f47517b4ff631f749754767e3862cb62c1607b6c93e6ba6a5",
+        "stateDigest": "66a71251e993b45f9fa171aeaecc9f5239b0792330175ca7e87b61231486d065",
+        "revision": 23,
+        "session": "f5e6eacc-b37f-4b38-8eeb-bf277ccd332a",
+        "saveVersion": 51,
+        "week": 10,
+        "studioName": null,
+        "foundingComplete": true,
+        "contracts": 6,
+        "released": 0,
+        "active": 1,
+        "journalCount": 23
+      },
+      "named": []
+    },
+    "a41-committed": {
+      "screenshot": "screens/a41-committed.jpg",
+      "screenshotSHA256": "0da287c6cb1fad3c33e3b962caca33e1a687dc5f03930d34001ee6c307d753ba",
+      "working": {
+        "checkpointSHA256": "dd2d0caa0544f9c35ef71545115c19adeed8c2936a4b407fd73a345e502269c4",
+        "stateDigest": "5a3b8b516a28caa06738b2c5424749c44d206606007f91bccc2fcace694620c0",
+        "revision": 24,
+        "session": "f5e6eacc-b37f-4b38-8eeb-bf277ccd332a",
+        "saveVersion": 51,
+        "week": 10,
+        "studioName": null,
+        "foundingComplete": true,
+        "contracts": 6,
+        "released": 0,
+        "active": 1,
+        "journalCount": 24
+      },
+      "named": []
+    },
+    "a45-result-open": {
+      "screenshot": "screens/a45-result-open.jpg",
+      "screenshotSHA256": "56add1ad474b6426554a2d9b5c73f2676838df497c1fad73bbf32c8b820c0a92",
+      "working": {
+        "checkpointSHA256": "bc8c0c86a1f26696195b01e9ab23e1087b6e826749b26b20c11e5bff31567a31",
+        "stateDigest": "5dfd39cb4fdd865cf67a60fbfe7768eec410ca00b4953b9bb1812483c2cf4724",
+        "revision": 25,
+        "session": "f5e6eacc-b37f-4b38-8eeb-bf277ccd332a",
+        "saveVersion": 51,
+        "week": 11,
+        "studioName": null,
+        "foundingComplete": true,
+        "contracts": 6,
+        "released": 1,
+        "active": 0,
+        "journalCount": 25
+      },
+      "named": []
+    },
+    "a49-earnings": {
+      "screenshot": "screens/a49-earnings.jpg",
+      "screenshotSHA256": "64a88e0618e6e520f0186bd01de6624b4208d811d2a6e1d832b3b5b1f4866976",
+      "working": {
+        "checkpointSHA256": "aa203e7d291d10014346b9eb869305524a81dfcfe533af3eed71573b70d0373b",
+        "stateDigest": "eb10e6cb2d7469e09d42fd83ec90c183d52cda5c7bd15401001f0e9546448380",
+        "revision": 27,
+        "session": "f5e6eacc-b37f-4b38-8eeb-bf277ccd332a",
+        "saveVersion": 51,
+        "week": 13,
+        "studioName": null,
+        "foundingComplete": true,
+        "contracts": 6,
+        "released": 1,
+        "active": 0,
+        "journalCount": 27
+      },
+      "named": []
+    },
+    "a55-saved": {
+      "screenshot": "screens/a55-saved.jpg",
+      "screenshotSHA256": "6300716dd642c9e10ea81096f96b167d626ff4d93239df5193bcac9a0558a500",
+      "working": {
+        "checkpointSHA256": "3ce6fda258aaeaecfc26a5066c1a522c2bd8c88db39f8c38b2754b748347a425",
+        "stateDigest": "eb10e6cb2d7469e09d42fd83ec90c183d52cda5c7bd15401001f0e9546448380",
+        "revision": 0,
+        "session": "abc14a4b-8800-4686-8d50-b8b0d1d116be",
+        "saveVersion": 51,
+        "week": 13,
+        "studioName": null,
+        "foundingComplete": true,
+        "contracts": 6,
+        "released": 1,
+        "active": 0,
+        "journalCount": 0
+      },
+      "named": [
+        {
+          "label": "M8 Vanished Migration",
+          "week": 13,
+          "stateDigest": "eb10e6cb2d7469e09d42fd83ec90c183d52cda5c7bd15401001f0e9546448380"
+        }
+      ]
+    },
+    "a59-loaded": {
+      "screenshot": "screens/a59-loaded.jpg",
+      "screenshotSHA256": "8c458729e8aeaa231121461cb73006ce36a796a8eb9aa33c787e9224a6362d32",
+      "working": {
+        "checkpointSHA256": "51eba185bb41ce825fff5869e2beff434f41df30cc32294eb7033415d2bb1e57",
+        "stateDigest": "eb10e6cb2d7469e09d42fd83ec90c183d52cda5c7bd15401001f0e9546448380",
+        "revision": 0,
+        "session": "b565409f-3ef1-4c77-8147-c2b88bc93249",
+        "saveVersion": 51,
+        "week": 13,
+        "studioName": null,
+        "foundingComplete": true,
+        "contracts": 6,
+        "released": 1,
+        "active": 0,
+        "journalCount": 0
+      },
+      "named": [
+        {
+          "label": "M8 Vanished Migration",
+          "week": 13,
+          "stateDigest": "eb10e6cb2d7469e09d42fd83ec90c183d52cda5c7bd15401001f0e9546448380"
+        }
+      ]
+    },
+    "a63-rights": {
+      "screenshot": "screens/a63-rights.jpg",
+      "screenshotSHA256": "184648775685ae8f827d571fb850d9779dfb35fecf7db0fe6551d1e4de54f352",
+      "working": {
+        "checkpointSHA256": "c395e4fd38fa0abfaa54936c65eda95540b7a61f97660decc075e4f0116cd44b",
+        "stateDigest": "d98c1abb7ce8bd50b1f25b82fd9883989d32c6c26a7a27c87bffa934a089db8f",
+        "revision": 1,
+        "session": "b565409f-3ef1-4c77-8147-c2b88bc93249",
+        "saveVersion": 51,
+        "week": 14,
+        "studioName": null,
+        "foundingComplete": true,
+        "contracts": 6,
+        "released": 1,
+        "active": 0,
+        "journalCount": 1
+      },
+      "named": [
+        {
+          "label": "M8 Vanished Migration",
+          "week": 13,
+          "stateDigest": "eb10e6cb2d7469e09d42fd83ec90c183d52cda5c7bd15401001f0e9546448380"
+        }
+      ]
+    },
+    "a66-rights200": {
+      "screenshot": "screens/a66-rights200.jpg",
+      "screenshotSHA256": "bdb71c23f7a4c7a02b418c7fa64ec6898d3469681b147fa0fd8672804815a553",
+      "working": {
+        "checkpointSHA256": "c395e4fd38fa0abfaa54936c65eda95540b7a61f97660decc075e4f0116cd44b",
+        "stateDigest": "d98c1abb7ce8bd50b1f25b82fd9883989d32c6c26a7a27c87bffa934a089db8f",
+        "revision": 1,
+        "session": "b565409f-3ef1-4c77-8147-c2b88bc93249",
+        "saveVersion": 51,
+        "week": 14,
+        "studioName": null,
+        "foundingComplete": true,
+        "contracts": 6,
+        "released": 1,
+        "active": 0,
+        "journalCount": 1
+      },
+      "named": [
+        {
+          "label": "M8 Vanished Migration",
+          "week": 13,
+          "stateDigest": "eb10e6cb2d7469e09d42fd83ec90c183d52cda5c7bd15401001f0e9546448380"
+        }
+      ]
+    },
+    "a71-rights-again": {
+      "screenshot": "screens/a71-rights-again.jpg",
+      "screenshotSHA256": "d9d1ffd6e220475ca14898cfb57baea0cde847b646dd414d90345248245dd587",
+      "working": {
+        "checkpointSHA256": "c395e4fd38fa0abfaa54936c65eda95540b7a61f97660decc075e4f0116cd44b",
+        "stateDigest": "d98c1abb7ce8bd50b1f25b82fd9883989d32c6c26a7a27c87bffa934a089db8f",
+        "revision": 1,
+        "session": "b565409f-3ef1-4c77-8147-c2b88bc93249",
+        "saveVersion": 51,
+        "week": 14,
+        "studioName": null,
+        "foundingComplete": true,
+        "contracts": 6,
+        "released": 1,
+        "active": 0,
+        "journalCount": 1
+      },
+      "named": [
+        {
+          "label": "M8 Vanished Migration",
+          "week": 13,
+          "stateDigest": "eb10e6cb2d7469e09d42fd83ec90c183d52cda5c7bd15401001f0e9546448380"
+        }
+      ]
+    }
+  }
+}

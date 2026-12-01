@@ -1,0 +1,684 @@
+{
+  "M51-broad": {
+    "durationMs": 6711.182,
+    "reportedStatus": "passed",
+    "budgetMs": 5000,
+    "insideBudget": false,
+    "testResultFile": "/Users/zacheryspector/Studio-M1a/evidence/m51-bridge-eac76351a908110409c9fb38a05af4d30edae5c4/bridge-tests.json",
+    "R8FileStatus": "passed",
+    "concurrentFileWindows": [
+      {
+        "file": "bridge-contract-consumer-lock.test.ts",
+        "overlapMs": 6711.182
+      },
+      {
+        "file": "bridge-development.test.ts",
+        "overlapMs": 403.061
+      },
+      {
+        "file": "bridge-foundation-recovery.test.ts",
+        "overlapMs": 2964.182
+      },
+      {
+        "file": "bridge-inflight-evidence-verifier.test.ts",
+        "overlapMs": 940.137
+      },
+      {
+        "file": "bridge-owner-ux-genre-projection.test.ts",
+        "overlapMs": 92.068
+      },
+      {
+        "file": "bridge-owner-ux-saved-slot.test.ts",
+        "overlapMs": 6711.182
+      },
+      {
+        "file": "bridge-p04a2-writer-credit-law.test.ts",
+        "overlapMs": 473.93
+      },
+      {
+        "file": "bridge-p08a-w2-history-projection.test.ts",
+        "overlapMs": 990.593
+      },
+      {
+        "file": "bridge-p09a-r2-facility-history-rows.test.ts",
+        "overlapMs": 559.886
+      },
+      {
+        "file": "bridge-p09a-w1b-bare-lot-projection.test.ts",
+        "overlapMs": 3003.182
+      },
+      {
+        "file": "bridge-p09a-w5-bare-lot-first-film.test.ts",
+        "overlapMs": 6711.182
+      },
+      {
+        "file": "bridge-p11-capital-contributors.test.ts",
+        "overlapMs": 3314.553
+      },
+      {
+        "file": "bridge-p12-campaign-library.test.ts",
+        "overlapMs": 6610.901
+      },
+      {
+        "file": "bridge-p12-industry.test.ts",
+        "overlapMs": 404.034
+      },
+      {
+        "file": "bridge-p13-campaign-isolation.test.ts",
+        "overlapMs": 3706.182
+      },
+      {
+        "file": "bridge-p13-scientist-expiry.test.ts",
+        "overlapMs": 5192.182
+      },
+      {
+        "file": "bridge-p13b-s1b-seats.test.ts",
+        "overlapMs": 595.084
+      },
+      {
+        "file": "bridge-p13b-s3-save-as.test.ts",
+        "overlapMs": 1802.968
+      },
+      {
+        "file": "bridge-p14b2-checkpoint.test.ts",
+        "overlapMs": 1934.49
+      },
+      {
+        "file": "bridge-p14c2b-extension.test.ts",
+        "overlapMs": 0.182
+      },
+      {
+        "file": "bridge-p14c2rm-proposals.test.ts",
+        "overlapMs": 3544.008
+      },
+      {
+        "file": "bridge-p14c2rm-runtime.test.ts",
+        "overlapMs": 6186.354
+      },
+      {
+        "file": "bridge-p14c3-dual-career-surfaces.test.ts",
+        "overlapMs": 4047.182
+      },
+      {
+        "file": "bridge-p14c3-promise-digest-continuity.test.ts",
+        "overlapMs": 2092.517
+      },
+      {
+        "file": "bridge-p15a2-ranking-presentation-unit.test.ts",
+        "overlapMs": 1650.812
+      },
+      {
+        "file": "bridge-p15b5-loan-choice.test.ts",
+        "overlapMs": 1056.909
+      },
+      {
+        "file": "bridge-p15b5-notices.test.ts",
+        "overlapMs": 54.182
+      },
+      {
+        "file": "bridge-p16-absorption-finance.test.ts",
+        "overlapMs": 859.402
+      },
+      {
+        "file": "bridge-p16-paid-reports.test.ts",
+        "overlapMs": 945.263
+      },
+      {
+        "file": "bridge-p17-continuation-greenlight.test.ts",
+        "overlapMs": 388.227
+      },
+      {
+        "file": "bridge-runtime-checkpoint.test.ts",
+        "overlapMs": 6711.182
+      },
+      {
+        "file": "bridge-runtime-session.test.ts",
+        "overlapMs": 2085.182
+      },
+      {
+        "file": "bridge-snapshot-build-context.test.ts",
+        "overlapMs": 1975.856
+      },
+      {
+        "file": "bridge-stabilization-l22-retired-projections.test.ts",
+        "overlapMs": 844.55
+      },
+      {
+        "file": "bridge-stabilization-l24-quote-contract.test.ts",
+        "overlapMs": 203.273
+      },
+      {
+        "file": "bridge-stabilization-l32-adopt-row.test.ts",
+        "overlapMs": 1.225
+      },
+      {
+        "file": "bridge.test.ts",
+        "overlapMs": 6711.182
+      }
+    ]
+  },
+  "M7-first-broad": {
+    "durationMs": 5729.919,
+    "reportedStatus": "failed",
+    "budgetMs": 5000,
+    "insideBudget": false,
+    "testResultFile": "/Users/zacheryspector/Studio-M1a/evidence/m7-broad-aaa1e06d774738800654bc46bb37946cef049e6f/bridge-tests.json",
+    "R8FileStatus": "failed",
+    "concurrentFileWindows": [
+      {
+        "file": "bridge-contract-consumer-lock.test.ts",
+        "overlapMs": 5729.919
+      },
+      {
+        "file": "bridge-foundation-recovery.test.ts",
+        "overlapMs": 3326.919
+      },
+      {
+        "file": "bridge-owner-ux-genre-projection.test.ts",
+        "overlapMs": 86.98
+      },
+      {
+        "file": "bridge-owner-ux-saved-slot.test.ts",
+        "overlapMs": 5729.919
+      },
+      {
+        "file": "bridge-p04a2-writer-credit-law.test.ts",
+        "overlapMs": 496.692
+      },
+      {
+        "file": "bridge-p08a-w2-history-projection.test.ts",
+        "overlapMs": 75.091
+      },
+      {
+        "file": "bridge-p09a-r2-facility-history-rows.test.ts",
+        "overlapMs": 488.498
+      },
+      {
+        "file": "bridge-p09a-w1b-bare-lot-projection.test.ts",
+        "overlapMs": 3462.919
+      },
+      {
+        "file": "bridge-p09a-w5-bare-lot-first-film.test.ts",
+        "overlapMs": 5729.919
+      },
+      {
+        "file": "bridge-p11-capital-contributors.test.ts",
+        "overlapMs": 3558.483
+      },
+      {
+        "file": "bridge-p12-campaign-library.test.ts",
+        "overlapMs": 5329.669
+      },
+      {
+        "file": "bridge-p12-industry.test.ts",
+        "overlapMs": 435.211
+      },
+      {
+        "file": "bridge-p13-campaign-isolation.test.ts",
+        "overlapMs": 4335.919
+      },
+      {
+        "file": "bridge-p13-scientist-expiry.test.ts",
+        "overlapMs": 5713.919
+      },
+      {
+        "file": "bridge-p13b-s1b-seats.test.ts",
+        "overlapMs": 543.956
+      },
+      {
+        "file": "bridge-p13b-s3-save-as.test.ts",
+        "overlapMs": 1882.209
+      },
+      {
+        "file": "bridge-p14b2-checkpoint.test.ts",
+        "overlapMs": 992.018
+      },
+      {
+        "file": "bridge-p14c2rm-proposals.test.ts",
+        "overlapMs": 3126.572
+      },
+      {
+        "file": "bridge-p14c2rm-runtime.test.ts",
+        "overlapMs": 5520.684
+      },
+      {
+        "file": "bridge-p14c3-dual-career-surfaces.test.ts",
+        "overlapMs": 4704.919
+      },
+      {
+        "file": "bridge-p14c3-promise-digest-continuity.test.ts",
+        "overlapMs": 88.249
+      },
+      {
+        "file": "bridge-p15a2-ranking-presentation-unit.test.ts",
+        "overlapMs": 1647.59
+      },
+      {
+        "file": "bridge-p16-paid-reports.test.ts",
+        "overlapMs": 1118.142
+      },
+      {
+        "file": "bridge-runtime-checkpoint.test.ts",
+        "overlapMs": 5729.919
+      },
+      {
+        "file": "bridge-runtime-session.test.ts",
+        "overlapMs": 2134.919
+      },
+      {
+        "file": "bridge-snapshot-build-context.test.ts",
+        "overlapMs": 1899.998
+      },
+      {
+        "file": "bridge-stabilization-l22-retired-projections.test.ts",
+        "overlapMs": 863.013
+      },
+      {
+        "file": "bridge-stabilization-l24-quote-contract.test.ts",
+        "overlapMs": 232.645
+      },
+      {
+        "file": "bridge-stabilization-l32-adopt-row.test.ts",
+        "overlapMs": 1.192
+      },
+      {
+        "file": "bridge.test.ts",
+        "overlapMs": 5729.919
+      }
+    ]
+  },
+  "M7-isolated": {
+    "durationMs": 3415.725,
+    "reportedStatus": "passed",
+    "budgetMs": 5000,
+    "insideBudget": true,
+    "testResultFile": "/Users/zacheryspector/Studio-M1a/evidence/m7-r8-file-r1/core.json",
+    "R8FileStatus": "passed",
+    "concurrentFileWindows": []
+  },
+  "M7-final-broad": {
+    "durationMs": 6773.098,
+    "reportedStatus": "passed",
+    "budgetMs": 5000,
+    "insideBudget": false,
+    "testResultFile": "/Users/zacheryspector/Studio-M1a/evidence/m7-broad-aaa1e06d774738800654bc46bb37946cef049e6f-r2/bridge-tests.json",
+    "R8FileStatus": "passed",
+    "concurrentFileWindows": [
+      {
+        "file": "bridge-astra20-intent-confirmation.test.ts",
+        "overlapMs": 163.098
+      },
+      {
+        "file": "bridge-contract-consumer-lock.test.ts",
+        "overlapMs": 6773.098
+      },
+      {
+        "file": "bridge-foundation-recovery.test.ts",
+        "overlapMs": 4533.098
+      },
+      {
+        "file": "bridge-owner-ux-genre-projection.test.ts",
+        "overlapMs": 88.196
+      },
+      {
+        "file": "bridge-owner-ux-projection21-schema.test.ts",
+        "overlapMs": 1031.098
+      },
+      {
+        "file": "bridge-owner-ux-saved-slot.test.ts",
+        "overlapMs": 6773.098
+      },
+      {
+        "file": "bridge-p04a2-writer-credit-law.test.ts",
+        "overlapMs": 434.211
+      },
+      {
+        "file": "bridge-p05a-w2-intents.test.ts",
+        "overlapMs": 586.671
+      },
+      {
+        "file": "bridge-p08a-w2-history-projection.test.ts",
+        "overlapMs": 309.582
+      },
+      {
+        "file": "bridge-p09a-r2-facility-history-rows.test.ts",
+        "overlapMs": 357.452
+      },
+      {
+        "file": "bridge-p09a-w1b-bare-lot-projection.test.ts",
+        "overlapMs": 4787.098
+      },
+      {
+        "file": "bridge-p09a-w5-bare-lot-first-film.test.ts",
+        "overlapMs": 6773.098
+      },
+      {
+        "file": "bridge-p11-capital-contributors.test.ts",
+        "overlapMs": 3056.342
+      },
+      {
+        "file": "bridge-p11-production-location.test.ts",
+        "overlapMs": 1259.098
+      },
+      {
+        "file": "bridge-p12-campaign-library.test.ts",
+        "overlapMs": 5011.154
+      },
+      {
+        "file": "bridge-p12-industry.test.ts",
+        "overlapMs": 369.772
+      },
+      {
+        "file": "bridge-p13-campaign-isolation.test.ts",
+        "overlapMs": 5379.098
+      },
+      {
+        "file": "bridge-p13-scientist-expiry.test.ts",
+        "overlapMs": 6253.251
+      },
+      {
+        "file": "bridge-p1364-founding-no-advance.test.ts",
+        "overlapMs": 1224.098
+      },
+      {
+        "file": "bridge-p13b-s1b-seats.test.ts",
+        "overlapMs": 528.709
+      },
+      {
+        "file": "bridge-p13b-s3-save-as.test.ts",
+        "overlapMs": 1858.542
+      },
+      {
+        "file": "bridge-p14b2-checkpoint.test.ts",
+        "overlapMs": 885.615
+      },
+      {
+        "file": "bridge-p14c2b-extension.test.ts",
+        "overlapMs": 1338.098
+      },
+      {
+        "file": "bridge-p14c2rm-proposals.test.ts",
+        "overlapMs": 2539.492
+      },
+      {
+        "file": "bridge-p14c2rm-runtime.test.ts",
+        "overlapMs": 4801.76
+      },
+      {
+        "file": "bridge-p14c3-dual-career-surfaces.test.ts",
+        "overlapMs": 5798.098
+      },
+      {
+        "file": "bridge-p14c3-promise-digest-continuity.test.ts",
+        "overlapMs": 513.197
+      },
+      {
+        "file": "bridge-p15a2-ranking-presentation-unit.test.ts",
+        "overlapMs": 1563.728
+      },
+      {
+        "file": "bridge-p15b5-notices.test.ts",
+        "overlapMs": 1387.298
+      },
+      {
+        "file": "bridge-p16-paid-reports.test.ts",
+        "overlapMs": 961.477
+      },
+      {
+        "file": "bridge-runtime-checkpoint.test.ts",
+        "overlapMs": 6773.098
+      },
+      {
+        "file": "bridge-runtime-session.test.ts",
+        "overlapMs": 3752.098
+      },
+      {
+        "file": "bridge-schema-first-refusal.test.ts",
+        "overlapMs": 4.456
+      },
+      {
+        "file": "bridge-snapshot-build-context.test.ts",
+        "overlapMs": 1557.938
+      },
+      {
+        "file": "bridge-stabilization-l22-retired-projections.test.ts",
+        "overlapMs": 829.845
+      },
+      {
+        "file": "bridge-stabilization-l24-quote-contract.test.ts",
+        "overlapMs": 179.277
+      },
+      {
+        "file": "bridge-stabilization-l32-adopt-row.test.ts",
+        "overlapMs": 2.251
+      },
+      {
+        "file": "bridge.test.ts",
+        "overlapMs": 5060.102
+      }
+    ]
+  },
+  "M8-solo": {
+    "durationMs": 3420.896,
+    "reportedStatus": "passed",
+    "budgetMs": 5000,
+    "insideBudget": true,
+    "testResultFile": "/Users/zacheryspector/Studio-M1a/evidence/m8-r8-original-r1/solo.json",
+    "R8FileStatus": "passed",
+    "stages": [
+      {
+        "phase": "prepare genuine historical fixture",
+        "wallMs": 321.882,
+        "cpuMs": 413.671
+      },
+      {
+        "phase": "open coordinator",
+        "wallMs": 254.57,
+        "cpuMs": 321.66
+      },
+      {
+        "phase": "save as A207, including catalogue request",
+        "wallMs": 253.065,
+        "cpuMs": 381.803
+      },
+      {
+        "phase": "inspect persisted A207",
+        "wallMs": 59.235,
+        "cpuMs": 61.216
+      },
+      {
+        "phase": "advance 207 to 208 and verify its persisted bytes",
+        "wallMs": 387.498,
+        "cpuMs": 548.623
+      },
+      {
+        "phase": "inspect choices at 208",
+        "wallMs": 0.202,
+        "cpuMs": 0.21
+      },
+      {
+        "phase": "save as B208, including catalogue request",
+        "wallMs": 288.366,
+        "cpuMs": 330.485
+      },
+      {
+        "phase": "inspect stored B208",
+        "wallMs": 66.264,
+        "cpuMs": 80.817
+      },
+      {
+        "phase": "replay B208 request and verify original bytes",
+        "wallMs": 0.272,
+        "cpuMs": 0.278
+      },
+      {
+        "phase": "advance 208 to 209 and verify its persisted bytes",
+        "wallMs": 380.019,
+        "cpuMs": 449.332
+      },
+      {
+        "phase": "snapshot then save current B209",
+        "wallMs": 271.839,
+        "cpuMs": 391.522
+      },
+      {
+        "phase": "validate saved and current B209",
+        "wallMs": 127.649,
+        "cpuMs": 150.463
+      },
+      {
+        "phase": "load named A207, including catalogue request",
+        "wallMs": 273.059,
+        "cpuMs": 329.608
+      },
+      {
+        "phase": "inspect both A and B following load",
+        "wallMs": 71.08,
+        "cpuMs": 75.023
+      },
+      {
+        "phase": "close and restart from complete stored bytes",
+        "wallMs": 664.558,
+        "cpuMs": 741.127
+      },
+      {
+        "phase": "inspect both records, digests and journal isolation",
+        "wallMs": 0.769,
+        "cpuMs": 0.777
+      },
+      {
+        "phase": "close coordinator",
+        "wallMs": 0.008,
+        "cpuMs": 0.011
+      }
+    ],
+    "R8WallMs": 3420.336,
+    "workerCpuMs": 4276.626,
+    "measuredEpochWindow": [
+      1796099186193,
+      1796099189614
+    ],
+    "suiteTotals": {
+      "passed": 8,
+      "failed": 0,
+      "pending": 0,
+      "todo": 0,
+      "skipped": 0
+    },
+    "concurrentFileWindows": []
+  },
+  "M8-paired": {
+    "durationMs": 3526.935,
+    "reportedStatus": "passed",
+    "budgetMs": 5000,
+    "insideBudget": true,
+    "testResultFile": "/Users/zacheryspector/Studio-M1a/evidence/m8-r8-original-r1/paired.json",
+    "R8FileStatus": "passed",
+    "stages": [
+      {
+        "phase": "prepare genuine historical fixture",
+        "wallMs": 343.673,
+        "cpuMs": 433.083
+      },
+      {
+        "phase": "open coordinator",
+        "wallMs": 262.497,
+        "cpuMs": 351.79
+      },
+      {
+        "phase": "save as A207, including catalogue request",
+        "wallMs": 256.38,
+        "cpuMs": 353.731
+      },
+      {
+        "phase": "inspect persisted A207",
+        "wallMs": 61.78,
+        "cpuMs": 65.923
+      },
+      {
+        "phase": "advance 207 to 208 and verify its persisted bytes",
+        "wallMs": 401.396,
+        "cpuMs": 565.495
+      },
+      {
+        "phase": "inspect choices at 208",
+        "wallMs": 0.202,
+        "cpuMs": 0.217
+      },
+      {
+        "phase": "save as B208, including catalogue request",
+        "wallMs": 298.161,
+        "cpuMs": 345.327
+      },
+      {
+        "phase": "inspect stored B208",
+        "wallMs": 68.892,
+        "cpuMs": 71.567
+      },
+      {
+        "phase": "replay B208 request and verify original bytes",
+        "wallMs": 0.297,
+        "cpuMs": 0.301
+      },
+      {
+        "phase": "advance 208 to 209 and verify its persisted bytes",
+        "wallMs": 393.73,
+        "cpuMs": 465.027
+      },
+      {
+        "phase": "snapshot then save current B209",
+        "wallMs": 282.199,
+        "cpuMs": 391.019
+      },
+      {
+        "phase": "validate saved and current B209",
+        "wallMs": 131.114,
+        "cpuMs": 156.931
+      },
+      {
+        "phase": "load named A207, including catalogue request",
+        "wallMs": 281.602,
+        "cpuMs": 346.486
+      },
+      {
+        "phase": "inspect both A and B following load",
+        "wallMs": 74.073,
+        "cpuMs": 76.258
+      },
+      {
+        "phase": "close and restart from complete stored bytes",
+        "wallMs": 669.619,
+        "cpuMs": 742.301
+      },
+      {
+        "phase": "inspect both records, digests and journal isolation",
+        "wallMs": 0.707,
+        "cpuMs": 0.715
+      },
+      {
+        "phase": "close coordinator",
+        "wallMs": 0.008,
+        "cpuMs": 0.011
+      }
+    ],
+    "R8WallMs": 3526.332,
+    "workerCpuMs": 4366.182,
+    "measuredEpochWindow": [
+      1796099203448,
+      1796099206974
+    ],
+    "suiteTotals": {
+      "passed": 111,
+      "failed": 0,
+      "pending": 0,
+      "todo": 0,
+      "skipped": 0
+    },
+    "concurrentFileWindows": [
+      {
+        "file": "bridge-runtime-checkpoint.test.ts",
+        "overlapMs": 3526
+      }
+    ]
+  }
+}

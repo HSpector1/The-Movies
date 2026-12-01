@@ -2,7 +2,9 @@
 
 ## Cold start — M8 native alpha hardening in progress
 
-Last writer: Codex. Remote source and records match the Owner checkpoints. The coordinator will launch a fresh private native campaign through the admitted lane, measure R8 and transfer capacity, and qualify the five-task route. Check both lane locks before resuming. [Ownership, input and scope](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M8/ENTRY.md)
+Last writer: Codex. On the verified M7 pair, the native player founded a studio, produced and released *The Vanished Migration*, inspected the reception and theatrical receipts, quit and relaunched, loaded the same named digest, advanced, and read the active-run refusal at Rights. The same live player recovered after a private engine restart. [Primary evidence](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M8/PRIMARY.json)
+
+M8 remains in progress. The primary journey exposed a misdirected first-picture button and missing production autopsy. The coordinator owns integration, the private autopsy specialist prepares the player-owned result projection and its migration, and the independent test specialist owns the confirmation matrix. Next capture outgoing projection 73 with the verified baseline before candidate generation, then run focused/native gates, exact-pair CF09, one independent review and prepare the Owner candidate. Both initial measurement lanes closed clean. [Ownership](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M8/ENTRY.md)
 
 ## Previous checkpoint — M7 cross-platform Save51 parity closed
 
