@@ -329,8 +329,8 @@ export function Saves({
             </button>
           </div>
           <p className="hint" style={{ fontSize: 11 }}>
-            Older saves load automatically and are upgraded to the current format. Use “Import
-            legacy V1 save” for the explicit V1-only path; your original file is never overwritten.
+            Older saves load automatically and are upgraded to the current format. Use “Convert V1 and replace this studio”
+            for the V1-only path. Your original file stays intact.
           </p>
         </div>
       </div>
