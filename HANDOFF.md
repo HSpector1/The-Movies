@@ -1,6 +1,10 @@
 # HANDOFF
 
-## Cold start — M7 cross-platform Save51 parity closed
+## Cold start — M8 native alpha hardening in progress
+
+Last writer: Codex. Remote source and records match the Owner checkpoints. The coordinator will launch a fresh private native campaign through the admitted lane, measure R8 and transfer capacity, and qualify the five-task route. Check both lane locks before resuming. [Ownership, input and scope](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M8/ENTRY.md)
+
+## Previous checkpoint — M7 cross-platform Save51 parity closed
 
 Codex completed both supervised player journeys. The original M6 campaign transferred from Unity at week 1885 to Chrome, advanced to week 1886, returned to Unity and reloaded at week 1887. A separately founded Chrome studio transferred to Unity at week 1, saved and reloaded at week 2, returned to Chrome and continued to week 3. All 14 Save51 comparisons from real starting worlds matched the independent controls byte-for-byte. The original named record and source library survived. [Gameplay, screenshots and digests](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M7/JOURNEYS.md)
 
