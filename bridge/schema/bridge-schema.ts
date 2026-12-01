@@ -322,7 +322,8 @@ export const PROTOCOL_VERSION = 4 as const
 // unchanged, so a projection-70 checkpoint's slots are already live and its prior lift is identity.
 // Projection72 (M5.1): the player television page carries the property, roster and sound-chain choices from tvCommissionChoices.
 // Projection 73 adds native campaign print import and export. The portable file remains the engine save.
-export const PROJECTION_VERSION = 73 as const
+// M8 exposes the player-owned release autopsy retained in Save51.
+export const PROJECTION_VERSION = 74 as const
 
 const nonEmptyText = () => text({ minLength: 1 })
 const nonNegativeInteger = () => integer({ minimum: 0 })
@@ -407,7 +408,27 @@ const StudioFilmSegmentScore = object('StudioFilmSegmentScore', {
   segment: enumeration(['youngAdult', 'family', 'adult', 'prestige']),
   score: number(),
 })
+const StudioFilmForecast = object('StudioFilmForecast', {
+  expectedCriticScore: number(),
+  expectedOpening: number(),
+  expectedTotal: number(),
+})
+const StudioFilmCredit = object('StudioFilmCredit', {
+  name: nonEmptyText(),
+  role: enumeration(['writer', 'director', 'lead', 'antagonist', 'support', 'craft']),
+  greenlightFit: number(),
+})
+const StudioProductionAutopsy = object('StudioProductionAutopsy', {
+  forecast: nullable(reference('StudioFilmForecast', StudioFilmForecast)),
+  criticMean: number(),
+  criticSigma: number(),
+  reviewVariance: number(),
+  craft: number(),
+  cohesion: number(),
+  credits: array(reference('StudioFilmCredit', StudioFilmCredit)),
+})
 const StudioFilmResultSnapshot = object('StudioFilmResultSnapshot', {
+  autopsy: reference('StudioProductionAutopsy', StudioProductionAutopsy),
   id: nonEmptyText(),
   title: nonEmptyText(),
   releaseWeek: nonNegativeInteger(),
@@ -3859,6 +3880,9 @@ const definitions = {
   StudioProductionSnapshot,
   StudioReleasedFilmSnapshot,
   StudioFilmSegmentScore,
+  StudioFilmForecast,
+  StudioFilmCredit,
+  StudioProductionAutopsy,
   StudioFilmResultSnapshot,
   StudioJourneyNextSnapshot,
   StudioJourneyWaitingSnapshot,

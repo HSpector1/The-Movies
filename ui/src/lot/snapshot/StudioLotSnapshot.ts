@@ -331,6 +331,15 @@ export type ReleasedCard = {
  * distinct from the locked full-run totals. All values are DERIVED from persisted state.
  */
 export type FilmResultCard = {
+  autopsy: {
+    forecast: { expectedCriticScore: number; expectedOpening: number; expectedTotal: number } | null
+    criticMean: number
+    criticSigma: number
+    reviewVariance: number
+    craft: number
+    cohesion: number
+    credits: { name: string; role: 'writer' | 'director' | 'lead' | 'antagonist' | 'support' | 'craft'; greenlightFit: number }[]
+  }
   id: string
   title: string
   releaseWeek: number

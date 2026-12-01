@@ -40,7 +40,7 @@ describe('R05 public Industry projections',()=>{
     expect(savedFilm.provenance).toBe('simulation/v1')
     if(savedFilm.provenance==='simulation/v1')expect(page.films[0]!.totalGross).toBeLessThan(savedFilm.result.boxOffice.total)
     const json=JSON.stringify(page)
-    for(const secret of ['cash','account','annualSalary','negativeScale','affinities','expectedTotal','forecast','directCommitment','studioRevenueReceived','skillsActual'])expect(json).not.toContain('"'+secret+'"')
+    for(const secret of ['cash','account','annualSalary','negativeScale','affinities','expectedTotal','forecast','directCommitment','studioRevenueReceived','skillsActual','autopsy','reviewVariance','criticSigma','greenlightFit'])expect(json).not.toContain('"'+secret+'"')
     expect(state.hollywood!.careerEvents.length).toBeGreaterThan(0)
     const session=new BridgeSession(state,'industry-test')
     expect(session.industry(query('studios',{expectedStateRevision:999}))).toMatchObject({accepted:false,reasonCode:'STALE_REVISION'})

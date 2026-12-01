@@ -22,6 +22,7 @@ import { buyerScriptConcepts } from '../../../src/core/index.ts'
 // (no Math.random anywhere) and never mutates GameState outside engine actions.
 
 import {
+  flattenParticipants,
   forecastHistoryForOwner,
   exportCurrentState,
   // world + actions + tick
@@ -3802,6 +3803,17 @@ export function filmResultSnapshot(state: GameState, film: FilmResult, week: num
   return {
     id: v.productionId,
     title,
+    autopsy: {
+      forecast: film.forecast ? { ...film.forecast } : null,
+      criticMean: film.criticMean,
+      criticSigma: film.criticSigma,
+      reviewVariance: film.reviewVariance,
+      craft: film.craft,
+      cohesion: film.cohesion,
+      credits: film.participants ? flattenParticipants(film.participants).map(({ name, role, greenlightFit }) => ({
+        name, role, greenlightFit,
+      })) : [],
+    },
     releaseWeek: film.releaseTick,
     weeksAgo: Math.max(0, week - film.releaseTick),
     criticScore: v.critic.score,

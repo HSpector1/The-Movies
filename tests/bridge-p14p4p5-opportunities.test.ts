@@ -513,8 +513,8 @@ describe('P4/P5 closed Bridge material and outgoing runtime authority', () => {
     const old = prior54(), preimage = canonicalJson(old.value), factory = vi.fn(() => '1236-prior54')
     const loaded = loadBridgeRuntimeCheckpoint(old.raw, undefined, factory)
     expect(loaded.migratedFromProtocolVersion).toBe(4); expect(factory).toHaveBeenCalledTimes(1)
-    expect(PROTOCOL_VERSION).toBe(4); expect(PROJECTION_VERSION).toBe(73)
-    expect(BRIDGE_SCHEMA.$id).toBe('urn:project-studio:bridge:protocol-4:projection-73')
+    expect(PROTOCOL_VERSION).toBe(4); expect(PROJECTION_VERSION).toBe(74)
+    expect(BRIDGE_SCHEMA.$id).toBe('urn:project-studio:bridge:protocol-4:projection-74')
     expect([...SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS].filter(([id]) => id === OLD_SCHEMA)).toEqual([[OLD_SCHEMA, 'projection-v54']])
     expect(SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS.has(SCHEMA_ID)).toBe(false)
     const older = [...SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS].filter(([id]) => id !== OLD_SCHEMA)
@@ -547,8 +547,10 @@ describe('P4/P5 closed Bridge material and outgoing runtime authority', () => {
     // written (sprint27/local/s27-fix2-older-roster-measure.txt), which reproduces 57/b67cf218 on the parent map.
     // M5.1 adds outgoing71. Compact sorted pairs reproduce the previous digest when that entry is excluded.
     // M7 adds the registered outgoing72 identity; excluding it reproduces the M5.1 pin.
-    expect(older).toHaveLength(60)
-    expect(sha(canonicalJson(older))).toBe('91a7fd1a931613caf19bd0d5eddbe0278e1890c5189950048d701226152b5ce0')
+    // M8 registers outgoing73. The preceding 60-pair roster remains independently pinned.
+    expect(sha(canonicalJson(older.filter(([id]) => id !== 'sha256:33b1ddb1df8b5666ed8818815c51eb04eb4ab6f82b7167cb8ec175c625249e4b')))).toBe('91a7fd1a931613caf19bd0d5eddbe0278e1890c5189950048d701226152b5ce0')
+    expect(older).toHaveLength(61)
+    expect(sha(canonicalJson(older))).toBe('d44ccc9e7660d0e13194945446adf181dcde5e09b70f11124c834d7039407994')
     const current = loaded.hydrated.checkpoint
     expect(current).toMatchObject({ schemaId: SCHEMA_ID, sessionId: '1236-prior54', stateRevision: 0, journal: [], journalDigest: sha('[]') })
     expect(current.sessionId).not.toBe(old.value.sessionId)

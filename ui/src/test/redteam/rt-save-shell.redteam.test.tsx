@@ -137,12 +137,10 @@ describe('REDTEAM — hostile file import through the ONE accept path', () => {
     expect(view.onLoad).not.toHaveBeenCalled()
   })
 
-  it('a file far larger than any print is refused WITHOUT being opened', async () => {
+  it('a file above the transfer limit is refused before being opened', async () => {
     // FIXED (PF1-M4). This pinned the defect: there was no size guard at all, so every
     // byte of a hostile file became a controlled React value and a rendered textarea
-    // before the engine was ever given the chance to refuse it. The ceiling is 8 MB — an
-    // order of magnitude above any real export — and it is checked against the File's own
-    // stated size, so the file is never read.
+    // before the engine was ever given the chance to refuse it. The ceiling is 8 MiB and is checked against the File's stated size.
     const view = renderSaves(state)
     const oversize = new File([`{"junk":"${'x'.repeat(9_000_000)}"}`], 'oversize.json', {
       type: 'application/json',
@@ -155,7 +153,7 @@ describe('REDTEAM — hostile file import through the ONE accept path', () => {
     } as typeof FileReader.prototype.readAsArrayBuffer
     try {
       fireEvent.change(view.getByTestId('saves-import-file'), { target: { files: [oversize] } })
-      await waitFor(() => expect(view.getByText(/was not opened/)).toBeInTheDocument())
+      await waitFor(() => expect(view.getByText(/exceeds the 8 MiB transfer limit and was not opened/)).toBeInTheDocument())
     } finally {
       FileReader.prototype.readAsArrayBuffer = originalRead
     }

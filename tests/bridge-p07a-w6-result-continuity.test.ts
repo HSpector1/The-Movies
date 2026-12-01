@@ -225,6 +225,17 @@ describe('P07A W6 — save/load preserves result truth mid-run (R4)', () => {
       stableStringify(studioLotSnapshot(midRun).results),
     )
 
+    const released = midRun.studio.releasedFilms.find(film => film.productionId === id)!
+    expect(released.forecast).toBeDefined()
+    expect(released.participants).toBeDefined()
+    const captured = released.participants!
+    expect(resultCardOf(reloaded, id)!.autopsy).toEqual({
+      forecast: released.forecast, criticMean: released.criticMean, criticSigma: released.criticSigma,
+      reviewVariance: released.reviewVariance, craft: released.craft, cohesion: released.cohesion,
+      credits: [captured.writer, captured.director, captured.cast.lead, captured.cast.antagonist,
+        captured.cast.support, ...captured.craft].map(({ name, role, greenlightFit }) => ({ name, role, greenlightFit })),
+    })
+
     // §5E reconnect determinism: the reloaded branch's future is the same future.
     const doneOriginal = completeTheRun(midRun, id)
     const doneReloaded = completeTheRun(reloaded, id)
@@ -300,6 +311,14 @@ describe('P07A W6 — pre-run-tracking films read as settled legacy truth (R6)',
     expect(view.business.studioRevenuePaidToDate).toBe(view.business.studioRevenueTotal)
     expect(view.business.totalWeeks).toBe(0)
     expect(view.business.weeksCredited).toBe(0)
+    const { forecast, participants, ...legacyRelease } = film
+    expect(forecast).toBeDefined()
+    expect(participants).toBeDefined()
+    const historical = { ...legacy, studio: { ...legacy.studio, releasedFilms: [legacyRelease] } }
+    const report = resultCardOf(historical, id)!.autopsy
+    expect(report.forecast).toBeNull()
+    expect(report.credits).toEqual([])
+    expect(report.reviewVariance).toBe(legacyRelease.reviewVariance)
   })
 })
 

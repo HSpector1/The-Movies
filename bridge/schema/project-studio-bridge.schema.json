@@ -961,7 +961,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 73,
+          "const": 74,
           "type": "integer"
         },
         "stateDigest": {
@@ -1078,7 +1078,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 73,
+          "const": 74,
           "type": "integer"
         },
         "stateDigest": {
@@ -1639,7 +1639,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 73,
+          "const": 74,
           "type": "integer"
         },
         "stateDigest": {
@@ -1718,7 +1718,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 73,
+          "const": 74,
           "type": "integer"
         },
         "stateDigest": {
@@ -2062,7 +2062,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 73,
+          "const": 74,
           "type": "integer"
         },
         "stateDigest": {
@@ -6500,6 +6500,57 @@
       "type": "object",
       "x-csharp-name": "StudioFeaturedGuestWeek"
     },
+    "StudioFilmCredit": {
+      "additionalProperties": false,
+      "properties": {
+        "greenlightFit": {
+          "type": "number"
+        },
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "writer",
+            "director",
+            "lead",
+            "antagonist",
+            "support",
+            "craft"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "greenlightFit",
+        "name",
+        "role"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioFilmCredit"
+    },
+    "StudioFilmForecast": {
+      "additionalProperties": false,
+      "properties": {
+        "expectedCriticScore": {
+          "type": "number"
+        },
+        "expectedOpening": {
+          "type": "number"
+        },
+        "expectedTotal": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "expectedCriticScore",
+        "expectedOpening",
+        "expectedTotal"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioFilmForecast"
+    },
     "StudioFilmResultSnapshot": {
       "additionalProperties": false,
       "properties": {
@@ -6521,6 +6572,9 @@
             "loved"
           ],
           "type": "string"
+        },
+        "autopsy": {
+          "$ref": "#/$defs/StudioProductionAutopsy"
         },
         "boxOfficeGrossTotal": {
           "type": "number"
@@ -6627,6 +6681,7 @@
         "audienceAggregate",
         "audiencePerSegment",
         "audienceTier",
+        "autopsy",
         "boxOfficeGrossTotal",
         "boxOfficeOpening",
         "committedCost",
@@ -16906,6 +16961,53 @@
       "type": "object",
       "x-csharp-name": "StudioPresenceSnapshot"
     },
+    "StudioProductionAutopsy": {
+      "additionalProperties": false,
+      "properties": {
+        "cohesion": {
+          "type": "number"
+        },
+        "craft": {
+          "type": "number"
+        },
+        "credits": {
+          "items": {
+            "$ref": "#/$defs/StudioFilmCredit"
+          },
+          "type": "array"
+        },
+        "criticMean": {
+          "type": "number"
+        },
+        "criticSigma": {
+          "type": "number"
+        },
+        "forecast": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StudioFilmForecast"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reviewVariance": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "cohesion",
+        "craft",
+        "credits",
+        "criticMean",
+        "criticSigma",
+        "forecast",
+        "reviewVariance"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioProductionAutopsy"
+    },
     "StudioProductionBlockerAnatomySnapshot": {
       "additionalProperties": false,
       "properties": {
@@ -23744,7 +23846,7 @@
       "x-csharp-name": "StudioWrapReceiptSnapshot"
     }
   },
-  "$id": "urn:project-studio:bridge:protocol-4:projection-73",
+  "$id": "urn:project-studio:bridge:protocol-4:projection-74",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Canonical wire contract owned by the authoritative TypeScript runtime.",
   "oneOf": [
@@ -23803,7 +23905,7 @@
   "title": "Project Studio TypeScript to Unity Bridge",
   "x-project-studio": {
     "contractId": "project-studio-current-game-unity-bridge",
-    "projectionVersion": 73,
+    "projectionVersion": 74,
     "protocolVersion": 4,
     "routes": {
       "campaignExport": "GET /campaigns/export",

@@ -1045,6 +1045,7 @@ describe('prior protocol-4 acceptance boundary pins', () => {
       'sha256:2b94e6df66cd5b45e398861c8130085434d4bb9c4d0cf9bdcb97607699799604',
       // R2/R3: genuine1307 outgoing55 current111/saved110 checkpoint.
       'sha256:2c377b6fa3c559eee753e7a9d91d4956399cca1a5693edb15adb3de7c4f27158',
+      'sha256:33b1ddb1df8b5666ed8818815c51eb04eb4ab6f82b7167cb8ec175c625249e4b', // actual M7 outgoing projection 73
       // Relationship slice B: outgoing56, 349b2d3e… (OUTGOING_56 above).
       OUTGOING_56,
       'sha256:3ce933d743ecbcdd15f4eec9c6d243599957393ce3e8aab90875303923a14441', // M5.1 outgoing projection 71, captured at 18c3e8cf
@@ -1679,6 +1680,42 @@ describe('M7 projection 73', () => {
     const migrated = loaded.hydrated.checkpoint
     expect(migrated).toMatchObject({
       protocolVersion: 4, schemaId: SCHEMA_ID, sessionId: 'm7-reopened', stateRevision: 0, journal: [], journalDigest: sha256('[]'),
+      currentSaveJson: original.currentSaveJson, savedSaveJson: original.savedSaveJson,
+      currentStateDigest: original.currentStateDigest, savedStateDigest: original.savedStateDigest,
+    })
+    const encoded = encodeBridgeRuntimeCheckpoint(migrated)
+    const reopened = loadBridgeRuntimeCheckpoint(encoded, undefined, () => { throw new Error('a current checkpoint must use its recorded session') })
+    expect(reopened.migratedFromProtocolVersion).toBeNull()
+    expect(encodeBridgeRuntimeCheckpoint(reopened.hydrated.checkpoint)).toBe(encoded)
+    const restored = BridgeSession.fromRuntimeCheckpoint(reopened.hydrated)
+    expect(restored.runtimeJournalSize).toBe(0)
+    expect(restored.exportRuntimeCheckpoint().currentStateDigest).toBe(original.currentStateDigest)
+  })
+})
+
+describe('M8 projection 74', () => {
+  it('opens the actual projection-73 public save in a fresh session, preserving each Save51 slot and retiring the old journal', () => {
+    const schema73 = 'sha256:33b1ddb1df8b5666ed8818815c51eb04eb4ab6f82b7167cb8ec175c625249e4b'
+    const compressed = readFileSync(new URL('./fixtures/bridge/genuine-projection73-runtime/outgoing73.checkpoint.json.gz', import.meta.url))
+    expect(createHash('sha256').update(compressed).digest('hex')).toBe('e6615af299eb1f06a3264afb0b29915f8397b38723458820ad46029b0222b68c')
+    const raw = gunzipSync(compressed).toString('utf8')
+    expect(sha256(raw)).toBe('0f70e831aa41b88f871828ee6a07dae30802922352ce064c86d58a966c051b5f')
+    const original = JSON.parse(raw) as BridgeRuntimeCheckpointV1
+    expect(original).toMatchObject({ schemaId: schema73, protocolVersion: 4, sessionId: 'p18-authentic-outgoing73-session' })
+    expect(original.journal).toHaveLength(1)
+    expect(original.journal[0]).toMatchObject({ route: 'save', commandId: 'outgoing73-real-save' })
+    expect(JSON.parse(original.journal[0]!.responseJson)).toMatchObject({ accepted: true, schemaId: schema73 })
+    for (const slot of [original.currentSaveJson, original.savedSaveJson!]) {
+      expect(sha256(slot)).toBe('5b1902b5566ce4c32e9b47868817891c0391a012a56eb9aebeff2e8e6ce88415')
+      expect(JSON.parse(slot)).toMatchObject({ saveVersion: 51, state: { market: { tick: 0 } } })
+    }
+
+    expect(SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS.get(schema73)).toBe('projection-v73')
+    const loaded = loadBridgeRuntimeCheckpoint(raw, undefined, () => 'm8-reopened')
+    expect(loaded.migratedFromProtocolVersion).toBe(4)
+    const migrated = loaded.hydrated.checkpoint
+    expect(migrated).toMatchObject({
+      protocolVersion: 4, schemaId: SCHEMA_ID, sessionId: 'm8-reopened', stateRevision: 0, journal: [], journalDigest: sha256('[]'),
       currentSaveJson: original.currentSaveJson, savedSaveJson: original.savedSaveJson,
       currentStateDigest: original.currentStateDigest, savedStateDigest: original.savedStateDigest,
     })

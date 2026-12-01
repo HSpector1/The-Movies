@@ -58,6 +58,7 @@ const R05_NATIVE_FOUNDING_SCHEMA_ID =
 // that window would carry the earlier hash, and this map is keyed on the
 // hash, not the label.
 export const SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS: ReadonlyMap<string, string> = new Map<string, string>([
+  ['sha256:33b1ddb1df8b5666ed8818815c51eb04eb4ab6f82b7167cb8ec175c625249e4b', 'projection-v73'], // M8 preserves both outgoing Save51 slots.
   // M7: retain both Save51 slots of the outgoing native projection 72 checkpoint.
   ['sha256:0b12594dfa16eb25f247bcc26661ab67d3c6d5c689782895be7db6a5ce26201a', 'projection-v72'],
   // M5.1: projection 71 used protocol 4 and live Save51. Preserve both save slots and reset its prior journal.

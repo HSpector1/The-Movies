@@ -106,14 +106,10 @@ export function Saves({
     setPreview(null)
     setImportText('')
     setError(null)
-    // PF1-M4 — refuse an oversized print BEFORE reading it. A save this studio wrote is a
-    // few hundred kilobytes; anything past the ceiling is not one, and reading it whole
-    // into a controlled React value renders every byte into the textarea before the engine
-    // ever gets to refuse it. The size is known from the File itself, so the refusal costs
-    // nothing and the file is never opened.
+    // Check the file size before allocating the textarea, including for genuine long campaigns.
     if (file.size > MAX_IMPORT_BYTES) {
       setError(
-        `That file is far larger than any print this studio has ever cut (${MAX_IMPORT_MB} MB is the limit) — it was not opened. Choose the save you exported, or paste its contents below.`,
+        `This file exceeds the ${MAX_IMPORT_MB} MiB transfer limit and was not opened. Keep the original file and continue in the client where you saved the campaign.`,
       )
       return
     }
