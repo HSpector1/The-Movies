@@ -1,3 +1,7 @@
+## M5.1 Television commission choices qualified — 2026-11-30
+
+Engine `35886986d` and Unity `eac76351` closed the week-428 no-Laboratory commission route. Both native saves reloaded with the independent week-429 and week-441 full-state digests. Protocol 4, projection 72 and Save51 passed the exact-pair CF09 verification after independent ACCEPT. Full EditMode passed 2,232 and full PlayMode passed 227 with two historical skips. Broad Bridge retained 21 inherited failures and two TODO. [M5.1 results](astra-sprints-22-26/new-host-20261127/M5.1/RESULTS.md)
+
 ## M5 native Television workflows — 2026-11-30
 
 Engine `18c3e8cf` and Unity `b2b39a7a` passed 539 focused EditMode, 159 affected PlayMode, 2,219 full EditMode, CF09 pair verification and a macOS build. Native input commissioned and cancelled a season in the P18 Laboratory campaign and settled a $100,000 payment in the payable campaign. Save/reload matched both full controls. The original no-Laboratory world cannot discover its chain through projection 71. [Results and coverage limits](astra-sprints-22-26/new-host-20261127/M5/RESULTS.md)

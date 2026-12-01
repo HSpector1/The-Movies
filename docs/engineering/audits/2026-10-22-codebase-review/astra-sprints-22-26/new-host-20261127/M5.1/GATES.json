@@ -1,0 +1,94 @@
+{
+  "engine": "35886986d66393f95c69021535f12013edb9c5a3",
+  "unity": "eac76351a908110409c9fb38a05af4d30edae5c4",
+  "gates": {
+    "engine-verifier": {
+      "lane": "m51-engine-verifier-eac76351a908110409c9fb38a05af4d30edae5c4",
+      "artifact": "tests.json",
+      "sha256": "86443b16eada28ff1d626823eb9dcd7ad72e4d9d0cd94c4a7fa4c2d10eb74515",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "passed": 78,
+      "total": 78
+    },
+    "focused": {
+      "lane": "m51-focused-eac76351a908110409c9fb38a05af4d30edae5c4",
+      "artifact": "focused.xml",
+      "sha256": "2c02a7971373baf1764a67f57fd0cbabcfb7bae3e2db813810505761c6509e92",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "counts": {
+        "total": 552,
+        "passed": 552,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      }
+    },
+    "full": {
+      "lane": "m51-full-eac76351a908110409c9fb38a05af4d30edae5c4",
+      "artifact": "contract-gate-editmode.xml",
+      "sha256": "b1791ceb02e32b6aa9f34f4058aecba3ce5d4f22f21a27153e3982be0e6a04b3",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "counts": {
+        "total": 2232,
+        "passed": 2232,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "sentinels": [
+        "Studio.Tests.EditMode.StudioBridgeGeneratedUnionFixtureTests.F12_DiscriminatorRejectsUnknownAndDuplicateStates",
+        "Studio.Tests.EditMode.StudioBridgeGeneratedUnionFixtureTests.F12_ProductionStateUnionRoundTripsAllMembers"
+      ]
+    },
+    "playmode": {
+      "lane": "m51-playmode-eac76351a908110409c9fb38a05af4d30edae5c4",
+      "artifact": "playmode-m1b.xml",
+      "sha256": "62387f9e84a73a34a10aa3dd3ccfc9b00142a280e293b8b84c5fabdc001a1faf",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "counts": {
+        "total": 229,
+        "passed": 227,
+        "failed": 0,
+        "skipped": 2,
+        "inconclusive": 0
+      },
+      "cloneChanges": {
+        "ProjectSettings/QualitySettings.asset": {
+          "before": "090a55b055d0ca59514b95b9943041d452d18d27db736ce4f2f5867b05ce5c88",
+          "after": "e9f97078e5dfb47d076c7a94b8e9934a82284da7ba547a24df29c945b7f6afad"
+        }
+      },
+      "preExistingSkips": [
+        "Studio.Tests.PlayMode.StudioR3N2NativeFindingRegressionTests14.ClickIntoSearchField_MovesTheRingOnce_ALaterKeyPressNeverRecapturesIt_F21",
+        "Studio.Tests.PlayMode.StudioR3N2NativeFindingRegressionTests14.MouseDownIntoSearchField_ThenTyping_ReconcilesTheRingOnTheNextKeyDown_F17b"
+      ]
+    },
+    "seal": {
+      "lane": "m51-seal-eac76351a908110409c9fb38a05af4d30edae5c4",
+      "artifact": "pair.json",
+      "sha256": "e2e0df85bbcbacd3b820831a976b634170a48ddbf4bda6c45a5768de68f8dd71",
+      "outcome": "payload=0 wrapper=0 postflight=0"
+    },
+    "build": {
+      "lane": "m51-build-eac76351a908110409c9fb38a05af4d30edae5c4",
+      "artifact": "build.log",
+      "sha256": "f700017f9bc21e163d0537378df8f61ea8f01883155492bc0bb8cd54ea6f5bba",
+      "outcome": "payload=0 wrapper=0 postflight=0"
+    },
+    "cf09": {
+      "lane": "m51-cf09-reverify-eac76351a908110409c9fb38a05af4d30edae5c4",
+      "artifact": "cf09.json",
+      "sha256": "c9d79a4f187187dc8161e29041129946598ac66c6d921b0968749f3d32393916",
+      "outcome": "payload=0 wrapper=0 postflight=0"
+    }
+  },
+  "engineFocused": {
+    "firstLane": "m51-engine-eac76351a908110409c9fb38a05af4d30edae5c4",
+    "originalSHA256": "75386ec42813c33bb55c7918625040b89bab00da00ef671a82e08a583c327422",
+    "firstPass": 230,
+    "initialFixtureSetupFailures": 70,
+    "verifierFileRerun": 78,
+    "distinctCasesPassingAcrossBothRuns": 300,
+    "fixtureAuthor": "Host owner identity provided to throwaway Git processes; all owner hooks remained active."
+  }
+}

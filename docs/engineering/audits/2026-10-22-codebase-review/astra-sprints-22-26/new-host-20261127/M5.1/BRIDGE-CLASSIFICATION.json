@@ -1,0 +1,378 @@
+{
+  "lane": "m51-bridge-eac76351a908110409c9fb38a05af4d30edae5c4",
+  "exit": 1,
+  "outcome": "payload=1 wrapper=1 postflight=0",
+  "completeReportSHA256": "e1330280158ef7740f911c63cca4c43c78ebf18d4f376bbc41d9a1c0510a46bc",
+  "sprint27SHA256": "6fa42baa91aa2360dd9e97d51262bf4fa2976ea47243f0e6269ebe133ada91ab",
+  "sprint26SHA256": "2404dd1da2d4534180064d40f880f091e55bac39dd15fcdfa8c2104342dcc72c",
+  "counts": {
+    "numTotalTestSuites": 408,
+    "numPassedTestSuites": 396,
+    "numFailedTestSuites": 12,
+    "numPendingTestSuites": 0,
+    "numTotalTests": 1179,
+    "numPassedTests": 1156,
+    "numFailedTests": 21,
+    "numPendingTests": 0,
+    "numTodoTests": 2
+  },
+  "failures": {
+    "tests/bridge-owner-ux-projection20-migration.test.ts :: Owner UX outgoing projection20 migration pins genuine prior bytes, source identity, actual journal, and constructed-case provenance": {
+      "current": {
+        "status": "failed",
+        "message": "AssertionError: expected 72 to be 53 // Object.is equality",
+        "durationMs": 6.844167000000027
+      },
+      "sprint27": {
+        "status": "failed",
+        "message": "AssertionError: expected 71 to be 53 // Object.is equality",
+        "durationMs": 23.178644000000077
+      },
+      "sprint26": {
+        "status": "failed",
+        "message": "AssertionError: expected 70 to be 53 // Object.is equality",
+        "durationMs": 46.71074299999964
+      }
+    },
+    "tests/bridge-owner-ux-projection20-migration.test.ts :: Owner UX outgoing projection20 migration migrates 'frozen Week105 null slot' without changing either V18 gameplay slot": {
+      "current": {
+        "status": "failed",
+        "message": "AssertionError: expected 51 to be 38 // Object.is equality",
+        "durationMs": 414.35104199999995
+      },
+      "sprint27": {
+        "status": "failed",
+        "message": "AssertionError: expected 51 to be 38 // Object.is equality",
+        "durationMs": 2593.050793
+      },
+      "sprint26": {
+        "status": "failed",
+        "message": "AssertionError: expected 51 to be 38 // Object.is equality",
+        "durationMs": 2849.6689950000005
+      }
+    },
+    "tests/bridge-owner-ux-projection20-migration.test.ts :: Owner UX outgoing projection20 migration migrates 'frozen R12 Week106 null slot and genu\u2026' without changing either V18 gameplay slot": {
+      "current": {
+        "status": "failed",
+        "message": "AssertionError: expected 51 to be 38 // Object.is equality",
+        "durationMs": 366.468083
+      },
+      "sprint27": {
+        "status": "failed",
+        "message": "AssertionError: expected 51 to be 38 // Object.is equality",
+        "durationMs": 1795.0667629999998
+      },
+      "sprint26": {
+        "status": "failed",
+        "message": "AssertionError: expected 51 to be 38 // Object.is equality",
+        "durationMs": 2234.925311
+      }
+    },
+    "tests/bridge-owner-ux-projection20-migration.test.ts :: Owner UX outgoing projection20 migration migrates 'constructed distinct-slot envelope fr\u2026' without changing either V18 gameplay slot": {
+      "current": {
+        "status": "failed",
+        "message": "AssertionError: expected 51 to be 38 // Object.is equality",
+        "durationMs": 684.4752920000001
+      },
+      "sprint27": {
+        "status": "failed",
+        "message": "AssertionError: expected 51 to be 38 // Object.is equality",
+        "durationMs": 3960.460258000001
+      },
+      "sprint26": {
+        "status": "failed",
+        "message": "AssertionError: expected 51 to be 38 // Object.is equality",
+        "durationMs": 4510.658834
+      }
+    },
+    "tests/bridge-p06-checkpoint-recovery.test.ts :: AUD-001 \u2014 frozen P06 checkpoint recovery loads 'Ready with no explicit save' through the governed predecessor path": {
+      "current": {
+        "status": "failed",
+        "message": "AssertionError: expected { broadcastCache: [], \u2026(3) } to deeply equal { saveVersion: 51, \u2026(3) }",
+        "durationMs": 629.92475
+      },
+      "sprint27": {
+        "status": "failed",
+        "message": "AssertionError: expected { broadcastCache: [], \u2026(3) } to deeply equal { saveVersion: 51, \u2026(3) }",
+        "durationMs": 3672.940973
+      },
+      "sprint26": {
+        "status": "failed",
+        "message": "AssertionError: expected { broadcastCache: [], \u2026(3) } to deeply equal { saveVersion: 51, \u2026(3) }",
+        "durationMs": 4613.464717000001
+      }
+    },
+    "tests/bridge-p06-checkpoint-recovery.test.ts :: AUD-001 \u2014 frozen P06 checkpoint recovery loads 'Committed with distinct Ready save an\u2026' through the governed predecessor path": {
+      "current": {
+        "status": "failed",
+        "message": "AssertionError: expected { broadcastCache: [], \u2026(3) } to deeply equal { saveVersion: 51, \u2026(3) }",
+        "durationMs": 983.4398330000001
+      },
+      "sprint27": {
+        "status": "failed",
+        "message": "AssertionError: expected { broadcastCache: [], \u2026(3) } to deeply equal { saveVersion: 51, \u2026(3) }",
+        "durationMs": 5126.855718000001
+      },
+      "sprint26": {
+        "status": "failed",
+        "message": "AssertionError: expected { broadcastCache: [], \u2026(3) } to deeply equal { saveVersion: 51, \u2026(3) }",
+        "durationMs": 5613.121865000001
+      }
+    },
+    "tests/bridge-p14b2-trust.test.ts :: P14B.2 group3 \u2014 one bound-only newest-first history DTO on both carriers does not publish another studio\u2019s real bound history as the player\u2019s own terms": {
+      "current": {
+        "status": "failed",
+        "message": "Error: P14B.2 fixture: no natural rival-only promise outcome by 240",
+        "durationMs": 941.9373329999999
+      },
+      "sprint27": {
+        "status": "failed",
+        "message": "Error: P14B.2 fixture: no natural rival-only promise outcome by 240",
+        "durationMs": 4791.014854999999
+      },
+      "sprint26": {
+        "status": "failed",
+        "message": "Error: P14B.2 fixture: no natural rival-only promise outcome by 240",
+        "durationMs": 5757.878782999999
+      }
+    },
+    "tests/bridge-p14b2-trust.test.ts :: P14B.2 group5 \u2014 independent promise attention after cases close raises due at minus8 but not minus9 for an actual player poaching winner with no proposals": {
+      "current": {
+        "status": "failed",
+        "message": "AssertionError: expected 208 to be 52 // Object.is equality",
+        "durationMs": 744.474541
+      },
+      "sprint27": {
+        "status": "failed",
+        "message": "AssertionError: expected 208 to be 52 // Object.is equality",
+        "durationMs": 4349.6728859999985
+      },
+      "sprint26": {
+        "status": "failed",
+        "message": "AssertionError: expected 208 to be 52 // Object.is equality",
+        "durationMs": 4210.937169000001
+      }
+    },
+    "tests/bridge-p14b2-trust.test.ts :: P14B.2 group5 \u2014 independent promise attention after cases close raises the poaching winner\u2019s actual outcome only in its recorded week, once per cause/person": {
+      "current": {
+        "status": "failed",
+        "message": "AssertionError: expected 208 to be 52 // Object.is equality",
+        "durationMs": 740.5769999999998
+      },
+      "sprint27": {
+        "status": "failed",
+        "message": "AssertionError: expected 208 to be 52 // Object.is equality",
+        "durationMs": 4246.398684
+      },
+      "sprint26": {
+        "status": "failed",
+        "message": "AssertionError: expected 208 to be 52 // Object.is equality",
+        "durationMs": 4604.9591610000025
+      }
+    },
+    "tests/bridge-p14b2-trust.test.ts :: P14B.2 group5 \u2014 independent promise attention after cases close does not require any case entry to retain a real promise reminder (explicit read-only case-carrier probe)": {
+      "current": {
+        "status": "failed",
+        "message": "AssertionError: expected 208 to be 52 // Object.is equality",
+        "durationMs": 793.7819579999996
+      },
+      "sprint27": {
+        "status": "failed",
+        "message": "AssertionError: expected 208 to be 52 // Object.is equality",
+        "durationMs": 3745.6373060000005
+      },
+      "sprint26": {
+        "status": "failed",
+        "message": "AssertionError: expected 208 to be 52 // Object.is equality",
+        "durationMs": 5751.8741310000005
+      }
+    },
+    "tests/bridge-p14b2-trust.test.ts :: P14B.2 group5 \u2014 independent promise attention after cases close ignores real withdrawn unbound drafts near due and never interrupts for rival-issued promises": {
+      "current": {
+        "status": "failed",
+        "message": "Error: P14B.2 fixture: no natural rival-only promise outcome by 240",
+        "durationMs": 1112.296375
+      },
+      "sprint27": {
+        "status": "failed",
+        "message": "Error: P14B.2 fixture: no natural rival-only promise outcome by 240",
+        "durationMs": 5785.191631999998
+      },
+      "sprint26": {
+        "status": "failed",
+        "message": "Error: P14B.2 fixture: no natural rival-only promise outcome by 240",
+        "durationMs": 6101.756911
+      }
+    },
+    "tests/bridge-p14b2-trust.test.ts :: P14B.2 group7 \u2014 rival terms stay private and rival outcomes stay public keeps open rival proposal terms literal UNKNOWN across Profile and Market": {
+      "current": {
+        "status": "failed",
+        "message": "Error: P14B.2 fixture: no natural rival-only promise outcome by 240",
+        "durationMs": 834.4337080000005
+      },
+      "sprint27": {
+        "status": "failed",
+        "message": "Error: P14B.2 fixture: no natural rival-only promise outcome by 240",
+        "durationMs": 4164.862965
+      },
+      "sprint26": {
+        "status": "failed",
+        "message": "Error: P14B.2 fixture: no natural rival-only promise outcome by 240",
+        "durationMs": 5451.897645999998
+      }
+    },
+    "tests/bridge-p14b2-trust.test.ts :: P14B.2 group7 \u2014 rival terms stay private and rival outcomes stay public publishes the real rival kept outcome and aggregate label while withholding bound history terms": {
+      "current": {
+        "status": "failed",
+        "message": "Error: P14B.2 fixture: no natural rival-only promise outcome by 240",
+        "durationMs": 923.2485839999999
+      },
+      "sprint27": {
+        "status": "failed",
+        "message": "Error: P14B.2 fixture: no natural rival-only promise outcome by 240",
+        "durationMs": 4152.421521999997
+      },
+      "sprint26": {
+        "status": "failed",
+        "message": "Error: P14B.2 fixture: no natural rival-only promise outcome by 240",
+        "durationMs": 4901.503647000005
+      }
+    },
+    "tests/bridge-p14b2-trust.test.ts :: P14B.2 group7 \u2014 rival terms stay private and rival outcomes stay public is semantically unchanged when only hidden terminal terms vary, retaining real outcome/event identities": {
+      "current": {
+        "status": "failed",
+        "message": "Error: P14B.2 fixture: no natural rival-only promise outcome by 240",
+        "durationMs": 894.8129170000002
+      },
+      "sprint27": {
+        "status": "failed",
+        "message": "Error: P14B.2 fixture: no natural rival-only promise outcome by 240",
+        "durationMs": 4493.056442000001
+      },
+      "sprint26": {
+        "status": "failed",
+        "message": "Error: P14B.2 fixture: no natural rival-only promise outcome by 240",
+        "durationMs": 4414.185919000003
+      }
+    },
+    "tests/bridge-p14b5-relationships.test.ts :: family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) p13a-core-causal-01: chain digests, row counts, churn rosters empty under D1, zero exposed rows through 416; the nine frozen drop templates only": {
+      "current": {
+        "status": "failed",
+        "message": "AssertionError: expected [ { week: 208, \u2026(11) }, \u2026(17) ] to have a length of 40 but got 18",
+        "durationMs": 1708.0775829999993
+      },
+      "sprint27": {
+        "status": "failed",
+        "message": "AssertionError: expected [ { week: 208, \u2026(11) }, \u2026(17) ] to have a length of 40 but got 18",
+        "durationMs": 11249.778693
+      },
+      "sprint26": {
+        "status": "failed",
+        "message": "AssertionError: expected [ { week: 208, \u2026(11) }, \u2026(17) ] to have a length of 40 but got 18",
+        "durationMs": 9603.76642
+      }
+    },
+    "tests/bridge-p14b5-relationships.test.ts :: family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) seed-b: chain digests, row counts, churn rosters empty under D1, zero exposed rows through 416; the nine frozen drop templates only": {
+      "current": {
+        "status": "failed",
+        "message": "AssertionError: expected [ { week: 208, \u2026(11) }, \u2026(46) ] to have a length of 48 but got 47",
+        "durationMs": 2033.4190830000007
+      },
+      "sprint27": {
+        "status": "failed",
+        "message": "AssertionError: expected [ { week: 208, \u2026(11) }, \u2026(46) ] to have a length of 48 but got 47",
+        "durationMs": 14967.042633999998
+      },
+      "sprint26": {
+        "status": "failed",
+        "message": "AssertionError: expected [ { week: 208, \u2026(11) }, \u2026(46) ] to have a length of 48 but got 47",
+        "durationMs": 12653.870824999998
+      }
+    },
+    "tests/bridge-p14b5-relationships.test.ts :: family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) p13b-s8-bridge-probe-01: chain digests, row counts, churn rosters empty under D1, zero exposed rows through 416; the nine frozen drop templates only": {
+      "current": {
+        "status": "failed",
+        "message": "AssertionError: expected [ { week: 208, \u2026(11) }, \u2026(42) ] to have a length of 48 but got 43",
+        "durationMs": 2161.75375
+      },
+      "sprint27": {
+        "status": "failed",
+        "message": "AssertionError: expected [ { week: 208, \u2026(11) }, \u2026(42) ] to have a length of 48 but got 43",
+        "durationMs": 12210.393144000001
+      },
+      "sprint26": {
+        "status": "failed",
+        "message": "AssertionError: expected [ { week: 208, \u2026(11) }, \u2026(42) ] to have a length of 48 but got 43",
+        "durationMs": 12625.289002999998
+      }
+    },
+    "tests/bridge-p14b5-relationships.test.ts :: family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) p13-public-commercial-adoption: chain digests, row counts, churn rosters empty under D1, zero exposed rows through 416; the nine frozen drop templates only": {
+      "current": {
+        "status": "failed",
+        "message": "AssertionError: expected [ { week: 208, \u2026(11) }, \u2026(35) ] to have a length of 48 but got 36",
+        "durationMs": 1992.195916999999
+      },
+      "sprint27": {
+        "status": "failed",
+        "message": "AssertionError: expected [ { week: 208, \u2026(11) }, \u2026(35) ] to have a length of 48 but got 36",
+        "durationMs": 10625.333335999996
+      },
+      "sprint26": {
+        "status": "failed",
+        "message": "AssertionError: expected [ { week: 208, \u2026(11) }, \u2026(35) ] to have a length of 48 but got 36",
+        "durationMs": 11626.532538
+      }
+    },
+    "tests/bridge-p14b5-relationships.test.ts :: family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) the MOST EXPOSED shared fixture, poachingFixture (p14b2-fixtures.ts :145-211; consumers bridge-p14b2-trust, p14b2-fixture-preconditions): the week-208 reasons pin and endedWeek 208 hold, and under D1 no survivor holds a shared-take counterpart": {
+      "current": {
+        "status": "failed",
+        "message": "AssertionError: expected 208 to be 52 // Object.is equality",
+        "durationMs": 822.0850829999999
+      },
+      "sprint27": {
+        "status": "failed",
+        "message": "AssertionError: expected 208 to be 52 // Object.is equality",
+        "durationMs": 4385.06826
+      },
+      "sprint26": {
+        "status": "failed",
+        "message": "AssertionError: expected 208 to be 52 // Object.is equality",
+        "durationMs": 4015.7277950000134
+      }
+    },
+    "tests/bridge-p14c2rm-retirement.test.ts :: C.2-RM alumni evidence and disclosure natural retired tiers stay fixed across real drift while lawful current employment changes disclosure": {
+      "current": {
+        "status": "failed",
+        "message": "AssertionError: freeze premise: counterpart stays lawfully disclosed: expected undefined to match object { endWeekExclusive: 416 }",
+        "durationMs": 599.5317079999986
+      },
+      "sprint27": {
+        "status": "failed",
+        "message": "AssertionError: freeze premise: counterpart stays lawfully disclosed: expected undefined to match object { endWeekExclusive: 416 }",
+        "durationMs": 4454.576050999996
+      },
+      "sprint26": {
+        "status": "failed",
+        "message": "AssertionError: freeze premise: counterpart stays lawfully disclosed: expected undefined to match object { endWeekExclusive: 416 }",
+        "durationMs": 3899.188293000014
+      }
+    },
+    "tests/bridge-p14c2rm-retirement.test.ts :: C.2-RM alumni evidence and disclosure SYNTHETIC imported newer edge withholds unreconstructible retirement tier, with no hidden-counterpart notice leak": {
+      "current": {
+        "status": "failed",
+        "message": "AssertionError: freeze premise: counterpart stays lawfully disclosed: expected undefined to match object { endWeekExclusive: 416 }",
+        "durationMs": 553.6676250000019
+      },
+      "sprint27": {
+        "status": "failed",
+        "message": "AssertionError: freeze premise: counterpart stays lawfully disclosed: expected undefined to match object { endWeekExclusive: 416 }",
+        "durationMs": 3171.5519039999926
+      },
+      "sprint26": {
+        "status": "failed",
+        "message": "AssertionError: freeze premise: counterpart stays lawfully disclosed: expected undefined to match object { endWeekExclusive: 416 }",
+        "durationMs": 3419.831017999997
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{'numTotalTestSuites': 408, 'numPassedTestSuites': 396, 'numFailedTestSuites': 12, 'numPendingTestSuites': 0, 'numTotalTests': 1179, 'numPassedTests': 1156, 'numFailedTests': 21, 'numPendingTests': 0, 'numTodoTests': 2}
+{'NEW': 0, 'INHERITED-SAME': 20, 'INHERITED-CHANGED': 1, 'MISSING-INPUT': 0, 'LOAD-FAILURE': 0, 'BASELINE-NOT-REPRODUCED': 15, 'OVER-BUDGET-PASS': 22} report tests 1179 baseline tests 1175 in both 1174
+
+## INHERITED-CHANGED (1)
+  - tests/bridge-owner-ux-projection20-migration.test.ts :: Owner UX outgoing projection20 migration pins genuine prior bytes, source identity, actual journal, and constr
+      AssertionError: expected 72 to be 53 // Object.is equality
+      baseline: AssertionError: expected 71 to be 53 // Object.is equality
+
+## OVER-BUDGET-PASS (22) max 31360.466
+## BASELINE-NOT-REPRODUCED (15)
+  - tests/bridge-p12-campaign-library.test.ts :: R05 independent named campaign transactions branches CURRENT complete state, preserves original reco
+  - tests/bridge-p12-campaign-library.test.ts :: R05 independent named campaign transactions branches a full journal without changing source bytes an
+  - tests/bridge-p12-campaign-library.test.ts :: R05 independent named campaign transactions durably discard dirty progress while preserving two inac
+  - tests/bridge-p12-campaign-library.test.ts :: R05 independent named campaign transactions durably save dirty progress while preserving two inactiv
+  - tests/bridge-p12-campaign-library.test.ts :: R05 independent named campaign transactions imports real old current/saved checkpoints as independen
+  - tests/bridge-p12-campaign-library.test.ts :: R05 independent named campaign transactions keeps the shipped Save route and save-before-load consis
+  - tests/bridge-p12-campaign-library.test.ts :: R05 independent named campaign transactions makes failed writes, cancel/unsaved conflicts, stale tar
+  - tests/bridge-p12-campaign-library.test.ts :: R05 independent named campaign transactions recovers different-world legacy slots and null saved sta
+  - tests/bridge-p12-campaign-library.test.ts :: R05 independent named campaign transactions rejects a corrupted cross-world active binding and stops
+  - tests/bridge-p12-campaign-library.test.ts :: R05 independent named campaign transactions requires exact delete/overwrite confirmation and never r
+  - tests/bridge-p12-campaign-library.test.ts :: R05 independent named campaign transactions saves atomically across the bounded replay journal with 
+  - tests/bridge-p13-campaign-isolation.test.ts :: P13A research authority across named campaign operations Save As branches real research, inactive an
+  - tests/bridge-p14b2-trust.test.ts :: P14B.2 group1 — projection46, unchanged Save29/intents, closed wire shapes pins the exact version, o
+  - tests/bridge-p14c3-runtime.test.ts :: C.3 projection53 current/save/journal and durable campaign authority R8 durable coordinator Save As 
+  - tests/bridge-p14p4p5-opportunities.test.ts :: P4/P5 closed Bridge material and outgoing runtime authority B55-3 independently migrates genuine54 s
