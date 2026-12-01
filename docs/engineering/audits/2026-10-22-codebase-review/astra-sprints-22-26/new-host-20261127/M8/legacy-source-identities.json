@@ -1,0 +1,54 @@
+[
+  {
+    "file": "queued-plan.json",
+    "source": "tests/fixtures/p13b/legacy-v24-lighting-operational-plan-queued.json.gz",
+    "sourceSha256": "1f96324c04e909869ead8c435d1e2558b8ca3f433035722068aa1616be928ed7",
+    "extractedSha256": "94735d52095d651032fea77b5e013ad0b5a7cf6fb66344931d0580271c1fe272",
+    "bytes": 1354309,
+    "version": 24,
+    "week": 796,
+    "seed": "p13a-core-causal-01",
+    "plan": [
+      [
+        "queued",
+        "studio-aca408ec-player:plan:1"
+      ]
+    ],
+    "adoptions": [
+      {
+        "id": "studio-aca408ec-r05:sound-adoption:0",
+        "technologyId": "synchronized-sound",
+        "committedWeek": 520,
+        "operationalWeek": 532,
+        "cancelledWeek": null
+      },
+      {
+        "id": "studio-aca408ec-player:lighting-control-01:adoption:0",
+        "technologyId": "lighting-control-01",
+        "committedWeek": 791,
+        "operationalWeek": 795,
+        "cancelledWeek": null
+      }
+    ]
+  },
+  {
+    "file": "ongoing-adoption.json",
+    "source": "tests/fixtures/p13b/legacy-v25-sound-mid-deployment-309.json.gz",
+    "sourceSha256": "7d9fe90e67dc0b653a9a81995188e9473e1887d299fced58120cabd4a159816c",
+    "extractedSha256": "7de40f1acdb2824c5a6cf68b749b8290d553ded1780c08b3d91e2e8ab4ce1ccd",
+    "bytes": 1133973,
+    "version": 25,
+    "week": 309,
+    "seed": "p13a-core-causal-01",
+    "plan": [],
+    "adoptions": [
+      {
+        "id": "studio-aca408ec-player:sound-adoption:0",
+        "technologyId": "synchronized-sound",
+        "committedWeek": 303,
+        "operationalWeek": null,
+        "cancelledWeek": null
+      }
+    ]
+  }
+]

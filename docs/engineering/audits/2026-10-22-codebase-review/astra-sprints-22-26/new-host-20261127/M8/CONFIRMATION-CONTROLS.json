@@ -1,0 +1,71 @@
+[
+  {
+    "name": "queued-plan",
+    "week": 796,
+    "wire": {
+      "intentId": "intent-v4-5f8ad7bda3d96cedf438c22789d2a4aa4603e393c101b1db50e45300b7542004",
+      "kind": "physicalPlanAction",
+      "label": "Cancel plan: Research Laboratory at lot 6,2",
+      "detail": "Nothing was reserved for this plan, so nothing is refunded or released. Plans that depend on it are blocked here and never count it as completion.",
+      "projectId": null,
+      "castingSessionId": null,
+      "productionId": null,
+      "confirmation": "required"
+    },
+    "beforeSaveBytes": 1395421,
+    "beforeSha256": "314ffe6eb3b24c8535dc7c9012539559e766818b46f05e042177f5ebad27c5dd",
+    "afterSha256": "cc6181f60891224d9e9c025421ac1f929a27a65a3e6e2345a19e1f8153dba6ea",
+    "beforeDigest": "314ffe6eb3b24c8535dc7c9012539559e766818b46f05e042177f5ebad27c5dd",
+    "afterDigest": "cc6181f60891224d9e9c025421ac1f929a27a65a3e6e2345a19e1f8153dba6ea",
+    "beforeCash": 1007240,
+    "afterCash": 1007240,
+    "afterWeek": 796,
+    "staleRetryAccepted": false
+  },
+  {
+    "name": "ongoing-adoption",
+    "week": 309,
+    "wire": {
+      "intentId": "intent-v4-c65e6b327943d9903119fce35cde2072756553f0ed81c7ea9d8477c4b75cc781",
+      "kind": "cancellationAction",
+      "label": "Cancel synchronized sound installation: Soundstage 7",
+      "detail": "$375,000 of committed capital is returned. Completed work stays paid and is not undone. Stage site adaptation (part-worked): $300,000 paid, $150,000 returned; Equipment installation (not started): $0 paid, $150,000 returned; Compatible capture package (with equipment) (not started): $0 paid, $75,000 returned. Sound Stage Restoration is committed in the same decision: $25,000 charged now for 2 weeks of work, and the building stays closed until it is done. Cash after this decision: $11,394,780. The equipment set this adoption bought is retained and can be reused at no equipment cost by a later adoption of the same technology; the knowledge access is unaffected.",
+      "projectId": null,
+      "castingSessionId": null,
+      "productionId": null,
+      "confirmation": "required"
+    },
+    "beforeSaveBytes": 1160878,
+    "beforeSha256": "be7822853042d81ce78d81c63cfd9ddf6daf1dca39a1a86862f75a780f3e48e8",
+    "afterSha256": "5efeff0edb0dac08acd029446e847b7a311f222ad761bd138d5930f3b3f76cba",
+    "beforeDigest": "be7822853042d81ce78d81c63cfd9ddf6daf1dca39a1a86862f75a780f3e48e8",
+    "afterDigest": "5efeff0edb0dac08acd029446e847b7a311f222ad761bd138d5930f3b3f76cba",
+    "beforeCash": 11044780,
+    "afterCash": 11394780,
+    "afterWeek": 309,
+    "staleRetryAccepted": false
+  },
+  {
+    "name": "started-installation",
+    "week": 13,
+    "wire": {
+      "intentId": "intent-v4-99413929dc0cdd0cd66804b469b6d37eb43d2ae21b1c3522932d6e9e81456cfc",
+      "kind": "cancellationAction",
+      "label": "Cancel committed work: Acoustic Instruments in Research Laboratory",
+      "detail": "$350,000 of committed capital is returned. Completed work stays paid and is not undone. Acoustic instruments (not started): $0 paid, $350,000 returned. No restoration is owed: this work had not begun on the building itself. Cash after this decision: $18,902,000. The plan record itself keeps its admission history; it is already started and is not queued again.",
+      "projectId": "installation-acoustic-instruments",
+      "castingSessionId": null,
+      "productionId": null,
+      "confirmation": "required"
+    },
+    "beforeSaveBytes": 514749,
+    "beforeSha256": "6595924d5a0f44d037fea8b69bcbd16123e276259bb6f47ba721a4b8707221fc",
+    "afterSha256": "d8966a3359bcc1f21b6de50f5a2cab3357fb9e71a9553daf67a7f16fadc5f8e8",
+    "beforeDigest": "6595924d5a0f44d037fea8b69bcbd16123e276259bb6f47ba721a4b8707221fc",
+    "afterDigest": "d8966a3359bcc1f21b6de50f5a2cab3357fb9e71a9553daf67a7f16fadc5f8e8",
+    "beforeCash": 18552000,
+    "afterCash": 18902000,
+    "afterWeek": 13,
+    "staleRetryAccepted": false
+  }
+]

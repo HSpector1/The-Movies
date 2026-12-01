@@ -1,6 +1,6 @@
 # M8 confirmation, input and recovery evidence
 
-Engine `42c0e651968829346f6c3ac6cc883c6ceded452a` derives confirmation from four published kinds and four underlying action verbs in `bridge/session.ts`, function `intentConfirmation`. Projection 73 carries the result on each displayed option. The status column records the scope of the available evidence before M8 execution.
+Engine `42c0e651968829346f6c3ac6cc883c6ceded452a` derives confirmation from four published kinds and four underlying action verbs in `bridge/session.ts`, function `intentConfirmation`. Projection 73 carries the result on each displayed option. The status column records the scope of the available evidence at the start of M8.
 
 | Policy branch | Operable surface and effect | Native standing |
 |---|---|---|
@@ -28,3 +28,15 @@ The two `cancellationAction` rows share the Unity confirmation path and exercise
 | Save, overwrite, import and export protection | EditMode `StudioCampaignLeaveContinuationTests`, `StudioCampaignOperationStatusTests`, `StudioSavedSlotIntegrationTests`, `StudioSystemMenuTests`. PlayMode `CampaignOverwriteGateTracksActiveIdentityWithoutChangingReviewedRequest` and `CampaignImportKeyboardReviewRevealsFieldsAndReturnsWithoutWriting`. | M7 rejected truncated input on both clients, added a new named record, protected the original and verified 14 complete prints byte-for-byte. [M7 journeys](../M7/JOURNEYS.md) |
 
 The private selection manifest `M7-case-baseline.json` names each case and status and hashes the original published XML. The selected EditMode cases had 241 passes. The selected PlayMode cases had 56 passes and two historical skips. Full M7 totals were 2,252 EditMode passes and 231 PlayMode passes with those same two skips. M8 counts must come from its own output. The focused PlayMode payload keeps the source/index freeze and copies the warm project with independent APFS file identities so the known QualitySettings change stays outside the canonical project.
+
+## M8 supervised confirmation results
+
+The player opened each reviewed action, chose Keep, opened a fresh review and confirmed it. Each accepted full-state digest matched its independent engine control. Full inputs stayed in an isolated profile.
+
+| Cancellation | Week | Cash | Native screenshots |
+|---|---:|---:|---|
+| Cancel plan: Research Laboratory at lot 6,2 | 796 | $1,007,240 → $1,007,240 | [Review](screens/pb-fresh-second0.jpg) · [After](screens/pb-fresh-accepted.jpg) |
+| Cancel synchronized sound installation: Soundstage 7 | 309 | $11,044,780 → $11,394,780 | [Review](screens/b04-adopt-review.jpg) · [After](screens/ab-fresh-accepted.jpg) |
+| Cancel committed work: Acoustic Instruments in Research Laboratory | 13 | $18,552,000 → $18,902,000 | [Review](screens/b06-instrument-review.jpg) · [After](screens/ib-fresh-accepted.jpg) |
+
+[Control digests and before/after receipts](CONFIRMATION-CONTROLS.json)
