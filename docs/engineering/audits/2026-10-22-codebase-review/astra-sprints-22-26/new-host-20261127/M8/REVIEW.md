@@ -1,0 +1,9 @@
+# Independent M8 review
+
+**ACCEPT for CF09 issuance.** The independent reviewer had read-only access and no production or test assignment. The accepted pair is engine `88f51b55dbd2fda0702f3053e7ccf4de4ea42152` and Unity `c1600b1ce9c1318efd04e29a8874b0f6d77c50b0`. The Owner’s gameplay verdict remains open. [Reviewer’s exact verdict](CF09-REVIEW.txt)
+
+The reviewer traced the typed autopsy to the player’s released films, checked generated contract agreement and examined the real outgoing projection-73 checkpoint. For Save As, the reviewer traced canonical Save51 validation, checking of both slots, journal correlation, native origin and separate migration of older checkpoints. The catalogue’s narrower read returns the same authoritative digest and week.
+
+The first candidate’s PlayMode case measured the secondary next-steps button at 21 pixels. The repair uses the existing action style at measurement and draw. The full EditMode test still enforces the original three transaction controls and separately requires the exact navigation-only branch. A real 200% player capture then showed the department with a missing commissioning sheet. The amended sheet uses the existing scrolling pattern and excludes the opening hit area. Final native evidence shows the brief, a distinct Back gesture, an actual commission and the unchanged named founding checkpoint.
+
+The reviewer verified 2,254 full EditMode passes, F12, 232 full PlayMode passes and the two original skips, plus the Mac build, source freeze and native postflights. The player’s settled working, named and independent week-16 digests matched. Broad retained the same 21 failing identities and two TODO. R8’s 5.382-second broad measurement exceeded the original budget. Physical controller verification and the Owner’s verdict remain open.

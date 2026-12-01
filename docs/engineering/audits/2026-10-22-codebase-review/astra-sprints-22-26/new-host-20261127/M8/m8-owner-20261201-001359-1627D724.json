@@ -1,0 +1,62 @@
+{
+  "owner-first-launch": {
+    "image": "screens/owner-first-launch.jpg",
+    "imageSHA256": "845cc08b5a71bdb9add67fc5baa83129c223b66c790ebc63c2be69c41dbbbc25",
+    "localOriginalSHA256": "4ef5abbda1e9b694c73c6301ca120ee6aadbd3f3d27e83506abd1f7b3d528491",
+    "screenText": [
+      "1920 \ufffe Week 1",
+      "$20M $0/wk",
+      "1x 2x 4x",
+      "\u2022 Meet the applicants at the studio gate",
+      "MENU",
+      "EMPLOYEES O",
+      "All O",
+      "Name, role or ID",
+      "No employees on the roster yet.",
+      "ROSTER \u2022",
+      "BUILD",
+      "\u2022 Studio next steps \u2022 Attention",
+      "Next step \u2022 START A STUDIO",
+      "Meet the applicants waiting at the studio gate. Click a person to read their offer.",
+      "8 buildings \u2022 0 stages \u2022 0 sets \u2022 0 people on the lot",
+      "Studio next steps \u2022",
+      "CROWN GATE STUD",
+      "Hire more at the Casting building \u2022"
+    ]
+  },
+  "owner-quit": {
+    "image": "screens/owner-quit.jpg",
+    "imageSHA256": "7090abc81c7db620fdb84d755a8e146953f7fabb9007a2b6c1b5d5407fe35964",
+    "localOriginalSHA256": "ac0e27636897c465dec0dbefe66f386db6412fbaeaebb9a9f2c019c4afa51c0d",
+    "screenText": [
+      "1920 \u2022 Week 1",
+      "1\u00d7 2x 4x",
+      "\u2022 Meet the applicants at the studio gate",
+      "$20M \u2022 $0/wk",
+      "EMPLOYEES O",
+      "All O",
+      "Name role or ID",
+      "No employees on the roster yet.",
+      "ROSTER \u2022",
+      "BUILD",
+      "Next step \u2022 START A STUDIO",
+      "Meet the applicants wai",
+      "8 buildings \u2022 0 stages \u2022 0 sets",
+      "Studio Menu \u2022 Campaigns",
+      "/ Text 100%",
+      "Text 150%",
+      "Unnamed current campaign \u2022 Use Save As to keep a named record",
+      "Text 200%",
+      "Save current progress before leaving?",
+      "Save As names and saves this simulation, then opens the saved copy. You will review leaving again from that copy.",
+      "Uncommitted form drafts need a separate discard review before the copy opens.",
+      "Save As, then review leaving",
+      "Discard and continue",
+      "Cancel",
+      "Hire more at the Casting building \u2022",
+      "MENU",
+      "\u2022 Studio next steps \u2022 Attention",
+      "Studio next steps \u2022"
+    ]
+  }
+}

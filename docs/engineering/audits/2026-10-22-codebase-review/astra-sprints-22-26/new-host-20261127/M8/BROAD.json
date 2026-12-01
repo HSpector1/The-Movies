@@ -1,0 +1,129 @@
+{
+  "m8-broad-38a3e1dd01ce07bdecdd58deb5162a453dae4da7": {
+    "passed": 1162,
+    "failed": 24,
+    "todo": 2,
+    "inheritedIdentities": [
+      "AUD-001 \u2014 frozen P06 checkpoint recovery loads 'Committed with distinct Ready save an\u2026' through the governed predecessor path",
+      "AUD-001 \u2014 frozen P06 checkpoint recovery loads 'Ready with no explicit save' through the governed predecessor path",
+      "C.2-RM alumni evidence and disclosure SYNTHETIC imported newer edge withholds unreconstructible retirement tier, with no hidden-counterpart notice leak",
+      "C.2-RM alumni evidence and disclosure natural retired tiers stay fixed across real drift while lawful current employment changes disclosure",
+      "Owner UX outgoing projection20 migration migrates 'constructed distinct-slot envelope fr\u2026' without changing either V18 gameplay slot",
+      "Owner UX outgoing projection20 migration migrates 'frozen R12 Week106 null slot and genu\u2026' without changing either V18 gameplay slot",
+      "Owner UX outgoing projection20 migration migrates 'frozen Week105 null slot' without changing either V18 gameplay slot",
+      "Owner UX outgoing projection20 migration pins genuine prior bytes, source identity, actual journal, and constructed-case provenance",
+      "P14B.2 group3 \u2014 one bound-only newest-first history DTO on both carriers does not publish another studio\u2019s real bound history as the player\u2019s own terms",
+      "P14B.2 group5 \u2014 independent promise attention after cases close does not require any case entry to retain a real promise reminder (explicit read-only case-carrier probe)",
+      "P14B.2 group5 \u2014 independent promise attention after cases close ignores real withdrawn unbound drafts near due and never interrupts for rival-issued promises",
+      "P14B.2 group5 \u2014 independent promise attention after cases close raises due at minus8 but not minus9 for an actual player poaching winner with no proposals",
+      "P14B.2 group5 \u2014 independent promise attention after cases close raises the poaching winner\u2019s actual outcome only in its recorded week, once per cause/person",
+      "P14B.2 group7 \u2014 rival terms stay private and rival outcomes stay public is semantically unchanged when only hidden terminal terms vary, retaining real outcome/event identities",
+      "P14B.2 group7 \u2014 rival terms stay private and rival outcomes stay public keeps open rival proposal terms literal UNKNOWN across Profile and Market",
+      "P14B.2 group7 \u2014 rival terms stay private and rival outcomes stay public publishes the real rival kept outcome and aggregate label while withholding bound history terms",
+      "family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) p13-public-commercial-adoption: chain digests, row counts, churn rosters empty under D1, zero exposed rows through 416; the nine frozen drop templates only",
+      "family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) p13a-core-causal-01: chain digests, row counts, churn rosters empty under D1, zero exposed rows through 416; the nine frozen drop templates only",
+      "family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) p13b-s8-bridge-probe-01: chain digests, row counts, churn rosters empty under D1, zero exposed rows through 416; the nine frozen drop templates only",
+      "family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) seed-b: chain digests, row counts, churn rosters empty under D1, zero exposed rows through 416; the nine frozen drop templates only",
+      "family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) the MOST EXPOSED shared fixture, poachingFixture (p14b2-fixtures.ts :145-211; consumers bridge-p14b2-trust, p14b2-fixture-preconditions): the week-208 reasons pin and endedWeek 208 hold, and under D1 no survivor holds a shared-take counterpart"
+    ],
+    "resolved": [],
+    "additionalFailures": {
+      "C.3 projection53 current/save/journal and durable campaign authority R8 durable coordinator Save As branches208, saves B209, then clean-loads A207 and restarts with isolated records/journals": "Error: Test timed out in 5000ms.",
+      "family 8 \u2014 the WIRE (RED BY VALUE: version literals and a registry count; no absent module is imported here) projection 52, schema $id projection-52, LIVE_SAVE_VERSION now 37 (Scientist live boundary; B.6 itself has no save step), and the outgoing 48 identity is retired": "AssertionError: expected 74 to be 73 // Object.is equality",
+      "family 8 \u2014 the WIRE (RED BY VALUE: version literals and a registry count; no absent module is imported here) the checked-in generator artifacts equal the running identity (`--check` clean), and priorityOrder keeps its seven members and its line": "AssertionError: expected 74 to be 73 // Object.is equality"
+    },
+    "addedTests": [
+      "L-22: projections 32\u201344 are retired by name, and the registered range still resolves the highest registered projection (73) still resolves and takes the governed prior path",
+      "M8 projection 74 opens the actual projection-73 public save in a fresh session, preserving each Save51 slot and retiring the old journal",
+      "P04A REOPEN \u2014 enumerated prior protocol-4 checkpoint import accepts and migrates the enumerated sha256:33b1ddb1df8b5666ed8818815c51eb04eb4ab6f82b7167cb8ec175c625249e4b (projection-v73) identity"
+    ],
+    "lostTests": [
+      "L-22: projections 32\u201344 are retired by name, and the registered range still resolves the highest registered projection (72) still resolves and takes the governed prior path"
+    ],
+    "r8DurationMs": 6237.241375000001,
+    "r8Status": "failed",
+    "r8BudgetMs": 5000
+  },
+  "m8-broad-055ececbc5d238a72dfaaecb47357562517cf2e3": {
+    "passed": 1165,
+    "failed": 21,
+    "todo": 2,
+    "inheritedIdentities": [
+      "AUD-001 \u2014 frozen P06 checkpoint recovery loads 'Committed with distinct Ready save an\u2026' through the governed predecessor path",
+      "AUD-001 \u2014 frozen P06 checkpoint recovery loads 'Ready with no explicit save' through the governed predecessor path",
+      "C.2-RM alumni evidence and disclosure SYNTHETIC imported newer edge withholds unreconstructible retirement tier, with no hidden-counterpart notice leak",
+      "C.2-RM alumni evidence and disclosure natural retired tiers stay fixed across real drift while lawful current employment changes disclosure",
+      "Owner UX outgoing projection20 migration migrates 'constructed distinct-slot envelope fr\u2026' without changing either V18 gameplay slot",
+      "Owner UX outgoing projection20 migration migrates 'frozen R12 Week106 null slot and genu\u2026' without changing either V18 gameplay slot",
+      "Owner UX outgoing projection20 migration migrates 'frozen Week105 null slot' without changing either V18 gameplay slot",
+      "Owner UX outgoing projection20 migration pins genuine prior bytes, source identity, actual journal, and constructed-case provenance",
+      "P14B.2 group3 \u2014 one bound-only newest-first history DTO on both carriers does not publish another studio\u2019s real bound history as the player\u2019s own terms",
+      "P14B.2 group5 \u2014 independent promise attention after cases close does not require any case entry to retain a real promise reminder (explicit read-only case-carrier probe)",
+      "P14B.2 group5 \u2014 independent promise attention after cases close ignores real withdrawn unbound drafts near due and never interrupts for rival-issued promises",
+      "P14B.2 group5 \u2014 independent promise attention after cases close raises due at minus8 but not minus9 for an actual player poaching winner with no proposals",
+      "P14B.2 group5 \u2014 independent promise attention after cases close raises the poaching winner\u2019s actual outcome only in its recorded week, once per cause/person",
+      "P14B.2 group7 \u2014 rival terms stay private and rival outcomes stay public is semantically unchanged when only hidden terminal terms vary, retaining real outcome/event identities",
+      "P14B.2 group7 \u2014 rival terms stay private and rival outcomes stay public keeps open rival proposal terms literal UNKNOWN across Profile and Market",
+      "P14B.2 group7 \u2014 rival terms stay private and rival outcomes stay public publishes the real rival kept outcome and aggregate label while withholding bound history terms",
+      "family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) p13-public-commercial-adoption: chain digests, row counts, churn rosters empty under D1, zero exposed rows through 416; the nine frozen drop templates only",
+      "family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) p13a-core-causal-01: chain digests, row counts, churn rosters empty under D1, zero exposed rows through 416; the nine frozen drop templates only",
+      "family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) p13b-s8-bridge-probe-01: chain digests, row counts, churn rosters empty under D1, zero exposed rows through 416; the nine frozen drop templates only",
+      "family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) seed-b: chain digests, row counts, churn rosters empty under D1, zero exposed rows through 416; the nine frozen drop templates only",
+      "family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) the MOST EXPOSED shared fixture, poachingFixture (p14b2-fixtures.ts :145-211; consumers bridge-p14b2-trust, p14b2-fixture-preconditions): the week-208 reasons pin and endedWeek 208 hold, and under D1 no survivor holds a shared-take counterpart"
+    ],
+    "resolved": [],
+    "additionalFailures": {},
+    "addedTests": [
+      "L-22: projections 32\u201344 are retired by name, and the registered range still resolves the highest registered projection (73) still resolves and takes the governed prior path",
+      "M8 projection 74 opens the actual projection-73 public save in a fresh session, preserving each Save51 slot and retiring the old journal",
+      "P04A REOPEN \u2014 enumerated prior protocol-4 checkpoint import accepts and migrates the enumerated sha256:33b1ddb1df8b5666ed8818815c51eb04eb4ab6f82b7167cb8ec175c625249e4b (projection-v73) identity"
+    ],
+    "lostTests": [
+      "L-22: projections 32\u201344 are retired by name, and the registered range still resolves the highest registered projection (72) still resolves and takes the governed prior path"
+    ],
+    "r8DurationMs": 6099.707209,
+    "r8Status": "passed",
+    "r8BudgetMs": 5000
+  },
+  "m8-broad-88f51b55dbd2fda0702f3053e7ccf4de4ea42152": {
+    "passed": 1165,
+    "failed": 21,
+    "todo": 2,
+    "inheritedIdentities": [
+      "AUD-001 \u2014 frozen P06 checkpoint recovery loads 'Committed with distinct Ready save an\u2026' through the governed predecessor path",
+      "AUD-001 \u2014 frozen P06 checkpoint recovery loads 'Ready with no explicit save' through the governed predecessor path",
+      "C.2-RM alumni evidence and disclosure SYNTHETIC imported newer edge withholds unreconstructible retirement tier, with no hidden-counterpart notice leak",
+      "C.2-RM alumni evidence and disclosure natural retired tiers stay fixed across real drift while lawful current employment changes disclosure",
+      "Owner UX outgoing projection20 migration migrates 'constructed distinct-slot envelope fr\u2026' without changing either V18 gameplay slot",
+      "Owner UX outgoing projection20 migration migrates 'frozen R12 Week106 null slot and genu\u2026' without changing either V18 gameplay slot",
+      "Owner UX outgoing projection20 migration migrates 'frozen Week105 null slot' without changing either V18 gameplay slot",
+      "Owner UX outgoing projection20 migration pins genuine prior bytes, source identity, actual journal, and constructed-case provenance",
+      "P14B.2 group3 \u2014 one bound-only newest-first history DTO on both carriers does not publish another studio\u2019s real bound history as the player\u2019s own terms",
+      "P14B.2 group5 \u2014 independent promise attention after cases close does not require any case entry to retain a real promise reminder (explicit read-only case-carrier probe)",
+      "P14B.2 group5 \u2014 independent promise attention after cases close ignores real withdrawn unbound drafts near due and never interrupts for rival-issued promises",
+      "P14B.2 group5 \u2014 independent promise attention after cases close raises due at minus8 but not minus9 for an actual player poaching winner with no proposals",
+      "P14B.2 group5 \u2014 independent promise attention after cases close raises the poaching winner\u2019s actual outcome only in its recorded week, once per cause/person",
+      "P14B.2 group7 \u2014 rival terms stay private and rival outcomes stay public is semantically unchanged when only hidden terminal terms vary, retaining real outcome/event identities",
+      "P14B.2 group7 \u2014 rival terms stay private and rival outcomes stay public keeps open rival proposal terms literal UNKNOWN across Profile and Market",
+      "P14B.2 group7 \u2014 rival terms stay private and rival outcomes stay public publishes the real rival kept outcome and aggregate label while withholding bound history terms",
+      "family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) p13-public-commercial-adoption: chain digests, row counts, churn rosters empty under D1, zero exposed rows through 416; the nine frozen drop templates only",
+      "family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) p13a-core-causal-01: chain digests, row counts, churn rosters empty under D1, zero exposed rows through 416; the nine frozen drop templates only",
+      "family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) p13b-s8-bridge-probe-01: chain digests, row counts, churn rosters empty under D1, zero exposed rows through 416; the nine frozen drop templates only",
+      "family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) seed-b: chain digests, row counts, churn rosters empty under D1, zero exposed rows through 416; the nine frozen drop templates only",
+      "family 12 \u2014 the R-D5 natural-chain LEDGER (measured; the frozen controls MUST NOT move at T2; after T2 every settlement is checked against the D5 receipt facts) the MOST EXPOSED shared fixture, poachingFixture (p14b2-fixtures.ts :145-211; consumers bridge-p14b2-trust, p14b2-fixture-preconditions): the week-208 reasons pin and endedWeek 208 hold, and under D1 no survivor holds a shared-take counterpart"
+    ],
+    "resolved": [],
+    "additionalFailures": {},
+    "addedTests": [
+      "L-22: projections 32\u201344 are retired by name, and the registered range still resolves the highest registered projection (73) still resolves and takes the governed prior path",
+      "M8 projection 74 opens the actual projection-73 public save in a fresh session, preserving each Save51 slot and retiring the old journal",
+      "P04A REOPEN \u2014 enumerated prior protocol-4 checkpoint import accepts and migrates the enumerated sha256:33b1ddb1df8b5666ed8818815c51eb04eb4ab6f82b7167cb8ec175c625249e4b (projection-v73) identity"
+    ],
+    "lostTests": [
+      "L-22: projections 32\u201344 are retired by name, and the registered range still resolves the highest registered projection (72) still resolves and takes the governed prior path"
+    ],
+    "r8DurationMs": 5381.528332999998,
+    "r8Status": "passed",
+    "r8BudgetMs": 5000
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "editorExit": 0,
+  "headAndIndexUnchanged": true,
+  "knownChangesOnly": true,
+  "gitStatus": [
+    " M ProjectSettings/QualitySettings.asset"
+  ],
+  "trackedChanges": {
+    "ProjectSettings/QualitySettings.asset": {
+      "before": "090a55b055d0ca59514b95b9943041d452d18d27db736ce4f2f5867b05ce5c88",
+      "after": "e9f97078e5dfb47d076c7a94b8e9934a82284da7ba547a24df29c945b7f6afad"
+    }
+  }
+}

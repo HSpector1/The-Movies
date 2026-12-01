@@ -1,0 +1,36 @@
+{
+  "working": {
+    "checkpointSHA256": "c91ffe1b5040228af215d20403aecf5e73a0a411d1435cf77abcb8339263106c",
+    "stateDigest": "67d935fcb23ea097d6b1fb8ccfa2992e2daff211c7bbca6537bd5e963d638ebf",
+    "revision": 0,
+    "session": "7bc3b838-917c-4c7d-8b74-b1c2bdef0c78",
+    "saveVersion": 51,
+    "week": 6250,
+    "studioName": null,
+    "foundingComplete": true,
+    "contracts": 7,
+    "released": 1,
+    "active": 0,
+    "journalCount": 0
+  },
+  "unchangedAfterRefusal": true,
+  "fileCreated": false,
+  "sourceLibrarySha256": "91ff2574457fdb092b47a86e86af44f0d1f3c55b44ccd184587923d02133bf2c",
+  "visible": [
+    "Campaign update",
+    "This campaign exceeds the 8 MiB file transfer limit. Use Save As to keep a named campaign on this Mac and Load",
+    "selected to reopen it.",
+    "M8 endurance, week 6250 \u2022 Saved",
+    "Export a save file",
+    "Write a copy of the current world for another player or browser. Choose a new json file. Existing files are kept.",
+    "Full file path (for example, ~/Downloads/studio.json)",
+    "/Users/zacheryspector/Studio-M1 a/evidence/m8-native-c1600b1ce9c1318efd04e29a8874",
+    "Export copy",
+    "Cancel",
+    "steps \u2022 (+10 more)"
+  ],
+  "nativeLoadVerified": true,
+  "reloadedWeek": 6250,
+  "reloadedDigest": "67d935fcb23ea097d6b1fb8ccfa2992e2daff211c7bbca6537bd5e963d638ebf",
+  "evidenceImage": "screens/endurance-reload-1796101954832829000-07-restored.jpg"
+}

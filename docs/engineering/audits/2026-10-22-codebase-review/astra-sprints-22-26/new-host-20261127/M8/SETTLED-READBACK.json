@@ -1,0 +1,117 @@
+{
+  "label": "M8 Film",
+  "week": 16,
+  "namedDigest": "f4d720179bca634e6b8e1804be405f8b08fc5f76e4028ac8b07470a29819b044",
+  "workingDigest": "f4d720179bca634e6b8e1804be405f8b08fc5f76e4028ac8b07470a29819b044",
+  "independentDigest": "f4d720179bca634e6b8e1804be405f8b08fc5f76e4028ac8b07470a29819b044",
+  "cash": 18779637.59158963,
+  "film": {
+    "productionId": "prod-0001",
+    "releaseTick": 10,
+    "criticScore": 77.54813836640784,
+    "criticMean": 66.40646278706126,
+    "criticSigma": 6.419619906215179,
+    "reviewVariance": 11.141675579346582,
+    "cohesion": 0.19346003126160685,
+    "craft": 87.0577487881865,
+    "forecast": {
+      "expectedCriticScore": 63.007232002417126,
+      "expectedOpening": 7220632.058009886,
+      "expectedTotal": 18519716.26580542
+    },
+    "boxOffice": {
+      "opening": 3910108.495452434,
+      "total": 10278228.060749292
+    },
+    "participants": {
+      "cast": {
+        "antagonist": {
+          "discipline": "acting",
+          "freelancer": true,
+          "greenlightEP": {
+            "expected": 70.35020614667702,
+            "high": 85.72620614667703,
+            "low": 54.97420614667702
+          },
+          "greenlightFit": 58,
+          "greenlightOVR": 60,
+          "name": "Spencer Halberstam",
+          "role": "antagonist",
+          "talentId": "t-act-04"
+        },
+        "lead": {
+          "discipline": "acting",
+          "freelancer": true,
+          "greenlightEP": {
+            "expected": 88.91008108108107,
+            "high": 100,
+            "low": 72.95358108108107
+          },
+          "greenlightFit": 50,
+          "greenlightOVR": 87,
+          "name": "Orson Hollis",
+          "role": "lead",
+          "talentId": "t-act-05"
+        },
+        "support": {
+          "discipline": "acting",
+          "freelancer": false,
+          "greenlightEP": {
+            "expected": 68.94505438506418,
+            "high": 82.57093838506418,
+            "low": 55.31917038506418
+          },
+          "greenlightFit": 44,
+          "greenlightOVR": 56,
+          "name": "Constance Larkin",
+          "role": "support",
+          "talentId": "t-act-02"
+        }
+      },
+      "craft": [
+        {
+          "discipline": "craft",
+          "freelancer": false,
+          "greenlightEP": {
+            "expected": 92.091368,
+            "high": 100,
+            "low": 76.22842
+          },
+          "greenlightFit": 80,
+          "greenlightOVR": 91,
+          "name": "Fredric Chandra",
+          "role": "craft",
+          "talentId": "t-cra-09"
+        }
+      ],
+      "director": {
+        "discipline": "directing",
+        "freelancer": false,
+        "greenlightEP": {
+          "expected": 75.1805978278442,
+          "high": 91.1734938278442,
+          "low": 59.187701827844194
+        },
+        "greenlightFit": 62,
+        "greenlightOVR": 65,
+        "name": "Gary Pemberton",
+        "role": "director",
+        "talentId": "t-dir-02"
+      },
+      "writer": {
+        "discipline": "writing",
+        "freelancer": false,
+        "greenlightEP": {
+          "expected": 71.36489042162643,
+          "high": 87.36489042162643,
+          "low": 55.36489042162643
+        },
+        "greenlightFit": 49,
+        "greenlightOVR": 63,
+        "name": "Gloria Devereaux",
+        "role": "writer",
+        "talentId": "t-act-20"
+      }
+    }
+  }
+}

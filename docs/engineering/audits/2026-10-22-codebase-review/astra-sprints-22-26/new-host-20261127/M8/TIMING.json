@@ -1,0 +1,4 @@
+{
+  "interpretation": "Wall-clock comparisons against 5000 ms. Some individual cases have explicit longer budgets. This count does not assign a five-second budget to those cases. R8 uses the original default 5000 ms.",
+  "additionalAboveFiveSeconds": {}
+}

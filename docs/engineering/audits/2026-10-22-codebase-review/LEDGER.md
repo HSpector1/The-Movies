@@ -1,3 +1,7 @@
+## M8 native alpha candidate published — 2026-12-01
+
+Engine `88f51b55d` and Unity `c1600b1c` supported the original founding-to-release journey, the settled autopsy, native recovery and save/reload parity. Exact-pair CF09 verified after independent review. The R8 broad measurement remains 381.528 ms over budget. The Mac candidate and player guide are ready for the Owner’s verdict. [M8 results](astra-sprints-22-26/new-host-20261127/M8/RESULTS.md)
+
 ## M6 native continuation and featured appearances qualified — 2026-11-30
 
 Engine `35886986d` and Unity `d928acdb` qualified the first-sequel and featured-booking journey. The player committed, cancelled after a fresh review, and reloaded the independent week-1885 digest. All 2,248 EditMode and 45 affected PlayMode cases passed. The exact-pair CF09 attestation was emitted and verified after independent ACCEPT. [M6 results](astra-sprints-22-26/new-host-20261127/M6/RESULTS.md)

@@ -1,0 +1,12 @@
+{
+  "engine": "88f51b55dbd2fda0702f3053e7ccf4de4ea42152",
+  "unity": "c1600b1ce9c1318efd04e29a8874b0f6d77c50b0",
+  "archive": "/Users/zacheryspector/Studio-M1a/M8-Alpha/Project-Studio-M8-macOS.zip",
+  "archiveBytes": 64444318,
+  "archiveSHA256": "3b3155d4c93b9d8f7c36ee196d35983340b88a3e822ccdf36fd1038f82d463b0",
+  "bundleManifestSHA256": "071b6a91975c18ddfdb10ebc5df1510ef2aacf1aaa75bfde47b0622a79a4ca81",
+  "verifiedExtract": true,
+  "architectures": "x86_64 arm64",
+  "binary": "/Users/zacheryspector/Studio-M1a/Project Studio - Unity Production Convergence 80H/Builds/macOS/Project Studio Visual Spike.app/Contents/MacOS/Project Studio - Unity Visual Spike",
+  "binarySHA256": "73da5b8bbaff5fdf1b366517ca7dcdd48dfad9242f22ed4750915d71cfcd00df"
+}

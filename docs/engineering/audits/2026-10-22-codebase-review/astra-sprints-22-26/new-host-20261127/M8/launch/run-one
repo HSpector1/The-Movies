@@ -1,0 +1,7 @@
+#!/bin/bash
+set -eu
+ev="$HOME/Studio-M1a/evidence"
+project="$HOME/Studio-M1a/Project Studio - Unity Production Convergence 80H"
+sha=$(arch -arm64 git -c gc.auto=0 -c maintenance.auto=0 -C "$project" --no-optional-locks rev-parse HEAD)
+python3 "$ev/m8-tools/prepare-lane.py" "$1" "$sha" "$ev/m8-tools/$2" "$(arch -arm64 git -c gc.auto=0 -c maintenance.auto=0 --no-optional-locks -C "$HOME/Studio-M1a/The Movies - Unity Production Convergence 80H" rev-parse HEAD)"
+/usr/bin/arch -arm64 /bin/bash "$ev/$1/launch.sh" > "$ev/$1/startup.log" 2>&1

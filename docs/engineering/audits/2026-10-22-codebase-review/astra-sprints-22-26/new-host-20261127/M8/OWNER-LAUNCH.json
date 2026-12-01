@@ -1,0 +1,10 @@
+{
+  "lane": "m8-owner-20261201-001359-1627D724",
+  "outcome": "payload=0 wrapper=0 postflight=0",
+  "workingWeek": 0,
+  "workingRevision": 0,
+  "foundingComplete": false,
+  "namedSlots": 0,
+  "verifiedApplicationManifest": "071b6a91975c18ddfdb10ebc5df1510ef2aacf1aaa75bfde47b0622a79a4ca81",
+  "evidence": "screens/owner-first-launch.jpg"
+}
