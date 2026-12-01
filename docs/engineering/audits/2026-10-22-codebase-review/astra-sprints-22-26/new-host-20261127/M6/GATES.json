@@ -1,0 +1,103 @@
+{
+  "engine": "35886986d66393f95c69021535f12013edb9c5a3",
+  "unity": "d928acdbe2dba27965e303633e0b37a42bc4991b",
+  "gates": {
+    "focused": {
+      "lane": "m6-focused-d928acdbe2dba27965e303633e0b37a42bc4991b",
+      "artifact": "focused.xml",
+      "sha256": "dea02ac3b28373da7299627cf5ef407bdc5f22e326abf4c2732deeaf0c8630be",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "counts": {
+        "total": 536,
+        "passed": 536,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      }
+    },
+    "engine": {
+      "lane": "m6-engine-d928acdbe2dba27965e303633e0b37a42bc4991b",
+      "artifact": "tests.json",
+      "sha256": "471b18fa5d2408f3eda47c0a2e88da02018470d05cda158b6885e5f50c2f27b7",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "passed": 12,
+      "caseDurationsMs": {
+        "P17 greenlight with a continuation on the Bridge (projection 66) quotes the lawful continuation choice, the parent right it relies on and the core read before committing anything": 59.67900000000009,
+        "P17 greenlight with a continuation on the Bridge (projection 66) refuses an unlawful continuation by the core's own name, rejects an unknown request key and a continuation off a greenlight package": 13.701500000000124,
+        "P17 greenlight with a continuation on the Bridge (projection 66) commits through the greenlight action: the picture links to the parent property and mints no title of its own": 144.08054100000004,
+        "P17 featured appearances and continuation outcomes on the Bridge (projection 66) lists every person with the core quote for each lawful work week: the real fee, basis, cap and refusals by name": 44.55229199999985,
+        "P17 featured appearances and continuation outcomes on the Bridge (projection 66) quotes the guest's booking terms on the greenlight package and commits the booking through the greenlight action": 138.21070899999995,
+        "P17 featured appearances and continuation outcomes on the Bridge (projection 66) refuses a stale basis and a stale fee by the core's own name at the quote and leaves the state untouched": 6.858042000000069,
+        "P17 featured appearances and continuation outcomes on the Bridge (projection 66) cancels an unperformed booking through the cancelFeaturedBooking intent: one refund of fee less the retained charge": 202.97849999999994,
+        "P17 featured appearances and continuation outcomes on the Bridge (projection 66) reads a released continuation's lineage edge, recorded release outcome and credited guest from the core records": 19.227333000000044,
+        "P17 franchise read model on the Bridge Industry route (projection 65) publishes the property with its typed lineage, Recognition/Fatigue and each continuity's Momentum from the core readers": 40.83029199999987,
+        "P17 franchise read model on the Bridge Industry route (projection 65) lists exactly the continuation choices the core quote admits for the player now, and reboot legality from the same quote": 2.1660839999999553,
+        "P17 franchise read model on the Bridge Industry route (projection 65) is read-only and guarded: no state or revision change, detached rows, stale revision and non-null target refused, empty before any continuation": 70.395667,
+        "P17 franchise outcome for another studio's film (slice B Fix 3, unit pin on a real Industry row) publishes no forecast for a rival film and the gross its Industry row shows (cumulative paid while the run is active)": 16.051832999999988
+      }
+    },
+    "full": {
+      "lane": "m6-full-d928acdbe2dba27965e303633e0b37a42bc4991b",
+      "artifact": "contract-gate-editmode.xml",
+      "sha256": "559010ff4397f092f62c4d9bf52249255884dcd706082fc7c2e6a7cf2c1184a2",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "counts": {
+        "total": 2248,
+        "passed": 2248,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "sentinels": [
+        "Studio.Tests.EditMode.StudioBridgeGeneratedUnionFixtureTests.F12_DiscriminatorRejectsUnknownAndDuplicateStates",
+        "Studio.Tests.EditMode.StudioBridgeGeneratedUnionFixtureTests.F12_ProductionStateUnionRoundTripsAllMembers"
+      ]
+    },
+    "playmode": {
+      "lane": "m6-playmode-d928acdbe2dba27965e303633e0b37a42bc4991b",
+      "artifact": "playmode-m1b.xml",
+      "sha256": "3bdce92b5d585345c1bbb7881dfcf7afadb7112edc2769fb9d9e48fbac803a9d",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "counts": {
+        "total": 45,
+        "passed": 45,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "isolatedSettings": {
+        "editorExit": 0,
+        "headAndIndexUnchanged": true,
+        "knownChangesOnly": true,
+        "gitStatus": [
+          " M ProjectSettings/QualitySettings.asset"
+        ],
+        "trackedChanges": {
+          "ProjectSettings/QualitySettings.asset": {
+            "before": "090a55b055d0ca59514b95b9943041d452d18d27db736ce4f2f5867b05ce5c88",
+            "after": "e9f97078e5dfb47d076c7a94b8e9934a82284da7ba547a24df29c945b7f6afad"
+          }
+        }
+      }
+    },
+    "build": {
+      "lane": "m6-build-d928acdbe2dba27965e303633e0b37a42bc4991b",
+      "artifact": "build.log",
+      "sha256": "71d1e0ce1919282ff3f51cd50038920bcb1be3d1da2892741fe333254e1a4151",
+      "outcome": "payload=0 wrapper=0 postflight=0"
+    },
+    "seal": {
+      "lane": "m6-seal-d928acdbe2dba27965e303633e0b37a42bc4991b",
+      "artifact": "pair.json",
+      "sha256": "e4a8a0801a3a9510881fd681dff7f980100687baeb0abb552e9f67f8542632f4",
+      "outcome": "payload=0 wrapper=0 postflight=0",
+      "m51ImmutableReverification": "c9d79a4f187187dc8161e29041129946598ac66c6d921b0968749f3d32393916"
+    },
+    "cf09": {
+      "lane": "m6-cf09-d928acdbe2dba27965e303633e0b37a42bc4991b",
+      "artifact": "cf09.json",
+      "sha256": "ae59b182e7dca6764276801b2a02f25f477b584feaef3ef1c0eacd3b4400433a",
+      "outcome": "payload=0 wrapper=0 postflight=0"
+    }
+  }
+}

@@ -1,0 +1,3 @@
+ACCEPT d928acdbe2dba27965e303633e0b37a42bc4991b
+Engine 35886986d66393f95c69021535f12013edb9c5a3. Sole independent read-only review by m6_review. No blocking findings.
+Reviewer independently verified 14 native campaign libraries (28 working and named slots), the exact source pair, direct sequel, guest fee, retained charge, refund, refusal, Back, stale cancellation, full-state controls, preserved production after load and normal supervisor exit. Attached gates passed. Native coverage is one direct sequel and one freelance cancellation.

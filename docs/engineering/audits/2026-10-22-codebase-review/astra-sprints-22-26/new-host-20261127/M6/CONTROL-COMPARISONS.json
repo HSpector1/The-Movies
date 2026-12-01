@@ -1,0 +1,182 @@
+[
+  {
+    "capture": "p17-cancelled",
+    "reference": "cancelledAfterAdvance",
+    "slot": "working",
+    "week": 1884,
+    "cash": 11060262.210211014,
+    "stateDigest": "d005593b7354c17e79bdb99084c04fd251da4f78d7eca548529a60320d614406",
+    "librarySHA256": "83aee12e9b837735f7b0595bd7d97f9f27348a08bc2d172c23a95774522a7f62",
+    "checkpointSHA256": "fd168a73ccf56fc3ab24db5ca31934d03d674d0f999504048710acedeeeba74c"
+  },
+  {
+    "capture": "p17-first-reviewed",
+    "reference": "opening",
+    "slot": "working",
+    "week": 1883,
+    "cash": 15565102.629702881,
+    "stateDigest": "abd69f3b43b72911f687c18454d3f5ba5947cb88711bd3676bb05aa6340f5a15",
+    "librarySHA256": "1d7df234c351c6427954fc3455411eb09ca4101b267862bdde35aae3a6fbd388",
+    "checkpointSHA256": "3a0dddde2020d7c8bb0f4ae91328923200d441d27f7e5c55f50305da20d441f7"
+  },
+  {
+    "capture": "p17-greenlight-back",
+    "reference": "opening",
+    "slot": "working",
+    "week": 1883,
+    "cash": 15565102.629702881,
+    "stateDigest": "abd69f3b43b72911f687c18454d3f5ba5947cb88711bd3676bb05aa6340f5a15",
+    "librarySHA256": "1d7df234c351c6427954fc3455411eb09ca4101b267862bdde35aae3a6fbd388",
+    "checkpointSHA256": "3a0dddde2020d7c8bb0f4ae91328923200d441d27f7e5c55f50305da20d441f7"
+  },
+  {
+    "capture": "p17-greenlit",
+    "reference": "booked",
+    "slot": "working",
+    "week": 1883,
+    "cash": 10873868.629702881,
+    "stateDigest": "41be04680a759b01cd1661b0e877ca4b9e7341fbcc9387d016ee9da1221201f2",
+    "librarySHA256": "648a43b8ed1f7e17bc63c7c52f408cda5daa3454e6d073f05079307d1ed4f196",
+    "checkpointSHA256": "304bb55cce6386c6f2a1234a523e24439a0e98a2bd235caeacbc1e1f64029978"
+  },
+  {
+    "capture": "p17-local-choices",
+    "reference": "opening",
+    "slot": "working",
+    "week": 1883,
+    "cash": 15565102.629702881,
+    "stateDigest": "abd69f3b43b72911f687c18454d3f5ba5947cb88711bd3676bb05aa6340f5a15",
+    "librarySHA256": "1d7df234c351c6427954fc3455411eb09ca4101b267862bdde35aae3a6fbd388",
+    "checkpointSHA256": "3a0dddde2020d7c8bb0f4ae91328923200d441d27f7e5c55f50305da20d441f7"
+  },
+  {
+    "capture": "p17-opening",
+    "reference": "opening",
+    "slot": "active",
+    "week": 1883,
+    "cash": 15565102.629702881,
+    "stateDigest": "abd69f3b43b72911f687c18454d3f5ba5947cb88711bd3676bb05aa6340f5a15",
+    "librarySHA256": "1d7df234c351c6427954fc3455411eb09ca4101b267862bdde35aae3a6fbd388",
+    "checkpointSHA256": "3a0dddde2020d7c8bb0f4ae91328923200d441d27f7e5c55f50305da20d441f7"
+  },
+  {
+    "capture": "p17-opening",
+    "reference": "opening",
+    "slot": "working",
+    "week": 1883,
+    "cash": 15565102.629702881,
+    "stateDigest": "abd69f3b43b72911f687c18454d3f5ba5947cb88711bd3676bb05aa6340f5a15",
+    "librarySHA256": "1d7df234c351c6427954fc3455411eb09ca4101b267862bdde35aae3a6fbd388",
+    "checkpointSHA256": "3a0dddde2020d7c8bb0f4ae91328923200d441d27f7e5c55f50305da20d441f7"
+  },
+  {
+    "capture": "p17-production-inspected",
+    "reference": "progressAfterLateCancel",
+    "slot": "active",
+    "week": 1885,
+    "cash": 11042324.89384013,
+    "stateDigest": "5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e",
+    "librarySHA256": "3efda936eaaf7b7cf6030df6b0bf207d852f8d9d4126548f45e1ed9be9594a3d",
+    "checkpointSHA256": "3d30a0b3de299687d7576f570a45fe525f5e8541d38aacbfe2ec547126067c14"
+  },
+  {
+    "capture": "p17-production-inspected",
+    "reference": "progressAfterLateCancel",
+    "slot": "working",
+    "week": 1885,
+    "cash": 11042324.89384013,
+    "stateDigest": "5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e",
+    "librarySHA256": "3efda936eaaf7b7cf6030df6b0bf207d852f8d9d4126548f45e1ed9be9594a3d",
+    "checkpointSHA256": "7a05887724b4fce674bac82ccba0ff6cd8bfbdcb3c013f645dd885568970fba9"
+  },
+  {
+    "capture": "p17-progress",
+    "reference": "progressAfterLateCancel",
+    "slot": "working",
+    "week": 1885,
+    "cash": 11042324.89384013,
+    "stateDigest": "5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e",
+    "librarySHA256": "8ef6edba68a96f1e57ccccf3625b58ad4b4c263ccf5dbe95e61fce7b34d3e6e8",
+    "checkpointSHA256": "07bfe3b1c8fbcff628b153ff75bacb79aaf65b3a3900a6f02a4e4cf8bcc59533"
+  },
+  {
+    "capture": "p17-refund-back",
+    "reference": "booked",
+    "slot": "working",
+    "week": 1883,
+    "cash": 10873868.629702881,
+    "stateDigest": "41be04680a759b01cd1661b0e877ca4b9e7341fbcc9387d016ee9da1221201f2",
+    "librarySHA256": "648a43b8ed1f7e17bc63c7c52f408cda5daa3454e6d073f05079307d1ed4f196",
+    "checkpointSHA256": "304bb55cce6386c6f2a1234a523e24439a0e98a2bd235caeacbc1e1f64029978"
+  },
+  {
+    "capture": "p17-refund-reviewed",
+    "reference": "booked",
+    "slot": "working",
+    "week": 1883,
+    "cash": 10873868.629702881,
+    "stateDigest": "41be04680a759b01cd1661b0e877ca4b9e7341fbcc9387d016ee9da1221201f2",
+    "librarySHA256": "648a43b8ed1f7e17bc63c7c52f408cda5daa3454e6d073f05079307d1ed4f196",
+    "checkpointSHA256": "304bb55cce6386c6f2a1234a523e24439a0e98a2bd235caeacbc1e1f64029978"
+  },
+  {
+    "capture": "p17-refusal",
+    "reference": "opening",
+    "slot": "working",
+    "week": 1883,
+    "cash": 15565102.629702881,
+    "stateDigest": "abd69f3b43b72911f687c18454d3f5ba5947cb88711bd3676bb05aa6340f5a15",
+    "librarySHA256": "1d7df234c351c6427954fc3455411eb09ca4101b267862bdde35aae3a6fbd388",
+    "checkpointSHA256": "3a0dddde2020d7c8bb0f4ae91328923200d441d27f7e5c55f50305da20d441f7"
+  },
+  {
+    "capture": "p17-reloaded",
+    "reference": "progressAfterLateCancel",
+    "slot": "active",
+    "week": 1885,
+    "cash": 11042324.89384013,
+    "stateDigest": "5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e",
+    "librarySHA256": "3efda936eaaf7b7cf6030df6b0bf207d852f8d9d4126548f45e1ed9be9594a3d",
+    "checkpointSHA256": "3d30a0b3de299687d7576f570a45fe525f5e8541d38aacbfe2ec547126067c14"
+  },
+  {
+    "capture": "p17-reloaded",
+    "reference": "progressAfterLateCancel",
+    "slot": "working",
+    "week": 1885,
+    "cash": 11042324.89384013,
+    "stateDigest": "5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e",
+    "librarySHA256": "3efda936eaaf7b7cf6030df6b0bf207d852f8d9d4126548f45e1ed9be9594a3d",
+    "checkpointSHA256": "7a05887724b4fce674bac82ccba0ff6cd8bfbdcb3c013f645dd885568970fba9"
+  },
+  {
+    "capture": "p17-saved",
+    "reference": "progressAfterLateCancel",
+    "slot": "active",
+    "week": 1885,
+    "cash": 11042324.89384013,
+    "stateDigest": "5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e",
+    "librarySHA256": "e71dd490d1c90cd165e296d5303a127dd4ed858372f17bb7f4487e563cb8e825",
+    "checkpointSHA256": "3d30a0b3de299687d7576f570a45fe525f5e8541d38aacbfe2ec547126067c14"
+  },
+  {
+    "capture": "p17-saved",
+    "reference": "progressAfterLateCancel",
+    "slot": "working",
+    "week": 1885,
+    "cash": 11042324.89384013,
+    "stateDigest": "5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e",
+    "librarySHA256": "e71dd490d1c90cd165e296d5303a127dd4ed858372f17bb7f4487e563cb8e825",
+    "checkpointSHA256": "3d30a0b3de299687d7576f570a45fe525f5e8541d38aacbfe2ec547126067c14"
+  },
+  {
+    "capture": "p17-stale-review",
+    "reference": "bookedNext",
+    "slot": "working",
+    "week": 1884,
+    "cash": 10979825.210211014,
+    "stateDigest": "70baee3c2c97dca60a840d0533bf03563fbbe9519d144461270d520e3c72216f",
+    "librarySHA256": "7b353428810b73ce59611cd325e0d12170ad249b6763adfd1da0deef2f58a294",
+    "checkpointSHA256": "96b080a6d78b53018bd201baae90c2e2f96daf0f735e614693a7498f1a9b4e11"
+  }
+]

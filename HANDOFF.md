@@ -1,10 +1,14 @@
 # HANDOFF
 
-## Cold start — M6 continuation and featured appearances in progress
+## Cold start — M6 continuation and featured appearances qualified
 
-Last writer: Codex. The Owner authorized M6 on engine `35886986d66393f95c69021535f12013edb9c5a3` (projection 72, protocol 4, Save51). Unity candidate `d928acdbe2dba27965e303633e0b37a42bc4991b` extends the casting draft, displayed quote and Industry booking review. The generated P17 fixture and native opening profile passed the producer and private readback. Run focused EditMode and P17 Bridge checks first, then the affected PlayMode class, full EditMode, CF09 seal, macOS build and supervised gameplay. Independent review and native acceptance are pending.
+Last writer: Codex, 2026-11-30. The supervised macOS player greenlit *The Bitter Inheritance* as the first direct sequel to *Legend of the Masquerade*. It booked Gary Kingsley for week 1887 and cancelled after a fresh review in week 1884. The engine refunded $80,437 and retained $26,812. After save, load and resume in week 1885, both slots matched the full independent save digest `5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e`. [Gameplay and screenshots](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M6/NATIVE.md)
 
-The starting evidence is the Sprint 16 original `p17-cameo-world.json` (week 1872, SHA-256 `95ed888717b8e4df83d354ba5f0fb695f27bbdd60630476d1a939cea6134a84f`). Its native managed-casting start is a current-engine derivation. Private staged producer, runner and controls are under `~/Studio-M1a/evidence/m6-work` and `m6-tools`. Check the live heavy lock and active jobs before scheduling the next lane. PR #20 remains draft. [M5.1 qualification](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M5.1/RESULTS.md)
+Published engine `35886986d66393f95c69021535f12013edb9c5a3` on `m51-native-television-choices` and Unity `d928acdbe2dba27965e303633e0b37a42bc4991b` on `sprint15-consumer-20261028` use protocol 4, projection 72 and Save51. Passed 12 P17 Bridge cases, 536 focused EditMode, 2,248 full EditMode, 45 affected PlayMode and the macOS build. One reviewer accepted the pair. New CF09 attestation emitted and verified. [Results and limits](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M6/RESULTS.md) · [Attestation](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M6/CF09-ATTESTATION.json)
+
+The original Sprint 16 week-1872 input produced the managed week-1883 starting checkpoint through real core actions. For first continuations, the released film is available before any franchise root exists. The engine quote establishes rights. The guest picker recovered from temporary Bridge contention through **Read page again**. Other continuation types and completed performances have no new M6 native playthrough. [Producer and provenance](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M6/ENTRY.md)
+
+M6 closed. Both heavy-lane locks are absent and the player exited normally. PR #20 remains draft and unmerged at `18c3e8cf`. Control is with the Owner.
 
 ## Previous checkpoint — M5.1 Television commission choices closed
 

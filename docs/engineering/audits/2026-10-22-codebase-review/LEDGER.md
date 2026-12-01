@@ -1,3 +1,7 @@
+## M6 native continuation and featured appearances qualified — 2026-11-30
+
+Engine `35886986d` and Unity `d928acdb` qualified the first-sequel and featured-booking journey. The player committed, cancelled after a fresh review, and reloaded the independent week-1885 digest. All 2,248 EditMode and 45 affected PlayMode cases passed. The exact-pair CF09 attestation was emitted and verified after independent ACCEPT. [M6 results](astra-sprints-22-26/new-host-20261127/M6/RESULTS.md)
+
 ## M5.1 Television commission choices qualified — 2026-11-30
 
 Engine `35886986d` and Unity `eac76351` closed the week-428 no-Laboratory commission route. Both native saves reloaded with the independent week-429 and week-441 full-state digests. Protocol 4, projection 72 and Save51 passed the exact-pair CF09 verification after independent ACCEPT. Full EditMode passed 2,232 and full PlayMode passed 227 with two historical skips. Broad Bridge retained 21 inherited failures and two TODO. [M5.1 results](astra-sprints-22-26/new-host-20261127/M5.1/RESULTS.md)

@@ -1,0 +1,196 @@
+{
+  "supervisor": "m6-native-d928acdbe2dba27965e303633e0b37a42bc4991b-p17-r1",
+  "outcome": "payload=0 wrapper=0 postflight=0",
+  "processExit": 0,
+  "selection": "d928acdbe2dba27965e303633e0b37a42bc4991b",
+  "engine": "35886986d66393f95c69021535f12013edb9c5a3",
+  "engineLogSHA256": "8d4601de265b487210bc66c1420fb2f4247cf613f89f71d62274277cb7ebaca3",
+  "supervisorLogSHA256": "31077cf45a3847ef733cb0a273bf08a1271636049fabca9cce5b36bf9cef2651",
+  "inputSHA256": "af9c2fd882a792f559b8eb40b06f9b9a53d80b15b5b6d7754bb331b17fe05a99",
+  "saveJournal": [
+    {
+      "route": "command",
+      "requestType": "submitIntent",
+      "commandId": "340096baea8749e4a1cfab6293cdc27a",
+      "expectedRevision": 0,
+      "intentId": "intent-v4-0ab116d070e3e1162d5f424d4e983e1cfd4bec73be16ba363402842309eed8eb",
+      "accepted": true,
+      "result": "Greenlight picture",
+      "stateRevision": 1,
+      "stateDigest": "41be04680a759b01cd1661b0e877ca4b9e7341fbcc9387d016ee9da1221201f2",
+      "gameWeek": 1883,
+      "requestSHA256": "13bdd8668199f0f03298d64437d10a3e12de85a1de57ace27c8f47516d2bf156",
+      "responseSHA256": "799defee102435d622f8e47641ed1fe7953662b9dd33627006970dcc505a0665"
+    },
+    {
+      "route": "command",
+      "requestType": "submitIntent",
+      "commandId": "88d0cc646f364a15b773ab723195329f",
+      "expectedRevision": 1,
+      "intentId": "intent-v4-b023a22553aedaf02250c3e86ef654d2c860acc37cf39b70df6b3913cdd371ae",
+      "accepted": true,
+      "result": "The picture is due in Week 1892 \u2014 advance the week",
+      "stateRevision": 2,
+      "stateDigest": "70baee3c2c97dca60a840d0533bf03563fbbe9519d144461270d520e3c72216f",
+      "gameWeek": 1884,
+      "requestSHA256": "15f9d304be26ab731f0b1fbaf251544f543824d4bfd85f9a66af6928faad4f93",
+      "responseSHA256": "54d22a5a51077254eec6e7681cc8849ab4d057abbda9ca1f078b2870b1eed437"
+    },
+    {
+      "route": "command",
+      "requestType": "submitIntent",
+      "commandId": "3bf7d41f3685434fa7440c505fb7818f",
+      "expectedRevision": 2,
+      "intentId": "intent-v4-5343c8386fc914a15498f3010c5d03a22a1a8dc3fc744a479eaa0b08a75569ec",
+      "accepted": true,
+      "result": "Cancel Gary Kingsley's guest appearance (week 1887)",
+      "stateRevision": 3,
+      "stateDigest": "d005593b7354c17e79bdb99084c04fd251da4f78d7eca548529a60320d614406",
+      "gameWeek": 1884,
+      "requestSHA256": "bb809f360c2b64fd070ec7033a29d34846e07677a6da71c0c3dccf2ef7dfb817",
+      "responseSHA256": "8c2a8a5e31e0a4d3a8805348575b8fe89590931bb7911cfb9bac81936469d24a"
+    },
+    {
+      "route": "command",
+      "requestType": "submitIntent",
+      "commandId": "42896a46ef8f4033a297d0de807218d6",
+      "expectedRevision": 3,
+      "intentId": "intent-v4-cbfbf76bf5ca7a94c7b51816536ca4f5060e39f1bbc5f3c14215392264b4d6d4",
+      "accepted": true,
+      "result": "The picture is due in Week 1892 \u2014 advance the week",
+      "stateRevision": 4,
+      "stateDigest": "5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e",
+      "gameWeek": 1885,
+      "requestSHA256": "b67ce00ef6d5157dcec4d7d244d2b4d1ccc5b311ae1b9ce8da13da132ddd27cf",
+      "responseSHA256": "298e67a54ae6c1918eb3316cfdba31cb0e4a0987e6f9aff1c5ccd38b2b0d9771"
+    },
+    {
+      "route": "save",
+      "requestType": null,
+      "commandId": "c3ad8133-8e92-40e1-8aa4-f110de35897b",
+      "expectedRevision": 4,
+      "intentId": null,
+      "accepted": true,
+      "result": "Authoritative TypeScript save captured.",
+      "stateRevision": 4,
+      "stateDigest": "5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e",
+      "gameWeek": 1885,
+      "requestSHA256": "7895c886f92d807804a2004166ea0235e2a83669920b867e0fecb381451a785a",
+      "responseSHA256": "36f1f2a698fcd701521706efa0dd35cd25b75fe02cdb337a76b5ca541b490f0d"
+    }
+  ],
+  "screens": [
+    {
+      "file": "screens/p17-casting-open.jpg",
+      "originalPNG": "317d9eb8451f93bb5d7e837d85299df446dfffb8ced0fc794d4b8a37f2ff8ff9",
+      "publishedSHA256": "21e41005f54b9f0f95be2120f89ce99d32daa059a0aae3f86d260b69cbefbbcd",
+      "week": 1883,
+      "revision": 0,
+      "stateDigest": "abd69f3b43b72911f687c18454d3f5ba5947cb88711bd3676bb05aa6340f5a15"
+    },
+    {
+      "file": "screens/p17-sequel-selected.jpg",
+      "originalPNG": "c43b3d0aa5ff6ea336d1286dfa7e46ad2ae3cb5ba7b75e72488ad20be3c6a07a",
+      "publishedSHA256": "1591c761ecf2c23dc379463f880437c20558b71fd5f760200f2d5880aa2b1e2f",
+      "week": 1883,
+      "revision": 0,
+      "stateDigest": "abd69f3b43b72911f687c18454d3f5ba5947cb88711bd3676bb05aa6340f5a15"
+    },
+    {
+      "file": "screens/p17-refused-remains.jpg",
+      "originalPNG": "3d6fe0ad39527bb7df90d69484efa8403313920bc8d46aa5433c6bd40b0ea79f",
+      "publishedSHA256": "15d32c48639020eb55b536eff48cc16c5e9091c995b56b07194892aa205c7cea",
+      "week": 1883,
+      "revision": 0,
+      "stateDigest": "abd69f3b43b72911f687c18454d3f5ba5947cb88711bd3676bb05aa6340f5a15"
+    },
+    {
+      "file": "screens/p17-guest-selected.jpg",
+      "originalPNG": "47298461d46c3c79ff75b09802e1895558bb609c9cde34134b0e748f507614db",
+      "publishedSHA256": "c651db3f464c456d3e09f1984518274981eff29e03c1fd3f184c41f3f13bdc2d",
+      "week": 1883,
+      "revision": 0,
+      "stateDigest": "abd69f3b43b72911f687c18454d3f5ba5947cb88711bd3676bb05aa6340f5a15"
+    },
+    {
+      "file": "screens/p17-first-quote.jpg",
+      "originalPNG": "ea991b6e170700530b3ea5fc28614ed9d5591cef218c747d640f9bb68f10777c",
+      "publishedSHA256": "ad9df60c3d270bb4ebdb11b4b3ef29db26572cf43584ae77205786c69f9d66b8",
+      "week": 1883,
+      "revision": 0,
+      "stateDigest": "abd69f3b43b72911f687c18454d3f5ba5947cb88711bd3676bb05aa6340f5a15"
+    },
+    {
+      "file": "screens/p17-greenlight-receipt-0.jpg",
+      "originalPNG": "b8086f4170a50df3e0cc58cf9c248160094609ed671ceff58da4f49f5f771066",
+      "publishedSHA256": "fc18291dea10af6ba163a702f4fc1bea934667e9c77f9be69d6804e7cb50a1a6",
+      "week": 1883,
+      "revision": 1,
+      "stateDigest": "41be04680a759b01cd1661b0e877ca4b9e7341fbcc9387d016ee9da1221201f2"
+    },
+    {
+      "file": "screens/p17-reserved-readable.jpg",
+      "originalPNG": "e8e9a0d01dd5f80a1ee7261527ef473208f40a0823115c8580b861acb6a2bef0",
+      "publishedSHA256": "46d5ae142d9cd9bdd16b6f341bdcd6a853b716e707d884cd5c297abbee0c6eb3",
+      "week": 1883,
+      "revision": 1,
+      "stateDigest": "41be04680a759b01cd1661b0e877ca4b9e7341fbcc9387d016ee9da1221201f2"
+    },
+    {
+      "file": "screens/p17-refund-confirm-first.jpg",
+      "originalPNG": "5d0619151df2d4d06fe52fa9d70151fe0de5d3a4d3d176f6f1bf3bc729c6fe1f",
+      "publishedSHA256": "09fab711f26ca880a1d597932090f20dcccf1b93753099e0aff233872cce118e",
+      "week": 1883,
+      "revision": 1,
+      "stateDigest": "41be04680a759b01cd1661b0e877ca4b9e7341fbcc9387d016ee9da1221201f2"
+    },
+    {
+      "file": "screens/p17-stale-withdrawn.jpg",
+      "originalPNG": "e87af6de9660904ca60370e5209b52bf3cf3946abe5c0b3f9af9cec7ceb66729",
+      "publishedSHA256": "0f4d3540715cb5ed80a9c1aef17401fd8e308f4b23e51db5ad193add2b91b73f",
+      "week": 1884,
+      "revision": 2,
+      "stateDigest": "70baee3c2c97dca60a840d0533bf03563fbbe9519d144461270d520e3c72216f"
+    },
+    {
+      "file": "screens/p17-refund-fresh.jpg",
+      "originalPNG": "227a8d83e19dff58c631ec3d4ea06ed5c0e632121c61828797fc6ba4be2fc7b8",
+      "publishedSHA256": "80f8a913eb044b76ead8b903b94a506b4094b000f0fff02396724a2986cae6c8",
+      "week": 1884,
+      "revision": 2,
+      "stateDigest": "70baee3c2c97dca60a840d0533bf03563fbbe9519d144461270d520e3c72216f"
+    },
+    {
+      "file": "screens/p17-cancelled-record.jpg",
+      "originalPNG": "410af1733a99c6e21ee73353c6aa190099da02e2683fd3ca34b1fec2ebd3354b",
+      "publishedSHA256": "31f1ee328f8467438dc60b1560486d37f76da0830d780976dd3c4625536b9e62",
+      "week": 1884,
+      "revision": 3,
+      "stateDigest": "d005593b7354c17e79bdb99084c04fd251da4f78d7eca548529a60320d614406"
+    },
+    {
+      "file": "screens/p17-save-complete.jpg",
+      "originalPNG": "601820e1d1732d7a366bcee167051251c636f0a1c24f6cea6c23c35f129fa86c",
+      "publishedSHA256": "252b85485aff895ac8e6673a86812618a8775cc0cc22362aa24e958cb5f04441",
+      "week": 1885,
+      "revision": 4,
+      "stateDigest": "5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e"
+    },
+    {
+      "file": "screens/p17-reloaded.jpg",
+      "originalPNG": "cbe808913588b4c9766b15047f2c32ec039b97f7dbe2ba66b343b2557b766e25",
+      "publishedSHA256": "e9e12703d0905e0ab8241e108bcf02a52fb1c72309a319448d88ab4b8eda1aaf",
+      "week": 1885,
+      "revision": 0,
+      "stateDigest": "5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e"
+    },
+    {
+      "file": "screens/p17-production-progress-after-load.jpg",
+      "originalPNG": "d1ece7bc2464c0e326f9273b39c5f7b6587df5f9a316b06e55cbc1d7fa70678f",
+      "publishedSHA256": "88cad008f9e8d21f0b0d717ab9d8eb303bb63a90315e08e2e61f810f4c2615a7",
+      "week": 1885,
+      "revision": 0,
+      "stateDigest": "5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e"
+    }
+  ]
+}
