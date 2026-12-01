@@ -1,6 +1,10 @@
 # HANDOFF
 
-## Cold start — M6 continuation and featured appearances qualified
+## Cold start — M7 cross-platform saves in progress
+
+The Owner authorized M7 on published engine `35886986d66393f95c69021535f12013edb9c5a3`, Unity `d928acdbe2dba27965e303633e0b37a42bc4991b` and records `2c7977b9e2d6a46df84de0f386500ab7c0a4a73a`. Codex is coordinating one heavy lane. The engine candidate branch is `m7-cross-platform-saves`. The starting M6 private library is intact. Both producer and consumer changes and independent tests are in progress. Read the [M7 entry](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M7/ENTRY.md) and inspect both lane locks before scheduling a run. Next checkpoint is the outgoing projection capture and official contract generation. PR #20 remains draft.
+
+## Previous checkpoint — M6 continuation and featured appearances qualified
 
 Last writer: Codex, 2026-11-30. The supervised macOS player greenlit *The Bitter Inheritance* as the first direct sequel to *Legend of the Masquerade*. It booked Gary Kingsley for week 1887 and cancelled after a fresh review in week 1884. The engine refunded $80,437 and retained $26,812. After save, load and resume in week 1885, both slots matched the full independent save digest `5e7362d8e12d165c0cec5925e7dbd72dfc3065749d49c13e1956afafe985597e`. [Gameplay and screenshots](docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127/M6/NATIVE.md)
 
