@@ -1123,6 +1123,7 @@ describe('prior protocol-4 acceptance boundary pins', () => {
       'sha256:e2d354dcbae1a6dc93a2367756512c14243b11be202a26107de0c81a4f3e0698', // 840: genuine outgoing projection50 (824/842)
       'sha256:e64a3b659e4247b98631f1caa1f0e9eb0b6016aac92b0f46be590360ff9cee48',
       'sha256:ea5d645f34a472f4710b9273b225d6f15433d6d17ae8ed1af3c03686a225c8c4',
+      'sha256:eb78fa162f65f5b4d953a2b7c7f22d150a0b11a6416c70b46df6cd9f2badb384', // Land acquisition, outgoing projection 78.
       'sha256:eb95add0fc06a54d19998c4707dd0b0ba861a22cfee6d8e6631499beeea18e25',
       // C.3: genuine outgoing52 preserved in953 before the current53 cutover.
       'sha256:f036ccdd62c4ac2a700a27796631e1c4f8c85f9cccfb14ac6850083fb8dba5f2',

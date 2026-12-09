@@ -48,4 +48,12 @@ Open **My Studio** from the lot. Pick a job and compare people against the same 
 
 In the played campaign, Leslie Underwood kept the credit for *Dawn of the Widow* after a $594,646 early release. The studio saved $22,871 per week in payroll and Leslie appeared in Free Agents. Reopening the campaign retained the credit and cash change. A contracted Builder at the same studio, Dolores Rourke, moved the opening of a funded research laboratory from week 21 to week 15.
 
-The engine and browser feature branch starts from `m8-native-alpha`. Use its matching `feature/staff-roster` branch in the Unity client for the native interface. [Unity client](https://github.com/HSpector1/project-studio-unity-visual-spike/tree/feature/staff-roster)
+## Giving a new actor their first credit
+
+During shooting, open the active film and select **Background casting**. Choose a contracted actor with 20 Star Power or less who is free that week and outside the film’s principal cast. The review names the actor, picture, workweek and $250 day fee. Withdrawing before the shoot refunds the fee. A missed shoot also returns it. When the film releases, someone who worked the shoot receives a named background credit, acting and genre experience, and a share of the film’s effect on Star Power. Cast that person in supporting and leading roles on later pictures and compare the resulting track record and next contract ask. [Career and contract tests](../../tests/background-calls.test.ts)
+
+## Making room for a new facility
+
+On the browser lot, open **Expand studio land**. On Mac, open **Build → Buy neighboring land**. Choose a parcel to see its surveyed ground, area, price and cash after purchase. East Yard and South Backlot are available first. Buying East Yard opens the route to Outer East Yard. After purchase, inspect the owned parcel and choose **Build here**. Facilities use the ordinary construction budget, schedule and Builder assignment. The gate and existing buildings keep their addresses. [Parcels, prices and played examples](OWNER-ROLLOUT.md)
+
+Public `main` contains the engine and browser. The Mac interface uses the paired Unity `feature/staff-roster` branch. [Unity client](https://github.com/HSpector1/project-studio-unity-visual-spike/tree/feature/staff-roster)

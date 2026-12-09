@@ -1,4 +1,5 @@
 import { backgroundCastingBoard, BACKGROUND_DAY_FEE } from '../src/core/backgroundCalls.js'
+import { campaignDate } from '../src/core/calendar.js'
 import type { Action, GameState } from '../src/core/types.js'
 import type { AvailableIntent } from './protocol.ts'
 
@@ -23,12 +24,12 @@ export function backgroundSpecs(state: GameState): BackgroundSpec[] {
     for (const person of film.offers) {
       if (person.refusal) continue
       results.push({ productionId:film.productionId, label:`Book ${person.name} · Acting ${person.acting} · Star Power ${Math.round(person.fame)} · ${fee}`,
-        detail:`Pay ${fee} now, in addition to payroll, to book ${person.name} on ${film.title} for week ${film.week}. A missed shooting week refunds the fee. Filmed work earns acting and genre experience when the picture releases.`,
+        detail:`Pay ${fee} now, in addition to payroll, to book ${person.name} on ${film.title} for ${campaignDate(film.week).label}. A missed shooting week refunds the fee. Filmed work earns acting and genre experience when the picture releases.`,
         action:{kind:'bookBackgroundActor',productionId:film.productionId,talentId:person.talentId} })
     }
     const booked = film.calls.find(c=>c.status==='reserved')
     if (booked) results.push({productionId:film.productionId, label:'Withdraw ' + actorName(state,booked.talentId) + ' and refund ' + fee,
-      detail:`Withdraw the unworked week ${booked.week} call on ${film.title}. The studio recovers ${fee} and the actor becomes available.`,
+      detail:`Withdraw the unworked call on ${film.title} for ${campaignDate(booked.week).label}. The studio recovers ${fee} and the actor becomes available.`,
       action:{kind:'cancelBackgroundCall',callId:booked.id}})
   }
   return results
@@ -37,7 +38,7 @@ export function backgroundSpecs(state: GameState): BackgroundSpec[] {
 export function backgroundFilmRows(state: GameState, intents: readonly BackgroundIntent[]) {
   return backgroundBoards(state).map(film => {
     const latest = film.calls.at(-1)
-    const status = latest ? actorName(state,latest.talentId) + ' · Week ' + latest.week + ' · ' +
+    const status = latest ? actorName(state,latest.talentId) + ' · ' + campaignDate(latest.week).label + ' · ' +
       (latest.status === 'reserved' ? 'Call booked' : latest.status === 'performed' ? 'Filmed. Acting credit at release.' : 'Call cancelled and day fee refunded.') : null
     const available = intents.filter(i=>i.spec.productionId===film.productionId).map(i=>i.option)
     return {productionId:film.productionId, title:film.title,

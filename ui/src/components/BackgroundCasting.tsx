@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { backgroundCastingBoard, BACKGROUND_DAY_FEE, type BackgroundCall } from '../engine/adapter.ts'
+import { backgroundCastingBoard, campaignDate, BACKGROUND_DAY_FEE, type BackgroundCall } from '../engine/adapter.ts'
 import { type GameState, type CommitBackgroundCall, type BackgroundCallAction } from '../engine/adapter.ts'
-import { money } from '../format.ts'
+import { money, starPower } from '../format.ts'
 
 const cancelled: Record<NonNullable<BackgroundCall['cancelReason']>, string> = {
   withdrawn: 'Withdrawn', productionCancelled: 'Production cancelled', employmentEnded: 'Contract ended', shootMissed: 'Shooting did not advance',
@@ -18,7 +18,7 @@ export function BackgroundCasting({ state, productionId, commit }: { state: Game
   const current = review?.state === state ? review.action : null
   if (!state.hollywood || state.founding !== null || !state.economyEngagedEver) return null
   function request(action: BackgroundCallAction) { setReview({ state, action }); setError('') }
-  function confirm() {
+  function commitCall() {
     if (!current) return
     const outcome = commit(state, current)
     setReview(null)
@@ -26,7 +26,7 @@ export function BackgroundCasting({ state, productionId, commit }: { state: Game
   }
   return <section className="panel stack" aria-label={'Background casting for ' + board.title}>
     <h3>Background performer</h3>
-    {call && <p role="status">{name} · Week {call.week} · {call.status === 'reserved' ? 'Call booked' :
+    {call && <p role="status">{name} · {campaignDate(call.week).label} · {call.status === 'reserved' ? 'Call booked' :
       call.status === 'performed' ? 'Filmed. Acting credit at release.' : (cancelled[call.cancelReason!] + ' · day fee refunded.')}</p>}
     {board.reason && !call && <p className="hint">{board.reason}</p>}
     {(board.offers.length > 0 || call?.status === 'reserved') && task && task.status !== 'scheduled' &&
@@ -37,7 +37,7 @@ export function BackgroundCasting({ state, productionId, commit }: { state: Game
         <select value={person} onChange={e => { setPerson(e.target.value); setReview(null); setError('') }}>
           <option value="">Select an actor</option>
           {board.offers.map(o => <option key={o.talentId} value={o.talentId} disabled={!!o.refusal}>
-            {o.name} · Acting {o.acting} · Star Power {o.fame}{o.refusal ? ' · ' + o.refusal : ''}
+            {o.name} · Acting {o.acting} · Star Power {starPower(o.fame)}{o.refusal ? ' · ' + o.refusal : ''}
           </option>)}
         </select>
       </label>
@@ -45,9 +45,9 @@ export function BackgroundCasting({ state, productionId, commit }: { state: Game
     </>}
     {call?.status === 'reserved' && !current && <button type="button" onClick={() => request({kind:'cancelBackgroundCall', callId:call.id})}>Review withdrawal</button>}
     {current && <div className="panel stack" aria-label="Background call review">
-      <p>{current.kind === 'bookBackgroundActor' ? 'Book ' + candidate?.name + ' on ' + board.title + ' for week ' + board.week + '? The studio pays ' + money(BACKGROUND_DAY_FEE) + ' now. An unworked call is refunded.' :
+      <p>{current.kind === 'bookBackgroundActor' ? 'Book ' + candidate?.name + ' on ' + board.title + ' for ' + campaignDate(board.week).label + '? The studio pays ' + money(BACKGROUND_DAY_FEE) + ' now. An unworked call is refunded.' :
         'Withdraw ' + name + ' from ' + board.title + ' and refund ' + money(BACKGROUND_DAY_FEE) + '?'}</p>
-      <div className="row"><button className="primary" type="button" onClick={confirm}>{current.kind === 'bookBackgroundActor' ? 'Book day call' : 'Withdraw and refund'}</button>
+      <div className="row"><button className="primary" type="button" onClick={commitCall}>{current.kind === 'bookBackgroundActor' ? 'Book day call' : 'Withdraw and refund'}</button>
       <button type="button" onClick={() => setReview(null)}>Back</button></div>
     </div>}
     {error && <p role="alert">{error}</p>}

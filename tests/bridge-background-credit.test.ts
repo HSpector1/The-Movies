@@ -1,3 +1,4 @@
+import { campaignDate } from '../src/core/calendar.js'
 import { expect, it } from 'vitest'
 import { applyActions, tick, makeSave, exportSave, importSave, migrateToLive } from '../src/core/index.js'
 import { peopleProjection } from '../bridge/people.ts'
@@ -38,6 +39,7 @@ it('opens one production, commits the exact reviewed call and restores its withd
   const before = page()
   const choice = before.backgroundFilms![0]!.options.find(o => o.label.includes(s.talent.find(t=>t.id===backgroundProspect)!.name))!
   expect(choice).toMatchObject({kind:'backgroundCallAction',confirmation:'required',productionId:film})
+  expect(choice.detail).toContain(campaignDate(s.market.tick).label)
   expect(before.guests).toEqual([])
   expect(session.gameState.studio.cash).toBe(s.studio.cash)
   expect(submit(choice.intentId).accepted).toBe(true)
@@ -45,6 +47,7 @@ it('opens one production, commits the exact reviewed call and restores its withd
   session = new BridgeSession(migrateToLive(importSave(exportSave(makeSave(session.gameState)))).state,'restored-background-native')
   expect(submit(choice.intentId).accepted).toBe(false)
   const booked = page().backgroundFilms![0]!
+  expect(booked.detail).toContain(campaignDate(s.market.tick).label)
   expect(booked.detail).toContain('Call booked')
   expect(booked.options).toHaveLength(1)
   expect(submit(booked.options[0]!.intentId).accepted).toBe(true)
