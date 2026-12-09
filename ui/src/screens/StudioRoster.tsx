@@ -6,7 +6,7 @@
 // recomputed here. Renew/release call the adapter action wrappers; on ok the parent
 // receives the next state via onChange.
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { GameState, EmploymentCard } from '../engine/adapter.ts'
 import {
   rosterCards,
@@ -14,10 +14,13 @@ import {
   renewContractAction,
   renewOfferTruths,
   releaseTalentAction,
+  staffJobTitle,
 } from '../engine/adapter.ts'
-import { money, moneyExact, starPower } from '../format.ts'
+import { ageYears, money, moneyExact, starPower } from '../format.ts'
 import { Metric } from '../components/common.tsx'
-import { StaffComparison, StaffDuties, useStaffDirectory, type JobFilter, type SortKey } from './StaffDirectory.tsx'
+import { StaffDuties, scoutingValue, useScoutingColumns, useStaffDirectory, type JobFilter, type ScoutingColumn, type SortKey } from './StaffDirectory.tsx'
+
+import { employeeDevelopment, employeeReleaseReview, noGainOnCreditedWork, type EmployeeDevelopment } from '../engine/adapter.ts'
 
 const STATUS_LABEL: Record<string, string> = {
   contracted: 'Contracted',
@@ -49,11 +52,26 @@ export function StudioRoster({
   /** Generic roster destination without claiming an exact person identity. */
   focusHeadingOnMount?: boolean
 }) {
-  const directory = useStaffDirectory('roster', initialJob)
+  const all = useMemo(() => rosterCards(state), [state])
+  const development = useMemo(() => employeeDevelopment(state, all.map(card => card.profile)), [state, all])
+  const assignments = useMemo(() => new Map(all.map(card => [card.profile.id, employeeReleaseReview(state, card)])), [state, all])
+  const [assignmentFilter, setAssignmentFilter] = useState('all')
+  const scouting = useScoutingColumns(all)
+  const directory = useStaffDirectory('roster', initialJob, scouting.columns, development, assignments)
+  const [noGainOnly, setNoGainOnly] = useState(false)
+  const columns: Array<[SortKey, string]> = [
+    ['name', 'Name'], ['job', 'Job title'], ['age', 'Age'], ['ovr', 'Rating'],
+    ['growth', 'OVR change'], ['credits', 'Credits'], ['salary', 'Weekly pay'],
+    ['remaining', 'Weeks left'], ['assignment', 'Assignment'], ['firstScout', scouting.columns[0].label],
+    ['secondScout', scouting.columns[1].label], ['looks', 'Looks'], ['potential', 'Est. potential'],
+    ['workEthic', 'Work ethic'], ['starPower', 'Star power'],
+  ]
+  if (directory.sort === 'specialty') columns.push(['specialty', 'Peak rating'])
   const [renewalsOnly, setRenewalsOnly] = useState(false)
-  const [pendingRelease, setPendingRelease] = useState<string | null>(null)
+  const [pendingRelease, setPendingRelease] = useState<{ id: string; state: GameState } | null>(null)
+  const [receipt, setReceipt] = useState('')
   const [error, setError] = useState<string | null>(null)
-  const cardRefs = useRef(new Map<string, HTMLDivElement>())
+  const cardRefs = useRef(new Map<string, HTMLTableSectionElement>())
   const headingRef = useRef<HTMLHeadingElement | null>(null)
   const pendingInitialFocus = useRef(focusTalentId ?? null)
   const pendingHeadingFocus = useRef(
@@ -61,8 +79,9 @@ export function StudioRoster({
   )
 
   const payroll = payrollSummary(state)
-  const all = rosterCards(state)
-  const cards = directory.list(all).filter((card) => !renewalsOnly || card.employment.contract?.renewalOpen)
+  const cards = directory.list(all).filter((card) => (!renewalsOnly || card.employment.contract?.renewalOpen) &&
+    (!noGainOnly || noGainOnCreditedWork(development.get(card.profile.id))) &&
+    (assignmentFilter === 'all' || assignmentFilter === assignments.get(card.profile.id)?.assignmentKind))
 
   useEffect(() => {
     const talentId = pendingInitialFocus.current
@@ -94,6 +113,8 @@ export function StudioRoster({
     if (out.ok) {
       setError(null)
       setPendingRelease(null)
+      const card = all.find(employee => employee.profile.id === talentId)
+      if (card?.employment.contract) setReceipt(`${card.profile.name} released · termination paid ${moneyExact(card.employment.contract.terminationCost)}.`)
       onChange(out.next)
     } else {
       setError(out.error)
@@ -162,8 +183,20 @@ export function StudioRoster({
               />
               <span className="hint">Renewals only</span>
             </label>
+            <label>Assignment
+              <select value={assignmentFilter} onChange={event => setAssignmentFilter(event.target.value)}>
+                <option value="all">All assignments</option><option value="available">Available</option>
+                <option value="production">Film production</option><option value="script">Screenplay</option>
+                <option value="research">Research</option><option value="television">Television</option>
+                <option value="construction">Construction</option><option value="upkeep">Set upkeep</option><option value="unavailable">Unavailable</option>
+              </select>
+            </label>
+            <label className="row"><input type="checkbox" checked={noGainOnly} onChange={(event) => setNoGainOnly(event.target.checked)} /> No rating gain on credited work</label>
           </div>
         </div>
+        {scouting.controls}
+        <p className="hint">OVR change and credits cover primary-role film work in weeks {Math.max(0, state.market.tick - 51)}–{state.market.tick} (up to 52 weeks), across studios. A dash means the film measure does not apply.</p>
+        {receipt && <p role="status">{receipt}</p>}
 
         {error !== null && (
           <div className="errbox" role="alert" data-testid="error-box">
@@ -176,15 +209,25 @@ export function StudioRoster({
             No employees match the current filter.
           </div>
         ) : (
-          <div className="staff-list" data-testid="roster-list">
+          <div className="staff-table-scroll" tabIndex={0} role="region" aria-label="Employee comparison">
+            <table className="staff-table" aria-label="My Studio employees" data-testid="roster-list">
+              <thead><tr>{columns.map(([key, label]) =>
+                <th scope="col" key={key} aria-sort={directory.sort === key ? (directory.ascending ? 'ascending' : 'descending') : 'none'}>
+                  <button type="button" onClick={() => directory.orderBy(key)}>{label}
+                    {directory.sort === key && <span aria-hidden="true">{directory.ascending ? ' ↑' : ' ↓'}</span>}
+                  </button>
+                </th>)}</tr></thead>
             {cards.map((card) => (
               <RosterCard
                 key={card.profile.id}
                 card={card}
-                sort={directory.sort}
+                assignmentReview={assignments.get(card.profile.id)!}
+                columns={scouting.columns}
+                showPeak={directory.sort === 'specialty'}
+                development={development.get(card.profile.id)!}
                 state={state}
-                pendingRelease={pendingRelease === card.profile.id}
-                onAskRelease={() => setPendingRelease(card.profile.id)}
+                pendingRelease={pendingRelease?.id === card.profile.id && pendingRelease.state === state}
+                onAskRelease={() => { setError(null); setPendingRelease({ id: card.profile.id, state }) }}
                 onCancelRelease={() => setPendingRelease(null)}
                 onConfirmRelease={() => release(card.profile.id)}
                 onRenew={renew}
@@ -195,6 +238,7 @@ export function StudioRoster({
                 }}
               />
             ))}
+            </table>
           </div>
         )}
       </div>
@@ -206,7 +250,10 @@ export function StudioRoster({
 // termination cost, and renew/release actions.
 function RosterCard({
   card,
-  sort,
+  columns,
+  showPeak,
+  assignmentReview,
+  development,
   state,
   pendingRelease,
   onAskRelease,
@@ -217,7 +264,10 @@ function RosterCard({
   cardRef,
 }: {
   card: EmploymentCard
-  sort: SortKey
+  columns: readonly ScoutingColumn[]
+  showPeak: boolean
+  assignmentReview: ReturnType<typeof employeeReleaseReview>
+  development: EmployeeDevelopment
   state: GameState
   pendingRelease: boolean
   onAskRelease: () => void
@@ -225,7 +275,7 @@ function RosterCard({
   onConfirmRelease: () => void
   onRenew: (talentId: string, termWeeks: number) => void
   onOpenProfile?: ((id: string) => void) | undefined
-  cardRef?: (node: HTMLDivElement | null) => void
+  cardRef?: (node: HTMLTableSectionElement | null) => void
 }) {
   const { profile, employment } = card
   const contract = employment.contract
@@ -239,18 +289,36 @@ function RosterCard({
   const [termsOpen, setTermsOpen] = useState(false)
   const renewOffers = termsOpen && contract?.renewalOpen ? renewOfferTruths(state, id) : []
 
+  const { hold, assignment } = assignmentReview
+  const growth = development.operational ? '—' : development.recorded === 0
+    ? (development.incomplete ? 'Not recorded' : 'No recorded credits')
+    : (development.change > 0 ? '+' : '') + development.change + (development.incomplete ? ' (partial)' : '')
   return (
-    <div
-      className="staff-row"
-      data-testid={`roster-card-${id}`}
-      ref={cardRef}
-      tabIndex={-1}
-    >
-      <StaffComparison sort={sort} card={card} kind="roster" name={<strong>{profile.name}</strong>} action={
-        onOpenProfile && <button type="button" className="linkish" data-testid={`roster-open-profile-${id}`} onClick={() => onOpenProfile(id)}>View profile</button>
-      } />
-      <details className="staff-detail" onToggle={(event) => setTermsOpen(event.currentTarget.open)}>
-        <summary data-testid={`roster-manage-${id}`}>Manage contract</summary>
+    <tbody className="staff-row" data-testid={`roster-card-${id}`} ref={cardRef} tabIndex={-1}>
+      <tr>
+        <th scope="row">
+          <h3>{onOpenProfile
+            ? <button type="button" className="linkish" data-testid={`roster-open-profile-${id}`}
+                aria-label={`View ${profile.name}’s profile`} onClick={() => onOpenProfile(id)}>{profile.name}</button>
+            : profile.name}</h3>
+          <div className="btn-row"><button type="button" className="linkish" data-testid={`roster-manage-${id}`} aria-expanded={termsOpen || pendingRelease}
+          onClick={() => { setTermsOpen(!termsOpen); onCancelRelease() }}>Review contract</button>
+          <button type="button" className="ghost" data-testid={`roster-release-${id}`} disabled={hold !== null || !contract}
+            title={hold ?? undefined} onClick={() => { setTermsOpen(true); onAskRelease() }}>Release</button>
+          </div>
+        </th>
+        <td>{staffJobTitle(profile)}</td><td>{ageYears(profile.age)}</td><td>{primary?.ovr ?? '—'}</td>
+        <td data-stat="growth">{growth}</td>
+        <td data-stat="credits">{development.operational ? '—' : development.incomplete ? `${development.credits} known` : development.credits}</td>
+        <td>{contract ? moneyExact(contract.weeklySalary) : '—'}</td><td>{contract?.remainingWeeks ?? '—'}</td>
+        <td data-testid={`roster-assignment-${id}`}>{hold || assignment}</td>
+        {columns.map(col => <td key={col.key} data-stat={col.key}>{scoutingValue(card, col.key) ?? '—'}</td>)}
+        <td>{profile.scouting.beauty ?? '—'}</td><td>{primary ? `${primary.potentialLow}–${primary.potentialHigh}` : '—'}</td>
+        <td>{profile.workEthic}</td><td>{starPower(profile.fame)}</td>
+        {showPeak && <td>{Math.max(...profile.disciplines.map(d => d.ovr))}</td>}
+
+      </tr>
+      {(termsOpen || pendingRelease) && <tr className="staff-terms-row"><td colSpan={15 + Number(showPeak)}>
         <div className="stack">
           <StaffDuties card={card} />
           <div className="row" style={{ gap: 16 }}>
@@ -286,31 +354,30 @@ function RosterCard({
             <span className="hint">Status</span>
             <span className="mono">{STATUS_LABEL[employment.status] ?? employment.status}</span>
           </div>
-          {!profile.available && profile.engagedIn && (
-            <p className="hint" data-testid={`roster-assignment-${id}`}>
-              {profile.assignmentKind === 'script'
-                ? `${profile.engagedIn} — unavailable until the screenplay reaches review.`
-                : profile.assignmentKind === 'research'
-                  ? `${profile.engagedIn} — pause or cancel research to free this Scientist.`
-                  : `Working on ${profile.engagedIn} — busy until it releases.`}
-            </p>
-          )}
-
           {contract === null ? (
             <p className="hint">No active contract.</p>
           ) : (
             <>
               <div className="row" style={{ gap: 24 }}>
                 <Metric label="Annual salary" small testid={`roster-salary-${id}`}>
-                  {money(contract.annualSalary)}
+                  {moneyExact(contract.annualSalary)}
+                </Metric>
+                <Metric label="Signed term" small>
+                  {contract.termWeeks} weeks · signed week {contract.startWeek}
+                </Metric>
+                <Metric label="Signing bonus paid" small>
+                  {moneyExact(contract.signingBonus)}
                 </Metric>
                 <Metric label="Contract ends" small testid={`roster-ends-${id}`}>
                   week {contract.endWeekExclusive} · {(contract.remainingWeeks / 52).toFixed(1)} yr left
                 </Metric>
                 <Metric label="Termination cost" small testid={`roster-termcost-${id}`}>
-                  {money(contract.terminationCost)}
+                  {moneyExact(contract.terminationCost)}
                 </Metric>
               </div>
+              {development.incomplete && !development.operational && <p className="hint">
+                Some releases in this period lack complete credit or rating records. The change shown includes only recorded primary-role work.
+              </p>}
 
               {contract.renewalOpen && (
                 <div className="stack" data-testid={`roster-renew-${id}`}>
@@ -346,38 +413,15 @@ function RosterCard({
             </>
           )}
 
-          <div className="btn-row">
-            {pendingRelease ? (
-              <>
-                <button
-                  className="primary"
-                  onClick={onConfirmRelease}
-                  data-testid={`roster-confirm-release-${id}`}
-                >
-                  Confirm release · costs {money(contract?.terminationCost ?? 0)}
-                </button>
-                <button className="ghost" onClick={onCancelRelease} data-testid={`roster-cancel-release-${id}`}>
-                  Cancel
-                </button>
-              </>
-            ) : (
-              <button
-                className="ghost"
-                onClick={onAskRelease}
-                disabled={profile.assignmentKind === 'script'}
-                title={
-                  profile.assignmentKind === 'script'
-                    ? 'This contract cannot be released until the screenplay reaches review.'
-                    : undefined
-                }
-                data-testid={`roster-release-${id}`}
-              >
-                Release
-              </button>
-            )}
-          </div>
+          {pendingRelease && contract && <div className="btn-row" aria-label={`Release ${profile.name}`}>
+            <span>End {profile.name}’s employment now for {moneyExact(contract.terminationCost)}?</span>
+            <button type="button" className="primary" onClick={onConfirmRelease} data-testid={`roster-confirm-release-${id}`}>
+              Confirm release · {moneyExact(contract.terminationCost)}
+            </button>
+            <button type="button" className="ghost" onClick={onCancelRelease} data-testid={`roster-cancel-release-${id}`}>Cancel</button>
+          </div>}
         </div>
-      </details>
-    </div>
+      </td></tr>}
+    </tbody>
   )
 }

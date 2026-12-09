@@ -161,7 +161,7 @@ describe('D-17A/T5 — the release confirm still shows the termination cost', ()
     render(<StudioRoster state={state} onChange={noop} onBack={noop} />)
     fireEvent.click(screen.getByTestId(`roster-release-${card.profile.id}`))
     const confirm = screen.getByTestId(`roster-confirm-release-${card.profile.id}`)
-    expect(confirm.textContent).toContain(money(card.employment.contract!.terminationCost))
+    expect(confirm.textContent).toContain(moneyExact(card.employment.contract!.terminationCost))
   })
 })
 

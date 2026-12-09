@@ -1,6 +1,6 @@
 import { activeContract, assignmentBlockedTalentIds, weeklySalary } from './employment.js'
 import { isOperatingStudio } from './operatingState.js'
-import { blueprintById, blueprintByLedgerNote } from './placement.js'
+import { blueprintById, blueprintByLedgerNote, placedStudioFacility } from './placement.js'
 import { supportJob } from './staffJobs.js'
 import type { ConstructionBuilderBooking, GameState, StudioPlacement } from './types.js'
 
@@ -10,6 +10,12 @@ export const isBuilderWorking = (booking: ConstructionBuilderBooking, week: numb
 
 export function activeConstructionBuilder(state: GameState, placementId: number): ConstructionBuilderBooking | null {
   return state.placement.builderBookings?.find(b => b.placementId === placementId && isBuilderWorking(b, state.market.tick)) ?? null
+}
+
+export function constructionDuty(state: GameState, talentId: string): string | null {
+  const booking = state.placement.builderBookings?.find(b => b.talentId === talentId && isBuilderWorking(b, state.market.tick))
+  const site = booking && state.placement.facilities.find(p => p.id === booking.placementId)
+  return site ? `Building ${placedStudioFacility(site).name} (site ${site.id})` : null
 }
 
 export function isConstructionBuilderSite(state: GameState, placementId: number): boolean {

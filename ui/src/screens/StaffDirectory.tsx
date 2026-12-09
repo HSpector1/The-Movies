@@ -1,17 +1,20 @@
 // Shared comparison columns and controls for the studio roster and hiring market.
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
-import { offerObligation, staffJobTitle, STAFF_JOB_TITLES, type EmploymentCard } from '../engine/adapter.ts'
+import { GENRE_ORDER, offerObligation, staffJobTitle, STAFF_JOB_TITLES, type EmploymentCard } from '../engine/adapter.ts'
+import { genreLabel } from '../content.ts'
+import type { EmployeeDevelopment } from '../engine/adapter.ts'
 import { ageYears, moneyExact, starPower } from '../format.ts'
 
 type ListKind = 'roster' | 'market' | 'freelance'
 export type JobFilter = 'all' | typeof STAFF_JOB_TITLES[number]
-export type SortKey = 'name' | 'job' | 'age' | 'ovr' | 'salary' | 'bonus' | 'starPower' | 'potential' | 'workEthic' | 'contractValue' | 'specialty' | 'firstScout' | 'secondScout' | 'looks'
+export type SortKey = 'name' | 'job' | 'age' | 'ovr' | 'salary' | 'bonus' | 'starPower' | 'potential' | 'workEthic' | 'contractValue' | 'specialty' | 'firstScout' | 'secondScout' | 'looks' | 'growth' | 'credits' | 'remaining' | 'assignment'
 
 const SORT_LABELS: Record<SortKey, string> = {
   name: 'Name', job: 'Job title', age: 'Age', ovr: 'Role rating', salary: 'Pay', bonus: 'Signing bonus',
   starPower: 'Star power', potential: 'Potential', workEthic: 'Work ethic',
   contractValue: 'Contract value', specialty: 'Highest discipline rating',
+  growth: 'Recorded OVR change', credits: 'Primary-role credits', remaining: 'Weeks left', assignment: 'Assignment',
   looks: 'Looks', firstScout: 'First scouting rating', secondScout: 'Second scouting rating',
 }
 
@@ -33,10 +36,46 @@ export function scoutingValue(card: EmploymentCard, key: string) {
     scouting.attributes.find((item) => item.key === key)?.rating
 }
 
-function sortValue(card: EmploymentCard, key: SortKey, kind: ListKind, scoutColumns?: readonly ScoutingColumn[]) {
+export function useScoutingColumns(cards: readonly EmploymentCard[]) {
+  const skills = useMemo(() => {
+    const available = new Map<string, string>()
+    for (const card of cards) for (const skill of card.profile.scouting.attributes) available.set(skill.key, skill.label)
+    return [...available].map(([key, label]) => ({ key, label })).sort((a, b) => a.label.localeCompare(b.label))
+  }, [cards])
+  const genres = GENRE_ORDER.map(genre => ({ key: genre, label: genreLabel(genre) }))
+  const [columns, setColumns] = useState<readonly [ScoutingColumn, ScoutingColumn]>([
+    { key: 'comedy', label: 'Comedy' }, { key: 'drama', label: 'Drama' },
+  ])
+  const controls = <div className="staff-controls scouting-controls">
+    {columns.map((column, index) => <label key={index}>{index === 0 ? 'Compare' : 'With'}
+      <select aria-label={index === 0 ? 'First scouting column' : 'Second scouting column'} value={column.key} onChange={event => {
+        const selected = [...genres, ...skills].find(option => option.key === event.target.value)
+        if (selected) setColumns(index === 0 ? [selected, columns[1]] : [columns[0], selected])
+      }}>
+        {([['Genre aptitude', genres], ['Role skills', skills]] as const).map(([group, options]) =>
+          <optgroup key={group} label={group}>{options.map(option => <option key={option.key} value={option.key}
+            disabled={option.key === columns[1-index]?.key}>{option.label}</option>)}</optgroup>)}
+      </select>
+    </label>)}
+    <span className="hint">Genre and skill ratings 1–99 · — outside this job</span>
+  </div>
+  return { columns, controls }
+}
+
+function sortValue(card: EmploymentCard, key: SortKey, kind: ListKind, scoutColumns?: readonly ScoutingColumn[], development?: ReadonlyMap<string, EmployeeDevelopment>, assignment?: ReadonlyMap<string, { assignment: string }>) {
   const { profile } = card
   const primary = profile.disciplines.find((d) => d.isPrimary)
   switch (key) {
+    case 'growth': {
+      const report = development?.get(profile.id)
+      return report?.recorded && !report.operational ? report.change : undefined
+    }
+    case 'credits': {
+      const report = development?.get(profile.id)
+      return report && !report.operational && (report.credits > 0 || !report.incomplete) ? report.credits : undefined
+    }
+    case 'remaining': return card.employment.contract?.remainingWeeks
+    case 'assignment': return assignment?.get(profile.id)?.assignment
     case 'name': return profile.name
     case 'job': return staffJobTitle(profile)
     case 'age': return Math.floor(profile.age)
@@ -58,7 +97,7 @@ function sortValue(card: EmploymentCard, key: SortKey, kind: ListKind, scoutColu
   }
 }
 
-export function useStaffDirectory(kind: 'roster' | 'market', initialJob: JobFilter = 'all', scoutColumns?: readonly ScoutingColumn[]) {
+export function useStaffDirectory(kind: 'roster' | 'market', initialJob: JobFilter = 'all', scoutColumns?: readonly ScoutingColumn[], development?: ReadonlyMap<string, EmployeeDevelopment>, assignment?: ReadonlyMap<string, { assignment: string }>) {
   const [job, setJob] = useState(initialJob)
   const [maxAge, setMaxAge] = useState('')
   const [minStar, setMinStar] = useState('')
@@ -71,8 +110,8 @@ export function useStaffDirectory(kind: 'roster' | 'market', initialJob: JobFilt
       (job === 'all' || staffJobTitle(profile) === job) && (!maxAge || Math.floor(profile.age) <= Number(maxAge)) &&
       (!minStar || Math.round(profile.fame) >= Number(minStar)))
     return filtered.sort((a, b) => {
-      const av = sortValue(a, sort, listKind, scoutColumns)
-      const bv = sortValue(b, sort, listKind, scoutColumns)
+      const av = sortValue(a, sort, listKind, scoutColumns, development, assignment)
+      const bv = sortValue(b, sort, listKind, scoutColumns, development, assignment)
       if (av === undefined && bv !== undefined) return 1
       if (bv === undefined && av !== undefined) return -1
       const result = typeof av === 'number' && typeof bv === 'number'
@@ -98,18 +137,18 @@ export function useStaffDirectory(kind: 'roster' | 'market', initialJob: JobFilt
           {STAFF_JOB_TITLES.map((title) => <option key={title}>{title}</option>)}
         </select>
       </label>
-      {kind === 'market' && <label>Max age
+      <label>Max age
         <input type="number" min={18} max={120} placeholder="Any" value={maxAge} onChange={(event) => setMaxAge(event.target.value)} />
-      </label>}
-      {kind === 'market' && <label>Min star power
+      </label>
+      <label>Min star power
         <input type="number" min={0} max={100} placeholder="Any" value={minStar} onChange={(event) => setMinStar(event.target.value)} />
-      </label>}
+      </label>
       <label>Sort by
         <select data-testid={listId + '-sort'} value={sort} onChange={(e) => {
           const key = e.target.value as SortKey
           orderBy(key)
         }}>
-          {(Object.keys(SORT_LABELS) as SortKey[]).filter((k) => kind === 'market' || !['contractValue', 'bonus', 'firstScout', 'secondScout'].includes(k)).map((k) => (
+          {(Object.keys(SORT_LABELS) as SortKey[]).filter((k) => kind === 'market' ? !['growth', 'credits', 'remaining', 'assignment'].includes(k) : !['contractValue', 'bonus'].includes(k)).map((k) => (
             <option key={k} value={k}>{k === 'firstScout' ? scoutColumns?.[0]?.label : k === 'secondScout' ? scoutColumns?.[1]?.label : SORT_LABELS[k]}</option>
           ))}
         </select>

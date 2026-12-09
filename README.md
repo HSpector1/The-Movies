@@ -66,7 +66,7 @@ npm run preview
 
 ## Major Docs
 
-Start with the current repository docs, not the GitHub landing branch if it is stale.
+The [owner expansion plan](docs/design/OWNER-ROLLOUT.md) tracks the playable features, acceptance checks and remaining work. The [handoff](HANDOFF.md) identifies the paired engine and Mac builds.
 
 - [PROJECT-STUDIO-SUCCESS-BLUEPRINT.md](PROJECT-STUDIO-SUCCESS-BLUEPRINT.md) - destination, product bar, permanent development laws, and long-term successor standard.
 - [THE-MOVIES-PARITY-MASTER-PLAN.md](THE-MOVIES-PARITY-MASTER-PLAN.md) - sequencing, parity gaps, campaign framing, and test gates.

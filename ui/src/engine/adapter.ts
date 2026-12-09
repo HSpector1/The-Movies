@@ -21,6 +21,11 @@ import { buyerScriptConcepts, isStudioSupportStaff } from '../../../src/core/ind
 // The core is pure and deterministic; this adapter adds no randomness of its own
 // (no Math.random anywhere) and never mutates GameState outside engine actions.
 
+import { staffJobTitle as coreStaffJobTitle } from '../../../src/core/staffJobs.ts'
+import { releaseRefusal } from '../../../src/core/corporateConditionLive.ts'
+import { constructionDuty } from '../../../src/core/constructionBuilders.ts'
+import { technologyEntry } from '../../../src/core/technologyCatalogue.ts'
+import { tvSeasonEngaging } from '../../../src/core/tvReaders.ts'
 import {
   flattenParticipants,
   forecastHistoryForOwner,
@@ -1491,7 +1496,7 @@ export function talentAssignmentContext(
 
   for (const project of state.technology?.projects ?? []) {
     if (project.status === 'active' && project.seats.some(seat => seat.releasedWeek === null && seat.talentId === talentId)) {
-      work.push({ kind: 'research', assignmentId: project.id, label: 'Synchronized sound research' })
+      work.push({ kind: 'research', assignmentId: project.id, label: `${technologyEntry(project.technologyId).name} research` })
     }
   }
 
@@ -1539,7 +1544,7 @@ function engagedTalentIds(state: GameState): Map<string, TalentAssignmentView> {
   }
   for (const project of state.technology?.projects ?? []) {
     if (project.status !== 'active') continue
-    for (const seat of project.seats) if (seat.releasedWeek === null) busy.set(seat.talentId, { kind: 'research', label: 'Synchronized sound research' })
+    for (const seat of project.seats) if (seat.releasedWeek === null) busy.set(seat.talentId, { kind: 'research', label: `${technologyEntry(project.technologyId).name} research` })
   }
   return busy
 }
@@ -4220,6 +4225,26 @@ export function renewOfferTruths(state: GameState, talentId: string): OfferTruth
 }
 
 // ── employment cards (a rich TalentProfile + employment info) ──
+export { employeeDevelopment, noGainOnCreditedWork, EMPLOYEE_DEVELOPMENT_WEEKS, type EmployeeDevelopment } from '../../../src/core/employeeDevelopment.ts'
+
+export function employeeReleaseReview(state: GameState, card: EmploymentCard) {
+  const { profile } = card
+  const season = tvSeasonEngaging(state.television, profile.id)
+  const seriesTitle = season && state.television?.series.find(series => series.seriesId === season.seriesId)?.title
+  const tvAssignment = season ? (seriesTitle ?? 'Television season') : null
+  const refusal = releaseRefusal(state, state.hollywood?.playerStudioId ?? '', profile.id)
+  const hold = profile.assignmentKind === 'script' ? `${profile.engagedIn} — unavailable until the screenplay reaches review.`
+    : tvAssignment ? `Working on ${tvAssignment} until the season is delivered or cancelled.`
+    : refusal && profile.engagedIn ? `Working on ${profile.engagedIn} until it releases.` : refusal
+  const job = coreStaffJobTitle(profile)
+  const site = constructionDuty(state, profile.id)
+  const assignment = tvAssignment ?? site ?? profile.engagedIn ?? (job === 'Cleaner' || job === 'Builder'
+    ? 'Set upkeep' : profile.available ? 'Available' : 'Unavailable')
+  const assignmentKind = tvAssignment ? 'television' : site ? 'construction' : profile.assignmentKind ?? (job === 'Cleaner' || job === 'Builder'
+    ? 'upkeep' : profile.available ? 'available' : 'unavailable')
+  return { hold, assignment, assignmentKind }
+}
+
 export type EmploymentCard = { profile: TalentProfile; employment: EmploymentInfo }
 function employmentCard(state: GameState, id: string): EmploymentCard {
   return { profile: talentProfile(state, id)!, employment: employmentInfo(state, id) }

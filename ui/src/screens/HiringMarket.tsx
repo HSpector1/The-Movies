@@ -17,13 +17,11 @@ import {
   selectCash,
   offerObligation,
   staffJobTitle,
-  GENRE_ORDER,
 } from '../engine/adapter.ts'
 import { money, moneyExact, starPower, ageYears } from '../format.ts'
-import { genreLabel } from '../content.ts'
 import { CrossoverCreator } from './CrossoverCreator.tsx'
 import { Metric } from '../components/common.tsx'
-import { StaffComparison, StaffDuties, referenceOffer, scoutingValue, useStaffDirectory, type JobFilter, type ScoutingColumn, type SortKey } from './StaffDirectory.tsx'
+import { StaffComparison, StaffDuties, referenceOffer, scoutingValue, useScoutingColumns, useStaffDirectory, type JobFilter, type ScoutingColumn, type SortKey } from './StaffDirectory.tsx'
 
 const baseColumns: ReadonlyArray<[SortKey, string]> = [
   ['name', 'Name'], ['job', 'Job title'], ['age', 'Age'], ['ovr', 'Rating'],
@@ -52,16 +50,7 @@ export function HiringMarket({
   focusTalentId?: string
 }) {
   const market = useMemo(() => hiringMarketCards(state).filter((card) => card.employment.offerOptions.length > 0), [state])
-  const skills = useMemo(() => {
-    const available = new Map<string, string>()
-    for (const card of market) for (const skill of card.profile.scouting.attributes) available.set(skill.key, skill.label)
-    return [...available].map(([key, label]) => ({ key, label })).sort((a, b) => a.label.localeCompare(b.label))
-  }, [market])
-  const genres = GENRE_ORDER.map((genre) => ({ key: genre, label: genreLabel(genre) }))
-  const scoutGroups: ReadonlyArray<[string, readonly ScoutingColumn[]]> = [['Genre aptitude', genres], ['Role skills', skills]]
-  const [scoutColumns, setScoutColumns] = useState<readonly [ScoutingColumn, ScoutingColumn]>([
-    { key: 'comedy', label: 'Comedy' }, { key: 'drama', label: 'Drama' },
-  ])
+  const { columns: scoutColumns, controls: scoutingControls } = useScoutingColumns(market)
   const columns: ReadonlyArray<[SortKey, string]> = [
     ...baseColumns.slice(0, 4), ['firstScout', scoutColumns[0].label], ['secondScout', scoutColumns[1].label],
     ...baseColumns.slice(4),
@@ -201,25 +190,7 @@ export function HiringMarket({
           </button>
           {directory.controls}
         </div>
-        <div className="staff-controls scouting-controls">
-          {scoutColumns.map((column, index) => (
-            <label key={index}>{index === 0 ? 'Compare' : 'With'}
-              <select aria-label={index === 0 ? 'First scouting column' : 'Second scouting column'} value={column.key}
-                onChange={(event) => {
-                  const selected = [...genres, ...skills].find((option) => option.key === event.target.value)!
-                  setScoutColumns(index === 0 ? [selected, scoutColumns[1]] : [scoutColumns[0], selected])
-                }}>
-                {scoutGroups.map(([group, entries]) => (
-                  <optgroup key={group} label={group}>
-                    {entries.map((option) => <option key={option.key} value={option.key}
-                      disabled={scoutColumns[1 - index]?.key === option.key}>{option.label}</option>)}
-                  </optgroup>
-                ))}
-              </select>
-            </label>
-          ))}
-          <span className="hint">Genre and skill ratings 1–99 · — outside this job</span>
-        </div>
+        {scoutingControls}
         <p className="hint">
           Weekly ask and signing bonus are for a one-year contract. Review terms to choose a different length.
         </p>

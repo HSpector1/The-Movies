@@ -9,6 +9,7 @@
 // late reduction and settlement are pinned in p18-delivery.test.ts). RED at ecbc42c9 by assertion.
 
 import { beforeAll, describe, expect, it } from 'vitest'
+import { contractActionDecisions } from '../bridge/contract.js'
 import { applyActions } from '../src/core/actions.js'
 import { busyTalentIds } from '../src/core/employment.js'
 import { prepareLiveWritingContext } from '../src/core/liveRetirementWriting.js'
@@ -209,6 +210,9 @@ describe('P18 work — capacity through the same owners as films', () => {
   it('a season person cannot be released early while the season engages them', () => {
     expect(weeks.length).toBeGreaterThan(0)
     const mid = weeks[Math.min(5, weeks.length - 1)]!
+    const decisions = contractActionDecisions(mid, route.roster.directorId)
+    expect(decisions.releaseAvailable).toBe(false)
+    expect(decisions.releaseReason).toContain('television season')
     expect(() => applyActions(mid, [{ kind: 'releaseTalent', talentId: route.roster.directorId }]))
       .toThrow(new RegExp(`engaged on live television season "${season(mid).seasonId}"`))
   })

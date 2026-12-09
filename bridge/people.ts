@@ -33,6 +33,8 @@ import {
   talentProfile,
 } from '../ui/src/engine/adapter.ts'
 import type { GameState, TalentProfile } from '../ui/src/engine/adapter.ts'
+import { constructionDuty } from '../src/core/constructionBuilders.ts'
+import { tvSeasonEngaging } from '../src/core/tvReaders.ts'
 import { studioPresence } from '../src/core/presence.ts'
 import { campaignDate } from '../src/core/calendar.ts'
 import { ordinaryRenewalWindow } from '../src/core/studioCalendar.ts'
@@ -634,6 +636,12 @@ function availabilityOf(status: EmploymentStatus, busy: boolean, ambiguous: bool
 function buildWork(state: GameState, talentId: string): BridgePersonWorkSnapshot {
   const other=rivalEmployment(state,talentId,state.market.tick)
   if(other)return {kind:'undisclosed',assignmentKind:null,assignmentId:null,label:null,reason:'Another studio’s current assignments are not disclosed. Open the public Industry record for announced films and credits.'}
+  const site = constructionDuty(state, talentId)
+  const season = tvSeasonEngaging(state.television, talentId)
+  if (site || season) {
+    const series = season && state.television?.series.find(s => s.seriesId === season.seriesId)
+    return { kind: 'assigned', assignmentKind: null, assignmentId: null, label: site ?? `Television · ${series?.title ?? season!.seasonId}`, reason: null }
+  }
   const context = talentAssignmentContext(state, talentId)
   if (context.kind === 'assigned') {
     return {

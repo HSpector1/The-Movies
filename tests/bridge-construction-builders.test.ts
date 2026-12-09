@@ -48,6 +48,8 @@ describe('live physical construction crew', () => {
     expect(other.intent!.intentId).not.toBe(assignment.intent!.intentId)
     expect(submit(first, assignment.intent!.intentId, 'hire-first').accepted).toBe(true)
     const recovered = BridgeSession.fromRuntimeCheckpoint(loadBridgeRuntimeCheckpoint(first.exportRuntimeCheckpointEncoded().encoded).hydrated)
+    const employee = recovered.snapshot().snapshot.talent.talent.roster.rows.find(row => row.talentId === builder)
+    expect(employee?.currentWork).toMatch(/Building .*site 1/)
     const held = crew(recovered, 'placed-2').actions[0]!
     expect(held.enabled).toBe(false)
     expect(held.disabledReason).toContain('another construction site')
