@@ -52,9 +52,11 @@ In the played campaign, Leslie Underwood kept the credit for *Dawn of the Widow*
 
 During shooting, open the active film and select **Background casting**. Choose a contracted actor with 20 Star Power or less who is free that week and outside the film’s principal cast. The review names the actor, picture, workweek and $250 day fee. Withdrawing before the shoot refunds the fee. A missed shoot also returns it. When the film releases, someone who worked the shoot receives a named background credit, acting and genre experience, and a share of the film’s effect on Star Power. Cast that person in supporting and leading roles on later pictures and compare the resulting track record and next contract ask. [Career and contract tests](../../tests/background-calls.test.ts)
 
+Alma Nakamura started with 3 Star Power at age 18. After a background credit, supporting work and a run of leads, *The Forgotten Undertaker* took her to 60.65 at age 26. At 60 the forecast treats a lead as having an established track record. Across three renewals her signed annual salary rose from $149,891 to $843,798. Replay the 31-film career with `npm run proof:background-career`. [Campaign decisions and saved career](../../scripts/prove-background-career.ts)
+
 ## Putting the Research Laboratory to work
 
-Open a placed **Research Laboratory**, compare scientists for the project, assign a seat and choose a budget. Synchronized sound rewards acoustics skill. Lighting control rewards engineering. After research, pay to equip the facility and use the equipment on a new picture. In two matched campaigns, early research brought sound and lighting into operation 126 weeks before commercial purchase. Lighting cut preparation for a ballroom reveal from four units to two. An ordinary interior still took one. [Research and purchase playthroughs in the simulation](../../tests/technology-acquisition-to-release.test.ts)
+Open a placed **Research Laboratory**, compare scientists for the project, assign a seat and choose a budget. Synchronized sound rewards acoustics skill. Lighting control rewards engineering. After research, pay to equip the facility and use the equipment on a new picture. In two matched campaigns, early research brought sound and lighting into operation 126 weeks before commercial purchase. Lighting cut preparation for a ballroom reveal from four units to two. An ordinary interior still took one. [Research and purchase playthroughs in the simulation](../../tests/bridge-technology-acquisition-to-release.test.ts)
 
 ## Making room for a new facility
 

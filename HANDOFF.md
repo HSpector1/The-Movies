@@ -23,7 +23,7 @@ The 79 browser suite passed 2,781 tests with five skips. Mac passed 22 Build/app
 
 ## Next work
 
-Finish the supervised Production release commitment and final publication of 79. The disposable release-ready campaign is named in `~/Studio-Roster/checks/careers79-release-ready-profile.txt`. The isolated native implementation is in `production-release-ui`. The reproducible 31-film career trace belongs under P01. After this checkpoint, take the next open rollout ID. T03 covers the third technology with prerequisites, L03 covers editable roads and H10 needs the owner’s own playtest.
+Finish the supervised Production release commitment and final publication of 79. The disposable release-ready campaign is named in `~/Studio-Roster/checks/careers79-release-ready-profile.txt`. The isolated native implementation is in `production-release-ui`. Run `npm run proof:background-career` for the 420-week path from a 3-Star-Power extra to a 60.65 lead on the 31st credited release; see P01 for the salary and forecast effects. The paired T01 test runs under the bridge TypeScript configuration because it exercises published laboratory choices. After this checkpoint, take the next open rollout ID. T03 covers the third technology with prerequisites, L03 covers editable roads and H10 needs the owner’s own playtest.
 
 ## Auto snapshot
 <!-- AUTO:BEGIN (handoff_guard.py rewrites this block) -->
