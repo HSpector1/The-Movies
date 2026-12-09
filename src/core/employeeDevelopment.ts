@@ -42,6 +42,10 @@ export function employeeDevelopment(
   for (const events of [state.careerEvents, state.hollywood?.careerEvents ?? []]) {
     for (const e of events) if (inWindow(e.releaseWeek)) credit(e.talentId, e.discipline, e.filmId, e.ovrAfter - e.ovrBefore)
   }
+  for (const call of state.backgroundCalls ?? []) {
+    const earned = call.credit
+    if (earned && inWindow(earned.releaseWeek)) credit(call.talentId, 'acting', call.productionId, earned.actingAfter - earned.actingBefore)
+  }
   for (const booking of state.cameos?.bookings ?? []) {
     const e = booking.careerEvent
     if (e && inWindow(e.releaseWeek)) credit(e.talentId, e.discipline, e.filmId, e.ovrAfter - e.ovrBefore)

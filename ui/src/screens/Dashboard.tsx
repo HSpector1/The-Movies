@@ -7,6 +7,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type {
   ActionOutcome,
+  CommitBackgroundCall,
   GameState,
   FilmResult,
   RunView,
@@ -36,6 +37,7 @@ import {
 import { money, score } from '../format.ts'
 import { Metric, StandingBar } from '../components/common.tsx'
 import { AffordabilityScopesCard } from '../components/AffordabilityScopes.tsx'
+import { BackgroundCasting } from '../components/BackgroundCasting.tsx'
 import { ProductionBoard } from '../components/ProductionBoard.tsx'
 import { FeaturedBookingsCard } from '../components/P17Continuation.tsx'
 import { SeasonCard } from '../components/P18Season.tsx'
@@ -68,6 +70,7 @@ export function Dashboard({
   onOpenClipping,
   onPublicize,
   onProductionCommand,
+  onBackgroundCall,
   onCommitPictureToRelease,
   onCancelCameoBooking,
   onCancelTvSeason,
@@ -114,6 +117,7 @@ export function Dashboard({
   // reconstructed from persisted state, so it works even for imported saves.
   onOpenClipping?: (film: FilmResult) => void
   onPublicize?: (tier: PublicityTier) => void
+  onBackgroundCall?: CommitBackgroundCall
   onProductionCommand?: (command: ProductionCommandView) => void
   onCommitPictureToRelease?: (productionId: string) => void
   /** P17: explicitly cancel one reserved featured appearance; the outcome lets the card show a refusal. */
@@ -670,6 +674,7 @@ export function Dashboard({
 
       <ProductionBoard
         board={board}
+        {...(onBackgroundCall ? { backgroundCasting: (id: string) => <BackgroundCasting state={state} productionId={id} commit={onBackgroundCall} /> } : {})}
         {...(onProductionCommand ? { onCommand: onProductionCommand } : {})}
         {...(focusProductionId ? { focusProductionId } : {})}
       />

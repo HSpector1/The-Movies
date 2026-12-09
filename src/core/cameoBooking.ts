@@ -27,6 +27,7 @@ import {
   type CameoRefund,
 } from './cameo.js'
 import { assignmentRefusal } from './careerLifecycle.js'
+import { appearanceWorked } from './backgroundCalls.js'
 import { busyTalentIds, economyEngaged } from './employment.js'
 import { studioEmployerId } from './hollywood.js'
 import { productionPhaseForRemainingTicksOrNull } from './productionPhases.js'
@@ -111,7 +112,7 @@ export function cameoQuote(state: GameState, args: { talentId: string; workWeek:
   if (otherWeeks.includes(workWeek)) return refuse(`${talent.id} already holds a guest reservation for week ${workWeek}`)
   // ponytail: the one availability set, read as open-ended; a seat whose picture releases before the work week, or a
   // draft due before it, over-refuses. Read their end weeks if play needs that interval.
-  if (busyTalentIds(state).has(talent.id)) return refuse(`${talent.id} holds actual work (a production seat, writing or research assignment) that a week-${workWeek} appearance would overlap`)
+  if (busyTalentIds(state, workWeek).has(talent.id)) return refuse(`${talent.id} holds actual work (a production seat, writing or research assignment) that a week-${workWeek} appearance would overlap`)
   // Studio-aware exclusivity: never another studio's employee, now or in the work week.
   const employerAtWork = studioEmployerId(state, talent.id, workWeek)
   for (const employer of [studioEmployerId(state, talent.id, week), employerAtWork]) {
@@ -281,8 +282,7 @@ export function resolveCameoWeek(
     const before = ctx.before.find((p) => p.id === b.productionId)
     const after = ctx.after.find((p) => p.id === b.productionId)
     const held = ctx.held.has(b.productionId)
-    const shot = !held && b.workWeek === ctx.week && before !== undefined && after !== undefined &&
-      productionPhaseForRemainingTicksOrNull(before.remainingTicks) === 'shooting' && after.remainingTicks === before.remainingTicks - 1
+    const shot = b.workWeek === ctx.week && appearanceWorked(before, after, held)
     if (shot && after !== undefined) {
       const guest = ctx.talent.find((t) => t.id === b.talentId)
       if (guest === undefined) throw new Error(`tick: cameo booking ${b.bookingId} names unknown talent "${b.talentId}"`)

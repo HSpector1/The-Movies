@@ -1,3 +1,4 @@
+import { isBackgroundCost } from './backgroundCalls.js'
 // ── P18 save step (Save51 over P17's Save50): the lazy `television` root ──────────────────────────────
 //
 // The Save50 guard pattern, one step up: the root is absent until the first commission and never empties (no row is
@@ -28,7 +29,7 @@ import type { GameState } from './types.js'
 /** Cancellations the tick writes at boundary T, whose settlement rows are dated the advance week T − 1. */
 const TICK_CANCELLATION_CAUSES: ReadonlySet<unknown> = new Set(['deadline', 'rights', 'participant'])
 
-export const P18_ROOT_KEYS = ['television'] as const
+export const P18_ROOT_KEYS = ['television', 'backgroundCalls'] as const
 const ROOT_KEYS = ['agreements', 'nextId', 'receipts', 'seasons', 'series', 'version']
 const SERIES_KEYS = ['createdWeek', 'producerStudioId', 'propertyId', 'seasonIds', 'seriesId', 'title']
 const SEASON_KEYS = ['adoptionId', 'agreementId', 'commissionerId', 'commitWeek', 'credits', 'distributionLicenceId', 'dueWeek', 'episodes', 'finalWeek',
@@ -61,6 +62,7 @@ export function stripP18Roots(raw: object): Record<string, unknown> {
 
 /** Recorded P18 authority refuses a downgrade, by name: the root, a television money row or a counterparty licence. */
 export function p18DowngradeRefusal(state: Record<string, unknown>): string | null {
+  if (Object.hasOwn(state, 'backgroundCalls') || (state.ledger as { note?: string }[] | undefined)?.some(row => isBackgroundCost(row.note))) return 'cannot discard recorded background calls or day fees'
   const root = state.television as TelevisionRoot | undefined
   if (root !== undefined) return `cannot downgrade or discard ${root.seasons.length} recorded television season(s)`
   const ledger = state.ledger as readonly { kind: string }[] | undefined

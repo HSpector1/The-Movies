@@ -59,6 +59,7 @@ export function developTalent(
   discipline: Discipline,
   ctx: DevelopmentContext,
   devStream: RngStream,
+  practiceFraction = 1,
 ): Talent {
   const keys = SKILL_ORDER[discipline]
   const genre = ctx.concept.genre
@@ -113,7 +114,7 @@ export function developTalent(
       smoothstep(0, TUNING.DEV_HEADROOM_FULL, headroom) * (1 - TUNING.DEV_HIGHLEVEL_SLOW * (a / 99))
 
     const rawGain =
-      TUNING.DEV_BASE_RATE *
+      practiceFraction * TUNING.DEV_BASE_RATE *
       devRateD *
       opportunity *
       difficulty *
@@ -146,7 +147,7 @@ export function developTalent(
     { actual: number; perceived: number }
   >
   const prevExp = discGenreExp[genre] ?? { actual: 0, perceived: 0 }
-  const expActual = clamp(prevExp.actual + TUNING.DEV_EXP_GAIN * resultMult, 0, 100)
+  const expActual = clamp(prevExp.actual + practiceFraction * TUNING.DEV_EXP_GAIN * resultMult, 0, 100)
   const expPerceived = clamp(
     prevExp.perceived + TUNING.DEV_EXP_PERCEIVED_CATCHUP * (expActual - prevExp.actual),
     0,
@@ -162,7 +163,7 @@ export function developTalent(
   // Secondary-discipline WE-gated passive nudge (D-9.8): high-WE talent grows OTHER
   // disciplines' below-ceiling skills a tiny amount. Bounded and rare. One extra
   // draw per candidate skill, in DISCIPLINE_ORDER then SKILL_ORDER (fixed).
-  if (talent.workEthic >= TUNING.DEV_SECONDARY_WE_GATE) {
+  if (practiceFraction === 1 && talent.workEthic >= TUNING.DEV_SECONDARY_WE_GATE) {
     for (const d of DISCIPLINE_ORDER) {
       if (d === discipline) continue
       let disciplineCopied = false

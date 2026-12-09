@@ -68,7 +68,7 @@ Each row names a player outcome, the dependencies that matter to it and the evid
 
 | ID | Status | Implementation and acceptance |
 |---|---|---|
-| P01 | In progress · H02–H05, background-careers worktree, December 9 | Follow one unknown actor from entry or a background opportunity to credited supporting and leading roles, star power, a changed contract ask and a saved career history. Define a genuine extra/background engagement and its promotion path. Compare a breakout with a weak release using the same starting performer. A formal Star title or threshold needs its own rule. |
+| P01 | Partial · paid background role and release credit, browser booking/reload, native filmography, December 9 | Follow one unknown actor from entry or a background opportunity to credited supporting and leading roles, star power, a changed contract ask and a saved career history. Define a genuine extra/background engagement and its promotion path. Compare a breakout with a weak release using the same starting performer. A formal Star title or threshold needs its own rule. |
 | P02 | Partial · H01, H06 | Define paid capacity and availability by role for crew, background extras and support with multiple pictures. Show a shortage, resolve it, see the set or film advance and verify the payroll charge once. |
 | P03 | Open · P02 | Add focused training assignments with facility capacity, duration and cost. Show expected development, competing film availability, actual improvement and the new scout estimate. |
 | P04 | Open · P02 | Model workload, morale, stress, burnout, recovery and useful amenities such as the canteen or trailers. Compare overwork with a realistic break, including which weeks and assignments change. |

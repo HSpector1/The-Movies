@@ -22,7 +22,7 @@ Chrome bought East Yard, staffed its new laboratory and reopened it. In the pack
 
 ## Next work
 
-P01 is the paid background-to-feature career in the background-careers and background-unity checkouts. Compare an unknown performer’s named background call, release credit, supporting and leading roles, Star Power and later contract ask. Keep protocol 79 and its genuine outgoing-78 recovery separate. The two historical relationship scenario files have twelve baseline failures under investigation; they also fail on the pre-land release. Follow the remaining plan by stable ID.
+P01 engine and browser now support a $250 background call on a specific shooting film. A paid day on set can become a permanent named release credit. The same person can earn later supporting and leading roles and a changed contract ask. Browser booking and withdrawal have been exercised in Chrome. Native booking is in the background-unity checkout pending 79 integration. Compare an unknown performer’s named background call, release credit, supporting and leading roles, Star Power and later contract ask. Keep protocol 79 and its genuine outgoing-78 recovery separate. The two historical relationship scenario files have twelve baseline failures under investigation; they also fail on the pre-land release. Follow the remaining plan by stable ID.
 
 On this Mac open `~/Studio-Roster/Play Studio Release.command`. Its dedicated profile has “Studio opening — 1920” and “Sound laboratory — 1925”. Use a disposable copy for purchases and firings. Local proofs and screenshots are in `~/Studio-Roster/checks`. For the browser use Node 20.20.2, `npm ci` and `npm run dev`. The plan distinguishes owner acceptance from engineering proof and lists all deferred systems.
 

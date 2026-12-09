@@ -1,3 +1,4 @@
+import { cancelMatchingBackgroundCalls } from './backgroundCalls.js'
 import { returnUnemployedConstructionBuilders } from './constructionBuilders.js'
 import { acquiredActiveRunFilms } from './absorbedRuns.js'
 import { absorbedPromiseAuthority, type AbsorptionWithdrawalAuthority } from './absorbedObligations.js'
@@ -405,6 +406,7 @@ function prepareStudioClosure(state: GameState, studioId: string, causeEventId: 
   // P17 Shape A (cameo contract §4): closure cancels the player's productions terminally (row 3), so every unperformed
   // featured booking closes once under the production-cancellation rule before the money step; its refund joins the
   // closing cash the claims are paid from. Completed appearances and their earned fees stay. Rivals book no guests.
+  if (player) next = cancelMatchingBackgroundCalls(next, () => true, 'productionCancelled')
   if (player) next = settleCameoCancellation(next, (b) => b.studioId === studioId, week, 'productionCancelled')
   // P18 (contract §7; P18-06): the live season is cancelled at C under the v1 settlement and pays nothing here: U0 and
   // K are published with this closure id, so P18 never jumps the creditor queue. Its people were released in step 1.

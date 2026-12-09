@@ -178,7 +178,7 @@ export function creditedWriterIds(state: GameState): Set<string> {
 // Ids engaged in real work — a seat in an active production company, or an
 // active screenplay task. ONE authoritative availability set for actions,
 // roster, markets, and player UI. A writer credit alone never appears here.
-export function busyTalentIds(state: GameState): Set<string> {
+export function busyTalentIds(state: GameState, week = state.market.tick): Set<string> {
   const busy = activeProductionCompanyTalentIds(state)
   for (const id of activeWritingAssignmentIds(state)) busy.add(id)
   for (const id of industryBusyTalentIds(state.hollywood, terminalWeekOf(state))) busy.add(id)
@@ -198,6 +198,9 @@ export function busyTalentIds(state: GameState): Set<string> {
   for (const booking of state.placement?.builderBookings ?? []) {
     if (isBuilderWorking(booking, state.market.tick)) busy.add(booking.talentId)
   }
+  for (const call of state.backgroundCalls ?? []) {
+    if (call.status === 'reserved' && call.week === week) busy.add(call.talentId)
+  }
   return busy
 }
 
@@ -209,7 +212,7 @@ export function busyTalentIds(state: GameState): Set<string> {
  * survives later employment and the person stays signable.
  */
 export function assignmentBlockedTalentIds(state: GameState, week: number = state.market.tick, untilWeekExclusive = Number.POSITIVE_INFINITY): Set<string> {
-  const blocked = busyTalentIds(state)
+  const blocked = busyTalentIds(state, week)
   for (const id of reservedCameoTalentIds(state.cameos, week, untilWeekExclusive)) blocked.add(id)
   return blocked
 }

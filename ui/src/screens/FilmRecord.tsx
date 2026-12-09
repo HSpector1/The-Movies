@@ -22,10 +22,12 @@ const PART_ROLE_LABEL: Record<FilmParticipant['role'], string> = {
 export function FilmRecord({
   view,
   careerImpact,
+  backgroundPerformers = [],
   onOpenProfile,
   onBack,
 }: {
   view: FilmRecordView
+  backgroundPerformers?: { id:string; name:string; week:number }[]
   careerImpact?: FilmCareerImpact
   onOpenProfile?: ((id: string) => void) | undefined
   onBack: () => void
@@ -172,6 +174,8 @@ export function FilmRecord({
                 {credits.message}
               </p>
             )}
+            {backgroundPerformers.map(p => <p key={p.id}>Background performer · {onOpenProfile
+              ? <button className="linkish" onClick={() => onOpenProfile(p.id)}>{p.name}</button> : p.name} · Filmed week {p.week}</p>)}
           </section>
         </div>
       </div>

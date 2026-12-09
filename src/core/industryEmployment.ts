@@ -1,3 +1,5 @@
+import { cancelMatchingBackgroundCalls } from './backgroundCalls.js'
+import { activeContract } from './employment.js'
 import { returnUnemployedConstructionBuilders } from './constructionBuilders.js'
 import type { Contract, GameState } from './types.js'
 import type { IndustryReceipt } from './hollywoodTypes.js'
@@ -10,6 +12,7 @@ export function sameContractTerms(a:Contract,b:Contract):boolean {
  * Existing migration contracts keep their original terms; observing is not signing. */
 export function recordPlayerEmployment(state:GameState, observed=false):GameState {
   state = returnUnemployedConstructionBuilders(state)
+  state = cancelMatchingBackgroundCalls(state, call => !activeContract(state, call.talentId), 'employmentEnded')
   const source=state.hollywood
   if(!source)return state
   const week=state.market.tick,owner=source.playerStudioId

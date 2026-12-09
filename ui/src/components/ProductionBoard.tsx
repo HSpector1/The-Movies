@@ -2,7 +2,7 @@
 // Pure React over the adapter's narrow read model. This component never receives
 // GameState and never decides which action is legal.
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import type {
   ProductionBoardView,
   ProductionCommandView,
@@ -13,8 +13,10 @@ import { Metric } from './common.tsx'
 export function ProductionBoard({
   board,
   onCommand,
+  backgroundCasting,
   focusProductionId,
 }: {
+  backgroundCasting?: (productionId: string) => ReactNode
   board: ProductionBoardView
   onCommand?: (command: ProductionCommandView) => void
   /** Navigation-only handoff from an exact production-owned surface. */
@@ -158,6 +160,8 @@ export function ProductionBoard({
                   {card.command.label}
                 </button>
               )}
+
+              {backgroundCasting?.(card.productionId)}
 
               <div className="production-forecast">
                 <Metric label="Expected total theatrical gross" small>

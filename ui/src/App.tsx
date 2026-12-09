@@ -55,6 +55,7 @@ import {
   advanceToNextEvent,
   acknowledgeCastingSessionAction,
   commitConstructionStaff,
+  commitBackgroundCall,
   explainRelease,
   buildReleaseDevelopment,
   autopsyCompare,
@@ -4681,6 +4682,7 @@ export function App() {
           profile={openProfile}
           history={talentCareerHistory(state, openProfile.id)}
           preV5Credits={preV5CreditCount(state, openProfile.id)}
+          backgroundCredits={state.backgroundCalls?.filter(c => c.talentId === openProfile.id).flatMap(c => c.credit ? [c.credit] : []) ?? []}
           onClose={closeTalentProfile}
         />
       )}
@@ -4770,6 +4772,13 @@ export function App() {
           onOpenClipping={(film) => openClippingForFilm(film, dashboardDeepReturnContext)}
           onPublicize={handleDashboardPublicity}
           onProductionCommand={handleProductionCommand}
+          onBackgroundCall={(before, action) => {
+            if (latestStateRef.current !== before || latestScreenRef.current !== screen || latestOpenProfileIdRef.current !== null)
+              return { ok:false, error:'The studio changed. Review the current shooting week.' }
+            const result = commitBackgroundCall(before, action)
+            if (result.ok) replaceAuthoritativeState(result.next)
+            return result
+          }}
           onCommitPictureToRelease={handleCommitPictureToRelease}
           onCancelCameoBooking={handleCancelCameoBooking}
           onCancelTvSeason={handleCancelTvSeason}
@@ -4975,6 +4984,8 @@ export function App() {
       {screen.kind === 'filmRecord' && (
         <FilmRecord
           view={screen.view}
+          backgroundPerformers={state.backgroundCalls?.filter(c => c.productionId === screen.view.productionId && c.credit)
+            .map(c => ({ id:c.talentId, name:state.talent.find(t => t.id === c.talentId)!.name, week:c.week })) ?? []}
           careerImpact={filmCareerImpact(state, screen.view.productionId)}
           onOpenProfile={openTalentProfile}
           onBack={() => returnToStudioContext(screen.returnContext)}

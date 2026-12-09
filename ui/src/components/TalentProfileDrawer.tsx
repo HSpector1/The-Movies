@@ -14,14 +14,18 @@ import { money } from '../format.ts'
 
 export const STAR_POWER_DESCRIPTION = 'Commercial recognition and demonstrated audience drawing power.'
 
+import type { BackgroundCredit } from '../engine/adapter.ts'
+
 export function TalentProfileDrawer({
   profile,
   history,
   preV5Credits,
+  backgroundCredits = [],
   onClose,
 }: {
   profile: TalentProfile
   history: CareerImpactRow[]
+  backgroundCredits?: BackgroundCredit[]
   preV5Credits: number
   onClose: () => void
 }) {
@@ -207,7 +211,11 @@ export function TalentProfileDrawer({
         {/* Career history — reuses the SAME CareerImpactCard the Autopsy uses (film mode). */}
         <div className="career-history" data-testid="talent-profile-history">
           <h3>Career history</h3>
-          {history.length === 0 ? (
+          {backgroundCredits.map(c => <article className="card" key={c.releaseWeek + ':' + c.filmTitle}>
+            <strong>{c.filmTitle}</strong> · Background performer · Released week {c.releaseWeek}
+            <p>Acting {c.actingBefore} → {c.actingAfter} · {c.genre} experience {c.genreExperienceBefore.toFixed(1)} → {c.genreExperienceAfter.toFixed(1)} · Star Power {c.starPowerBefore.toFixed(1)} → {c.starPowerAfter.toFixed(1)}</p>
+          </article>)}
+          {history.length === 0 && !backgroundCredits.length ? (
             <div className="card" data-testid="talent-profile-history-empty">
               <p>No recorded career events yet.</p>
             </div>

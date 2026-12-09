@@ -82,6 +82,11 @@ function indexFor(state:GameState):Index {
     credits.set(f.productionId,f.participants?flattenParticipants(f.participants).map(toCredit):[])
     films.push({filmId:f.productionId,studioId:h.playerStudioId,studioName:names.get(h.playerStudioId)!,title:concept?.title??f.productionId,genre:concept?.genre??'Unknown',dateLabel:campaignDate(f.releaseTick).label,releaseWeek:f.releaseTick,historicalYear:null,provenance:'player-record',criticScore:f.criticScore,audienceScore:filmAudienceScore(state,f),openingGross:f.boxOffice.opening,totalGross:run?.status==='active'?run.cumulativeGrossPaid:f.boxOffice.total,runStatus:run?.status==='active'?'inRun':run?'settled':'recorded',businessNotice:run?.status==='active'?'The run is active; total shows public gross earned so far. Open your film result for private finances.':'Recorded public gross. Open your film result for its full business record.'})
   }
+  for (const call of state.backgroundCalls ?? []) {
+    if (!call.credit) continue
+    const person = state.talent.find(t => t.id === call.talentId)
+    if (person) credits.get(call.productionId)?.push(toCredit({ talentId:person.id, name:person.name, role:'Background performer' }))
+  }
   const filmsByStudio=new Map<string,Film[]>(),filmsByPerson=new Map<string,Film[]>()
   const append=<T>(map:Map<string,T[]>,key:string,row:T)=>{const rows=map.get(key);if(rows)rows.push(row);else map.set(key,[row])}
   for(const film of films){append(filmsByStudio,film.studioId,film);for(const c of credits.get(film.filmId)??[])append(filmsByPerson,c.talentId,film)}

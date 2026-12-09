@@ -1869,3 +1869,6 @@ export { CROSSOVER_BACKGROUNDS, crossoverTalentInput, type CrossoverBackground }
 export { landOffers, ownedLandRects, type LandOffer } from './landMarket.js'
 export { isConstructionBuilderSite, constructionBuilderOffers, constructionBuilderWithdrawalWeek, activeConstructionBuilder, type ConstructionBuilderOffer } from './constructionBuilders.js'
 export type { ConstructionBuilderBooking } from './types.js'
+
+export { backgroundCastingBoard, BACKGROUND_DAY_FEE, BACKGROUND_MAX_FAME } from './backgroundCalls.js'
+export type { BackgroundCall, BackgroundCredit, BackgroundOffer } from './backgroundCalls.js'

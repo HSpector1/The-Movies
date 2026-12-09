@@ -399,6 +399,19 @@ export function peopleProjection(state: GameState): BridgePeopleProjection {
     bump(participants.cast.support.talentId)
     for (const craft of participants.craft) bump(craft.talentId)
   }
+  const backgroundByPerson = new Map<string, BridgePersonCareerRowSnapshot[]>()
+  for (const call of state.backgroundCalls ?? []) {
+    const c = call.credit
+    if (!c) continue
+    const rows = backgroundByPerson.get(call.talentId) ?? []
+    rows.push({ eventId:call.id, filmId:call.productionId, filmTitle:c.filmTitle, releaseWeek:c.releaseWeek,
+      releaseDateLabel:campaignDate(c.releaseWeek).label, genre:c.genre, roleLabel:'Background performer', discipline:'acting',
+      ovrBefore:c.actingBefore, ovrAfter:c.actingAfter, starPowerBefore:c.starPowerBefore, starPowerAfter:c.starPowerAfter,
+      starPowerDelta:c.starPowerAfter-c.starPowerBefore, genreExpBefore:c.genreExperienceBefore, genreExpAfter:c.genreExperienceAfter,
+      reasonCodes:[], resultAvailable:resultIds.has(call.productionId) })
+    backgroundByPerson.set(call.talentId,rows)
+    creditsById.set(call.talentId,(creditsById.get(call.talentId) ?? 0)+1)
+  }
   const eventsById = new Map<string, TalentCareerEvent[]>()
   const authoredCreditsById=new Map<string,number>()
   for(const film of state.hollywood?.films??[]) {
@@ -431,6 +444,7 @@ export function peopleProjection(state: GameState): BridgePeopleProjection {
         facilityNameById,
         resultIds,
         titleOf,
+        background: backgroundByPerson.get(talent.id) ?? [],
         credits: creditsById.get(talent.id) ?? 0,
         authoredCredits: authoredCreditsById.get(talent.id) ?? 0,
         uncapturedFilms,
@@ -445,6 +459,7 @@ export function peopleProjection(state: GameState): BridgePeopleProjection {
 }
 
 type ProfileInputs = {
+  background: BridgePersonCareerRowSnapshot[]
   week: number
   busy: boolean
   nameShared: boolean
@@ -707,7 +722,7 @@ function buildPresence(input: ProfileInputs): BridgePersonPresenceSnapshot {
 }
 
 function buildCareer(input: ProfileInputs): BridgePersonCareerSnapshot {
-  const rows: BridgePersonCareerRowSnapshot[] = [...input.events]
+  const principalRows: BridgePersonCareerRowSnapshot[] = [...input.events]
     .sort((a, b) => b.releaseWeek - a.releaseWeek || (a.eventId < b.eventId ? -1 : 1))
     .slice(0,24)
     .map((e) => ({
@@ -729,7 +744,10 @@ function buildCareer(input: ProfileInputs): BridgePersonCareerSnapshot {
       reasonCodes: [...e.reasonCodes],
       resultAvailable: input.resultIds.has(e.filmId),
     }))
-  const creditsWithoutEvents = Math.max(0, input.credits - input.events.length)
+  const rows = input.background.length ? [...principalRows, ...input.background]
+    .sort((a,b) => b.releaseWeek-a.releaseWeek || (a.eventId < b.eventId ? -1 : 1)).slice(0,24) : principalRows
+  const eventCount = input.events.length + input.background.length
+  const creditsWithoutEvents = Math.max(0, input.credits - eventCount)
   let provenance: BridgePersonCareerSnapshot['provenance']
   let notice: string | null
   if (rows.length === 0 && input.credits === 0) {
@@ -747,7 +765,7 @@ function buildCareer(input: ProfileInputs): BridgePersonCareerSnapshot {
     provenance = 'recorded'
     notice = null
   }
-  const coverage=[notice,input.events.length>24?`Showing the latest 24 of ${input.events.length} recorded career changes. Open the Industry record for the complete filmography.`:null,
+  const coverage=[notice,eventCount>24?`Showing the latest 24 of ${eventCount} recorded career changes. Open the Industry record for the complete filmography.`:null,
     input.authoredCredits>0?`${input.authoredCredits} separately labelled authored starting credits are in the Industry record; they did not replay career growth in this campaign.`:null].filter(Boolean).join(' ')
   return { rows, creditsWithoutEvents, uncapturedFilms: input.uncapturedFilms, provenance, provenanceNotice: coverage||null }
 }

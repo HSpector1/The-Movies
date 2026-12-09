@@ -1,3 +1,4 @@
+import { validateBackgroundCalls } from './backgroundCalls.js'
 import { validateConstructionBuilderEmployment } from './constructionBuilders.js'
 import { absorbedPromiseAuthority } from './absorbedObligations.js'
 import { P17_ROOT_KEYS, p17DowngradeRefusal, stripP17Roots, validateP17Roots } from './continuationSave.js'
@@ -12226,6 +12227,7 @@ export function validateSaveP18(save: unknown): SaveFileP18 {
   assertStudioEventSequenceLaw(raw, 'validateSaveP18');
   validateSaveP17({ ...save, saveVersion: P18_PREDECESSOR_SAVE_VERSION, state: stripP18Roots(raw) }, { television: true });
   validateP18Roots(raw, 'validateSaveP18');
+  validateBackgroundCalls(raw as unknown as GameState);
   validateConstructionBuilderEmployment(raw as unknown as GameState);
   return save as SaveFileP18;
 }

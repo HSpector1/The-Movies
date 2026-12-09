@@ -67,6 +67,7 @@ import {
 import { computeForecast, type ForecastContext } from './forecast.js'
 import { forecastHistoryForOwner } from './industryCareer.js'
 import { allocateFoundingSignature, closeFoundingFund } from './foundingFunding.js'
+import { bookBackgroundActor, cancelBackgroundCall, cancelMatchingBackgroundCalls } from './backgroundCalls.js'
 import { recordPlayerEmployment } from './industryEmployment.js'
 import { greenlightRightsRefusal, linkContinuationAtGreenlight, mintStoryPropertyAtGreenlight } from './rights.js'
 import { continuationReleaseAuthority } from './continuation.js'
@@ -728,7 +729,8 @@ function applyCancel(state: GameState, action: Action & { kind: 'cancel' }): Gam
   }
   // P17 Shape A (cameo contract §4): every UNPERFORMED booking on the picture closes once with its linked refund of
   // fee − retained; completed work and its earned fee are preserved.
-  const settledCameos = settleCameoCancellation(withoutProduction, (b) => b.productionId === action.productionId, state.market.tick, 'productionCancelled')
+  const settledBackground = cancelMatchingBackgroundCalls(withoutProduction, call => call.productionId === action.productionId, 'productionCancelled')
+  const settledCameos = settleCameoCancellation(settledBackground, (b) => b.productionId === action.productionId, state.market.tick, 'productionCancelled')
   // P14B.1 (6) / companion §4.4 / plan :243-252 / record 26 §2: BROKEN is recorded
   // IMMEDIATELY iff the SEPARATE target-specific physical proof finds no path for the
   // REMAINING count on the post-cancel state, in the promise's class mask. A joint
@@ -3294,6 +3296,12 @@ export function applyActions(state: GameState, actions: Action[]): GameState {
         next = applyMintSubProperty(next, action)
         break
       // P17 Shape A: the explicit cancellation of one unperformed featured booking.
+      case 'bookBackgroundActor':
+        next = bookBackgroundActor(next, action.productionId, action.talentId)
+        break
+      case 'cancelBackgroundCall':
+        next = cancelBackgroundCall(next, action.callId)
+        break
       case 'cancelCameoBooking':
         next = applyCancelCameoBooking(next, action)
         break

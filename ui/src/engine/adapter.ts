@@ -1279,6 +1279,13 @@ export function developmentOfficeUplift(
 }
 
 export type ConstructionStaffAction = Extract<import('../../../src/core/types.ts').Action, { kind: 'assignConstructionBuilder' | 'unassignConstructionBuilder' }>
+export type BackgroundCallAction = { kind: 'bookBackgroundActor'; productionId: string; talentId: string }
+  | { kind: 'cancelBackgroundCall'; callId: string }
+export type CommitBackgroundCall = (before: GameState, action: BackgroundCallAction) => ActionOutcome
+export const commitBackgroundCall: CommitBackgroundCall = (state, action) => {
+  try { return { ok: true, next: applyActions(state, [action]) } }
+  catch (error) { return { ok: false, error: (error as Error).message } }
+}
 export type CommitConstructionStaff = (before: GameState, action: ConstructionStaffAction) => ActionOutcome
 export function commitConstructionStaff(state: GameState, action: ConstructionStaffAction): ActionOutcome {
   try { return { ok: true, next: applyActions(state, [action]) } }
@@ -1489,6 +1496,9 @@ export function talentAssignmentContext(
     }
     if (production.writerId === talentId) credits.push(assignment)
   }
+  for (const call of state.backgroundCalls ?? []) {
+    if (call.status === 'reserved' && call.talentId === talentId) work.push({ kind:'production', assignmentId:call.productionId, label:'Background call · ' + (findConcept(state, call.conceptId)?.title ?? call.productionId) })
+  }
   for (const script of activeScriptWriterAssignments(state.scriptDevelopment, state.concepts)) {
     if (script.talentId === talentId) {
       work.push({ kind: 'script', assignmentId: script.projectId, label: script.label })
@@ -1539,6 +1549,9 @@ function engagedTalentIds(state: GameState): Map<string, TalentAssignmentView> {
     busy.set(prod.directorId, assignment)
     for (const slot of CAST_SLOTS) busy.set(prod.cast[slot], assignment)
     for (const cid of prod.craftIds) busy.set(cid, assignment)
+  }
+  for (const call of state.backgroundCalls ?? []) {
+    if (call.status === 'reserved') busy.set(call.talentId, { kind:'production', label:'Background call · ' + (findConcept(state, call.conceptId)?.title ?? call.productionId) })
   }
   for (const script of activeScriptWriterAssignments(state.scriptDevelopment, state.concepts)) {
     busy.set(script.talentId, { kind: 'script', label: script.label })
@@ -8226,3 +8239,5 @@ export type {
 export { campaignDate } from '../../../src/core/index.js'
 
 export { prospectArrivalWeeks }
+
+export { backgroundCastingBoard, BACKGROUND_DAY_FEE, type BackgroundCall, type BackgroundCredit } from '../../../src/core/index.ts'
