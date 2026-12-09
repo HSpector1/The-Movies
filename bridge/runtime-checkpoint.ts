@@ -58,6 +58,7 @@ const R05_NATIVE_FOUNDING_SCHEMA_ID =
 // that window would carry the earlier hash, and this map is keyed on the
 // hash, not the label.
 export const SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS: ReadonlyMap<string, string> = new Map<string, string>([
+  ['sha256:ad07fa0f59b2cab4ea1291798aa3a33555bf475a0cab520edb06476e32eaa46f', 'projection-v80'],
   // The outgoing Mac campaign preserves the performed background role and the original pre-call save.
   ['sha256:394025be78356301d389a242a3646df372ab3dd45bb1bab29c5106d25c7b37b4', 'projection-v79'],
   // Outgoing land release, with genuine paid and saved parcel acquisitions.

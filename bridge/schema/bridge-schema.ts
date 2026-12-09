@@ -329,7 +329,7 @@ export const PROTOCOL_VERSION = 4 as const
 // Projection 78 identifies prospective land surveys and confirmed purchases on the Build board.
 // Projection 79 adds reviewed one-week background work and the active film desk.
 // T03 publishes programmable lighting cues and the public research requirements for every technology.
-export const PROJECTION_VERSION = 80 as const
+export const PROJECTION_VERSION = 81 as const
 
 const nonEmptyText = () => text({ minLength: 1 })
 const nonNegativeInteger = () => integer({ minimum: 0 })
@@ -1273,6 +1273,10 @@ const StudioDevelopmentCapacitySnapshot = object('StudioDevelopmentCapacitySnaps
 
 const StudioDevelopmentProjectSnapshot = object('StudioDevelopmentProjectSnapshot', {
   projectId: nonEmptyText(),
+  conceptId: nonEmptyText(),
+  canRetitle: bool(),
+  generatedTitle: nullable(text()),
+  screenplayCreditLabel: nonEmptyText(),
   section: enumeration(['needsReview', 'inDevelopment', 'readyToPackage', 'productionHistory']),
   title: nonEmptyText(),
   genre: developmentGenre(),
@@ -2083,6 +2087,16 @@ const StudioTvRosterPayload = object('StudioTvRosterPayload', {
 const StudioTvCommissionDraftPayload = object('StudioTvCommissionDraftPayload', {
   seriesTitle: text(), propertyId: nonEmptyText(), roster: reference('StudioTvRosterPayload', StudioTvRosterPayload), adoptionId: nonEmptyText(),
 })
+const StudioScreenplayTitleDraftPayload = object('StudioScreenplayTitleDraftPayload', {
+  conceptId: nonEmptyText(),
+  title: text(),
+})
+const StudioQuoteScreenplayTitleRequest = object('StudioQuoteScreenplayTitleRequest', {
+  protocolVersion: literal(PROTOCOL_VERSION), schemaId: nonEmptyText(), sessionId: nonEmptyText(),
+  commandId: nonEmptyText(), expectedStateRevision: nonNegativeInteger(), type: literal('quoteScreenplayTitle'),
+  draft: reference('StudioScreenplayTitleDraftPayload', StudioScreenplayTitleDraftPayload),
+})
+
 const StudioQuoteTvCommissionRequest = object('StudioQuoteTvCommissionRequest', {
   protocolVersion: literal(PROTOCOL_VERSION), schemaId: nonEmptyText(), sessionId: nonEmptyText(),
   commandId: nonEmptyText(), expectedStateRevision: nonNegativeInteger(), type: literal('quoteTvCommission'),
@@ -2113,6 +2127,7 @@ const StudioQuoteRightsOfferRequest = object('StudioQuoteRightsOfferRequest', {
 })
 
 const StudioBridgeQuoteRequest = union('StudioBridgeQuoteRequest', [
+  reference('StudioQuoteScreenplayTitleRequest', StudioQuoteScreenplayTitleRequest),
   reference('StudioQuoteTvCommissionRequest', StudioQuoteTvCommissionRequest),
   reference('StudioQuoteEstateBidRequest', StudioQuoteEstateBidRequest),
   reference('StudioQuoteRightsOfferRequest', StudioQuoteRightsOfferRequest),
@@ -2518,6 +2533,12 @@ const StudioTvAgreementTerms = object('StudioTvAgreementTerms', {
   dueWeek: nonNegativeInteger(), finalWeek: nonNegativeInteger(), lateDeductionPerWeek: number(), lateDeductionMax: number(),
   cancellationCharge: number(), distributionWeeks: nonNegativeInteger(),
 })
+const StudioScreenplayTitleQuoteSnapshot = object('StudioScreenplayTitleQuoteSnapshot', {
+  intentId: nonEmptyText(), kind: literal('renameScreenplay'), commitLabel: nonEmptyText(),
+  startsNow: bool(), queues: bool(), queueNote: nullable(text()), ok: bool(), refusalReason: nullable(text()),
+  conceptId: nonEmptyText(), currentTitle: nullable(text()), title: text(), writerName: nullable(text()),
+})
+
 const StudioTvCommissionQuoteSnapshot = object('StudioTvCommissionQuoteSnapshot', {
   intentId: nonEmptyText(), kind: literal('commissionTvSeason'), commitLabel: nonEmptyText(),
   startsNow: bool(), queues: bool(), queueNote: nullable(text()), ok: bool(), refusalReason: nullable(text()),
@@ -2581,6 +2602,7 @@ const StudioRightsOfferQuoteSnapshot = object('StudioRightsOfferQuoteSnapshot', 
 })
 
 const StudioQuoteSnapshot = union('StudioQuoteSnapshot', [
+  reference('StudioScreenplayTitleQuoteSnapshot', StudioScreenplayTitleQuoteSnapshot),
   reference('StudioTvCommissionQuoteSnapshot', StudioTvCommissionQuoteSnapshot),
   reference('StudioEstateBidQuoteSnapshot', StudioEstateBidQuoteSnapshot),
   reference('StudioRightsOfferQuoteSnapshot', StudioRightsOfferQuoteSnapshot),
@@ -4030,6 +4052,7 @@ const definitions = {
   StudioLoanDraftPayload,
   StudioQuoteLoanRequest,
   StudioLoanQuoteSnapshot,
+  StudioScreenplayTitleDraftPayload, StudioQuoteScreenplayTitleRequest, StudioScreenplayTitleQuoteSnapshot,
   StudioTvCastPayload, StudioTvRosterPayload, StudioTvCommissionDraftPayload, StudioQuoteTvCommissionRequest,
   StudioTvAdmissionQuote, StudioTvMilestoneTerms, StudioTvAgreementTerms, StudioTvCommissionQuoteSnapshot,
   StudioEstateBidDraftPayload, StudioQuoteEstateBidRequest, StudioRightsSellOfferDraft, StudioRightsAcceptOfferDraft, StudioRightsOfferDraftPayload, StudioQuoteRightsOfferRequest,
@@ -4339,6 +4362,9 @@ export type CampaignAcceptedResponse=InferSchema<typeof StudioCampaignAcceptedRe
 export type BridgeLoanDraftPayload = InferSchema<typeof StudioLoanDraftPayload>
 export type BridgeQuoteLoanRequest = InferSchema<typeof StudioQuoteLoanRequest>
 export type BridgeLoanQuoteSnapshot = InferSchema<typeof StudioLoanQuoteSnapshot>
+export type BridgeScreenplayTitleDraftPayload = InferSchema<typeof StudioScreenplayTitleDraftPayload>
+export type BridgeQuoteScreenplayTitleRequest = InferSchema<typeof StudioQuoteScreenplayTitleRequest>
+export type BridgeScreenplayTitleQuoteSnapshot = InferSchema<typeof StudioScreenplayTitleQuoteSnapshot>
 export type BridgeTvCommissionDraftPayload = InferSchema<typeof StudioTvCommissionDraftPayload>
 export type BridgeQuoteTvCommissionRequest = InferSchema<typeof StudioQuoteTvCommissionRequest>
 export type BridgeTvCommissionQuoteSnapshot = InferSchema<typeof StudioTvCommissionQuoteSnapshot>

@@ -107,6 +107,7 @@ export type ScriptWriterView = {
 
 export type ScriptProjectCardView = {
   projectId: string
+  conceptId: string
   section: ScriptProjectSection
   title: string
   genre: Genre
@@ -1036,6 +1037,7 @@ function projectCard(
 
   return {
     projectId: project.id,
+    conceptId: project.conceptId,
     section: sectionFor(project.status),
     title: concept.title,
     genre: concept.genre,

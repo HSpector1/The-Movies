@@ -138,10 +138,10 @@ describe('P14B.2 group1 — projection46, unchanged Save29/intents, closed wire 
   it('pins the exact version, old-five-plus-two attention enum and unchanged intent vocabulary', () => {
     const state = p13aGeneratedStudio()
     readModels(state, state.talent[0]!.id)
-    expect(PROJECTION_VERSION).toBe(80)
+    expect(PROJECTION_VERSION).toBe(81)
     expect(LIVE_SAVE_VERSION).toBe(EXPECTED_LIVE_SAVE_VERSION)
-    expect(BRIDGE_SCHEMA.$id).toBe(`urn:project-studio:bridge:protocol-${PROTOCOL_VERSION}:projection-80`)
-    expect(BRIDGE_SCHEMA['x-project-studio'].projectionVersion).toBe(80)
+    expect(BRIDGE_SCHEMA.$id).toBe(`urn:project-studio:bridge:protocol-${PROTOCOL_VERSION}:projection-81`)
+    expect(BRIDGE_SCHEMA['x-project-studio'].projectionVersion).toBe(81)
     const attentionSchema = schemaDefinition('StudioMarketAttentionRowSnapshot') as unknown as { properties: { cause: { enum: string[] } } }
     // Schema enum order is not gameplay row order; copies retain exact membership/count without mutating the schema.
     expect([...attentionSchema.properties.cause.enum].sort()).toEqual(['decisionWeekNear', 'newCompetingProposal', 'termsRevised',
@@ -150,7 +150,7 @@ describe('P14B.2 group1 — projection46, unchanged Save29/intents, closed wire 
       'professionChanged', 'industryRetired'].sort()) // 946: exact current attention members; gameplay ordering tested separately
     expect(AVAILABLE_INTENT_KINDS).toEqual(['signFoundingContract', 'foundStudio', 'commissionScreenplay', 'advanceWeek',
       'acceptScreenplay', 'requestRewrite', 'startAuditions', 'acknowledgeAuditions', 'greenlightPicture', 'resolveProductionBlocker',
-      'startConstruction', 'commissionOriginalScreenplay', 'signContract', 'commitPictureToRelease', 'placeFacility', 'commissionSet',
+      'startConstruction', 'commissionOriginalScreenplay', 'renameScreenplay', 'signContract', 'commitPictureToRelease', 'placeFacility', 'commissionSet',
       'renewContract', 'releaseTalent', 'researchAction', 'physicalPlanAction', 'installationAction', 'adoptTechnology',
       'productionSetupAction', 'cancellationAction', 'marketProposalAction', 'waivePromise',
       'takeLoan', // P15B Wave 5 (1370-ar): the one loan verb (1357-A §7)

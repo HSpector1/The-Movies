@@ -14,8 +14,12 @@ import { describe, expect, it } from 'vitest'
 
 import { BridgeSession, createBridgeInitialState } from '../bridge/session.ts'
 import { developmentProjection, draftToEngine } from '../bridge/development.ts'
-import { PROTOCOL_VERSION, SCHEMA_ID } from '../bridge/protocol.ts'
+import { PROTOCOL_VERSION, SCHEMA_ID, validateCommand, validateQuote } from '../bridge/protocol.ts'
 import type { BridgeCommissionDraftPayload } from '../bridge/schema/bridge-schema.ts'
+import { hydrateBridgeRuntimeCheckpoint } from '../bridge/runtime-checkpoint.ts'
+import { applyActions, tick } from '../src/core/index.ts'
+import { BRIDGE_SCHEMA } from '../bridge/schema/bridge-schema.ts'
+import { parseWireValue } from '../bridge/schema/runtime.ts'
 import { rewriteDecisionPreview } from '../src/core/index.ts'
 import { PROMISE_CENTERS, PROMISE_WIDTHS, rangeFrom } from '../src/core/grid.ts'
 
@@ -332,5 +336,113 @@ describe('P03A Development bridge — quote seam and board', () => {
     ]!
     expect(project.promise.genre).toBe('drama')
     expect(project.dueWeek).toBe(project.commissionedWeek + (quoted.quote.draftWeeks ?? 0))
+  })
+})
+
+describe('original screenplay title quotes', () => {
+  function original() {
+    const session = new BridgeSession(createBridgeInitialState('title-quote'), 'title-quote-session')
+    const original = { ...marketDraft(session), source: 'original' as const, conceptId: null, genre: 'drama' as const }
+    const commission = session.quote(quoteEnvelope(session, 'write', original))
+    if (!commission.accepted) throw new Error(commission.message)
+    requireAccepted(session.command(commandEnvelope(session, 'commit-writing', commission.quote.intentId)))
+    const state = session.gameState
+    const project = state.scriptDevelopment.projects.at(-1)!
+    const card = developmentProjection(state).board!.projects.find(p => p.projectId === project.id)!
+    expect(card).toMatchObject({ conceptId: project.conceptId, canRetitle: true, generatedTitle: card.title,
+      screenplayCreditLabel: 'An Original Screenplay by ' + card.writerName })
+    return { session, card }
+  }
+  const envelope = (session: BridgeSession, conceptId: string, title: string) => ({
+    protocolVersion: PROTOCOL_VERSION, schemaId: SCHEMA_ID, sessionId: session.sessionId,
+    commandId: 'review-title', expectedStateRevision: session.stateRevision, type: 'quoteScreenplayTitle' as const,
+    draft: { conceptId, title },
+  })
+
+  it('commits only the quoted screenplay and stored title, preserves the credited working title, and survives reload', () => {
+    const { session, card } = original()
+    const before = session.exportSaveJson()
+    const request = envelope(session, card.conceptId, '   After the Last Reel   ')
+    const incoming = validateQuote(request)
+    expect(incoming.ok).toBe(true)
+    if (!incoming.ok) throw new Error('The closed wire refused its title request')
+    const quoted = session.quote(incoming.quote)
+    if (!quoted.accepted || quoted.quote.kind !== 'renameScreenplay') throw new Error('Expected an original title quote')
+    expect(parseWireValue(BRIDGE_SCHEMA.$defs.StudioBridgeQuoteResponse, quoted)).toEqual(quoted)
+    expect(quoted.quote).toMatchObject({ currentTitle: card.title, title: 'After the Last Reel', conceptId: card.conceptId,
+      writerName: card.writerName, ok: true, refusalReason: null })
+    expect(session.exportSaveJson()).toEqual(before)
+    const alternate = session.quote(envelope(session, card.conceptId, 'The Earlier Showing'))
+    if (!alternate.accepted) throw new Error(alternate.message)
+    expect(alternate.quote.intentId).not.toBe(quoted.quote.intentId)
+    const otherSession = new BridgeSession(session.gameState, 'a-separate-session')
+    const anotherQuote = otherSession.quote(envelope(otherSession, card.conceptId, request.draft.title))
+    if (!anotherQuote.accepted) throw new Error(anotherQuote.message)
+    expect(anotherQuote.quote.intentId).not.toBe(quoted.quote.intentId)
+    expect(otherSession.command(commandEnvelope(otherSession, 'foreign-quote', quoted.quote.intentId))).toMatchObject({
+      accepted: false, reasonCode: 'INTENT_NOT_AVAILABLE',
+    })
+    const confirm = commandEnvelope(session, 'retitle', quoted.quote.intentId)
+    // Commit carries only the intent. A client cannot swap the quoted film or title.
+    expect(validateCommand({ ...confirm, payload: { ...confirm.payload, conceptId: 'other', title: 'Different' } }).ok).toBe(false)
+    request.draft.title = 'Different'
+    const otherTitles = session.gameState.concepts.filter(c => c.id !== card.conceptId).map(c => c.title)
+    requireAccepted(session.command(confirm))
+    expect(session.gameState.concepts.filter(c => c.id !== card.conceptId).map(c => c.title)).toEqual(otherTitles)
+    const renamed = developmentProjection(session.gameState).board!.projects.find(p => p.projectId === card.projectId)!
+    expect(renamed).toMatchObject({ ...card, title: 'After the Last Reel' })
+    const revision = session.stateRevision
+    requireAccepted(session.command(confirm))
+    expect(session.stateRevision).toBe(revision)
+    expect(session.command(commandEnvelope(session, 'commit-old-quote', alternate.quote.intentId))).toMatchObject({
+      accepted: false, reasonCode: 'INTENT_NOT_AVAILABLE',
+    })
+    const restored = BridgeSession.fromRuntimeCheckpoint(hydrateBridgeRuntimeCheckpoint(session.exportRuntimeCheckpoint()))
+    expect(developmentProjection(restored.gameState).board!.projects.find(p => p.projectId === card.projectId)).toEqual(renamed)
+  })
+
+  it('keeps two originals with the same requested title independently addressable', () => {
+    const first = original()
+    let state = first.session.gameState
+    for (let week = 0; week < 12 && state.scriptDevelopment.projects.find(p => p.id === first.card.projectId)?.status !== 'review'; week++) state = tick(state)
+    state = applyActions(state, [{ kind: 'acceptScript', projectId: first.card.projectId }])
+    const session = new BridgeSession(state, 'two-originals')
+    const commission = session.quote(quoteEnvelope(session, 'write-another', { ...marketDraft(session), source: 'original', conceptId: null, genre: 'drama' }))
+    if (!commission.accepted) throw new Error(commission.message)
+    requireAccepted(session.command(commandEnvelope(session, 'commission-another', commission.quote.intentId)))
+    const secondId = session.gameState.scriptDevelopment.projects.at(-1)!.conceptId
+    expect(secondId).not.toBe(first.card.conceptId)
+    const title = 'Parallel Lines'
+    const quoteA = session.quote(envelope(session, first.card.conceptId, title))
+    const quoteB = session.quote(envelope(session, secondId, title))
+    if (!quoteA.accepted || !quoteB.accepted) throw new Error('Both originals should be quotable')
+    expect(quoteA.quote.ok && quoteB.quote.ok).toBe(true)
+    expect(quoteA.quote.intentId).not.toBe(quoteB.quote.intentId)
+    requireAccepted(session.command(commandEnvelope(session, 'retitle-second', quoteB.quote.intentId)))
+    expect(session.gameState.concepts.find(c => c.id === secondId)?.title).toBe(title)
+    expect(session.gameState.concepts.find(c => c.id === first.card.conceptId)?.title).toBe(first.card.title)
+    expect(session.command(commandEnvelope(session, 'discarded-first', quoteA.quote.intentId))).toMatchObject({
+      accepted: false, reasonCode: 'INTENT_NOT_AVAILABLE',
+    })
+  })
+
+  it('discloses engine refusals for missing, market and invalid titles, and enforces session/revision binding', () => {
+    const { session, card } = original()
+    const marketId = session.gameState.concepts.find(c => c.id !== card.conceptId)!.id
+    for (const [id, title, reason] of [
+      [card.conceptId, '  ', /needs a title/], [card.conceptId, 'A'.repeat(300), /at most/],
+      [card.conceptId, 'Bad\nTitle', /control characters/],
+      [marketId, 'A borrowed film', /Only a screenplay this studio wrote/],
+      ['unknown-concept', 'An unrelated film', /Only a screenplay this studio wrote/],
+    ] as const) {
+      const quote = session.quote(envelope(session, id, title))
+      if (!quote.accepted) throw new Error(quote.message)
+      expect(quote.quote).toMatchObject({ ok: false, refusalReason: expect.stringMatching(reason), startsNow: false })
+      expect(session.command(commandEnvelope(session, 'refused-' + title, quote.quote.intentId))).toMatchObject({ accepted: false })
+    }
+    const req = envelope(session, card.conceptId, 'Later')
+    expect(session.quote({ ...req, sessionId: 'other-studio' })).toMatchObject({ accepted: false, reasonCode: 'SESSION_MISMATCH' })
+    expect(session.quote({ ...req, expectedStateRevision: session.stateRevision - 1 })).toMatchObject({ accepted: false, reasonCode: 'STALE_REVISION' })
+    expect(developmentProjection(session.gameState).board!.projects.find(p => p.projectId === card.projectId)?.title).toBe(card.title)
   })
 })

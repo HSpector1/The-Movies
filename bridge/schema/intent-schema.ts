@@ -13,6 +13,7 @@ export const AVAILABLE_INTENT_KINDS = [
   'resolveProductionBlocker',
   'startConstruction',
   'commissionOriginalScreenplay',
+  'renameScreenplay',
   'signContract',
   // P06A W2: the ONE explicit release commitment. Its option ALWAYS carries a
   // non-empty productionId (enforced at resolution and at the exact-ID client

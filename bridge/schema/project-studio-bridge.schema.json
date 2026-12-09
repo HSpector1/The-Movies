@@ -993,7 +993,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 80,
+          "const": 81,
           "type": "integer"
         },
         "stateDigest": {
@@ -1110,7 +1110,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 80,
+          "const": 81,
           "type": "integer"
         },
         "stateDigest": {
@@ -1182,6 +1182,7 @@
             "resolveProductionBlocker",
             "startConstruction",
             "commissionOriginalScreenplay",
+            "renameScreenplay",
             "signContract",
             "commitPictureToRelease",
             "placeFacility",
@@ -1335,6 +1336,9 @@
     },
     "StudioBridgeQuoteRequest": {
       "anyOf": [
+        {
+          "$ref": "#/$defs/StudioQuoteScreenplayTitleRequest"
+        },
         {
           "$ref": "#/$defs/StudioQuoteTvCommissionRequest"
         },
@@ -1677,7 +1681,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 80,
+          "const": 81,
           "type": "integer"
         },
         "stateDigest": {
@@ -1756,7 +1760,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 80,
+          "const": 81,
           "type": "integer"
         },
         "stateDigest": {
@@ -2100,7 +2104,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 80,
+          "const": 81,
           "type": "integer"
         },
         "stateDigest": {
@@ -5224,6 +5228,13 @@
           ],
           "type": "string"
         },
+        "canRetitle": {
+          "type": "boolean"
+        },
+        "conceptId": {
+          "minLength": 1,
+          "type": "string"
+        },
         "consequence": {
           "minLength": 1,
           "type": "string"
@@ -5241,6 +5252,16 @@
           ]
         },
         "facilityName": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "generatedTitle": {
           "anyOf": [
             {
               "type": "string"
@@ -5269,6 +5290,10 @@
           "maximum": 1,
           "minimum": 0,
           "type": "integer"
+        },
+        "screenplayCreditLabel": {
+          "minLength": 1,
+          "type": "string"
         },
         "section": {
           "enum": [
@@ -5334,12 +5359,16 @@
       "required": [
         "assessment",
         "attention",
+        "canRetitle",
+        "conceptId",
         "consequence",
         "dueWeek",
         "facilityName",
+        "generatedTitle",
         "genre",
         "projectId",
         "rewriteCount",
+        "screenplayCreditLabel",
         "section",
         "slot",
         "status",
@@ -19140,6 +19169,50 @@
       "type": "object",
       "x-csharp-name": "StudioQuoteRightsOfferRequest"
     },
+    "StudioQuoteScreenplayTitleRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "commandId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "draft": {
+          "$ref": "#/$defs/StudioScreenplayTitleDraftPayload"
+        },
+        "expectedStateRevision": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "protocolVersion": {
+          "const": 4,
+          "type": "integer"
+        },
+        "schemaId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sessionId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": {
+          "const": "quoteScreenplayTitle",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "draft",
+        "expectedStateRevision",
+        "protocolVersion",
+        "schemaId",
+        "sessionId",
+        "type"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioQuoteScreenplayTitleRequest"
+    },
     "StudioQuoteSetCommissionRequest": {
       "additionalProperties": false,
       "properties": {
@@ -19186,6 +19259,9 @@
     },
     "StudioQuoteSnapshot": {
       "anyOf": [
+        {
+          "$ref": "#/$defs/StudioScreenplayTitleQuoteSnapshot"
+        },
         {
           "$ref": "#/$defs/StudioTvCommissionQuoteSnapshot"
         },
@@ -21282,6 +21358,113 @@
       ],
       "type": "object",
       "x-csharp-name": "StudioScoutedGenre"
+    },
+    "StudioScreenplayTitleDraftPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "conceptId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "conceptId",
+        "title"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioScreenplayTitleDraftPayload"
+    },
+    "StudioScreenplayTitleQuoteSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "commitLabel": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "conceptId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "currentTitle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "intentId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "const": "renameScreenplay",
+          "type": "string"
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "queueNote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "queues": {
+          "type": "boolean"
+        },
+        "refusalReason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "startsNow": {
+          "type": "boolean"
+        },
+        "title": {
+          "type": "string"
+        },
+        "writerName": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "commitLabel",
+        "conceptId",
+        "currentTitle",
+        "intentId",
+        "kind",
+        "ok",
+        "queueNote",
+        "queues",
+        "refusalReason",
+        "startsNow",
+        "title",
+        "writerName"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioScreenplayTitleQuoteSnapshot"
     },
     "StudioScriptAcceptCardSnapshot": {
       "additionalProperties": false,
@@ -24229,7 +24412,7 @@
       "x-csharp-name": "StudioWrapReceiptSnapshot"
     }
   },
-  "$id": "urn:project-studio:bridge:protocol-4:projection-80",
+  "$id": "urn:project-studio:bridge:protocol-4:projection-81",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Canonical wire contract owned by the authoritative TypeScript runtime.",
   "oneOf": [
@@ -24288,7 +24471,7 @@
   "title": "Project Studio TypeScript to Unity Bridge",
   "x-project-studio": {
     "contractId": "project-studio-current-game-unity-bridge",
-    "projectionVersion": 80,
+    "projectionVersion": 81,
     "protocolVersion": 4,
     "routes": {
       "campaignExport": "GET /campaigns/export",

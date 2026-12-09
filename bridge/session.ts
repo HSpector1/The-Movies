@@ -79,6 +79,8 @@ import {isCancellationAction} from './cancellation.ts'
 import {laboratoryActionSpecs,type LaboratoryIntent} from './laboratory.ts'
 import { backgroundSpecs, type BackgroundIntent } from './backgroundCasting.ts'
 import {cameoCancelSpecs,type CameoIntent} from './appearances.ts'
+import { screenplayTitleQuoteSnapshot } from './development.ts'
+import { renameScreenplayAction } from '../ui/src/engine/screenplay.ts'
 import {tvCommissionDraftApply,tvCommissionDraftCopy,tvCommissionQuoteSnapshot,tvIntentSpecs,type TvIntent} from './television.ts'
 import {estateBidDraftApply,estateBidDraftCopy,estateBidQuoteSnapshot,rightsIntentSpecs,rightsOfferDraftApply,rightsOfferDraftCopy,rightsOfferQuoteSnapshot,type RightsIntent} from './rightsDesk.ts'
 import {isPhysicalPlanAction,planActionSpecs,type PlanIntent} from './plans.ts'
@@ -113,6 +115,7 @@ import type {
   BridgeLoanDraftPayload,
   BridgeQuoteLoanRequest,
   BridgeLoanQuoteSnapshot,
+  BridgeScreenplayTitleDraftPayload, BridgeQuoteScreenplayTitleRequest, BridgeScreenplayTitleQuoteSnapshot,
   BridgeTvCommissionDraftPayload,
   BridgeQuoteTvCommissionRequest,
   BridgeTvCommissionQuoteSnapshot,
@@ -206,6 +209,7 @@ type PendingQuote =
   | { family:'diligence'; draft:BridgeDiligenceDraftPayload; stateDigest:string; kind:'requestDueDiligence'; commitLabel:string }
   | { family:'absorption'; draft:BridgeAbsorptionDraftPayload; quotedAtWeek:number; quoteAgePolicyVersion:typeof QUOTE_AGE_POLICY_VERSION; stateDigest:string; kind:'absorbStudio'; commitLabel:string }
   | { family: 'loan'; draft: BridgeLoanDraftPayload; stateDigest: string; kind: 'takeLoan'; commitLabel: string }
+  | { family: 'screenplayTitle'; draft: BridgeScreenplayTitleDraftPayload; stateDigest: string; kind: 'renameScreenplay'; commitLabel: string }
   | { family: 'tvCommission'; draft: BridgeTvCommissionDraftPayload; stateDigest: string; kind: 'commissionTvSeason'; commitLabel: string }
   // ASTRA Sprint 27 (projection 71): the sealed bid, and the title offer with the digest of the disclosed season consequence
   // (null when the plan owes none); the commit refuses when the consequence recomputed now differs (the browser's rule).
@@ -1826,6 +1830,11 @@ export class BridgeSession {
           : pending.family==='diligence'?diligenceDraftApply(current,pending.draft)
             : absorptionDraftApply(current,pending.draft,pending.quotedAtWeek,pending.quoteAgePolicyVersion)}
     }
+    if (pending.family === 'screenplayTitle') {
+      return { option: { intentId, kind: pending.kind, label: pending.commitLabel, detail: '',
+        projectId: null, castingSessionId: null, productionId: null, confirmation: intentConfirmation(pending.kind) },
+        apply: current => renameScreenplayAction(current, pending.draft.conceptId, pending.draft.title) }
+    }
     if (pending.family === 'tvCommission') {
       return { option: { intentId, kind: pending.kind, label: pending.commitLabel, detail: '',
         projectId: null, castingSessionId: null, productionId: null, confirmation: intentConfirmation(pending.kind) },
@@ -2021,6 +2030,7 @@ export class BridgeSession {
   quote(request: BridgeQuoteDiligenceRequest): AcceptedQuoteResponseFor<BridgeDiligenceQuoteSnapshot> | RejectedResponse
   quote(request: BridgeQuoteAbsorptionRequest): AcceptedQuoteResponseFor<BridgeAbsorptionQuoteSnapshot> | RejectedResponse
   quote(request: BridgeQuoteLoanRequest): AcceptedQuoteResponseFor<BridgeLoanQuoteSnapshot> | RejectedResponse
+  quote(request: BridgeQuoteScreenplayTitleRequest): AcceptedQuoteResponseFor<BridgeScreenplayTitleQuoteSnapshot> | RejectedResponse
   quote(request: BridgeQuoteTvCommissionRequest): AcceptedQuoteResponseFor<BridgeTvCommissionQuoteSnapshot> | RejectedResponse
   quote(request: BridgeQuoteEstateBidRequest): AcceptedQuoteResponseFor<BridgeEstateBidQuoteSnapshot> | RejectedResponse
   quote(request: BridgeQuoteRightsOfferRequest): AcceptedQuoteResponseFor<BridgeRightsOfferQuoteSnapshot> | RejectedResponse
@@ -2049,6 +2059,15 @@ export class BridgeSession {
       if(quote.ok){this.pendingQuotes.set(intentId,{family:'absorption',draft,quotedAtWeek:quote.quotedAtWeek,quoteAgePolicyVersion:quote.quoteAgePolicyVersion,
         stateDigest,kind:'absorbStudio',commitLabel:quote.commitLabel});this.capPendingQuotes()}
       return this.mintQuoteResponse(request,started,stateDigest,quote)
+    }
+    if (request.type === 'quoteScreenplayTitle') {
+      const draft = { ...request.draft }
+      const stateDigest = authoritativeDigest(this.state)
+      const intentId = opaqueIntentId(stateDigest, { screenplayTitleDraft: draft, sessionId: this.sessionId, stateRevision: this.revision })
+      const quote = screenplayTitleQuoteSnapshot(this.state, draft, intentId)
+      return this.mintQuoteResponse(request, started, stateDigest, quote, quote.ok
+        ? { intentId, entry: { family: 'screenplayTitle', draft, stateDigest, kind: 'renameScreenplay', commitLabel: quote.commitLabel } }
+        : undefined)
     }
     if (request.type === 'quoteTvCommission') {
       // P18 (projection 68): the core preview is the whole answer. A refusal is an accepted quote with `ok:false` and the

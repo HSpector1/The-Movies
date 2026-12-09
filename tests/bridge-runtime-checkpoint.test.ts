@@ -1101,6 +1101,7 @@ describe('prior protocol-4 acceptance boundary pins', () => {
       'sha256:a6f374596e956800f9547ad538fdd859c01bda3460aac8b877279c67686c6f4b',
       // Projection71 (ASTRA Sprint 27): outgoing70 (the 6ddeeb00 snapshot's identity, tag p18-sprint26-candidate-20261030), prior beneath current71 (its genuine capture below).
       'sha256:aaafd0bdf597d3538acc5cb77568dd38de43dd50c7f052767ee40bb8e16ea448',
+      'sha256:ad07fa0f59b2cab4ea1291798aa3a33555bf475a0cab520edb06476e32eaa46f', // Laboratory staffing and programmable lighting, projection 80.
       'sha256:b28cae3a53668d679f92fd65d10ada24224675c9126d6c2b40516010ce337557', // outgoing projection 76
       'sha256:b779faa92227bd1f2e623ad04d0899c87e7ddc60ce43f9ae9c39a7626c20a83d',
       // Projection69 (playtest-response slice): outgoing68 (the b3c179b0 snapshot's identity), prior beneath current69 (its genuine capture below).
@@ -1874,4 +1875,41 @@ it('recovers both slots of the projection-79 Mac campaign with its performed bac
   const saved = JSON.parse(recovered.hydrated.checkpoint.savedSaveJson!).state
   expect(saved.market.tick).toBe(5)
   expect(saved.backgroundCalls ?? []).toHaveLength(0)
+})
+
+it('recovers the projection-80 Mac lighting campaign with separate working and named save weeks', () => {
+  const fixture = new URL('./fixtures/bridge/genuine-projection80-runtime/outgoing80.checkpoint.json.gz', import.meta.url)
+  const compressed = readFileSync(fixture)
+  expect(createHash('sha256').update(compressed).digest('hex')).toBe('5a1d1a9772e27586a6c10a9adc1df68f8d704257c3c767dbbdc24ac5ed87b00c')
+  const raw = gunzipSync(compressed).toString('utf8')
+  expect(createHash('sha256').update(raw).digest('hex')).toBe('fa556c1b05fefa7c145362371fe7fc5c882c7156e669eaad22249a7f54ce6e48')
+  const prior: BridgeRuntimeCheckpointV1 = JSON.parse(raw)
+  expect(prior.schemaId).toBe('sha256:ad07fa0f59b2cab4ea1291798aa3a33555bf475a0cab520edb06476e32eaa46f')
+  expect(prior.journal).toHaveLength(23)
+  const lastCommand = prior.journal.find(entry => entry.commandId === '41207afbc4bf47b6a32ac3ed533b155b')
+  expect(lastCommand?.route).toBe('command')
+  expect(JSON.parse(lastCommand!.responseJson)).toMatchObject({
+    accepted: true, gameWeek: 1847, stateDigest: prior.currentStateDigest,
+  })
+  const recovered = loadBridgeRuntimeCheckpoint(raw, undefined, () => 'screenplay81-lighting-recovery')
+  expect(recovered.migratedFromProtocolVersion).toBe(4)
+  expect(recovered.hydrated.checkpoint).toMatchObject({
+    schemaId: SCHEMA_ID, journal: [],
+    currentSaveJson: prior.currentSaveJson, savedSaveJson: prior.savedSaveJson,
+    currentStateDigest: prior.currentStateDigest, savedStateDigest: prior.savedStateDigest,
+  })
+  const current = BridgeSession.fromRuntimeCheckpoint(recovered.hydrated).gameState
+  expect(current.market.tick).toBe(1847)
+  expect(current.studio.cash).toBe(13929436)
+  const saved = JSON.parse(recovered.hydrated.checkpoint.savedSaveJson!).state
+  expect(saved.market.tick).toBe(1846)
+  expect(saved.studio.cash).toBe(14016073)
+  const researchId = 'studio-22af8f89-player:research:programmable-lighting-cues'
+  const project = current.technology.projects.find(entry => entry.id === researchId)
+  expect(project).toMatchObject({
+    status: 'completed', verifiedWork: 64, expenditure: 180000,
+    seats: [expect.objectContaining({ talentId: 't-sci-00' }), expect.objectContaining({ talentId: 't-sci-01' })],
+  })
+  expect(project!.weeks).toHaveLength(18)
+  expect(saved.technology.projects).toContainEqual(project)
 })

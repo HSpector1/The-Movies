@@ -1,0 +1,28 @@
+{
+  "source": "Working checkpoint written by the packaged projection 80 Mac player. The studio saved at week 1846 after completing programmable lighting with two scientists. A later native launch opened the same library and advanced to week 1847 through the lot clock. The named campaign still contained the week 1846 save. The fixture contains the original gzip bytes from workingCheckpointJson in the persisted library.",
+  "producerEngineCommit": "96964a51da6f585299d15d99fef2fde56ea7fed7",
+  "runtimeWorkerSha256": "76361f9f50bc4aa5b66573c3ea85572f74ee23e006e9744655c40ad8789c3970",
+  "nativePlayerCommit": "adab89ab180515367cb8a1935be52cc3fc937f64",
+  "profileRunId": "launch-20261209T211938801Z-9130015e-fcc8-450d-aa7b-2d29c86acce6",
+  "librarySha256": "277e3e9ae6fb11c4e0af17daea6cb33a32577e0122445aca178dd50c678cf499",
+  "campaignLabel": "Programmable lighting \u2014 assign the second Scientist",
+  "protocolVersion": 4,
+  "projectionVersion": 80,
+  "schemaId": "sha256:ad07fa0f59b2cab4ea1291798aa3a33555bf475a0cab520edb06476e32eaa46f",
+  "saveVersion": 51,
+  "journalEntries": 23,
+  "lastCommandId": "41207afbc4bf47b6a32ac3ed533b155b",
+  "savedWeek": 1846,
+  "currentWeek": 1847,
+  "savedCash": 14016073,
+  "currentCash": 13929436,
+  "savedStateDigest": "fe078abcdfec09751baefcb592f46015d273451e26f51091bc88408c9b2e6ed8",
+  "currentStateDigest": "9fea12b6fc32bb02ceca3a9c70725fc84bf1984fa4971eca9b962bc14e0c0405",
+  "completedTechnology": "programmable-lighting-cues",
+  "creditedScientists": [
+    "t-sci-00",
+    "t-sci-01"
+  ],
+  "compressedSha256": "5a1d1a9772e27586a6c10a9adc1df68f8d704257c3c767dbbdc24ac5ed87b00c",
+  "checkpointSha256": "fa556c1b05fefa7c145362371fe7fc5c882c7156e669eaad22249a7f54ce6e48"
+}

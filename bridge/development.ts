@@ -35,11 +35,15 @@ import {
   type ScriptProjectCardView,
   type ScriptProjectsReadModel,
 } from '../src/core/index.ts'
+import { isOperatingStudio } from '../src/core/operatingState.ts'
+import { isOriginalScreenplay, normalizeScreenplayTitle } from '../src/core/screenplay.ts'
 import { PROMISE_CENTERS, PROMISE_WIDTHS, rangeFrom } from '../src/core/grid.ts'
 import type {
   BridgeCommissionDraftPayload,
   BridgeCommissionQuoteSnapshot,
   BridgeDevelopmentSnapshot,
+  BridgeScreenplayTitleDraftPayload,
+  BridgeScreenplayTitleQuoteSnapshot,
 } from './schema/bridge-schema.ts'
 import {
   commissionScriptAction,
@@ -50,6 +54,8 @@ import {
   commissionOriginalScreenplayAction,
   deliveredScreenplaySentence,
   originalDraftEstimate,
+  renameRefusal,
+  renameScreenplayAction,
 } from '../ui/src/engine/screenplay.ts'
 import { PROMISE_AXIS_INFO, SHAPE_DESCRIPTIONS, genreLabel } from '../ui/src/content.ts'
 
@@ -207,14 +213,27 @@ function attentionFor(
   }
 }
 
+function screenplayAuthorName(state: GameState, blueprint: ReturnType<typeof blueprintForConcept>): string | undefined {
+  if (!blueprint || !isOriginalScreenplay(blueprint)) return undefined
+  return state.talent.find(person => person.id === blueprint.writerId)?.name
+}
+
 function projectSnapshot(
+  state: GameState,
   card: ScriptProjectCardView,
   capacity: ReturnType<typeof capacitySnapshot>,
   readyPackage: ReadyScriptPackageView | undefined,
 ) {
   const seat = projectSlot(capacity, card.projectId)
+  const conceptId = card.conceptId
+  const blueprint = blueprintForConcept(state.originalScreenplays, conceptId)
+  const provenance = screenplayProvenance(blueprint, screenplayAuthorName(state, blueprint))
   return {
     projectId: card.projectId,
+    conceptId,
+    generatedTitle: provenance.generatedTitle,
+    screenplayCreditLabel: provenance.label,
+    canRetitle: (!state.hollywood || isOperatingStudio(state, state.hollywood.playerStudioId)) && renameRefusal(state, conceptId, card.title) === null,
     section: card.section,
     title: card.title,
     genre: card.genre,
@@ -276,7 +295,7 @@ function reviewSnapshot(
   let deliveryLine: string | null = null
   try {
     const blueprint = blueprintForConcept(state.originalScreenplays, project.conceptId)
-    const provenance = screenplayProvenance(blueprint, card.writer.name)
+    const provenance = screenplayProvenance(blueprint, screenplayAuthorName(state, blueprint))
     provenanceLabel = provenance.label
     if (provenance.origin === 'original') {
       deliveryLine = deliveredScreenplaySentence(card.writer.name, card.title)
@@ -469,7 +488,7 @@ export function developmentProjection(state: GameState): BridgeDevelopmentSnapsh
       },
       capacity,
       projects: cards.map((card) =>
-        projectSnapshot(card, capacity, packagesByProjectId.get(card.projectId)),
+        projectSnapshot(state, card, capacity, packagesByProjectId.get(card.projectId)),
       ),
       commission: commissionSnapshot(state, board),
       review: reviewSnapshot(state, board),
@@ -647,5 +666,20 @@ export function commissionQuoteSnapshot(
     queueNote: queues
       ? 'No writer, screenplay identity, cost, or room is committed until it reaches the front and is revalidated.'
       : null,
+  }
+}
+
+/** A title quote is scoped to one screenplay identity. The normal engine action also checks the studio can operate. */
+export function screenplayTitleQuoteSnapshot(state: GameState, draft: BridgeScreenplayTitleDraftPayload, intentId: string): BridgeScreenplayTitleQuoteSnapshot {
+  const concept = state.concepts.find(c => c.id === draft.conceptId)
+  const blueprint = blueprintForConcept(state.originalScreenplays, draft.conceptId)
+  const title = normalizeScreenplayTitle(draft.title)
+  const refusal = renameRefusal(state, draft.conceptId, draft.title)
+  const result = refusal === null ? renameScreenplayAction(state, draft.conceptId, draft.title) : null
+  const refusalReason = refusal ?? (result && !result.ok ? result.error : null)
+  return {
+    kind: 'renameScreenplay', intentId, commitLabel: 'Confirm screenplay title', startsNow: refusalReason === null,
+    queues: false, queueNote: null, ok: refusalReason === null, refusalReason,
+    conceptId: draft.conceptId, currentTitle: concept?.title ?? null, title, writerName: screenplayAuthorName(state, blueprint) ?? null,
   }
 }
