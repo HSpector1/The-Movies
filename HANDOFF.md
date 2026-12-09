@@ -20,13 +20,19 @@ Last writer: Codex, December 9, 2026. The owner wants each expansion playable in
 
 ## Current release
 
+Projection 86 pairs the [engine and browser](https://github.com/HSpector1/The-Movies/commit/260f0e0f71cfd1a68015985dcfa2b25a14b5d319) and [signed Mac player](https://github.com/HSpector1/project-studio-unity-visual-spike/commit/7fb400031d25edab819d792cb17e0a559c3d68e7). Open Build → Paths and roads, select a surface and two cells, then review the charge and the workplaces affected. Roads carry vehicles and staff. Staff can also use footpaths. Confirming the quote records a single debit and updates the survey. Previously purchased land and the free-agent roster reopen with the rest of the studio.
+
+The week-54 Mac studio paid $2,000 to connect the gate, gained a 27-step route to Administration, and declined a cut that would disconnect it. After restarting, it paid $1,000 for a connection serving Stage A in 29 steps, $500 for a two-cell footpath and $240,000 for East Yard. Another fresh launch retained $15,044,916, three roadwork receipts, one land purchase and Sylvia Petrov’s 52-week employment. In Chrome the same Administration route survived a reload. [Mac survey](docs/design/lot-admin-route-mac.png) · [Mac quote](docs/design/lot-roadwork-quote-mac.png)
+
+The full browser suite passed 2,800 tests with five skipped. All 78 bridge consumer checks, 129 runtime checkpoint tests, 604 native EditMode tests and the PlayMode test passed. The signed installed application matched all 184 staged files. The genuine week-54 and week-51 submissions saves were upgraded independently before the first road charge. [Player guide and sources](docs/design/LOT-ROADWORK.md)
+
+## Previous releases
+
 Projection 85 pairs the [engine and browser](https://github.com/HSpector1/The-Movies/commit/5536501cea72df65d71295f26a68bdf919ea3b80) with the [signed Mac player](https://github.com/HSpector1/project-studio-unity-visual-spike/commit/c230388972611ed43c5d6f2364d89777ab57439c). Open Free Agents → Talent submissions when the lot reports an arrival. Compare applicants side by side in the normal hiring table or ask a representative for an actor for a named part. Their skills, genre ratings, Looks, potential, work ethic, Star Power and asking terms stay visible together. File an application or sign a normal contract from the same desk.
 
 Chrome and Mac played from week 51 through the next annual intake. Bette Everhart submitted in week 53. The studio requested a supporting actor for *The Crimson Archipelago*. Sylvia Petrov arrived the following week with part fit 74 and Crime 85. Both games reopened Sylvia’s 52-week contract and Bette’s dismissed application. On Mac the studio still had $15,288,416. [Mac comparison](docs/design/talent-submissions-comparison-mac.png) · [Reopened inbox](docs/design/talent-submissions-after-restart-mac.png)
 
 The full browser suite passed 2,797 tests with five skipped. All 78 bridge consumer tests, 594 native EditMode tests and the PlayMode test passed. The installed signed Mac player matched the qualified build across all 184 files. The upgrade keeps the separate working and named saves of the projection-84 television studio.
-
-## Previous releases
 
 Projection 84 pairs the [engine and browser](https://github.com/HSpector1/The-Movies/commit/fdedddc32bbba837b7c5550ee18212a63afde23c) with the [signed Mac player](https://github.com/HSpector1/project-studio-unity-visual-spike/commit/3b7771936125b3b840d21419249df57349fb5c93). In Industry → Television, negotiate performer options during Season 1, respond to a refusal or counteroffer after delivery, and place the second-season order. In both clients the studio exercised three deals for $19,430 and delivered six episodes for $600,000 in week 6396. Both reopened the pilot and the two seasons with each original cast and separate payments. Protocol 4 and Save51 continue to load earlier campaigns.
 
@@ -52,9 +58,9 @@ Projection 81 added the original-film workflow. The [engine](https://github.com/
 
 ## In progress and next work
 
-L03 editable roads and footpaths use public `~/Studio-Roster/lot-roads-wire86` and native `lot-roads-native86`. The Chrome player spent $2,000 to link two road cells to the gate, then reopened Administration’s 27-step staff route. Nine focused native controls passed real Unity EditMode. Full historical fixture regeneration, integrated native gates and the packaged Mac journey are next. [Play route and prices](docs/design/LOT-ROADWORK.md). The signed projection-85 player left a genuine working week-54 and named week-51 library under `checks/p19-inbound-native-play/compat85` for the 86 migration test. Complete the native purchase and route walkthrough, save/reopen, paired build and promotion before marking L03 verified.
+P19b historical prospect classes are in `historical-integrated` at [public 3b2fdd32](https://github.com/HSpector1/The-Movies/commit/3b2fdd321b3c124cf9fa483281778e924cf18ccc), paired with this same projection-86 player. Chrome opened the seven-person 1920 class, compared Nell Aldermere and Tomas Fenwick, signed Nell, reopened her biography and verified credited performances. The ordinary W51 campaign retained its original class. Complete the signed Mac hire/reload and twenty-world century analysis before promotion. See `checks/p19b` and `checks/p19-historical-browser`.
 
-P19b historical prospect classes have started in `p19-historical` from public 5536501c. Use the July roadmap’s twenty-century comparison and preserve existing annual classes. The proposed entrants are original fictional performers tied to periods. Exact-name crossovers remain available through the player’s talent creator. H10 records the owner’s outstanding playtest. [Full expansion plan and sources](docs/design/OWNER-ROLLOUT.md)
+F02 and F05 two-picture workflow is in `f02-overlap`, with a reproducible 2041 studio under `checks/f02-overlap`. That studio booked Carole Ravel, refused a simultaneous second lead role for her, substituted Vera Fenwick and released two films in week 6303. The browser and Mac player journeys are still open. L03a tracks named workers physically walking the saved network. H10 is the owner playtest. [Full expansion plan](docs/design/OWNER-ROLLOUT.md)
 
 ## Auto snapshot
 <!-- AUTO:BEGIN (handoff_guard.py rewrites this block) -->
