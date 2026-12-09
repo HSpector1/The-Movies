@@ -17,6 +17,10 @@ The engine state is authoritative. Presentation reacts to simulation truth; pres
 never owns, creates, or persists simulation truth. Determinism, seeded simulation, and
 versioned saves are product constraints, not implementation details.
 
+## Running your studio
+
+Open **Free Agents** to compare prospects and their asking prices. **My Studio** shows your employees, recent development and release terms. During shooting, **Background casting** lets a newcomer earn a first film credit. To grow the lot, open **Build → Buy neighboring land** on Mac or **Expand studio land** in the browser, then choose **Build here** on the purchased parcel. [Player guide with screenshots](docs/design/STAFF-ROSTER.md) · [Full expansion plan and release status](docs/design/OWNER-ROLLOUT.md)
+
 ## Quickstart
 
 Install dependencies:

@@ -52,6 +52,10 @@ In the played campaign, Leslie Underwood kept the credit for *Dawn of the Widow*
 
 During shooting, open the active film and select **Background casting**. Choose a contracted actor with 20 Star Power or less who is free that week and outside the film’s principal cast. The review names the actor, picture, workweek and $250 day fee. Withdrawing before the shoot refunds the fee. A missed shoot also returns it. When the film releases, someone who worked the shoot receives a named background credit, acting and genre experience, and a share of the film’s effect on Star Power. Cast that person in supporting and leading roles on later pictures and compare the resulting track record and next contract ask. [Career and contract tests](../../tests/background-calls.test.ts)
 
+## Putting the Research Laboratory to work
+
+Open a placed **Research Laboratory**, compare scientists for the project, assign a seat and choose a budget. Synchronized sound rewards acoustics skill. Lighting control rewards engineering. After research, pay to equip the facility and use the equipment on a new picture. In two matched campaigns, early research brought sound and lighting into operation 126 weeks before commercial purchase. Lighting cut preparation for a ballroom reveal from four units to two. An ordinary interior still took one. [Research and purchase playthroughs in the simulation](../../tests/technology-acquisition-to-release.test.ts)
+
 ## Making room for a new facility
 
 On the browser lot, open **Expand studio land**. On Mac, open **Build → Buy neighboring land**. Choose a parcel to see its surveyed ground, area, price and cash after purchase. East Yard and South Backlot are available first. Buying East Yard opens the route to Outer East Yard. After purchase, inspect the owned parcel and choose **Build here**. Facilities use the ordinary construction budget, schedule and Builder assignment. The gate and existing buildings keep their addresses. [Parcels, prices and played examples](OWNER-ROLLOUT.md)
