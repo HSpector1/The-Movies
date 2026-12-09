@@ -1,4 +1,5 @@
 import { CROSSOVER_LABELS } from './crossoverTalent.js'
+import { historicalProspectProfile } from './historicalProspects.js'
 import { stream } from './rng.js'
 import { supportJob } from './staffJobs.js'
 import { GENRE_ORDER, GENRE_SKILL_WEIGHTS, ROLE_TO_DISCIPLINE, SKILL_ORDER } from './tuning.js'
@@ -14,6 +15,8 @@ export type StaffScoutingReport = {
 }
 
 function originLabel(talent: Talent): string | null {
+  const historical = historicalProspectProfile(talent.id)
+  if (historical) return historical.year + ' prospect · ' + historical.craft
   const match = talent.authored
     ? /^authored-crossover-(wrestling|football|music|stage)-[0-9]{4,}$/.exec(talent.id)
     : /^intake-\d+-(comedy|drama|writer|director|wrestling|football|music|stage)$/.exec(talent.id)
@@ -61,6 +64,8 @@ const crossoverBiographies: Record<string, string> = {
 }
 
 function biography(talent: Talent, seed: string): string | null {
+  const historical = historicalProspectProfile(talent.id)
+  if (historical) return historical.biography
   const intake = /^intake-\d+-([a-z]+)$/.exec(talent.id)?.[1]
   const crossover = /^authored-crossover-(wrestling|football|music|stage)-\d+$/.exec(talent.id)?.[1]
   const kind = crossover ?? intake
@@ -82,7 +87,7 @@ export function prospectArrivalWeeks(state: GameState): ReadonlyMap<string, numb
   if (cached) return cached
   const weeks = new Map<string, number>()
   for (const row of root.rows) {
-    if (row.kind === 'authored_exact_week' && /^(intake-\d+-|person-cohort-\d+-)/.test(row.personId)) {
+    if (row.kind === 'authored_exact_week' && /^(intake-\d+-|person-cohort-\d+-|era-prospect-\d+-)/.test(row.personId)) {
       weeks.set(row.personId, row.entryWeek)
     }
   }

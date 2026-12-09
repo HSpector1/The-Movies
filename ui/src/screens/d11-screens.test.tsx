@@ -187,10 +187,14 @@ describe('HiringMarket — sign a free agent; freelancers shown separately', () 
     const state = newFoundedGame('staff-directory')
     const market = hiringMarketCards(state).filter(card => card.employment.offerOptions.length > 0)
     const arrivals = market.filter(card => card.profile.scouting.arrivalWeek === 0)
-    expect(arrivals).toHaveLength(5)
+    expect(arrivals).toHaveLength(7)
     render(<HiringMarket state={state} arrivalPeriod={{ from: 0, to: 0 }} onChange={() => {}} onCreate={() => {}} onBack={() => {}} />)
     const list = screen.getByTestId('hiring-list')
-    expect(within(list).getAllByRole('heading')).toHaveLength(5)
+    expect(within(list).getAllByRole('heading')).toHaveLength(arrivals.length)
+    const nell = within(list).getByRole('heading', { name: 'Nell Aldermere' }).closest('tbody')!
+    const tomas = within(list).getByRole('heading', { name: 'Tomas Fenwick' }).closest('tbody')!
+    expect(nell).toHaveTextContent('1920 prospect · Physical comic')
+    expect(tomas).toHaveTextContent('1920 prospect · Silent melodrama player')
     const actor = arrivals.find(card => card.profile.id === 'intake-0-comedy')!
     const row = screen.getByTestId('hiring-card-' + actor.profile.id)
     fireEvent.click(within(row).getByRole('button', { name: /review terms/i }))

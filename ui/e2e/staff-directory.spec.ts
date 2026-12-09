@@ -25,8 +25,8 @@ for (const scenario of ['new studio', 'older save'] as const) {
       await page.getByTestId('lot-advance-week').press('Enter')
     }
     if (scenario === 'new studio') {
-      await page.getByRole('button', { name: '5 new prospects' }).press('Enter')
-      await expect(page.getByTestId('hiring-count')).toContainText('5 of ')
+      await page.getByRole('button', { name: '7 new prospects' }).press('Enter')
+      await expect(page.getByTestId('hiring-count')).toContainText('7 of ')
       const debut = page.getByTestId('hiring-card-intake-0-drama')
       await debut.getByRole('button', { name: 'Review terms' }).click()
       await expect(page.getByText(/crowd scenes and stayed|stand-in, learning|background work through/)).toBeVisible()
@@ -103,3 +103,65 @@ for (const scenario of ['new studio', 'older save'] as const) {
     expect(runtimeErrors).toEqual([])
   })
 }
+
+test('two 1920 prospects can be compared by craft and a signed actor keeps her biography after reopening', async ({ page }, testInfo) => {
+  test.setTimeout(240_000)
+  const opening = newFoundedGame('staff-directory')
+  const save = exportSaveJson(opening)
+  const id = 'era-prospect-1920-nell-aldermere'
+  const errors: string[] = []
+  page.on('pageerror', error => errors.push(error.message))
+  await page.addInitScript(({ key, json }) => {
+    if (localStorage.getItem(key) === null) localStorage.setItem(key, json)
+  }, { key: sessionKey, json: save })
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  await page.getByTestId('recovery-dismiss').press('Enter')
+  await page.getByRole('button', { name: '7 new prospects' }).press('Enter')
+  const nell = page.getByTestId('hiring-card-' + id)
+  const tomas = page.getByTestId('hiring-card-era-prospect-1920-tomas-fenwick')
+  await expect(nell).toContainText('1920 prospect · Physical comic')
+  await expect(tomas).toContainText('1920 prospect · Silent melodrama player')
+  await page.getByTestId('hiring-filter-profession').selectOption('Actor')
+  await page.getByLabel('First scouting column').selectOption('comicTiming')
+  await page.getByLabel('Second scouting column').selectOption('emotionalRange')
+  for (const row of [nell, tomas]) {
+    for (const skill of ['comicTiming', 'emotionalRange', 'rating', 'potential', 'looks', 'workEthic']) {
+      await expect(row.locator('[data-stat="' + skill + '"]')).toContainText(/\d/)
+    }
+  }
+  await nell.getByRole('button', { name: 'Review terms' }).press('Enter')
+  const bio = 'Touring small theatres, she learned to sell a joke with a hat, a chair and a pause.'
+  await expect(nell.getByText(bio)).toBeVisible()
+  const terms = nell.getByTestId('offer-obligation-' + id + '-52')
+  const displayedTerms = await terms.innerText()
+  await expect(terms).toContainText('over 52 weeks')
+  const skills = [await nell.locator('tr').first().innerText(), await tomas.locator('tr').first().innerText()]
+  await page.screenshot({ path: testInfo.outputPath('historical-prospect-comparison.png') })
+  await nell.getByTestId('hiring-sign-' + id + '-52').press('Enter')
+  await expect(page.getByText('Nell Aldermere signed for 1 year.')).toBeVisible()
+  await expect(tomas).toBeVisible()
+  await expect(nell).toHaveCount(0)
+  await page.getByRole('button', { name: 'Studio roster' }).press('Enter')
+  await expect(page.getByTestId('roster-card-' + id)).toBeVisible()
+  const captured = await page.evaluate(key => localStorage.getItem(key), sessionKey)
+  const loaded = importSaveJson(captured ?? '')
+  if (!loaded.ok) throw new Error(loaded.error)
+  const contracts = loaded.state.contracts.filter(c => c.talentId === id)
+  expect(contracts).toHaveLength(1)
+  const contract = contracts[0]!
+  expect(contract.termWeeks).toBe(52)
+  expect(loaded.state.studio.cash).toBe(opening.studio.cash - contract.signingBonus)
+  expect(displayedTerms).toContain('$' + contract.signingBonus.toLocaleString('en-US') + ' paid now')
+  await testInfo.attach('historical-contract-and-scouting', {
+    body: JSON.stringify({ skills, displayedTerms, contract }, null, 2), contentType: 'application/json',
+  })
+  await page.evaluate(() => localStorage.setItem('project-studio.flags.studio-lot-overview', '0'))
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await page.getByTestId('open-roster').press('Enter')
+  await page.getByTestId('roster-open-profile-' + id).press('Enter')
+  const profile = page.getByTestId('talent-profile')
+  await expect(profile).toContainText('Nell Aldermere')
+  await expect(profile).toContainText(bio)
+  await page.screenshot({ path: testInfo.outputPath('reopened-historical-prospect.png') })
+  expect(errors).toEqual([])
+})

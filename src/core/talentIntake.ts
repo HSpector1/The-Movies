@@ -1,4 +1,6 @@
 import { withTalentProvenance } from './aging.js'
+import { campaignDate } from './calendar.js'
+import { historicalProspectClass } from './historicalProspects.js'
 import { clamp } from './math.js'
 import { stream } from './rng.js'
 import { CROSSOVER_BACKGROUNDS, type CrossoverBackground } from './crossoverTalent.js'
@@ -56,10 +58,18 @@ export function openTalentIntake(state: GameState): GameState {
     kinds.push(CROSSOVER_BACKGROUNDS[(start + Math.floor(year / 3)) % CROSSOVER_BACKGROUNDS.length]!)
   }
   const present = new Set(state.talent.map(person => person.id))
-  let next = state
+  const entrants: Talent[] = []
   for (const kind of kinds) {
     if (present.has(`intake-${year}-${kind}`)) continue
-    const person = createEntrant(state.seed, year, kind)
+    entrants.push(createEntrant(state.seed, year, kind))
+  }
+  // An annual intake already present when a campaign reopens is a completed class.
+  if (state.market.tick % 52 === 0 && !present.has(`intake-${year}-comedy`)) {
+    entrants.push(...historicalProspectClass(state.seed, campaignDate(state.market.tick).year))
+  }
+  let next = state
+  for (const person of entrants) {
+    if (present.has(person.id)) continue
     next = withTalentProvenance({ ...next, talent: [...next.talent, person],
       freeAgents: [...next.freeAgents, person.id] }, person)
   }
