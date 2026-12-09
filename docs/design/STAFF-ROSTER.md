@@ -91,6 +91,6 @@ Open **Research requirements and commercial release dates** in the Laboratory to
 
 On the browser lot, open **Expand studio land**. On Mac, open **Build → Buy neighboring land**. Choose a parcel to see its surveyed ground, area, price and cash after purchase. East Yard and South Backlot are available first. Buying East Yard opens the route to Outer East Yard. After purchase, inspect the owned parcel and choose **Build here**. Facilities use the ordinary construction budget, schedule and Builder assignment. The gate and existing buildings keep their addresses. [Parcels, prices and played examples](OWNER-ROLLOUT.md)
 
-For editable roads in the projection-86 candidate, see the [road and footpath guide](LOT-ROADWORK.md).
+To extend the gate road, lay footpaths and review access to new facilities, see the [road and footpath guide](LOT-ROADWORK.md).
 
 Public `main` contains the engine and browser. The Mac interface uses the paired Unity `feature/staff-roster` branch. [Unity client](https://github.com/HSpector1/project-studio-unity-visual-spike/tree/feature/staff-roster)
