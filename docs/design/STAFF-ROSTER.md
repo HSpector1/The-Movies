@@ -40,6 +40,12 @@ Comic timing and emotional range describe individual acting skills. The Comedy a
 
 In this campaign Alma Vasquez is the stronger drama prospect (67), while Gloria Merrick leads in comedy (69). Both are 18. Gloria asks $90 less per week and has a higher estimated ceiling. Alma has the higher current job rating and work ethic.
 
+## Comparing a new historical class
+
+Click the **new prospects** notice to open that class in Free Agents. In the 1920 opening studio you can compare Nell Aldermere, a touring physical comic, with Tomas Fenwick, a silent melodrama performer. In one campaign both started with 5 Star Power. Nell had 61 comic timing and 44 emotional range. Tomas had 44 comic timing and 65 emotional range. Choose the skills you want to see in adjacent columns, then review the selected person’s backstory, bonus and weekly ask. Signing brings them onto the payroll. Cast them in a film to give them their first screen credit.
+
+Two original actors arrive at the opening of each decade from 1920 through 2010. The ordinary annual classes of performers, writers and directors continue beyond that date. [Mac comparison](historical-prospect-comparison-mac.png) · [All twenty prospects and their career results](HISTORICAL-PROSPECT-CLASSES.md)
+
 ## Auditioning an outside performer
 
 Open **Free Agents → Crossover auditions** in the browser or **Free Agents → Casting invitations** on Mac, choose a ready screenplay, then choose Lead, Antagonist or Supporting. Compare the candidates and click **Invite to audition** on the person you want. The casting office checks one enquiry or self-tape at a time. A reply arrives the following week and can disclose a wrestling appearance, football engagement, concert tour or theatre run. A willing performer can send a self-tape once available.

@@ -1,4 +1,4 @@
-// Run with node_modules/.bin/vite-node scripts/benchmark-historical-prospects.ts
+// Run with node_modules/.bin/vite-node --script scripts/benchmark-historical-prospects.ts
 import { applyActions } from '../src/core/actions.js'
 import { beginFounding, activeContract, busyTalentIds, contractOffer, FOUNDING_MINIMUMS, hiringMarketIds } from '../src/core/employment.js'
 import { historicalProspectProfile } from '../src/core/historicalProspects.js'
@@ -125,9 +125,13 @@ function runCentury(seed: string) {
   }
 }
 
-const requested = process.argv.slice(2).find(argument => /^\d+$/.test(argument))
-const indices = requested ? [Number(requested)] : Array.from({ length: seeds }, (_, i) => i)
+const requested = process.argv[2]
+const indices = requested === undefined ? Array.from({ length: seeds }, (_, i) => i) : [Number(requested)]
+const leaders = new Set<string>()
 for (const index of indices) {
   if (!Number.isInteger(index) || index < 0 || index >= seeds) throw new Error('Seed index must be 0–19.')
-  console.log(JSON.stringify(runCentury('historical-century-' + String(index).padStart(2, '0'))))
+  const result = runCentury('historical-century-' + String(index).padStart(2, '0'))
+  leaders.add(result.leader.id)
+  console.log(JSON.stringify(result))
 }
+if (indices.length === seeds && leaders.size < 2) throw new Error('All twenty fictional histories produced the same leading performer.')

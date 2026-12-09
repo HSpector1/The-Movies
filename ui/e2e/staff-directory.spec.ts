@@ -10,7 +10,8 @@ const previousSave = new URL('./world-first-scenery-load-in-v1/week-30-nights-of
 for (const scenario of ['new studio', 'older save'] as const) {
   test(`${scenario} can sign a cleaner from the lot and recover the hire`, async ({ page }, testInfo) => {
     // This journey boots the rendered lot, signs a real contract and boots the game a second time.
-    test.setTimeout(180_000)
+    // The archived campaign validates its production and financial history on both boots.
+    test.setTimeout(scenario === 'older save' ? 300_000 : 180_000)
     const save = scenario === 'new studio'
       ? exportSaveJson(newFoundedGame('staff-directory'))
       : readFileSync(previousSave, 'utf8')
