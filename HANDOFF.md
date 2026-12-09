@@ -24,7 +24,7 @@ The 79 browser suite passed 2,781 tests with five skips. Mac passed 22 Build/app
 
 ## In progress
 
-T03 adds programmable lighting cues from the facility catalogue. Integration is in `~/Studio-Roster/expansion-80`, core development in `t03-research` and compatibility in `t03-wire`. The released player remains at projection 79. Update T03 after checking the integrated engine, public player controls, genuine outgoing campaign and rebuilt Unity player.
+Projection 80 candidate adds programmable lighting cues. The engine proves the two-scientist research and commercial routes, a changed ballroom setup and an actual release. The genuine 79 campaign passes two-slot recovery. The bridge, browser and core typechecks and generated contract pass. At this checkpoint use the clean engine commit for native fixture regeneration in `t03-wire-unity`. The installed Mac release remains projection 79 until native review, rebuilt-player verification and publication. Local work/evidence is under `~/Studio-Roster/checks`.
 
 ## Next work
 

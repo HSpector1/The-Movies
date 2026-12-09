@@ -4,7 +4,7 @@ import {TECHNOLOGY_CATALOGUE,validateTechnologyCatalogue} from '../src/core/tech
 describe('P13A L0 synchronized-sound catalogue',()=>{
   it('keeps the synchronized-sound entry stable, reachable and dated (the single-entry law was superseded by P13B-S2, plan §S2 test 1)',()=>{
     expect(()=>validateTechnologyCatalogue()).not.toThrow()
-    expect(TECHNOLOGY_CATALOGUE.map(entry=>entry.id)).toEqual(['lighting-control-01','synchronized-sound'])
+    expect(TECHNOLOGY_CATALOGUE.map(entry=>entry.id)).toEqual(['lighting-control-01','programmable-lighting-cues','synchronized-sound'])
     expect(TECHNOLOGY_CATALOGUE.find(entry=>entry.id==='synchronized-sound')).toMatchObject({capability:'synchronized-dialogue',researchableWeek:260,commercialWeek:416})
   })
   it('refuses duplicate/cyclic/unreachable or undated authoring',()=>{

@@ -397,6 +397,7 @@ export function validatePhysicalPlans(state: GameState, absorptions?: ReadonlyMa
     } else if (work.kind === 'installation') {
       exact(work, ['kind', 'blueprintId', 'target'], `plan ${plan.id} work`)
       if (blueprint === null || blueprint.installationTargetCapability === undefined) fail(`plan ${plan.id} names a blueprint no installation can use`)
+      if (blueprint?.id === 'programmable-lighting-stage') fail(`plan ${plan.id} must commission its controller through technology adoption`)
       if ('facilityId' in work.target) {
         exact(work.target, ['facilityId'], `plan ${plan.id} target`)
         text(work.target.facilityId, `plan ${plan.id} target facility`)
@@ -570,6 +571,7 @@ function applyQueuePhysicalPlan(state: GameState, action: Action & { kind: 'queu
   } else if (work.kind === 'installation') {
     exactActionKeys(work as unknown as Record<string, unknown>, ['kind', 'blueprintId', 'target'])
     if (blueprint!.installationTargetCapability === undefined) refuse(`${blueprint!.name} is a building on the lot, not an installation.`)
+    if (blueprint!.id === 'programmable-lighting-stage') refuse('Commission programmable lighting through the Laboratory to reserve its controller and stage together.')
     if ('planId' in work.target) {
       // An installation on a planned body IS a dependency on that body; say it once.
       addDependency(work.target.planId)

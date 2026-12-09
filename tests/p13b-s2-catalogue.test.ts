@@ -14,12 +14,12 @@ import { advanceTo, p13aLaboratorySlice } from '../src/harness/p13a/fixtures.js'
 // assertion is derived from plan §S2 and its companion §4/03 identifiers, not
 // from the current single-entry engine. Generated worlds only.
 
-describe('P13B-S2 catalogue: two technologies, stable order (test 1)', () => {
-  it('has exactly two entries in stable ascending id order', () => {
-    expect(TECHNOLOGY_CATALOGUE.map(e => e.id)).toEqual(['lighting-control-01', 'synchronized-sound'])
+describe('P13B-S2 catalogue: stable order (test 1)', () => {
+  it('includes the successor brief in stable ascending id order', () => {
+    expect(TECHNOLOGY_CATALOGUE.map(e => e.id)).toEqual(['lighting-control-01', 'programmable-lighting-cues', 'synchronized-sound'])
   })
 
-  it('validateTechnologyCatalogue accepts the shipped two-entry catalogue without a forced override', () => {
+  it('validateTechnologyCatalogue accepts the shipped catalogue without a forced override', () => {
     expect(() => validateTechnologyCatalogue()).not.toThrow()
   })
 
@@ -59,7 +59,7 @@ describe('P13B-S2 catalogue: two technologies, stable order (test 1)', () => {
     expect(blueprint?.requires).toEqual([{ kind: 'research', packId: 'lighting-control-01' }])
   })
 
-  it('refuses a forged third catalogue entry', () => {
+  it('refuses a forged catalogue entry', () => {
     const forged = [...TECHNOLOGY_CATALOGUE, { ...TECHNOLOGY_CATALOGUE[0]!, id: 'holographic-projection' }]
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     expect(() => validateTechnologyCatalogue(forged as any)).toThrow()

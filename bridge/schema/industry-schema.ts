@@ -11,7 +11,7 @@ const marketPageRef=()=>reference('StudioMarketPage',{} as JsonSchema<BridgeMark
 // page above — both definitions still land in the one shared `$defs` map.
 const worldCaseRefRef=()=>reference('StudioWorldCaseRef',{} as JsonSchema<BridgeWorldCaseRef>)
 const id=()=>text({minLength:1}),count=()=>integer({minimum:0}),score=()=>number({minimum:0,maximum:100})
-const TECHNOLOGY_IDS=['synchronized-sound','lighting-control-01'] as const
+const TECHNOLOGY_IDS=['synchronized-sound','lighting-control-01','programmable-lighting-cues'] as const
 const ADOPTION_COMPONENT_KINDS=['access','equipment','site','installation','capture','post'] as const
 export const INDUSTRY_LANES=['audienceAwareness','industryPrestige','commercialConfidence','output'] as const
 export const INDUSTRY_FILM_LANES=['recent','critics','audience','opening','total'] as const
@@ -84,7 +84,7 @@ const StudioResearchReceipt=object('StudioResearchReceipt',{week:count(),seatTal
 const StudioResearchLabShare=object('StudioResearchLabShare',{laboratoryFacilityId:id(),seats:count(),spend:count(),rawUnits:count()})
 const StudioResearchWeek=object('StudioResearchWeek',{ceiling:count(),usable:count(),seats:count(),output:number({minimum:0}),units:count(),labs:array(reference('StudioResearchLabShare',StudioResearchLabShare))})
 // P13B-S2: one research project this Laboratory body carries — homed here or holding a seat row here.
-const StudioLaboratoryProject=object('StudioLaboratoryProject',{projectId:id(),technologyId:enumeration(['synchronized-sound','lighting-control-01']),technologyLabel:id(),status:enumeration(['active','paused','cancelled','completed']),homeLaboratoryFacilityId:id(),laboratoryFacilityIds:array(id()),verifiedWork:number({minimum:0}),work:count(),budgetPerWeek:count(),progressLabel:id(),bottleneckLabel:id(),estimateLabel:id(),cooperationLabel:id(),seats:array(reference('StudioLaboratorySeat',StudioLaboratorySeat)),receipts:array(reference('StudioResearchReceipt',StudioResearchReceipt)),weekly:reference('StudioResearchWeek',StudioResearchWeek)})
+const StudioLaboratoryProject=object('StudioLaboratoryProject',{projectId:id(),technologyId:enumeration(TECHNOLOGY_IDS),technologyLabel:id(),status:enumeration(['active','paused','cancelled','completed']),homeLaboratoryFacilityId:id(),laboratoryFacilityIds:array(id()),verifiedWork:number({minimum:0}),work:count(),budgetPerWeek:count(),progressLabel:id(),bottleneckLabel:id(),estimateLabel:id(),cooperationLabel:id(),seats:array(reference('StudioLaboratorySeat',StudioLaboratorySeat)),receipts:array(reference('StudioResearchReceipt',StudioResearchReceipt)),weekly:reference('StudioResearchWeek',StudioResearchWeek)})
 // ── P13B-S7: public milestone disclosure of commercial availability (projection 40) ──
 // One row per catalogue technology, derived on read from the catalogue entry and the
 // campaign week ALONE (`technologyForecast`) — no rival project, seat, spend, receipt or
@@ -93,7 +93,7 @@ const StudioLaboratoryProject=object('StudioLaboratoryProject',{projectId:id(),t
 // week is withheld (`exactLabel`/`announcedWeek` null); from the announcement week on the
 // row is EXACT and the window labels are null. A technology whose window is degenerate —
 // its commercial week was already public — is exact at every week, including week 0.
-const StudioTechnologyForecast=object('StudioTechnologyForecast',{technologyId:enumeration(TECHNOLOGY_IDS),name:id(),kind:enumeration(['window','exact']),windowFromLabel:nullable(id()),windowToLabel:nullable(id()),exactLabel:nullable(id()),announcedWeek:nullable(count()),basis:id()})
+const StudioTechnologyForecast=object('StudioTechnologyForecast',{technologyId:enumeration(TECHNOLOGY_IDS),name:id(),researchRequirementsLabel:id(),kind:enumeration(['window','exact']),windowFromLabel:nullable(id()),windowToLabel:nullable(id()),exactLabel:nullable(id()),announcedWeek:nullable(count()),basis:id()})
 const StudioLaboratoryPage=object('StudioLaboratoryPage',{buildingId:id(),title:id(),statusLabel:id(),seatLabel:id(),scientistId:nullable(id()),scientistLabel:id(),budgetLabel:id(),bottleneckLabel:id(),estimateLabel:id(),progressLabel:id(),provenanceLabel:id(),commercialLabel:id(),installationLabel:id(),actions:array(reference('StudioLaboratoryAction',StudioLaboratoryAction)),seats:array(reference('StudioLaboratorySeat',StudioLaboratorySeat)),receipts:array(reference('StudioResearchReceipt',StudioResearchReceipt)),weekly:reference('StudioResearchWeek',StudioResearchWeek),projects:array(reference('StudioLaboratoryProject',StudioLaboratoryProject)),adoptions:array(reference('StudioAdoptionRow',StudioAdoptionRow)),equipment:array(reference('StudioEquipmentAsset',StudioEquipmentAsset)),forecast:array(reference('StudioTechnologyForecast',StudioTechnologyForecast))})
 // ── P13B-S3: the studio's persistent physical plans (projection 35) ──────────
 // A plan RESERVES NOTHING until it starts; every number below is the engine's own.

@@ -4429,6 +4429,8 @@ function checkPlacementShape(value: unknown, policy: LiveStateValidationPolicy =
     }
     v12Integer(placed.id, `${label}.id`, 1);
     v8String(placed.blueprintId, `${label}.blueprintId`, true);
+    if (placed.blueprintId === "programmable-lighting-stage" && policy !== "tv-p18")
+      throw new Error("The programmable lighting retrofit does not belong to this save version.");
     v8String(placed.parcelId, `${label}.parcelId`, true);
     v12Cell(placed.origin, `${label}.origin`);
     if (!Array.isArray(placed.cells) || (!installation && placed.cells.length === 0)) {
@@ -5465,6 +5467,8 @@ function validateSaveV17WithPolicy(save: unknown, policy: "sets-v14" | "technolo
     const label = `state.studioHistory.rows[${String(i)}]`;
     if (!isRecord(row)) throw new Error(`validateSaveV17: ${label} is not a plain object`);
     const technologyMilestone = technologyAwarePolicy(policy) && row.kind === "technologyMilestone";
+    if (technologyMilestone && row.technologyId === "programmable-lighting-cues" && policy !== "tv-p18")
+      throw new Error("Programmable lighting history does not belong to this save version.");
     // P13B-S3: plan rows exist only on the live P13 chain, the same gate the
     // technology milestone row uses — a frozen older validator never learns them.
     const physicalPlanRow = technologyAwarePolicy(policy) && typeof row.kind === "string" && PLAN_HISTORY_KINDS.includes(row.kind);

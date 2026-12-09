@@ -203,6 +203,10 @@ export function evaluateBlueprintRequirements(
   ]
   for (const requirement of requirements) {
     if (blueprintRequirementMet(state, requirement)) continue
+    // A modern controller licence includes the wiring specification for its base stage.
+    // This builds only the physical wiring. It never grants an older console or research knowledge.
+    if (blueprint.id === 'lighting-control-stage' && requirement.kind === 'research' &&
+        requirement.packId === 'lighting-control-01' && playerTechnologyAccess(state, 'programmable-lighting-cues')) continue
     unmet.push({
       requirement,
       reason: blueprintRequirementReason(requirement, { property, catalog }),

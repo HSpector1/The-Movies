@@ -4,10 +4,11 @@ import { laboratoryActionSpecs } from '../bridge/laboratory.js'
 import { activeContract, contractOffer, FOUNDING_MINIMUMS, hiringMarketIds } from '../src/core/employment.js'
 import { hasOperationalFacilityInstallation } from '../src/core/facilityEffects.js'
 import { applyActions, beginFounding, generateWorld, tick } from '../src/core/index.js'
-import { commitFacilityInstallation } from '../src/core/placement.js'
+import { commitFacilityInstallation, facilityDemolitionRefusal } from '../src/core/placement.js'
 import { exportCurrentState, importSave, migrateToLive } from '../src/core/save.js'
 import { supportJob } from '../src/core/staffJobs.js'
-import { researchCandidates, scientistResearchRating } from '../src/core/technology.js'
+import { researchCandidates, scientistResearchRating, studioContext } from '../src/core/technology.js'
+import { deriveSetupProvenance, setupRecipeById } from '../src/core/productionSetup.js'
 import { technologyEntry } from '../src/core/technologyCatalogue.js'
 import { productionTechnologyView } from '../src/core/technologyProduction.js'
 import type { TechnologyId } from '../src/core/technologyTypes.js'
@@ -30,8 +31,8 @@ function advanceUntil(state: GameState, limit: number, reached: (current: GameSt
   return state
 }
 
-function foundStudio() {
-  let state = beginFounding(generateWorld('technology-route-comparison'))
+function foundStudio(week = 0) {
+  let state = beginFounding(advanceTo(generateWorld('technology-route-comparison'), week))
   const applicants = state.founding!.applicantIds.map(id => state.talent.find(person => person.id === id)!)
   for (const role of filmRoles) {
     const minimum = Math.max(FOUNDING_MINIMUMS[role], role === 'actor' ? 3 : 0)
@@ -176,7 +177,7 @@ function installOnStage(state: GameState, technologyId: TechnologyId, stageFacil
     ...(technologyId === 'synchronized-sound' ? { postFacilityId: post.id } : {}),
   }])
   const adoption = state.technology.adoptions.find(row =>
-    row.studioId === studioId && row.technologyId === technologyId && row.stageFacilityId === stageFacilityId)!
+    row.studioId === studioId && row.technologyId === technologyId && row.stageFacilityId === stageFacilityId && row.cancelledWeek === null)!
   state = advanceUntil(state, 30, current =>
     current.technology.adoptions.some(row => row.id === adoption.id && row.operationalWeek !== null))
   state = reload(state)
@@ -261,3 +262,130 @@ it.each(['synchronized-sound', 'lighting-control-01'] as const)(
     expect(early.releaseWeek).toBeLessThan(commercial.releaseWeek)
   }, 30_000,
 )
+
+const controller = 'programmable-lighting-cues'
+const ballroom = setupRecipeById('ballroom-reveal-lighting-01')!
+
+it('requires earlier knowledge and two employed Scientists with working instruments to invent programmable lighting', () => {
+  const entry = technologyEntry(controller)
+  let state = foundStudio(entry.researchableWeek - 25)
+  state = applyActions(state, [{
+    kind: 'placeFacility', placement: { blueprintId: 'research-laboratory', origin: { gx: 0, gy: 9 } },
+  }])
+  state = advanceTo(state, entry.researchableWeek)
+  const own = state.hollywood!.playerStudioId
+  const stage = state.operations.facilities.find(f => f.capability === 'soundstage')!.id
+  const laboratory = state.placement.facilities.find(site => site.blueprintId === 'research-laboratory')!
+  const researchers = researchCandidates(state).slice(0, 2)
+  const seat = (index: number) => ({
+    kind: 'assignResearchScientist' as const, technologyId: controller,
+    laboratoryFacilityId: laboratory.facilityId, scientistId: researchers[index]!.id, useScientistRatings: true,
+  })
+  for (const scientist of researchers) {
+    state = applyActions(state, [{ kind: 'recruitScientist', laboratoryFacilityId: laboratory.facilityId, scientistId: scientist.id }])
+  }
+  state = applyActions(state, [seat(0)])
+  const projectId = state.technology.projects.find(p => p.studioId === own && p.technologyId === controller)!.id
+  const project = (current: GameState) => current.technology.projects.find(p => p.id === projectId)!
+  const begin = { kind: 'beginResearch' as const, projectId, budgetPerWeek: 100_000 }
+  expect(() => applyActions(state, [begin])).toThrow(/Acquire Lighting control/)
+  expect(() => applyActions(state, [{ kind: 'purchaseTechnology', technologyId: controller }])).toThrow(/Commercial purchase opens/)
+  state = applyActions(state, [{ kind: 'purchaseTechnology', technologyId: 'lighting-control-01' }])
+  expect(() => applyActions(state, [begin])).toThrow(/electrical control instruments/i)
+  state = commitFacilityInstallation(state, { blueprintId: entry.instrumentBlueprintId, targetFacilityId: laboratory.facilityId })
+  state = advanceTo(state, state.market.tick + 5)
+  expect(() => applyActions(state, [begin])).toThrow(/assign 2 Scientists/)
+  state = tick(applyActions(state, [seat(1), begin]))
+  const partial = project(state).verifiedWork
+  expect(partial).toBeGreaterThan(0)
+  expect(project(state).weeks[0]!.spend).toBe(2 * entry.usableBudgetPerScientist)
+  state = tick(applyActions(state, [{ kind: 'releaseResearchSeat', projectId, scientistId: researchers[1]!.id }]))
+  expect(project(state)).toMatchObject({ status: 'paused', verifiedWork: partial })
+  state = applyActions(reload(state), [seat(1), { kind: 'resumeResearch', projectId }])
+  state = reload(advanceUntil(state, 64, s => project(s).status === 'completed'))
+  expect(state.technology.access.find(a => a.studioId === own && a.technologyId === controller)).toMatchObject({ route: 'research', accessCost: 0 })
+  expect(facilityDemolitionRefusal(state, { placementId: laboratory.id })).toMatchObject({ code: 'facilityEngaged' })
+
+  const altered = structuredClone(state)
+  project(altered).weeks[0]!.seatTalentIds.pop()
+  expect(() => reload(altered)).toThrow(/required number of Scientists/)
+  const wrongDate = structuredClone(state)
+  wrongDate.technology.access.find(a => a.studioId === own && a.technologyId === 'lighting-control-01')!.acquiredWeek = project(state).startedWeek! + 1
+  expect(() => reload(wrongDate)).toThrow(/without the required knowledge/)
+
+  const adopt = { kind: 'adoptTechnology' as const, technologyId: controller, stageFacilityId: stage }
+  expect(() => applyActions(state, [adopt])).toThrow(/exact stage/)
+  const baseline = installOnStage(state, 'lighting-control-01', stage)
+  const priorQuote = deriveSetupProvenance(baseline.state, ballroom, stage, baseline.operationalWeek)
+  expect(priorQuote.requiredUnits).toBe(2)
+  const inProgress = applyActions(baseline.state, [adopt])
+  const first = inProgress.technology.adoptions.find(row => row.studioId === own && row.technologyId === controller)!
+  const cancelled = reload(applyActions(advanceTo(inProgress, inProgress.market.tick + 2), [{ kind: 'cancelAdoption', adoptionId: first.id }]))
+  const restoration = cancelled.placement.facilities.find(site => site.blueprintId === 'restoration-lighting-stage' && site.installation?.targetFacilityId === stage)!
+  expect(restoration.status).toBe('underConstruction')
+  expect(deriveSetupProvenance(cancelled, ballroom, stage, cancelled.market.tick)).toEqual(priorQuote)
+  expect(() => applyActions(cancelled, [adopt])).toThrow()
+  const fitted = installOnStage(advanceTo(cancelled, restoration.completesWeek), controller, stage)
+  expect(fitted.installation).toMatchObject({ equipmentCost: 0, installationCost: 120_000, equipmentAssetId: first.equipmentAssetId })
+  expect(fitted.state.technology.equipment.filter(e => e.studioId === own && e.technologyId === controller)).toHaveLength(1)
+  expect(deriveSetupProvenance(fitted.state, ballroom, stage, baseline.operationalWeek)).toEqual(priorQuote)
+  expect(() => applyActions(fitted.state, [{ kind: 'cancelAdoption', adoptionId: fitted.installation.id }])).toThrow()
+  expect(releaseFilm(fitted.state, 'ordinary').setup?.requiredUnits).toBe(1)
+  const film = releaseFilm(prepareBallroom(fitted.state, stage), 'ballroom')
+  expect(film.setup).toMatchObject({ route: 'lighting', requiredUnits: 1, equipmentAssetId: fitted.installation.equipmentAssetId })
+  expect(reload(film.state).studio.releasedFilms.some(row => row.productionId === film.film.productionId)).toBe(true)
+}, 30_000)
+
+it('buys a commercial controller and wires its chosen stage without an obsolete equipment purchase', () => {
+  const entry = technologyEntry(controller)
+  let state = applyActions(foundStudio(entry.commercialWeek), [{ kind: 'purchaseTechnology', technologyId: controller }])
+  const own = state.hollywood!.playerStudioId
+  const stages = state.operations.facilities.filter(f => f.capability === 'soundstage')
+  const stage = stages[0]!.id
+  expect(state.technology.access.filter(a => a.studioId === own)).toEqual([
+    expect.objectContaining({ technologyId: controller, route: 'purchase', accessCost: 125_000, acquiredWeek: entry.commercialWeek }),
+  ])
+  const plan = (blueprintId: string) => ({
+    kind: 'queuePhysicalPlan' as const,
+    work: { kind: 'installation' as const, blueprintId, target: { facilityId: stage } }, approvedMaximumDebit: 120_000,
+  })
+  expect(() => applyActions(state, [plan(entry.stageInstallationId)])).toThrow(/reserve its controller and stage together/)
+  const wiring = laboratoryActionSpecs(state).find(row => {
+    const a = row.action
+    return a.kind === 'queuePhysicalPlan' && a.work.kind === 'installation' &&
+      a.work.blueprintId === 'lighting-control-stage' && 'facilityId' in a.work.target && a.work.target.facilityId === stage
+  })
+  assert(wiring?.enabled, 'The commercial buyer can queue the required stage wiring at the Laboratory')
+  state = applyActions(state, [wiring.action])
+  state = advanceUntil(state, 15, s => hasOperationalFacilityInstallation(s, stage, 'lighting-control-stage'))
+  expect(deriveSetupProvenance(state, ballroom, stage, state.market.tick).requiredUnits).toBe(4)
+  expect(() => applyActions(state, [{ kind: 'adoptTechnology', technologyId: controller, stageFacilityId: stages[1]!.id }])).toThrow(/exact stage/)
+  const fitted = installOnStage(reload(state), controller, stage)
+  expect(fitted.installation).toMatchObject({ equipmentCost: 160_000, installationCost: 120_000, prototypeProjectId: null })
+  expect(fitted.state.technology.equipment.filter(e => e.studioId === own)).toHaveLength(1)
+  expect(deriveSetupProvenance(fitted.state, ballroom, stage, fitted.operationalWeek).requiredUnits).toBe(1)
+})
+
+it('lets a rival reuse its electrical instruments for a funded two-scientist successor project', () => {
+  const entry = technologyEntry(controller)
+  const initial = foundStudio(entry.researchableWeek - 25)
+  const own = initial.hollywood!.playerStudioId
+  const projectIn = (s: GameState) => s.technology.projects.find(p =>
+    p.studioId !== own && p.technologyId === controller && p.weeks.length > 0)
+  const state = advanceUntil(initial, 90, s => projectIn(s) !== undefined)
+  const project = projectIn(state)!
+  const first = project.weeks[0]!
+  const employed = studioContext(state, project.studioId)
+  expect(first.seatTalentIds.length).toBeGreaterThanOrEqual(entry.minimumScientists)
+  expect(first.seatTalentIds.every(id => employed.employed(id, first.week))).toBe(true)
+  expect(first.spend).toBeGreaterThan(0)
+  expect(state.technology.access.some(a => a.studioId === project.studioId && a.technologyId === 'lighting-control-01' &&
+    a.acquiredWeek !== null && a.acquiredWeek <= project.startedWeek!)).toBe(true)
+  for (const lab of first.labs!) {
+    expect(employed.instrumentOperational(lab.laboratoryFacilityId, controller, first.week)).toBe(true)
+    const receipts = state.hollywood!.receipts.filter(r => r.studioId === project.studioId && r.kind === 'instrumentOperational' &&
+      r.facilityId === lab.laboratoryFacilityId && (r.technologyId === 'lighting-control-01' || r.technologyId === controller))
+    expect(receipts).toEqual([expect.objectContaining({ technologyId: 'lighting-control-01' })])
+  }
+  expect(reload(state).technology.projects.find(p => p.id === project.id)!.weeks).toEqual(project.weeks)
+}, 30_000)

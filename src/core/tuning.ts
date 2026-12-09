@@ -1563,6 +1563,20 @@ export const FACILITY_INSTALLATION_BLUEPRINTS: readonly FacilityBlueprint[] = [
     requires: [{ kind: 'research', packId: 'lighting-control-01' }],
   },
   {
+    id: 'programmable-lighting-stage', name: 'Programmable Lighting Console Fit-out', capability: 'soundstage', capacity: 0,
+    footprint: { width: 1, depth: 1 }, clearanceRing: 0, requiresRoadAccess: false,
+    buildWeeks: 4, capex: 120_000, weeklyOperatingCost: 600,
+    installationTargetCapability: 'soundstage', requiresTargetInstallationId: 'lighting-control-stage',
+    installationComponents: [
+      { label: 'Cue circuit site adaptation', cost: 70_000, weeks: 2 },
+      { label: 'Console installation and testing', cost: 50_000, weeks: 2 },
+    ],
+    facilityIdBase: 'module-programmable-lighting-stage', projectIdBase: 'installation-programmable-lighting-stage',
+    ledgerNote: 'Programmable lighting console fit-out',
+    effectSummary: 'Fits a stage with programmable cues for the Ballroom reveal.',
+    requires: [{ kind: 'research', packId: 'programmable-lighting-cues' }],
+  },
+  {
     id: 'synchronized-sound-post', name: 'Sound Post Fit-out', capability: 'post', capacity: 0,
     footprint: { width: 1, depth: 1 }, clearanceRing: 0, requiresRoadAccess: false,
     buildWeeks: TUNING.SOUND_POST_BUILD_WEEKS, capex: TUNING.SOUND_POST_CAPEX,
@@ -1683,6 +1697,7 @@ export function restorationBlueprintIdFor(blueprintId: string): string | null {
 const RESTORATION_FOR_INSTALLATION: Readonly<Record<string, string>> = {
   'synchronized-sound-stage': 'restoration-sound-stage',
   'lighting-control-stage': 'restoration-lighting-stage',
+  'programmable-lighting-stage': 'restoration-lighting-stage',
   'office-conversion-ii': 'restoration-office',
   'office-conversion-iii': 'restoration-office',
 }

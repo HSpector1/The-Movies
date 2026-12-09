@@ -100,16 +100,26 @@ export function resolvedPostFacilityId(state: GameState, studioId: string, reque
     .find(f => f.capability === 'post' && hasOperationalFacilityInstallation(state, f.id, installationId))?.id ?? null
 }
 
-/**
- * Every reason this studio may not commit this adoption, engine-primary first.
- * The same law applies to the player and to abstract rival plant.
- */
+/** Match the prerequisite hardware that stood on this exact stage when the retrofit was commissioned. */
+export function stagePrerequisiteMet(state: Pick<GameState, 'technology' | 'hollywood' | 'placement'>, studioId: string,
+  entry: TechnologyCatalogueEntry, stageId: string, week: number): boolean {
+  const prerequisite = FACILITY_BLUEPRINTS.find(blueprint => blueprint.id === entry.stageInstallationId)?.requiresTargetInstallationId
+  if (!prerequisite) return true
+  if (studioId === state.hollywood?.playerStudioId) return hasOperationalFacilityInstallation(state, stageId, prerequisite, week)
+  return state.technology.adoptions.some(a => a.studioId === studioId && a.stageFacilityId === stageId &&
+    technologyEntry(a.technologyId).stageInstallationId === prerequisite && a.operationalWeek !== null && a.operationalWeek <= week)
+}
+
+/** Every reason this studio may not commit this adoption, engine-primary first. */
 export function adoptionRejections(state: GameState, studioId: string, request: AdoptionRequest): string[] {
   if (!state.hollywood?.identities.some(s => s.studioId === studioId && s.enteredWeek !== null)) return ['That studio has not entered this campaign.']
   const entry = technologyEntry(request.technologyId)
   const rejections: string[] = []
   if (!state.technology.access.some(a => a.studioId === studioId && a.technologyId === entry.id && a.acquiredWeek !== null)) {
     rejections.push(`Complete ${entry.id} research or purchase access after commercial release.`)
+  }
+  if (!stagePrerequisiteMet(state, studioId, entry, request.stageFacilityId, state.market.tick)) {
+    rejections.push('Install the Lighting Control Stage Fit-out on this exact stage first.')
   }
   const operations = operationsOf(state, studioId)
   if (!operations?.facilities.some(f => f.id === request.stageFacilityId && f.capability === 'soundstage')) rejections.push('Select an exact compatible soundstage.')

@@ -16,7 +16,7 @@ import { RIVAL_LOAN_MONEY_KINDS, RIVAL_MONEY_KINDS, RIVAL_RESEARCH_MONEY_KINDS, 
 import { P16_RIVAL_MONEY_KINDS } from './hollywoodTypes.js'
 import {openTheatricalRun} from './economy.js'
 import { GENRE_ORDER, TUNING } from './tuning.js'
-import { TECHNOLOGY_CATALOGUE } from './technologyCatalogue.js'
+import { instrumentReceiptTechnology, isTechnologyId, technologyEntry } from './technologyCatalogue.js'
 import { assertStudioOperationsInvariants } from './operations.js'
 import { assertScriptDevelopmentInvariants, activeScriptWriterAssignments } from './scriptDevelopment.js'
 import { productionCompanyTalentIds } from './productionPeople.js'
@@ -681,7 +681,7 @@ export function validateHollywood(value: unknown, state: GameStateV18, shared: H
       requireFact(r.studioId!==h.playerStudioId,'a rival research receipt cannot name the player')
       const business=businessById.get(r.studioId)
       requireFact(business?.operations.facilities.some(f=>f.id===r.facilityId&&f.capability==='laboratory'),'instrument receipt has no Laboratory')
-      requireFact(TECHNOLOGY_CATALOGUE.some(entry=>entry.id===r.technologyId),'instrument receipt names an unknown technology')
+      requireFact(isTechnologyId(r.technologyId) && instrumentReceiptTechnology(technologyEntry(r.technologyId).instrumentBlueprintId) === r.technologyId, 'instrument receipt must identify the technology that introduced its physical module')
     }
     if(r.kind==='researchSeatAssigned') {
       requireFact(r.studioId!==h.playerStudioId,'a rival research receipt cannot name the player')

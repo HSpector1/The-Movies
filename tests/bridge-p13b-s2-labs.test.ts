@@ -6,6 +6,7 @@ import { applyActions } from '../src/core/actions.js'
 import { campaignDate } from '../src/core/calendar.js'
 import { commitPlacement } from '../src/core/placement.js'
 import { occupiedSeats, PROJECT_UNIT, researchCandidates, researchWeekQuote, scientistResearchRating } from '../src/core/technology.js'
+import type { TechnologyId } from '../src/core/technologyTypes.js'
 import { technologyEntry } from '../src/core/technologyCatalogue.js'
 import { tick } from '../src/core/tick.js'
 import type { GameState } from '../src/core/types.js'
@@ -53,7 +54,7 @@ function buildingIdOf(state: GameState, laboratoryFacilityId: string): string {
   return `placed-${rowLabId(state, laboratoryFacilityId)}`
 }
 
-function fullyFundedLabUnits(state: GameState, technology: 'synchronized-sound' | 'lighting-control-01', scientistIds: readonly string[]): number {
+function fullyFundedLabUnits(state: GameState, technology: TechnologyId, scientistIds: readonly string[]): number {
   return scientistIds.reduce((units, id) => {
     const person = required(state.talent.find(candidate => candidate.id === id), `Missing scientist ${id}`)
     return units + 20_000 + 10_000 + 200 * scientistResearchRating(person, technology, 'actual')
@@ -120,7 +121,7 @@ function dispatch(session: BridgeSession, buildingId: string, rowId: string): vo
 
 describe('P13B-S2 T6 Laboratory bridge page: projection bump', () => {
   it('bumps PROJECTION_VERSION to the S2 wire contract (34; 38 after the S5-R07-T3 bump)', () => {
-    expect(PROJECTION_VERSION).toBe(79)
+    expect(PROJECTION_VERSION).toBe(80)
   })
 })
 
@@ -131,7 +132,7 @@ describe('case 1: a fresh Laboratory publishes snapshotVersion 38 and an empty p
     const buildingId = buildingIdOf(state, laboratoryFacilityId)
     const session = new BridgeSession(state, 'p13b-s2-labs-1-fresh')
     const response = labResponse(session, buildingId, nextRequestId('fresh'))
-    expect(response.snapshotVersion).toBe(79)
+    expect(response.snapshotVersion).toBe(80)
     expect(response.laboratory.projects).toEqual([])
   })
 })
@@ -192,7 +193,11 @@ describe('case 2: a seat is refused before a brief\'s research opens; the wire d
         if (s.action.technologyId === 'lighting-control-01') sawLighting = true
         expect(typeof s.action.laboratoryFacilityId).toBe('string')
         expect(typeof s.action.scientistId).toBe('string')
-        expect(['synchronized-sound', 'lighting-control-01']).toContain(s.action.technologyId)
+        expect(['synchronized-sound', 'lighting-control-01', 'programmable-lighting-cues']).toContain(s.action.technologyId)
+        if (s.action.technologyId === 'programmable-lighting-cues') {
+          expect(s.enabled).toBe(false)
+          expect(s.detail).toContain(campaignDate(technologyEntry(s.action.technologyId).researchableWeek).label)
+        }
       }
       expect(sawSound).toBe(true)
       expect(sawLighting).toBe(true)

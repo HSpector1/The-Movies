@@ -44,6 +44,7 @@ export type ProductionSetupRecipe = {
   units: { conventional: number; lighting: number }
   /** The technology whose operational adoption on the bound stage earns the lighting route. */
   technologyId: TechnologyId
+  cueControllerUnits?: number
 }
 
 /**
@@ -60,6 +61,7 @@ export const SETUP_RECIPES: readonly ProductionSetupRecipe[] = Object.freeze([
     name: 'Ballroom reveal — foreground, entrance and background lighting cues',
     requiredSetTypes: Object.freeze(['grand-ballroom']) as readonly SetTypeId[],
     units: Object.freeze({ conventional: 4, lighting: 2 }),
+    cueControllerUnits: 1,
     technologyId: 'lighting-control-01',
   }),
   Object.freeze({
@@ -151,6 +153,11 @@ export function deriveSetupProvenance(
   // plant and one studio's adoption is never mistaken for another's.
   studioId: string | null = playerStudioId(state),
 ): ProductionSetupProvenance {
+  if (recipe.cueControllerUnits !== undefined) {
+    const controller = lightingAdoption(state, studioId, 'programmable-lighting-cues', stageFacilityId, week)
+    if (controller) return { route: 'lighting', adoptionId: controller.id, equipmentAssetId: controller.equipmentAssetId,
+      requiredUnits: recipe.cueControllerUnits }
+  }
   const adoption = lightingAdoption(state, studioId, recipe.technologyId, stageFacilityId, week)
   if (adoption === null) {
     return { route: 'conventional', adoptionId: null, equipmentAssetId: null, requiredUnits: recipe.units.conventional }
@@ -282,7 +289,10 @@ function checkRecordShape(
     violations.push(`${label}: names unknown recipe ${JSON.stringify(record.recipeId)}`)
     return
   }
-  if (record.requiredUnits !== recipe.units[record.route]) {
+  // A selected or admitted job keeps its quoted gear and time when the stage gains another controller.
+  const selected = record.route === 'lighting' ? state.technology.adoptions.find(a => a.id === record.adoptionId) : undefined
+  const usesController = recipe.cueControllerUnits !== undefined && selected?.technologyId === 'programmable-lighting-cues'
+  if (record.requiredUnits !== (usesController ? recipe.cueControllerUnits : recipe.units[record.route])) {
     violations.push(
       `${label}: requiredUnits ${String(record.requiredUnits)} is not the ${record.route} cost of ${record.recipeId}`,
     )
@@ -316,7 +326,7 @@ function checkRecordShape(
   // Route provenance, re-derived at the week it was admitted against.
   const week = record.admittedWeek ?? state.market.tick
   if (record.route === 'lighting') {
-    const adoption = lightingAdoption(state, playerStudioId(state), recipe.technologyId, record.stageFacilityId, week)
+    const adoption = lightingAdoption(state, playerStudioId(state), usesController ? 'programmable-lighting-cues' : recipe.technologyId, record.stageFacilityId, week)
     if (adoption === null || adoption.id !== record.adoptionId) {
       violations.push(
         `${label}: route "lighting" is not re-derivable on ${record.stageFacilityId} at week ${String(week)}`,

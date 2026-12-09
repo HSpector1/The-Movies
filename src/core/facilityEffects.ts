@@ -63,10 +63,10 @@ export function hasOperationalBlueprint(state: GameState, blueprintId: string): 
  * qualify. A null target names NO body (P13B-S5: a technology with no Post
  * component), so it never matches an installation.
  */
-export function hasOperationalFacilityInstallation(state: FacilityInstallationFacts, targetFacilityId: string | null, blueprintId: string): boolean {
+export function hasOperationalFacilityInstallation(state: FacilityInstallationFacts, targetFacilityId: string | null, blueprintId: string, byWeek = Infinity): boolean {
   if (targetFacilityId === null) return false
   return state.placement.facilities.some((placed) => placed.status === 'operational' &&
-    placed.blueprintId === blueprintId && placed.installation?.targetFacilityId === targetFacilityId)
+    placed.blueprintId === blueprintId && placed.installation?.targetFacilityId === targetFacilityId && placed.completesWeek <= byWeek)
 }
 
 /**

@@ -10,7 +10,7 @@ import { terminalWeekOf } from './operatingState.js'
 import {
   adoptionChainOperational, adoptionComponents, adoptionPhysicalComplete, adoptionQuote, adoptionRejections, aggregatedAdoptionComponents,
   componentTotal, equipmentPlan, installationCatalogueCost, mintEquipmentAsset, resolvedPostFacilityId,
-  type AdoptionRequest,
+  stagePrerequisiteMet, type AdoptionRequest,
   installationRefusalSentence,
   INSTALLATION_CASH_REFUSAL,
 } from './technologyAdoption.js'
@@ -135,7 +135,7 @@ export type StudioContext = {
   /** Whether this person is this studio's employee over [week, week+1). */
   employed: (talentId: string, week: number) => boolean
   /** Whether this Laboratory carries this technology's operational instrument module. */
-  instrumentOperational: (laboratoryFacilityId: string, technologyId: TechnologyId) => boolean
+  instrumentOperational: (laboratoryFacilityId: string, technologyId: TechnologyId, byWeek?: number) => boolean
   /** Whether an instrument installation is still under construction on this body. */
   instrumentInstalling: (laboratoryFacilityId: string) => boolean
   /** Whether this studio can pay one week of research from its own cash. */
@@ -147,7 +147,7 @@ export function studioContext(state: GameState, studioId: string): StudioContext
     studioId,
     facilities: state.operations.facilities,
     employed: (talentId, week) => activeContract(state, talentId, week) !== undefined,
-    instrumentOperational: (labId, technologyId) => hasOperationalFacilityInstallation(state, labId, technologyEntry(technologyId).instrumentBlueprintId),
+    instrumentOperational: (labId, technologyId, byWeek = state.market.tick) => hasOperationalFacilityInstallation(state, labId, technologyEntry(technologyId).instrumentBlueprintId, byWeek),
     instrumentInstalling: labId => state.placement.facilities.some(p => p.installation?.targetFacilityId === labId && p.status === 'underConstruction'),
     affordable: amount => canAfford(state, amount).ok,
   }
@@ -160,8 +160,9 @@ export function studioContext(state: GameState, studioId: string): StudioContext
     employed: (talentId, week) => employment.some(row => row.studioId === studioId && row.terms.talentId === talentId &&
       row.terms.startWeek <= week && week < row.terms.endWeekExclusive && (row.endedWeek === null || week < row.endedWeek)),
     // A studio with no placements proves its modules by receipt (audit item 9).
-    instrumentOperational: (labId, technologyId) => receipts.some(r => r.kind === 'instrumentOperational' &&
-      r.studioId === studioId && r.facilityId === labId && r.technologyId === technologyId && r.week <= state.market.tick),
+    instrumentOperational: (labId, technologyId, byWeek = state.market.tick) => receipts.some(r => r.kind === 'instrumentOperational' &&
+      r.studioId === studioId && r.facilityId === labId && isTechnologyId(r.technologyId) &&
+      technologyEntry(r.technologyId).instrumentBlueprintId === technologyEntry(technologyId).instrumentBlueprintId && r.week <= byWeek),
     instrumentInstalling: () => false,
     affordable: amount => (business?.account.cash ?? 0) >= amount,
   }
@@ -228,12 +229,22 @@ function laboratoryRefusal(state: GameState, project: Omit<SeatedProject, 'seats
   }
   return null
 }
+/** Commercial access and learned knowledge both qualify. A choice to wait grants neither. */
+export function missingResearchKnowledge(state: Pick<GameState, 'technology'>, studioId: string, id: TechnologyId, week: number): TechnologyId | undefined {
+  return technologyEntry(id).prerequisiteTechnologyIds.find(dependency => !state.technology.access.some(access =>
+    access.studioId === studioId && access.technologyId === dependency && access.acquiredWeek !== null && access.acquiredWeek <= week))
+}
 export function researchPrerequisiteRefusal(state: GameState, project: SeatedProject,
   context: StudioContext = contextFor(state, project)): string | null {
   const entry = technologyEntry(project.technologyId)
   if (state.market.tick < entry.researchableWeek) return `Research opens ${campaignDate(entry.researchableWeek).label}.`
+  const missing = missingResearchKnowledge(state, context.studioId, entry.id, state.market.tick)
+  if (missing) return `Acquire ${technologyEntry(missing).name} knowledge through research or commercial purchase first.`
   const physical = laboratoryRefusal(state, project, context); if (physical) return physical
-  if (eligibleSeatIds(state, project, state.market.tick, context).length === 0) return 'Employ and assign a named Scientist.'
+  if (eligibleSeatIds(state, project, state.market.tick, context).length < entry.minimumScientists) {
+    return entry.minimumScientists === 1 ? 'Employ and assign a named Scientist.'
+      : `Employ and assign ${entry.minimumScientists} Scientists to this project across its equipped Laboratories.`
+  }
   return null
 }
 
@@ -253,6 +264,7 @@ function seatsByLaboratory(seats: readonly ResearchSeat[], seatTalentIds: readon
 const researchSpecialty: Record<TechnologyId, 'acoustics' | 'engineering'> = {
   'synchronized-sound': 'acoustics',
   'lighting-control-01': 'engineering',
+  'programmable-lighting-cues': 'engineering',
 }
 
 /** The public estimate uses scouted skills. A seat records the actual grade when its assignment begins. */
@@ -354,7 +366,7 @@ function budget(value: number): number {
 /** An active project with no seat left that can work pauses; verified work and seats are retained. */
 function pausedWithoutEligibleSeats(state: GameState, project: ResearchProject,
   context: StudioContext = contextFor(state, project)): ResearchProject {
-  return project.status === 'active' && eligibleSeatIds(state, project, state.market.tick, context).length === 0 ? {...project, status: 'paused'} : project
+  return project.status === 'active' && eligibleSeatIds(state, project, state.market.tick, context).length < technologyEntry(project.technologyId).minimumScientists ? {...project, status: 'paused'} : project
 }
 /**
  * Early release of an employee: the same pause law, evaluated as if that person
@@ -565,7 +577,7 @@ function advanceProjectWeek(state: GameState, p: ResearchProject, access: Studio
   {
     const work = technologyEntry(p.technologyId).work
     const quote = researchWeekQuote(state, p, context)
-    const staffedNextWeek = eligibleSeatIds(state, p, nextWeek, context).length > 0
+    const staffedNextWeek = eligibleSeatIds(state, p, nextWeek, context).length >= technologyEntry(p.technologyId).minimumScientists
     if (quote.output === 0) return p.status === 'active' && !staffedNextWeek ? {...p, status: 'paused' as const} : p
     if (quote.spend > 0) entries.push({week:state.market.tick, kind:'researchSpend', amount:-quote.spend, note:`research:${p.id}`})
     const before = Math.round(p.verifiedWork * PROJECT_UNIT)
@@ -760,6 +772,7 @@ function validateSharedTechnology(state: TechnologyBearingState, v: Validator, p
     studio(a.studioId);knownTechnology(a.technologyId);text(a.id);week(a.committedWeek);integer(a.equipmentCost);integer(a.installationCost)
     const entry = technologyEntry(a.technologyId)
     if ((!['research','purchase'].includes(a.route) && !(a.route === 'acquired' && absorptions !== undefined)) || !technologyAccess(state,a.studioId,a.technologyId)) fail('adoption without lawful access')
+    if (!stagePrerequisiteMet(full, a.studioId, entry, a.stageFacilityId, a.committedWeek)) fail('adoption lacks its previous fit-out on the same stage')
     const access=root.access.find(access=>access.studioId===a.studioId && access.technologyId===a.technologyId)!
     if(access.acquiredWeek===null || access.acquiredWeek>a.committedWeek || access.route!==a.route) fail('adoption precedes or misrepresents acquired access')
     // P13B-S6: whether this player adoption's physical work was cancelled, read from its placement
@@ -968,7 +981,7 @@ function validateSharedTechnology(state: TechnologyBearingState, v: Validator, p
   if (projectIds.size !== root.projects.length) fail('duplicate research identity')
   assertProductionTechnologyBindings(full)
 }
-function validateRootShape(state: TechnologyBearingState, v: Validator, version: 1 | 2 | 3 | 4): void {
+function validateRootShape(state: TechnologyBearingState, v: Validator, version: 1 | 2 | 3 | 4, currentCatalogue = false): void {
   const {fail, exact, integer} = v
   const root = state.technology as StudioTechnology
   exact(root, version === 4
@@ -983,6 +996,8 @@ function validateRootShape(state: TechnologyBearingState, v: Validator, version:
   // to recordingStartedWeek, so a forged recording boundary keeps its own refusal.
   if (version >= 3) integer(root.cooperationFromWeek,0,state.market.tick)
   for (const rows of [root.projects,root.access,root.adoptions,root.productions]) if (!Array.isArray(rows)) fail('array required')
+  if (!currentCatalogue && [root.projects, root.access, root.adoptions, root.equipment ?? []].some(rows =>
+    rows.some(row => row.technologyId === 'programmable-lighting-cues'))) fail('programmable lighting does not belong to this save version')
   if (state.studioHistory.rows.some(r=>r.kind==='technologyMilestone' && r.week<=root.recordingStartedWeek)) fail('invented technology history before recording began')
   if ((!state.hollywood || state.founding !== null) && [root.projects,root.access,root.adoptions,root.productions].some(a => a.length)) fail('unfounded or non-player corpus cannot hold technology authority')
 }
@@ -1003,7 +1018,7 @@ export function validateTechnologyV3(state: GameStateV23): void {
 function validateTechnologyRoot(state: GameState, version: 3 | 4, cancellationAwarePolicy = false, absorptions?: ReadonlyMap<string, AbsorptionRecord>, ratedSeats = false): void {
   const v = validator(state)
   const {fail, exact, integer, text, week, studio, own} = v
-  validateRootShape(state, v, version)
+  validateRootShape(state, v, version, ratedSeats)
   const root = state.technology as StudioTechnology
   const ids = new Set<string>(), seatHolders = new Set<string>()
   const occupiedByLab = new Map<string, number>()
@@ -1051,6 +1066,8 @@ function validateTechnologyRoot(state: GameState, version: 3 | 4, cancellationAw
     }
     knownTechnology(p.technologyId);studio(p.studioId);text(p.id)
     const entry = technologyEntry(p.technologyId)
+    if (p.startedWeek !== null && missingResearchKnowledge(state, p.studioId, entry.id, p.startedWeek)) fail('research began without the required knowledge')
+    if (entry.prerequisiteTechnologyIds.length && p.legacy !== null) fail('a successor technology cannot carry a legacy work prefix')
     const WORK = entry.work * PROJECT_UNIT
     if (p.id !== `${p.studioId}:research:${p.technologyId}` || ids.has(p.id)) fail('invalid research ownership or identity')
     ids.add(p.id)
@@ -1125,8 +1142,12 @@ function validateTechnologyRoot(state: GameState, version: 3 | 4, cancellationAw
       if (receiptsFrom === null || r.week < receiptsFrom || r.week <= last || p.completedWeek !== null && r.week >= p.completedWeek) fail('research receipt outside its worked interval')
       last = r.week
       if (!Array.isArray(r.seatTalentIds) || r.seatTalentIds.length < 1 || new Set(r.seatTalentIds).size !== r.seatTalentIds.length) fail('research receipt without distinct seats')
+      if (r.seatTalentIds.length < entry.minimumScientists) fail('research receipt lacks the required number of Scientists')
       for (const talentId of r.seatTalentIds) {
-        if (!p.seats.some(s => s.talentId === talentId && s.assignedWeek <= r.week && (s.releasedWeek === null || s.releasedWeek > r.week))) fail('research receipt names an unseated person')
+        const seat = p.seats.find(s => s.talentId === talentId && s.assignedWeek <= r.week && (s.releasedWeek === null || s.releasedWeek > r.week))
+        if (!seat) fail('research receipt names an unseated person')
+        if (entry.prerequisiteTechnologyIds.length && !context.instrumentOperational(seat!.laboratoryFacilityId, entry.id, r.week))
+          fail('successor research was credited before its laboratory was equipped')
         if (!employedThatWeek(p.studioId, talentId, r.week)) fail('research receipt names an unemployed Scientist')
       }
       if (r.spend > entry.usableBudgetPerScientist * r.seatTalentIds.length) fail('research charge exceeds its usable seats')

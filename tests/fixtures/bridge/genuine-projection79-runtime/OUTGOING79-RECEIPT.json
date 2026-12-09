@@ -1,0 +1,22 @@
+{
+  "source": "Unmodified working checkpoint from the December 9 packaged Mac release journey. The named player save predates the $250 background call. The working slot follows the same campaign through the released film and performer credit. The recorded native adapter encoded the working checkpoint as gzip-base64/v1; this fixture stores the decoded gzip bytes.",
+  "producerEngineCommit": "00b813cf8053bf3d3e226e6537d00f3c99735dad",
+  "nativePlayerCommit": "1dba238dac75eeb4f5f0fa42832f7a8391b4efd6",
+  "profileRunId": "launch-1796843609243455000",
+  "librarySha256": "b08fd9fa8cb5d981e79edc8a12b29673612177956372270cde6d040e2b4dd389",
+  "protocolVersion": 4,
+  "projectionVersion": 79,
+  "schemaId": "sha256:394025be78356301d389a242a3646df372ab3dd45bb1bab29c5106d25c7b37b4",
+  "saveVersion": 51,
+  "journalEntries": 8,
+  "savedWeek": 5,
+  "currentWeek": 11,
+  "savedStateDigest": "8f4116961c7c4a94d918ea54f1f40f822ca59392d8e249bb3046c052e1eb01d2",
+  "currentStateDigest": "6ed3cbdb745107ae3428c3d7ea073056eedcf806a15d5fe665dc417a18a56954",
+  "creditedTalentId": "intake-0-comedy",
+  "productionId": "prod-0001",
+  "filmTitle": "Song of the Meridian",
+  "releaseWeek": 10,
+  "compressedSha256": "e20c5a1b691c103674c4876c0845f33411c89d311a1015b96345f7e0a719aad9",
+  "checkpointSha256": "e946952ff690bea8109b1af7efa2c0639dcb4f67cc7d4bec6cc1526cfa7de1c4"
+}

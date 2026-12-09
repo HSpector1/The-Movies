@@ -736,7 +736,8 @@
         "technologyId": {
           "enum": [
             "synchronized-sound",
-            "lighting-control-01"
+            "lighting-control-01",
+            "programmable-lighting-cues"
           ],
           "type": "string"
         }
@@ -992,7 +993,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 79,
+          "const": 80,
           "type": "integer"
         },
         "stateDigest": {
@@ -1109,7 +1110,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 79,
+          "const": 80,
           "type": "integer"
         },
         "stateDigest": {
@@ -1676,7 +1677,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 79,
+          "const": 80,
           "type": "integer"
         },
         "stateDigest": {
@@ -1755,7 +1756,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 79,
+          "const": 80,
           "type": "integer"
         },
         "stateDigest": {
@@ -2099,7 +2100,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 79,
+          "const": 80,
           "type": "integer"
         },
         "stateDigest": {
@@ -5720,7 +5721,8 @@
         "technologyId": {
           "enum": [
             "synchronized-sound",
-            "lighting-control-01"
+            "lighting-control-01",
+            "programmable-lighting-cues"
           ],
           "type": "string"
         }
@@ -11465,7 +11467,8 @@
         "technologyId": {
           "enum": [
             "synchronized-sound",
-            "lighting-control-01"
+            "lighting-control-01",
+            "programmable-lighting-cues"
           ],
           "type": "string"
         },
@@ -22569,10 +22572,15 @@
           "minLength": 1,
           "type": "string"
         },
+        "researchRequirementsLabel": {
+          "minLength": 1,
+          "type": "string"
+        },
         "technologyId": {
           "enum": [
             "synchronized-sound",
-            "lighting-control-01"
+            "lighting-control-01",
+            "programmable-lighting-cues"
           ],
           "type": "string"
         },
@@ -22605,6 +22613,7 @@
         "exactLabel",
         "kind",
         "name",
+        "researchRequirementsLabel",
         "technologyId",
         "windowFromLabel",
         "windowToLabel"
@@ -24220,7 +24229,7 @@
       "x-csharp-name": "StudioWrapReceiptSnapshot"
     }
   },
-  "$id": "urn:project-studio:bridge:protocol-4:projection-79",
+  "$id": "urn:project-studio:bridge:protocol-4:projection-80",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Canonical wire contract owned by the authoritative TypeScript runtime.",
   "oneOf": [
@@ -24279,7 +24288,7 @@
   "title": "Project Studio TypeScript to Unity Bridge",
   "x-project-studio": {
     "contractId": "project-studio-current-game-unity-bridge",
-    "projectionVersion": 79,
+    "projectionVersion": 80,
     "protocolVersion": 4,
     "routes": {
       "campaignExport": "GET /campaigns/export",

@@ -1147,6 +1147,8 @@ export type FacilityBlueprint = {
   weeklyOperatingCost: number
   /** P09 installation job inside an existing body; never a second lot body. */
   installationTargetCapability?: FacilityCapability
+  /** An existing operational module on this very body, for an in-place upgrade. */
+  requiresTargetInstallationId?: string
   /** Authored cost and sequential timing disclosure; no separate progress state. */
   installationComponents?: readonly { label: string; cost: number; weeks: number }[]
   /**

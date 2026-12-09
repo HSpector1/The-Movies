@@ -1048,6 +1048,7 @@ describe('prior protocol-4 acceptance boundary pins', () => {
       'sha256:33b1ddb1df8b5666ed8818815c51eb04eb4ab6f82b7167cb8ec175c625249e4b', // actual M7 outgoing projection 73
       // Relationship slice B: outgoing56, 349b2d3e… (OUTGOING_56 above).
       OUTGOING_56,
+      'sha256:394025be78356301d389a242a3646df372ab3dd45bb1bab29c5106d25c7b37b4', // Paid background roles, outgoing projection 79.
       'sha256:3ce933d743ecbcdd15f4eec9c6d243599957393ce3e8aab90875303923a14441', // M5.1 outgoing projection 71, captured at 18c3e8cf
       'sha256:401e3978d88fc8722cdd5f087e92ac7072197ba855203e53c5b08d64535c657a', // outgoing projection 74
       'sha256:510f08e4a551827a30e0f3d93bbe09fa5ddadbd39366b4dcfa93530500c7979c',
@@ -1841,4 +1842,36 @@ it('recovers the genuine projection-78 East Yard save and the subsequent South B
   expect(live.gameState.ledger.filter(r=>r.kind==='landPurchase').map(r=>r.amount)).toEqual([-240000,-300000])
   expect(JSON.parse(prior.savedSaveJson).state.ledger.filter((r:{kind:string})=>r.kind==='landPurchase')).toHaveLength(1)
   expect(live.gameState.backgroundCalls).toBeUndefined()
+})
+
+it('recovers both slots of the projection-79 Mac campaign with its performed background credit', () => {
+  const fixture = new URL('./fixtures/bridge/genuine-projection79-runtime/outgoing79.checkpoint.json.gz', import.meta.url)
+  const compressed = readFileSync(fixture)
+  expect(createHash('sha256').update(compressed).digest('hex')).toBe('e20c5a1b691c103674c4876c0845f33411c89d311a1015b96345f7e0a719aad9')
+  const raw = gunzipSync(compressed).toString('utf8')
+  expect(createHash('sha256').update(raw).digest('hex')).toBe('e946952ff690bea8109b1af7efa2c0639dcb4f67cc7d4bec6cc1526cfa7de1c4')
+  const prior: BridgeRuntimeCheckpointV1 = JSON.parse(raw)
+  expect(prior.schemaId).toBe('sha256:394025be78356301d389a242a3646df372ab3dd45bb1bab29c5106d25c7b37b4')
+  expect(prior.journal).toHaveLength(8)
+  expect(prior.savedSaveJson).not.toBeNull()
+  const recovered = loadBridgeRuntimeCheckpoint(raw, undefined, () => 'research80-career-recovery')
+  expect(recovered.migratedFromProtocolVersion).toBe(4)
+  expect(recovered.hydrated.checkpoint).toMatchObject({
+    schemaId: SCHEMA_ID,
+    journal: [],
+    currentSaveJson: prior.currentSaveJson,
+    savedSaveJson: prior.savedSaveJson,
+    currentStateDigest: prior.currentStateDigest,
+    savedStateDigest: prior.savedStateDigest,
+  })
+  const current = BridgeSession.fromRuntimeCheckpoint(recovered.hydrated).gameState
+  expect(current.market.tick).toBe(11)
+  expect(current.backgroundCalls).toEqual([expect.objectContaining({
+    talentId: 'intake-0-comedy', productionId: 'prod-0001', status: 'performed',
+    credit: expect.objectContaining({ filmTitle: 'Song of the Meridian', releaseWeek: 10 }),
+  })])
+  expect(current.ledger.filter(row => row.note === 'Background day call background-1').map(row => row.amount)).toEqual([-250])
+  const saved = JSON.parse(recovered.hydrated.checkpoint.savedSaveJson!).state
+  expect(saved.market.tick).toBe(5)
+  expect(saved.backgroundCalls ?? []).toHaveLength(0)
 })

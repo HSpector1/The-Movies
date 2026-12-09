@@ -85,6 +85,15 @@ export function Laboratory({ state, buildingId, onChange, onBack }: {
               </div>)}
           </div>
         </section>
+        <details className="card stack">
+          <summary>Research requirements and commercial release dates</summary>
+          {lab.forecast.map(row => <article key={row.technologyId} aria-label={row.name} className="fact-block">
+            <h3>{row.name}</h3>
+            <p>{row.researchRequirementsLabel}</p>
+            <p>{row.kind === 'exact' ? `Commercial release · ${row.exactLabel}` :
+              `Expected commercial window · ${row.windowFromLabel} – ${row.windowToLabel}`}</p>
+          </article>)}
+        </details>
         <section className="card stack">
           <h2 ref={decisionHeading} tabIndex={-1}>Laboratory decisions</h2>
           <div className="btn-row" aria-label="Decision categories">
@@ -116,7 +125,6 @@ export function Laboratory({ state, buildingId, onChange, onBack }: {
         <details className="card stack"><summary>Invention, installation and commercial access</summary>
           <p>{lab.budgetLabel}</p>
           <p>{lab.provenanceLabel}</p><p>{lab.commercialLabel}</p><p>{lab.installationLabel}</p>
-          {lab.forecast.map(row => <p key={row.technologyId}>{row.name} · {row.exactLabel ?? [row.windowFromLabel, row.windowToLabel].filter(Boolean).join(' – ')}</p>)}
         </details>
       </>}
     </main>

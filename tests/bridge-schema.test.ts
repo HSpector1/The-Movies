@@ -52,6 +52,24 @@ function assertEveryObjectIsClosed(value: unknown): void {
 }
 
 describe('canonical Unity bridge schema', () => {
+  it('requires a public research prerequisite on every forecast and accepts programmable lighting throughout the lab', () => {
+    const technologyId = 'programmable-lighting-cues'
+    const forecast = BRIDGE_SCHEMA.$defs.StudioTechnologyForecast
+    const row = {
+      technologyId, name: 'Programmable lighting cues', kind: 'window', windowFromLabel: '1950',
+      windowToLabel: '1960', exactLabel: null, announcedWeek: null, basis: 'Industry forecast',
+      researchRequirementsLabel: 'Lighting control knowledge, two Scientists and electrical laboratory instruments.',
+    }
+    expect(parseWireValue(forecast, row)).toEqual(row)
+    const missingRequirements = { ...row, researchRequirementsLabel: undefined }
+    expect(() => parseWireValue(forecast, missingRequirements)).toThrow(/researchRequirementsLabel/)
+    expect(() => parseWireValue(forecast, { ...row, researchRequirementsLabel: '' })).toThrow()
+    for (const definition of [BRIDGE_SCHEMA.$defs.StudioEquipmentAsset, BRIDGE_SCHEMA.$defs.StudioAdoptionRow, BRIDGE_SCHEMA.$defs.StudioLaboratoryProject]) {
+      expect(definition).toMatchObject({ properties: { technologyId: { enum: expect.arrayContaining([technologyId]) } } })
+    }
+    expect(() => parseWireValue(forecast, { ...row, technologyId: 'unrecognized-technology' })).toThrow()
+  })
+
   it('uses fixed ordinal key order, including non-ASCII keys, independent of insertion order', () => {
     const left = { 'é': 4, z: 2, 'ä': 3, a: { 'β': 2, a: 1 } }
     const right = { a: { a: 1, 'β': 2 }, 'ä': 3, z: 2, 'é': 4 }
@@ -80,10 +98,10 @@ describe('canonical Unity bridge schema', () => {
     assertEveryObjectIsClosed(BRIDGE_SCHEMA)
     expect(BRIDGE_SCHEMA['x-project-studio']).toMatchObject({
       protocolVersion: 4,
-      projectionVersion: 79,
+      projectionVersion: 80,
       transport: 'http-json-localhost',
     })
-    expect(BRIDGE_SCHEMA.$id).toBe('urn:project-studio:bridge:protocol-4:projection-79')
+    expect(BRIDGE_SCHEMA.$id).toBe('urn:project-studio:bridge:protocol-4:projection-80')
   })
 
   it('projects a real authoritative snapshot to the exact Unity DTO and validates the full envelope', () => {
@@ -344,8 +362,8 @@ describe('canonical Unity bridge schema', () => {
     expect(() => parseWireValue(definition, int32Overflow)).toThrow(/<= 2147483647/)
 
     const oldProjection = { ...clone(envelope), snapshotVersion: 24 }
-    expect(PROJECTION_VERSION).toBe(79)
-    expect(() => parseWireValue(definition, oldProjection)).toThrow(/expected literal 79/)
+    expect(PROJECTION_VERSION).toBe(80)
+    expect(() => parseWireValue(definition, oldProjection)).toThrow(/expected literal 80/)
 
     const missingSection = clone(envelope)
     delete (missingSection.snapshot as Partial<typeof missingSection.snapshot>).releaseResults
@@ -580,7 +598,7 @@ describe('canonical Unity bridge schema', () => {
     expect(checkedInSchema).toBe(canonicalJsonPretty(BRIDGE_SCHEMA))
     expect(generatedCsharp).toContain(`public const string SchemaId = "${SCHEMA_ID}";`)
     expect(generatedCsharp).toContain('public const int ProtocolVersion = 4;')
-    expect(generatedCsharp).toContain('public const int ProjectionVersion = 79;')
+    expect(generatedCsharp).toContain('public const int ProjectionVersion = 80;')
     expect(generatedCsharp).toContain('public int protocolVersion;')
     expect(generatedCsharp).toContain('public int snapshotVersion;')
     expect(generatedCsharp.match(/public string runtimeInstanceId;/g)).toHaveLength(2)

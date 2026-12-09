@@ -93,7 +93,7 @@ describe('P13A Scientist expiration at the shared Gate Hiring boundary', () => {
     let state = advanceTo(applyActions(ready, [{ kind: 'beginResearch', projectId: ready.technology.projects[0]!.id, budgetPerWeek: 10_000 }]), 303)
     const read = () => laboratoryPage(state, 'placed-1', [], 0, 50).laboratory
     expect(read().bottleneckLabel).toContain('Physical installation is the remaining capability gate')
-    expect(read().estimateLabel).toContain('No further research project is currently available')
+    expect(read().estimateLabel).toContain('This project requires no further research')
     expect(read().budgetLabel).toContain('$0/week currently usable R&D')
     expect(read().scientistLabel).toContain('$2,000/week Scientist payroll + $1,500/week employment overhead')
     expect(read().scientistLabel).toContain('including while research is paused or complete')

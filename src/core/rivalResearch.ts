@@ -25,8 +25,8 @@
 import { moveRivalMoney, rivalWeeklyOperatingCost } from './hollywood.js'
 import type { RivalFinanceEra } from './hollywood.js'
 import { blueprintById, facilityDemolitionRefund, physicalQuoteFingerprint } from './placement.js'
-import { assignSeat, beginProject, studioContext, advanceRivalResearchWeek } from './technology.js'
-import { TECHNOLOGY_CATALOGUE, technologyEntry } from './technologyCatalogue.js'
+import { missingResearchKnowledge, assignSeat, beginProject, studioContext, advanceRivalResearchWeek } from './technology.js'
+import { TECHNOLOGY_CATALOGUE, instrumentReceiptTechnology, technologyEntry } from './technologyCatalogue.js'
 import { TUNING } from './tuning.js'
 import type { StudioHistoryDraft } from './studioHistory.js'
 import type { GameState, PhysicalPlan, PhysicalPlanWork, PlanQuoteSnapshot, StudioPhysicalPlans, Talent } from './types.js'
@@ -101,7 +101,7 @@ function ownPlans(plans: StudioPhysicalPlans, studioId: string): readonly Physic
  */
 function interests(state: GameState, business: RivalBusiness, week: number): readonly RivalResearchPolicyRow[] {
   return RIVAL_RESEARCH_POLICY.filter(row => {
-    if (week < row.interestFromWeek) return false
+    if (week < row.interestFromWeek || missingResearchKnowledge(state, business.studioId, row.technologyId, week)) return false
     if (state.technology.access.some(a => a.studioId === business.studioId && a.technologyId === row.technologyId && a.acquiredWeek !== null)) return false
     if (state.technology.access.some(a => a.studioId !== business.studioId && a.technologyId === row.technologyId &&
       a.route === 'research' && a.acquiredWeek !== null)) return false
@@ -314,7 +314,7 @@ export function completeRivalPlans(state: GameState): GameState {
         changed = true
         continue
       }
-      const technologyId = TECHNOLOGY_CATALOGUE.find(entry => entry.instrumentBlueprintId === plan.work.blueprintId)?.id
+      const technologyId = instrumentReceiptTechnology(plan.work.blueprintId)
       if (technologyId === undefined || plan.work.kind !== 'installation' || !('facilityId' in plan.work.target)) continue
       const facilityId = plan.work.target.facilityId
       if (h.receipts.some(r => r.kind === 'instrumentOperational' && r.studioId === business.studioId &&

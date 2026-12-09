@@ -1,3 +1,4 @@
+import { hasOperationalFacilityInstallation } from './facilityEffects.js'
 import { activeConstructionBuilder, bookedCompletionWeek, unassignConstructionBuilder, validateConstructionBuilderBookings } from './constructionBuilders.js'
 import type { CarriedProductionAuthority } from './continuedScripts.js'
 import type { RetirementWritingAuthority } from './retirementWriting.js'
@@ -912,7 +913,13 @@ export function queryFacilityInstallation(state: GameState, request: FacilityIns
   })
   if (holders.length > 0) rejections.push('targetEngaged')
   const availability = blueprint === null ? null : evaluateBlueprintRequirements(state, blueprint, FACILITY_BLUEPRINTS)
-  if (availability !== null && !availability.available) rejections.push('requirementsUnmet')
+  const unmet = availability?.unmet.slice() ?? []
+  const prerequisite = blueprint?.requiresTargetInstallationId
+  if (prerequisite && !hasOperationalFacilityInstallation(state, request.targetFacilityId, prerequisite)) {
+    unmet.push({ requirement: { kind: 'facility', blueprintId: prerequisite }, notYetAttainable: false,
+      reason: `Install the ${blueprintById(prerequisite)!.name} on this exact stage first.` })
+  }
+  if (unmet.length) rejections.push('requirementsUnmet')
   // P13B-S4: an Office conversion's PRICE depends on the standard the body starts
   // from, so the live quote asks the conversion authority for it. Its SCOPE never
   // moves — the single authored component keeps its label whatever the source is,
@@ -936,7 +943,7 @@ export function queryFacilityInstallation(state: GameState, request: FacilityIns
     ok: rejections.length === 0, blueprintId: request.blueprintId, targetFacilityId: request.targetFacilityId,
     cost, buildWeeks, completesOnWeek: state.market.tick + buildWeeks,
     weeklyOperatingCost: blueprint?.weeklyOperatingCost ?? 0,
-    components, rejections, holders, unmetRequirements: availability?.unmet ?? [],
+    components, rejections, holders, unmetRequirements: unmet,
   }
 }
 
@@ -1949,6 +1956,9 @@ export function assertStudioPlacementInvariants(
     )
     if (placed.installation !== undefined) {
       const targetFacilityId = placed.installation.targetFacilityId
+      if (blueprint.requiresTargetInstallationId) invariant(
+        hasOperationalFacilityInstallation(state, targetFacilityId, blueprint.requiresTargetInstallationId, placed.placedWeek),
+        `${label} lacks its prerequisite fit-out on the same body at commitment`)
       const target = operations.facilities.find((facility) => facility.id === targetFacilityId)
       const body = installationTargetBody(state, targetFacilityId)
       // P13B-S4 — THE CONVERSION LAWS, stated first so a forged conversion is

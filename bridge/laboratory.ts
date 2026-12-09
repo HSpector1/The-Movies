@@ -100,8 +100,15 @@ function progressLabelFor(project: ResearchProject): string {
 }
 function bottleneckLabelFor(state: GameState, own: string, project: ResearchProject, quote: ResearchWeekQuote): string {
   if (project.status === 'completed') {
-    if (project.technologyId !== SYNCHRONIZED_SOUND.id) return `${technologyEntry(project.technologyId).name} research is complete. Physical installation is the remaining capability gate.`
     const name = (id: string) => state.operations.facilities.find(f => f.id === id)?.name ?? id
+    if (project.technologyId !== SYNCHRONIZED_SOUND.id) {
+      const installed = state.technology.adoptions.filter(a => a.studioId === own && a.technologyId === project.technologyId && a.cancelledWeek === null)
+      const ready = installed.filter(a => a.operationalWeek !== null).map(a => name(a.stageFacilityId))
+      const technology = technologyEntry(project.technologyId).name
+      if (ready.length) return `${technology} is ready on ${ready.join(', ')}.`
+      return installed.length ? `${technology} research is complete. Stage installation is under way.`
+        : `${technology} research is complete. Equip a compatible stage to use it.`
+    }
     const physical = soundChains(state, own)
     const operational = physical.filter(adoption => adoption.operationalWeek !== null)
     return operational.length > 0
@@ -114,7 +121,7 @@ function bottleneckLabelFor(state: GameState, own: string, project: ResearchProj
     : quote.bottleneck
 }
 function estimateLabelFor(state: GameState, project: ResearchProject, estimate: ResearchWeekQuote | null): string {
-  if (project.status === 'completed') return `Research completed ${campaignDate(project.completedWeek!).label}. No further research project is currently available.`
+  if (project.status === 'completed') return `Research completed ${campaignDate(project.completedWeek!).label}. This project requires no further research.`
   return estimate !== null && estimate.remainingWeeks !== null
     ? `${project.status === 'active' ? 'At current funding' : project.status === 'cancelled' ? 'If restarted now' : 'If resumed now'}: ${estimate.remainingWeeks} funded weeks remain; estimated research completion ${campaignDate(state.market.tick + estimate.remainingWeeks).label}. Physical installation follows separately.`
     : `No completion estimate while prerequisites are blocked. Research opens ${campaignDate(technologyEntry(project.technologyId).researchableWeek).label}.`
@@ -140,8 +147,13 @@ const FORECAST_BASIS = 'Public milestone facts from the catalogue; not a rival s
  */
 const forecastRow = (entry: (typeof TECHNOLOGY_CATALOGUE)[number], week: number): ForecastRow => {
   const forecast = technologyForecast(entry, week)
+  const instrument = blueprintById(entry.instrumentBlueprintId)!.name
+  const team = entry.minimumScientists === 1 ? '1 scientist' : `${entry.minimumScientists} scientists`
+  const prerequisites = entry.prerequisiteTechnologyIds.map(id => technologyEntry(id).name + ' knowledge')
   return {
     technologyId: entry.id, name: entry.name, kind: forecast.kind,
+    researchRequirementsLabel: `Research opens ${campaignDate(entry.researchableWeek).label}. Assign at least ${team} to lab seats equipped with ${instrument}.` +
+      (prerequisites.length ? ` Requires ${prerequisites.join(' and ')}.` : ''),
     windowFromLabel: forecast.kind === 'window' ? campaignDate(forecast.fromWeek).label : null,
     windowToLabel: forecast.kind === 'window' ? campaignDate(forecast.toWeek).label : null,
     exactLabel: forecast.kind === 'exact' ? campaignDate(forecast.commercialWeek).label : null,
@@ -296,7 +308,7 @@ export function laboratoryActionSpecs(state: GameState): readonly LaboratoryActi
         { kind: 'assignResearchScientist', laboratoryFacilityId: lab.facilityId, scientistId: person.id, technologyId: entry.id, useScientistRatings: true },
         `Assign ${person.name} · ${entry.name}`,
         `Scouted fit ${scientistResearchRating(person, entry.id)}/99 · Work ethic ${person.workEthic}/99. ${staffing} ` +
-        `Seat this named Scientist on this Laboratory's ${entry.name.toLowerCase()} project (${occupiedHere} of ${capacity} seats occupied). No R&D is charged until the project runs.` +
+        `Seat this named Scientist on this Laboratory's ${entry.name.toLowerCase()} project (${occupiedHere} of ${capacity} seats occupied). No R&D is charged until the project runs. ${replacementDescriptor(entry)}` +
         (state.market.tick < entry.researchableWeek ? ` Research opens ${campaignDate(entry.researchableWeek).label}.` : ''), buildingId)
     }
     for (const project of labProjects) for (const seat of occupiedSeats(project, lab.facilityId)) {
@@ -348,7 +360,7 @@ export function laboratoryActionSpecs(state: GameState): readonly LaboratoryActi
         ? { kind: 'beginResearch', projectId: project.id, budgetPerWeek: project.budgetPerWeek }
         : { kind: 'resumeResearch', projectId: project.id },
       project.startedWeek === null ? `Begin ${entry.name.toLowerCase()} research` : project.status === 'cancelled' ? `Restart retained ${entry.name.toLowerCase()} research` : `Resume ${entry.name.toLowerCase()} research`,
-      `Use the assigned Scientist and the project's ${money(project.budgetPerWeek)}/week budget ceiling. Verified work remains ${project.verifiedWork} of ${entry.work} units. Usable R&D is charged only when time advances.`, buildingId)
+      `Use the assigned research team and the project's ${money(project.budgetPerWeek)}/week budget ceiling. ${replacementDescriptor(entry)} Verified work remains ${project.verifiedWork} of ${entry.work} units. Usable R&D is charged only when time advances.`, buildingId)
       if (project.status === 'active') add(`pause-${project.id}`, { kind: 'pauseResearch', projectId: project.id },
         `Pause ${entry.name.toLowerCase()} research`, 'Stop new R&D spend and retain all verified work. The Scientist remains employed and payroll continues.', buildingId)
       if (project.status !== 'cancelled') add(`cancel-${project.id}`, { kind: 'cancelResearch', projectId: project.id },
@@ -427,15 +439,21 @@ export function laboratoryActionSpecs(state: GameState): readonly LaboratoryActi
       // already queued, held or started against it. Owner decision 10A (L-32): a cancelled
       // record installed nothing, so, as on the adopt row above and in `queryFacilityInstallation`,
       // it no longer withholds the companion on the stage its adoption was cancelled on.
-      if (state.placement.facilities.some(p => p.blueprintId === entry.stageInstallationId && p.installation?.targetFacilityId === stage.id && p.status !== 'cancelled')) continue
+      const prerequisiteFitout = blueprintById(entry.stageInstallationId)?.requiresTargetInstallationId
+      // The controller and its gear are commissioned together. A commercial buyer can queue
+      // the prerequisite wiring here even without researching or buying the older technology.
+      if (prerequisiteFitout && TECHNOLOGY_CATALOGUE.some(previous =>
+        previous.stageInstallationId === prerequisiteFitout && playerTechnologyAccess(state, previous.id))) continue
+      const planBlueprintId = prerequisiteFitout ?? entry.stageInstallationId
+      if (state.placement.facilities.some(p => p.blueprintId === planBlueprintId && p.installation?.targetFacilityId === stage.id && p.status !== 'cancelled')) continue
       if (state.physicalPlans.plans.some(plan => plan.studioId === own &&
         (plan.status === 'queued' || plan.status === 'held' || plan.status === 'started') &&
-        plan.work.kind === 'installation' && plan.work.blueprintId === entry.stageInstallationId &&
+        plan.work.kind === 'installation' && plan.work.blueprintId === planBlueprintId &&
         'facilityId' in plan.work.target && plan.work.target.facilityId === stage.id)) continue
-      const stageQuote = queryFacilityInstallation(state, { blueprintId: entry.stageInstallationId, targetFacilityId: stage.id })
-      const stageName = blueprintById(entry.stageInstallationId)?.name ?? entry.stageInstallationId
+      const stageQuote = queryFacilityInstallation(state, { blueprintId: planBlueprintId, targetFacilityId: stage.id })
+      const stageName = blueprintById(planBlueprintId)?.name ?? planBlueprintId
       add(`plan-queue-adopt-${entry.id}-${stage.id}`,
-        { kind: 'queuePhysicalPlan', work: { kind: 'installation', blueprintId: entry.stageInstallationId, target: { facilityId: stage.id } },
+        { kind: 'queuePhysicalPlan', work: { kind: 'installation', blueprintId: planBlueprintId, target: { facilityId: stage.id } },
           dependsOn: [], approvedMaximumDebit: stageQuote.cost, admission: 'reviewChangedQuote' },
         `Queue ${stageName.toLowerCase()} on ${stage.name}`,
         `Add this stage installation to the studio's physical plans at the quoted ${money(stageQuote.cost)}: ${stageQuote.buildWeeks} weeks of physical work, ` +

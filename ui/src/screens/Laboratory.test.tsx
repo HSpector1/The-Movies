@@ -33,6 +33,16 @@ function review(name: RegExp) {
 const confirm = () => fireEvent.click(screen.getByRole('button', { name: 'Confirm decision' }))
 
 describe('Research Laboratory', () => {
+  it('shows the team, instruments and prior knowledge needed for advanced lighting before assigning staff', () => {
+    labHarness(history('legacy-v23-lighting-complete-plan-queued'))
+    const disclosure = screen.getByText('Research requirements and commercial release dates')
+    fireEvent.click(disclosure)
+    const brief = within(screen.getByRole('article', { name: 'Programmable lighting cues' }))
+    expect(brief.getByText(/2 scientists/i)).toHaveTextContent('Electrical Control Instruments')
+    expect(brief.getByText(/2 scientists/i)).toHaveTextContent('Lighting control knowledge')
+    expect(brief.getByText(/Expected commercial window/)).toBeVisible()
+  })
+
   it('installs instruments and employs a Scientist before the dated seat opens, through reviewed decisions', () => {
     const managed = applyActions(newFoundedGame('browser-research-early'), [{ kind: 'activateStudioOperations' }])
     const built = placeFacilityAction(managed, { blueprintId: 'research-laboratory', origin: { gx: 0, gy: 9 } })

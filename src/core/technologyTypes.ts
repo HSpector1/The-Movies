@@ -1,5 +1,5 @@
 /** P13A/P13B: campaign-owned facts. P09 owns every player physical work record. */
-export type TechnologyId = 'synchronized-sound' | 'lighting-control-01'
+export type TechnologyId = 'synchronized-sound' | 'lighting-control-01' | 'programmable-lighting-cues'
 export type ResearchStatus = 'active' | 'paused' | 'cancelled' | 'completed'
 
 /** One named occupancy of a Laboratory seat. History is retained; a release closes the row, never deletes it. */
