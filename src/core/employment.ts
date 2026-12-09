@@ -213,6 +213,9 @@ export function busyTalentIds(state: GameState, week = state.market.tick): Set<s
  */
 export function assignmentBlockedTalentIds(state: GameState, week: number = state.market.tick, untilWeekExclusive = Number.POSITIVE_INFINITY): Set<string> {
   const blocked = busyTalentIds(state, week)
+  for (const row of state.castingOutreach ?? []) {
+    if (row.responseWeek !== null && week <= row.outsideThroughWeek && row.openedWeek < untilWeekExclusive) blocked.add(row.talentId)
+  }
   for (const id of reservedCameoTalentIds(state.cameos, week, untilWeekExclusive)) blocked.add(id)
   return blocked
 }

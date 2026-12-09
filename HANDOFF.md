@@ -34,9 +34,11 @@ Projection 81 added the original-film workflow. The [engine](https://github.com/
 
 ## In progress and next work
 
-P19 is the next playable release. Free Agents will let the studio invite an adult crossover performer to one screenplay role, learn about outside commitments and request a self-tape. Start in `~/Studio-Roster/p19-wire83` (integrated engine, bridge and browser), `p19-native83` (Mac controls) and `checks/p19-wire/packets` (real invite, refusal, reply and test receipts). The source-only branches are `p19-outreach` and `p19-browser`. Preserve the existing pilot mechanics and keep proof runs on disposable profiles.
+The projection 83 release candidate adds outbound casting enquiries to Free Agents. The week-6270 Chrome studio compared Hedy Brandt and Marlowe Rivers, invited Hedy to the supporting role in *The Iron Insurgent*, waited for her outside engagement and obtained a 37/100 reading with a 31–43 range. Reload preserved the exact role and result. The simulation also signed recording artist Riley King and released a film with that person’s credit. [Player instructions and comparison](docs/design/STAFF-ROSTER.md#auditioning-an-outside-performer)
 
-Qualify and publish real invitation → reply → audition → ordinary hiring on both clients. Projection 82’s paired Mac evidence lives in `~/Studio-Roster/checks/d04a-mac82`. D04a still needs a second season decision, binding cast options and fresh negotiations. P19 still needs inbound requests and recommendations. L03 covers editable roads. H10 needs the owner's playtest. [Full plan and recovered sources](docs/design/OWNER-ROLLOUT.md)
+The canonical source checkout for projection 83 is `~/Studio-Roster/p19-release83`. Match it to `p19-native83`, which starts at the released Mac 82 build. The new projection restores an actual native week-525 television campaign with its week-500 named slot, both works and the replacement lead. The ordinary owner installation stays on the paired release until qualification. Native input and packet evidence are in `checks/p19-wire`; the measured Chrome journey is in `checks/p19-browser`.
+
+Next, regenerate all native fixtures against this source, run the editor and signed-player gates, and use Free Agents to invite, wait, tape, sign and reopen the same person. Update P19 and publish to public main once both clients pass. D04a Season 2 and binding return options are in design/development in `d04-renewal`. Inbound talent recommendations, editable roads and the owner's own playtest remain open. [Full expansion and source index](docs/design/OWNER-ROLLOUT.md)
 
 ## Auto snapshot
 <!-- AUTO:BEGIN (handoff_guard.py rewrites this block) -->

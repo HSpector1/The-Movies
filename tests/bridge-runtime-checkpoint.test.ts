@@ -1093,6 +1093,7 @@ describe('prior protocol-4 acceptance boundary pins', () => {
       'sha256:92317ec179456cdc5bd5cc7c4ca47dd066b768a9e2e45519f1263ef921a211a4',
       'sha256:97940e51e0566bed80231b223e5b7303a45d62db8d698f693e525eb244775211',
       // P4/P5: genuine1221 outgoing54 current-waived/saved-earned slots.
+      'sha256:9b433a36a5c9dc47e0e7961ed2d05afaedaa7dea87ea9a2ae4994bd120ef6cd8', // Outgoing broadcaster order, projection 82.
       'sha256:9c5bba3fcc58e857fe57e33623a86f096cd04e00547bea8f2dae3a656025b302',
       'sha256:a45155cd4a2a01c400289297f0f996559bcb650dee9cdb98dda8a8467dcd9965', // outgoing projection 77
       'sha256:a481d14f3810ffbafcba2bbf509db7340263f3f0fd665a059507a1567d98923d',
@@ -1937,4 +1938,27 @@ it('recovers a projection-81 Mac screenplay without merging its named and workin
   const saved = JSON.parse(result.hydrated.checkpoint.savedSaveJson!).state
   expect(saved.market.tick).toBe(6270)
   expect(saved.scriptDevelopment.projects).toHaveLength(30)
+})
+
+it('reopens a signed broadcaster order and keeps the earlier named studio before the pilot was pitched', () => {
+  const fixture = new URL('./fixtures/bridge/genuine-projection82-runtime/outgoing82.checkpoint.json.gz', import.meta.url)
+  const source = gunzipSync(readFileSync(fixture)).toString('utf8')
+  const prior: BridgeRuntimeCheckpointV1 = JSON.parse(source)
+  expect(prior.schemaId).toBe('sha256:9b433a36a5c9dc47e0e7961ed2d05afaedaa7dea87ea9a2ae4994bd120ef6cd8')
+  expect(prior.journal).toHaveLength(28)
+  const result = loadBridgeRuntimeCheckpoint(source, undefined, () => 'outreach-broadcaster-recovery')
+  expect(result.migratedFromProtocolVersion).toBe(4)
+  expect(result.hydrated.checkpoint).toMatchObject({ schemaId: SCHEMA_ID, journal: [],
+    currentSaveJson: prior.currentSaveJson, savedSaveJson: prior.savedSaveJson,
+    currentStateDigest: prior.currentStateDigest, savedStateDigest: prior.savedStateDigest })
+  const state = BridgeSession.fromRuntimeCheckpoint(result.hydrated).gameState
+  const series = state.television!.series.find(row => row.title === 'Fourth Street')!
+  expect(state.market.tick).toBe(525)
+  expect(series.seasonIds).toEqual(['tv-season-34', 'tv-season-57'])
+  const cast = state.television!.seasons.filter(season => season.seriesId === series.seriesId).map(season =>
+    state.talent.find(person => person.id === season.roster.cast.lead)?.name)
+  expect(cast).toEqual(['Evelyn Shore', 'Nora Blythe'])
+  const saved = JSON.parse(result.hydrated.checkpoint.savedSaveJson!).state
+  expect(saved.market.tick).toBe(500)
+  expect(saved.television.seasons).toHaveLength(1)
 })

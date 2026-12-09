@@ -330,7 +330,7 @@ export const PROTOCOL_VERSION = 4 as const
 // Projection 79 adds reviewed one-week background work and the active film desk.
 // T03 publishes programmable lighting cues and the public research requirements for every technology.
 // Projection 82 adds outside pilot offers, pilot and first-season quotes, and distinct television credits.
-export const PROJECTION_VERSION = 82 as const
+export const PROJECTION_VERSION = 83 as const
 
 const nonEmptyText = () => text({ minLength: 1 })
 const nonNegativeInteger = () => integer({ minimum: 0 })
@@ -2088,6 +2088,23 @@ const StudioTvRosterPayload = object('StudioTvRosterPayload', {
 const StudioTvCommissionDraftPayload = object('StudioTvCommissionDraftPayload', {
   seriesTitle: text(), propertyId: nonEmptyText(), roster: reference('StudioTvRosterPayload', StudioTvRosterPayload), adoptionId: nonEmptyText(),
 })
+const StudioCrossoverInvitationDraft = object('StudioCrossoverInvitationDraft', {
+  projectId: nonEmptyText(), slot: enumeration(['lead', 'antagonist', 'support']), talentId: nonEmptyText(),
+})
+const StudioCrossoverContactDraft = object('StudioCrossoverContactDraft', {
+  contactId: nonEmptyText(), action: enumeration(['requestCrossoverAudition', 'closeCrossoverContact']),
+})
+const StudioQuoteCrossoverInvitationRequest = object('StudioQuoteCrossoverInvitationRequest', {
+  protocolVersion: literal(PROTOCOL_VERSION), schemaId: nonEmptyText(), sessionId: nonEmptyText(),
+  commandId: nonEmptyText(), expectedStateRevision: nonNegativeInteger(), type: literal('quoteCrossoverInvitation'),
+  draft: reference('StudioCrossoverInvitationDraft', StudioCrossoverInvitationDraft),
+})
+const StudioQuoteCrossoverContactRequest = object('StudioQuoteCrossoverContactRequest', {
+  protocolVersion: literal(PROTOCOL_VERSION), schemaId: nonEmptyText(), sessionId: nonEmptyText(),
+  commandId: nonEmptyText(), expectedStateRevision: nonNegativeInteger(), type: literal('quoteCrossoverContact'),
+  draft: reference('StudioCrossoverContactDraft', StudioCrossoverContactDraft),
+})
+
 const StudioScreenplayTitleDraftPayload = object('StudioScreenplayTitleDraftPayload', {
   conceptId: nonEmptyText(),
   title: text(),
@@ -2142,6 +2159,8 @@ const StudioQuoteRightsOfferRequest = object('StudioQuoteRightsOfferRequest', {
 })
 
 const StudioBridgeQuoteRequest = union('StudioBridgeQuoteRequest', [
+  reference('StudioQuoteCrossoverInvitationRequest', StudioQuoteCrossoverInvitationRequest),
+  reference('StudioQuoteCrossoverContactRequest', StudioQuoteCrossoverContactRequest),
   reference('StudioQuoteScreenplayTitleRequest', StudioQuoteScreenplayTitleRequest),
   reference('StudioQuoteTvCommissionRequest', StudioQuoteTvCommissionRequest),
   reference('StudioQuoteTvPilotRequest', StudioQuoteTvPilotRequest),
@@ -2550,6 +2569,12 @@ const StudioTvAgreementTerms = object('StudioTvAgreementTerms', {
   dueWeek: nonNegativeInteger(), finalWeek: nonNegativeInteger(), lateDeductionPerWeek: number(), lateDeductionMax: number(),
   cancellationCharge: number(), distributionWeeks: nonNegativeInteger(),
 })
+const StudioCrossoverOutreachQuote = object('StudioCrossoverOutreachQuote', {
+  intentId: nonEmptyText(), kind: enumeration(['inviteCrossover', 'requestCrossoverAudition', 'closeCrossoverContact']),
+  commitLabel: nonEmptyText(), startsNow: bool(), queues: bool(), queueNote: nullable(text()),
+  ok: bool(), refusalReason: nullable(text()), projectId: nullable(nonEmptyText()), slot: nullable(enumeration(['lead', 'antagonist', 'support'])),
+  talentId: nullable(nonEmptyText()), contactId: nullable(nonEmptyText()), personName: nullable(text()), title: nullable(text()),
+})
 const StudioScreenplayTitleQuoteSnapshot = object('StudioScreenplayTitleQuoteSnapshot', {
   intentId: nonEmptyText(), kind: literal('renameScreenplay'), commitLabel: nonEmptyText(),
   startsNow: bool(), queues: bool(), queueNote: nullable(text()), ok: bool(), refusalReason: nullable(text()),
@@ -2620,6 +2645,7 @@ const StudioRightsOfferQuoteSnapshot = object('StudioRightsOfferQuoteSnapshot', 
 })
 
 const StudioQuoteSnapshot = union('StudioQuoteSnapshot', [
+  reference('StudioCrossoverOutreachQuote', StudioCrossoverOutreachQuote),
   reference('StudioScreenplayTitleQuoteSnapshot', StudioScreenplayTitleQuoteSnapshot),
   reference('StudioTvCommissionQuoteSnapshot', StudioTvCommissionQuoteSnapshot),
   reference('StudioEstateBidQuoteSnapshot', StudioEstateBidQuoteSnapshot),
@@ -3340,7 +3366,27 @@ const StudioEmployeeDevelopmentSnapshot = object('StudioEmployeeDevelopmentSnaps
   fromWeek: nonNegativeInteger(), throughWeek: nonNegativeInteger(),
   rows: array(reference('StudioEmployeeDevelopmentRow', StudioEmployeeDevelopmentRow)),
 })
+const StudioOutreachProject = object('StudioOutreachProject', {
+  projectId: nonEmptyText(), title: nonEmptyText(), genre: genreEnum(),
+})
+const StudioOutreachObservation = object('StudioOutreachObservation', {
+  talentId: nonEmptyText(), estimate: number({ minimum: 0, maximum: 100 }),
+  low: number({ minimum: 0, maximum: 100 }), high: number({ minimum: 0, maximum: 100 }),
+})
+const StudioOutreachContact = object('StudioOutreachContact', {
+  id: nonEmptyText(), projectId: nonEmptyText(), title: nonEmptyText(), slot: enumeration(['lead', 'antagonist', 'support']),
+  talentId: nonEmptyText(), name: nonEmptyText(), originLabel: nonEmptyText(), openedWeek: nonNegativeInteger(),
+  status: enumeration(['checking', 'interested', 'declined', 'unavailable', 'testing', 'tested', 'closed']),
+  statusLabel: nonEmptyText(), responseWeek: nullable(nonNegativeInteger()), auditionWeek: nullable(nonNegativeInteger()),
+  endedWeek: nullable(nonNegativeInteger()), availableWeek: nullable(nonNegativeInteger()), commitmentLabel: nullable(text()),
+  result: nullable(reference('StudioOutreachObservation', StudioOutreachObservation)), auditionRefusal: nullable(text()), canClose: bool(),
+})
+const StudioCastingOutreachBoard = object('StudioCastingOutreachBoard', {
+  projects: array(reference('StudioOutreachProject', StudioOutreachProject)), eligibleTalentIds: array(nonEmptyText()),
+  contacts: array(reference('StudioOutreachContact', StudioOutreachContact)),
+})
 const StudioRosterSnapshot = object('StudioRosterSnapshot', {
+  outreach: reference('StudioCastingOutreachBoard', StudioCastingOutreachBoard),
   development: reference('StudioEmployeeDevelopmentSnapshot', StudioEmployeeDevelopmentSnapshot),
   rows: array(reference('StudioRosterRowSnapshot', StudioRosterRowSnapshot)),
   counts: reference('StudioRosterCountsSnapshot', StudioRosterCountsSnapshot),
@@ -4070,6 +4116,8 @@ const definitions = {
   StudioLoanDraftPayload,
   StudioQuoteLoanRequest,
   StudioLoanQuoteSnapshot,
+  StudioCrossoverInvitationDraft, StudioCrossoverContactDraft, StudioQuoteCrossoverInvitationRequest,
+  StudioQuoteCrossoverContactRequest, StudioCrossoverOutreachQuote,
   StudioScreenplayTitleDraftPayload, StudioQuoteScreenplayTitleRequest, StudioScreenplayTitleQuoteSnapshot,
   StudioTvCastPayload, StudioTvRosterPayload, StudioTvCommissionDraftPayload, StudioQuoteTvCommissionRequest,
   StudioQuoteTvPilotRequest, StudioFirstTvSeasonDraftPayload, StudioQuoteFirstTvSeasonRequest,
@@ -4188,6 +4236,7 @@ const definitions = {
   StudioPersonProfileSnapshot,
   StudioRosterOvrSnapshot,
   StudioRosterRowSnapshot,
+  StudioOutreachProject, StudioOutreachObservation, StudioOutreachContact, StudioCastingOutreachBoard,
   StudioRosterCountsSnapshot,
   StudioEmployeeDevelopmentRow,
   StudioEmployeeDevelopmentSnapshot,
@@ -4411,3 +4460,6 @@ export type BridgeQuoteAbsorptionRequest = InferSchema<typeof StudioQuoteAbsorpt
 export type BridgeAbsorptionQuoteSnapshot = InferSchema<typeof StudioAbsorptionQuoteSnapshot>
 
 export type BridgeEmployeeDevelopmentSnapshot = InferSchema<typeof StudioEmployeeDevelopmentSnapshot>
+
+export type BridgeCastingOutreachBoard = InferSchema<typeof StudioCastingOutreachBoard>
+export type BridgeCrossoverOutreachQuote = InferSchema<typeof StudioCrossoverOutreachQuote>

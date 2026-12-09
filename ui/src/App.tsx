@@ -65,6 +65,7 @@ import {
   talentProfile,
   runPublicity,
   commitPictureToReleaseAction,
+  runCastingOutreach,
   runProductionCommand,
   runScriptProjectAction,
   startDevelopmentCastingAnnexAction,
@@ -359,7 +360,7 @@ type Screen =
       focusHeadingOnMount?: boolean
     }
   | { kind: 'laboratory'; returnContext: StudioReturnContext; buildingId: string }
-  | { kind: 'hiring'; arrivalPeriod?: { from: number; to: number }; returnContext: StudioReturnContext; focusTalentId?: string; initialJob?: JobFilter }
+  | { kind: 'hiring'; castingOutreach?: { projectId?: string }; arrivalPeriod?: { from: number; to: number }; returnContext: StudioReturnContext; focusTalentId?: string; initialJob?: JobFilter }
   | { kind: 'writersRoom'; returnContext: StudioReturnContext; focusProjectId?: string }
   | {
       kind: 'castingRoom'
@@ -4817,6 +4818,8 @@ export function App() {
 
       {screen.kind === 'hiring' && (
         <HiringMarket
+          initialOutreach={screen.castingOutreach}
+          onOutreach={action => runSeasonAction(current => runCastingOutreach(current, action))}
           arrivalPeriod={screen.arrivalPeriod}
           initialJob={screen.initialJob}
           onOpenRoster={(initialJob) => setScreen({ kind: 'roster', initialJob, returnContext: withoutTransientWorldReturnIntent(screen.returnContext) })}
@@ -4829,7 +4832,10 @@ export function App() {
               returnContext: withoutTransientWorldReturnIntent(screen.returnContext),
             })
           }
-          onBack={() => returnToStudioContext(screen.returnContext)}
+          onBack={() => screen.castingOutreach
+            ? setScreen({ kind: 'castingRoom', returnContext: screen.returnContext,
+                ...(screen.castingOutreach.projectId ? { focusProjectId: screen.castingOutreach.projectId } : {}) })
+            : returnToStudioContext(screen.returnContext)}
           {...(screen.focusTalentId ? { focusTalentId: screen.focusTalentId } : {})}
         />
       )}
@@ -4882,6 +4888,8 @@ export function App() {
 
       {screen.kind === 'castingRoom' && (
         <CastingRoom
+          onOpenOutreach={projectId => setScreen({ kind: 'hiring', returnContext: screen.returnContext,
+            castingOutreach: projectId ? { projectId } : {} })}
           state={state}
           onChange={replaceAuthoritativeState}
           {...(screen.scriptProjectId ? { initialProjectId: screen.scriptProjectId } : {})}

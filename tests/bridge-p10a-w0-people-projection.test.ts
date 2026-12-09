@@ -320,8 +320,8 @@ describe('P10A W0 — people projection', () => {
   it('R9 the served section is projection 32 and the projection-17/18 identities stay accepted', () => {
     const state = foundStudio('p10-w0-schema')
     // Owner UX adds explicit public genre cells and saved-slot envelope metadata.
-    expect(PROJECTION_VERSION).toBe(82)
-    expect(BRIDGE_SCHEMA.$id).toBe('urn:project-studio:bridge:protocol-4:projection-82')
+    expect(PROJECTION_VERSION).toBe(83)
+    expect(BRIDGE_SCHEMA.$id).toBe('urn:project-studio:bridge:protocol-4:projection-83')
     const context = snapshotBuildContextFor(state)
     const bundle = projectStudioProjectionBundle({ landOffers: landOfferProjection(state), ownedLandRects: ownedLandRects(state), ...context.lotSnapshot(), development: context.development(), casting: context.casting(), release: context.release(), history: context.history(), operationsEvents: context.operationsEvents(), talent: context.people(), finance: context.finance(), industry: context.industry() })
     expect(bundle.talent.talent.profiles.length).toBe(state.talent.length)

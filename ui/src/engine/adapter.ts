@@ -1,3 +1,5 @@
+import type { OutreachAction } from '../../../src/core/castingOutreach.ts'
+export { castingOutreachBoard, type OutreachAction } from '../../../src/core/castingOutreach.ts'
 import { ownedLandRects } from '../../../src/core/landMarket.ts'
 import { buyerScriptConcepts, isStudioSupportStaff } from '../../../src/core/index.ts'
 // ── Engine adapter — the ONE boundary crossing ───────────────────────────────
@@ -4031,6 +4033,14 @@ export function runProductionCommand(state: GameState, command: ProductionComman
       return scheduleShootingTakeAction(state, command.productionId)
   }
 }
+export function runCastingOutreach(state: GameState, action: OutreachAction): ActionOutcome {
+  try {
+    return { ok: true, next: applyActions(state, [action]) }
+  } catch (error) {
+    return { ok: false, error: (error as Error).message }
+  }
+}
+
 export function signContractAction(state: GameState, talentId: string, termWeeks: number): ActionOutcome {
   try {
     return { ok: true, next: applyActions(state, [{ kind: 'signContract', talentId, termWeeks }]) }

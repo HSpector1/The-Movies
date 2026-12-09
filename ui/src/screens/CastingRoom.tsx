@@ -164,12 +164,14 @@ function ProjectCard({
   onPlan,
   onOpenPackage,
   onAcknowledge,
+  onOpenOutreach,
   statusRef,
 }: {
   project: CastingProjectView
   onPlan: () => void
   onOpenPackage: () => void
   onAcknowledge: () => void
+  onOpenOutreach?: () => void
   statusRef: (node: HTMLSpanElement | null) => void
 }) {
   const plan = project.legalActions.find((action) => action.kind === 'planAuditions')
@@ -226,6 +228,7 @@ function ProjectCard({
             {open.label}
           </button>
         )}
+        {onOpenOutreach && <button type="button" onClick={onOpenOutreach}>Find crossover performers</button>}
         {plan && (
           <button type="button" onClick={onPlan} data-testid={`casting-plan-${project.projectId}`}>
             {plan.label}
@@ -269,6 +272,7 @@ export function CastingRoom({
   focusProjectId,
   onOpenPackage,
   onOpenRoster,
+  onOpenOutreach,
   onBack,
 }: {
   state: GameState
@@ -280,6 +284,7 @@ export function CastingRoom({
   focusProjectId?: string
   onOpenPackage: (projectId: string) => void
   onOpenRoster: () => void
+  onOpenOutreach?: (projectId?: string) => void
   onBack: () => void
 }) {
   const board = useMemo(() => castingSessionsBoard(state), [state])
@@ -381,6 +386,7 @@ export function CastingRoom({
         </div>
         <div className="btn-row">
           <button type="button" onClick={onBack} data-testid="casting-room-back">Back to studio</button>
+          {onOpenOutreach && <button type="button" onClick={() => onOpenOutreach(focusProjectId ?? initialProjectId)}>Crossover auditions</button>}
           <button type="button" onClick={onOpenRoster} data-testid="casting-open-roster">Studio Roster</button>
         </div>
       </header>
@@ -466,6 +472,7 @@ export function CastingRoom({
                       setPlanningProjectId(project.projectId)
                     }}
                     onOpenPackage={() => onOpenPackage(project.projectId)}
+                    {...(onOpenOutreach && section.key === 'readyToPlan' ? { onOpenOutreach: () => onOpenOutreach(project.projectId) } : {})}
                     onAcknowledge={() => acknowledge(project)}
                     statusRef={(node) => {
                       if (node) statusRefs.current.set(project.projectId, node)

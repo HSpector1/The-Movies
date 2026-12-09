@@ -2211,6 +2211,9 @@ th.num {
 .staff-controls input[type=number] { width: 5.2em; }
 .scouting-controls { border-top: 1px solid var(--border); padding-top: 10px; }
 .staff-origin { display: block; color: var(--text-dim); font-size: 11px; font-weight: 450; }
+.staff-table .audition-invite { min-width: 10em; max-width: 17em; white-space: normal; }
+.audition-contacts td { white-space: normal; min-width: 8em; }
+.audition-contacts td:last-child button { display: block; }
 .crossover-creator { margin-bottom: var(--gap); }
 
 .staff-market .topbar .row { flex-wrap: wrap; }

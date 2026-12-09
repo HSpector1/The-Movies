@@ -87,6 +87,9 @@ export const AVAILABLE_INTENT_KINDS = [
   'withdrawRightsOffer',
   'submitEstateBid',
   'createCrossoverTalent',
+  'inviteCrossover',
+  'requestCrossoverAudition',
+  'closeCrossoverContact',
   'purchaseLandParcel',
 ] as const
 

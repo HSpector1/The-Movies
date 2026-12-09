@@ -1,0 +1,14 @@
+{
+  "source": "Disposable packaged Mac campaign, Fourth Street broadcaster order and replacement lead. Unmodified working checkpoint from a genuine running session whose named save remained at week 500.",
+  "projection": 82,
+  "sourceEngine": "204c254825411982db683e2098a10696aa3c182b",
+  "schemaId": "sha256:9b433a36a5c9dc47e0e7961ed2d05afaedaa7dea87ea9a2ae4994bd120ef6cd8",
+  "sourceLibrarySha256": "74ec96a98073722f7909a0216397d782358dafd5101856b7e8d0d881202c68c3",
+  "checkpointSha256": "27ee55dd894bc91ea060196f83f13ba76b7bcf7cc580cc438dab50ae76f0a8c3",
+  "gzipSha256": "cae4e03afc09c8a338866246e9ecc6f82f1ff2c29e776d8950681d3e114241f0",
+  "journalEntries": 28,
+  "workingWeek": 525,
+  "savedWeek": 500,
+  "workingDigest": "a6ddf8fcb3961609d87b35d45c431a65a3e113337c1a5d1623b1acfecf1d591d",
+  "savedDigest": "2c85599ae78e8b168bbd8516b1e5adc4c4f11759119511534b6edc3bb15a283d"
+}

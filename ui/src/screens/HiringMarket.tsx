@@ -7,8 +7,9 @@
 // no salary/fee/OVR is computed here.
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { GameState, EmploymentCard, ContractOffer } from '../engine/adapter.ts'
+import type { GameState, EmploymentCard, ContractOffer, CastSlot, OutreachAction, ActionOutcome } from '../engine/adapter.ts'
 import {
+  castingOutreachBoard,
   hiringMarketCards,
   freelancerMarketCards,
   gateHiringEligibleCards,
@@ -19,6 +20,7 @@ import {
   staffJobTitle,
 } from '../engine/adapter.ts'
 import { money, moneyExact, starPower, ageYears } from '../format.ts'
+import { CrossoverAuditions } from './CrossoverAuditions.tsx'
 import { CrossoverCreator } from './CrossoverCreator.tsx'
 import { Metric } from '../components/common.tsx'
 import { StaffComparison, StaffDuties, referenceOffer, scoutingValue, useScoutingColumns, useStaffDirectory, type JobFilter, type ScoutingColumn, type SortKey } from './StaffDirectory.tsx'
@@ -36,11 +38,15 @@ export function HiringMarket({
   onBack,
   focusTalentId,
   initialJob,
+  initialOutreach,
+  onOutreach,
   arrivalPeriod,
   onOpenRoster,
 }: {
   arrivalPeriod?: { from: number; to: number } | undefined
   initialJob?: JobFilter | undefined
+  initialOutreach?: { projectId?: string } | undefined
+  onOutreach?: (action: OutreachAction) => ActionOutcome | undefined
   onOpenRoster?: (job: JobFilter) => void
   state: GameState
   onChange: (next: GameState) => void
@@ -56,6 +62,12 @@ export function HiringMarket({
     ...baseColumns.slice(4),
   ]
   const directory = useStaffDirectory('market', initialJob, scoutColumns)
+  const [auditionsOpen, setAuditionsOpen] = useState(initialOutreach !== undefined)
+  const [projectId, setProjectId] = useState(initialOutreach?.projectId ?? '')
+  const [part, setPart] = useState<CastSlot>('lead')
+  const outreach = useMemo(() => auditionsOpen ? castingOutreachBoard(state, projectId, part) : null,
+    [auditionsOpen, state, projectId, part])
+  const candidates = useMemo(() => new Map(outreach?.candidates.map(row => [row.talentId, row])), [outreach])
   const [showCrossover, setShowCrossover] = useState(false)
   const crossoverButton = useRef<HTMLButtonElement>(null)
   const createdPerson = useRef<string | null>(null)
@@ -71,6 +83,7 @@ export function HiringMarket({
   const [arrivalFilter, setArrivalFilter] = useState(arrivalPeriod)
   const yearStart = Math.floor(state.market.tick / 52) * 52
   const contractCards = directory.list(market).filter(({ profile }) => {
+    if (outreach && !candidates.has(profile.id)) return false
     const week = profile.scouting.arrivalWeek
     return !arrivalFilter || (week != null && week >= arrivalFilter.from && week <= arrivalFilter.to)
   })
@@ -120,6 +133,19 @@ export function HiringMarket({
     createdPerson.current = null
     row.focus()
   }, [market])
+
+  function actOnAudition(action: OutreachAction) {
+    const outcome = onOutreach?.(action)
+    if (outcome?.ok) {
+      const contact = action.kind === 'inviteCrossover'
+        ? outreach?.candidates.find(candidate => candidate.talentId === action.talentId)
+        : outreach?.contacts.find(row => row.id === action.contactId)
+      const name = contact?.name ?? 'the performer'
+      setReceipt(action.kind === 'inviteCrossover' ? `Invitation sent to ${name}.`
+        : action.kind === 'requestCrossoverAudition' ? `Self-tape requested from ${name}.` : `Contact closed for ${name}.`)
+    } else setReceipt('')
+    setError(outcome?.ok ? null : outcome?.error ?? 'The studio has changed. Review the current audition before continuing.')
+  }
 
   function sign(talentId: string, termWeeks: number) {
     setReceipt('')
@@ -181,15 +207,21 @@ export function HiringMarket({
         <div className="spread">
           <h2 ref={contractHeadingRef} tabIndex={-1} data-testid="hiring-contract-heading">
             Free agents <span className="staff-count" data-testid="hiring-count">
-              {directory.job === 'all' && !directory.maxAge && !directory.minStar && !arrivalFilter ? market.length : `${contractCards.length} of ${market.length}`}
+              {outreach ? `${contractCards.length} of ${candidates.size} crossover performers` : directory.job === 'all' && !directory.maxAge && !directory.minStar && !arrivalFilter ? market.length : `${contractCards.length} of ${market.length}`}
             </span>
           </h2>
+          {onOutreach && <button type="button" aria-expanded={auditionsOpen} onClick={() => {
+            setAuditionsOpen(!auditionsOpen)
+            setError(null)
+          }}>Crossover auditions{state.castingOutreach?.length ? ` (${state.castingOutreach.length})` : ''}</button>}
           <button type="button" aria-pressed={arrivalFilter !== undefined}
             onClick={() => setArrivalFilter(arrivalFilter ? undefined : { from: yearStart, to: state.market.tick })}>
             {arrivalFilter === arrivalPeriod && arrivalPeriod ? 'Reported arrivals' : 'This year’s prospects'}
           </button>
           {directory.controls}
         </div>
+        {outreach && <CrossoverAuditions board={outreach} part={part} projectId={projectId}
+          onPart={setPart} onProject={setProjectId} onAction={actOnAudition} />}
         {scoutingControls}
         <p className="hint">
           Weekly ask and signing bonus are for a one-year contract. Review terms to choose a different length.
@@ -215,6 +247,7 @@ export function HiringMarket({
                   {extraColumn && <th scope="col" aria-sort={directory.ascending ? 'ascending' : 'descending'}>
                     <button type="button" onClick={() => directory.orderBy(directory.sort)}>{extraColumn}</button>
                   </th>}
+                  {outreach && <th scope="col">Audition</th>}
                   <th scope="col">Contract</th>
                 </tr>
               </thead>
@@ -226,6 +259,8 @@ export function HiringMarket({
                   scoutColumns={scoutColumns}
                   state={state}
                   onSign={sign}
+                  invitation={candidates.get(card.profile.id)}
+                  onInvite={() => actOnAudition({ kind: 'inviteCrossover', projectId, slot: part, talentId: card.profile.id })}
                   headingRef={(heading) => {
                     if (heading === null) cardHeadingRefs.current.delete(card.profile.id)
                     else cardHeadingRefs.current.set(card.profile.id, heading)
@@ -268,6 +303,8 @@ function HiringCard({
   scoutColumns,
   state,
   onSign,
+  invitation,
+  onInvite,
   headingRef,
 }: {
   card: EmploymentCard
@@ -275,6 +312,8 @@ function HiringCard({
   scoutColumns: readonly ScoutingColumn[]
   state: GameState
   onSign: (talentId: string, termWeeks: number) => void
+  invitation: ReturnType<typeof castingOutreachBoard>['candidates'][number] | undefined
+  onInvite: () => void
   headingRef: (heading: HTMLHeadingElement | null) => void
 }) {
   const { profile, employment } = card
@@ -304,12 +343,17 @@ function HiringCard({
         <td>{offer ? moneyExact(offer.signingBonus) : '—'}</td>
         {showExtra && <td>{sort === 'specialty' ? Math.max(...profile.disciplines.map((d) => d.ovr)) :
           obligation ? moneyExact(obligation.total) : '—'}</td>}
+        {invitation && <td className="audition-invite">
+          <button type="button" onClick={onInvite} aria-label={`Invite ${profile.name} to audition`}
+            disabled={invitation.inviteRefusal !== null}>Invite to audition</button>
+          {invitation.inviteRefusal && <small className="staff-origin">{invitation.inviteRefusal}</small>}
+        </td>}
         <td><button type="button" className="linkish" aria-expanded={reviewOpen}
           data-testid={`review-terms-${id}`} onClick={() => setReviewOpen(!reviewOpen)}>
           Review terms
         </button></td>
       </tr>
-      {reviewOpen && <tr className="staff-terms-row"><td colSpan={baseColumns.length + scoutColumns.length + 1 + Number(showExtra)}>
+      {reviewOpen && <tr className="staff-terms-row"><td colSpan={baseColumns.length + scoutColumns.length + 1 + Number(showExtra) + Number(!!invitation)}>
         <div className="stack">
           {profile.scouting.biography && <p>{profile.scouting.biography}</p>}
           <StaffDuties card={card} />

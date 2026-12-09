@@ -40,6 +40,13 @@ Comic timing and emotional range describe individual acting skills. The Comedy a
 
 In this campaign Alma Vasquez is the stronger drama prospect (67), while Gloria Merrick leads in comedy (69). Both are 18. Gloria asks $90 less per week and has a higher estimated ceiling. Alma has the higher current job rating and work ethic.
 
+## Auditioning an outside performer
+
+Open **Free Agents → Crossover auditions**, choose a ready screenplay, then choose Lead, Antagonist or Supporting. Compare the candidates and click **Invite to audition** on the person you want. The casting office checks one enquiry or self-tape at a time. A reply arrives the following week and can disclose a wrestling appearance, football engagement, concert tour or theatre run. A willing performer can send a self-tape once available.
+
+In a 2040 studio, recording artist Marlowe Rivers and wrestler Hedy Brandt both scored 57 in Comedy. Rivers led in Drama, 60 to 54. Brandt had the higher Looks rating, 75 to 58, and the lower weekly ask, $12,900 to $15,053. Brandt read for a supporting part in *The Iron Insurgent*. The tape scored 37 with an estimated range of 31–43. Her audition stayed on file after reload. Use **Review terms** to make an employment decision. [Comparison board](crossover-free-agent-comparison.png) · [Saved audition](crossover-audition-after-reload.png)
+
+
 ## Reviewing the current roster
 
 Open **My Studio** from the lot. Pick a job and compare people against the same two genre or skill columns. The browser includes OVR change and credited films in the main table. On Mac, select **Development · 52 weeks** to sort by those columns. The period counts each employee's primary-role film work at any studio. A performer can have no credits, a measured zero change, or a partial older record. **Worked without a gain** includes employees whose complete record shows a flat or declining OVR on credited work. Select the employee and review the actual release charge and next payroll before confirming.

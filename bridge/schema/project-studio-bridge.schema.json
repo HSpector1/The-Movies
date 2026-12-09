@@ -993,7 +993,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 82,
+          "const": 83,
           "type": "integer"
         },
         "stateDigest": {
@@ -1110,7 +1110,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 82,
+          "const": 83,
           "type": "integer"
         },
         "stateDigest": {
@@ -1214,6 +1214,9 @@
             "withdrawRightsOffer",
             "submitEstateBid",
             "createCrossoverTalent",
+            "inviteCrossover",
+            "requestCrossoverAudition",
+            "closeCrossoverContact",
             "purchaseLandParcel"
           ],
           "type": "string"
@@ -1339,6 +1342,12 @@
     },
     "StudioBridgeQuoteRequest": {
       "anyOf": [
+        {
+          "$ref": "#/$defs/StudioQuoteCrossoverInvitationRequest"
+        },
+        {
+          "$ref": "#/$defs/StudioQuoteCrossoverContactRequest"
+        },
         {
           "$ref": "#/$defs/StudioQuoteScreenplayTitleRequest"
         },
@@ -1690,7 +1699,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 82,
+          "const": 83,
           "type": "integer"
         },
         "stateDigest": {
@@ -1769,7 +1778,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 82,
+          "const": 83,
           "type": "integer"
         },
         "stateDigest": {
@@ -2113,7 +2122,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 82,
+          "const": 83,
           "type": "integer"
         },
         "stateDigest": {
@@ -2990,6 +2999,37 @@
       ],
       "type": "object",
       "x-csharp-name": "StudioCastingExpiryNoticeSnapshot"
+    },
+    "StudioCastingOutreachBoard": {
+      "additionalProperties": false,
+      "properties": {
+        "contacts": {
+          "items": {
+            "$ref": "#/$defs/StudioOutreachContact"
+          },
+          "type": "array"
+        },
+        "eligibleTalentIds": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "projects": {
+          "items": {
+            "$ref": "#/$defs/StudioOutreachProject"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "contacts",
+        "eligibleTalentIds",
+        "projects"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioCastingOutreachBoard"
     },
     "StudioCastingProjectSnapshot": {
       "additionalProperties": false,
@@ -4916,6 +4956,28 @@
       "type": "object",
       "x-csharp-name": "StudioContractQuoteSnapshot"
     },
+    "StudioCrossoverContactDraft": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "requestCrossoverAudition",
+            "closeCrossoverContact"
+          ],
+          "type": "string"
+        },
+        "contactId": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "contactId"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioCrossoverContactDraft"
+    },
     "StudioCrossoverDraft": {
       "additionalProperties": false,
       "properties": {
@@ -4951,6 +5013,170 @@
       ],
       "type": "object",
       "x-csharp-name": "StudioCrossoverDraft"
+    },
+    "StudioCrossoverInvitationDraft": {
+      "additionalProperties": false,
+      "properties": {
+        "projectId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "slot": {
+          "enum": [
+            "lead",
+            "antagonist",
+            "support"
+          ],
+          "type": "string"
+        },
+        "talentId": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "projectId",
+        "slot",
+        "talentId"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioCrossoverInvitationDraft"
+    },
+    "StudioCrossoverOutreachQuote": {
+      "additionalProperties": false,
+      "properties": {
+        "commitLabel": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "contactId": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "intentId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "inviteCrossover",
+            "requestCrossoverAudition",
+            "closeCrossoverContact"
+          ],
+          "type": "string"
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "personName": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "projectId": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "queueNote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "queues": {
+          "type": "boolean"
+        },
+        "refusalReason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "slot": {
+          "anyOf": [
+            {
+              "enum": [
+                "lead",
+                "antagonist",
+                "support"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "startsNow": {
+          "type": "boolean"
+        },
+        "talentId": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "commitLabel",
+        "contactId",
+        "intentId",
+        "kind",
+        "ok",
+        "personName",
+        "projectId",
+        "queueNote",
+        "queues",
+        "refusalReason",
+        "slot",
+        "startsNow",
+        "talentId",
+        "title"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioCrossoverOutreachQuote"
     },
     "StudioDevelopmentAttentionSnapshot": {
       "additionalProperties": false,
@@ -13952,6 +14178,230 @@
       "type": "object",
       "x-csharp-name": "StudioOperationsEventsTotals"
     },
+    "StudioOutreachContact": {
+      "additionalProperties": false,
+      "properties": {
+        "auditionRefusal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "auditionWeek": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "availableWeek": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "canClose": {
+          "type": "boolean"
+        },
+        "commitmentLabel": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "endedWeek": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "openedWeek": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "originLabel": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "projectId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "responseWeek": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StudioOutreachObservation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "slot": {
+          "enum": [
+            "lead",
+            "antagonist",
+            "support"
+          ],
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "checking",
+            "interested",
+            "declined",
+            "unavailable",
+            "testing",
+            "tested",
+            "closed"
+          ],
+          "type": "string"
+        },
+        "statusLabel": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "talentId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "auditionRefusal",
+        "auditionWeek",
+        "availableWeek",
+        "canClose",
+        "commitmentLabel",
+        "endedWeek",
+        "id",
+        "name",
+        "openedWeek",
+        "originLabel",
+        "projectId",
+        "responseWeek",
+        "result",
+        "slot",
+        "status",
+        "statusLabel",
+        "talentId",
+        "title"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioOutreachContact"
+    },
+    "StudioOutreachObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "estimate": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "number"
+        },
+        "high": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "number"
+        },
+        "low": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "number"
+        },
+        "talentId": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "estimate",
+        "high",
+        "low",
+        "talentId"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioOutreachObservation"
+    },
+    "StudioOutreachProject": {
+      "additionalProperties": false,
+      "properties": {
+        "genre": {
+          "enum": [
+            "comedy",
+            "drama",
+            "crime",
+            "romance",
+            "horror",
+            "adventure"
+          ],
+          "type": "string"
+        },
+        "projectId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "genre",
+        "projectId",
+        "title"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioOutreachProject"
+    },
     "StudioPaidReportBody": {
       "additionalProperties": false,
       "properties": {
@@ -18932,6 +19382,94 @@
       "type": "object",
       "x-csharp-name": "StudioQuoteContractRequest"
     },
+    "StudioQuoteCrossoverContactRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "commandId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "draft": {
+          "$ref": "#/$defs/StudioCrossoverContactDraft"
+        },
+        "expectedStateRevision": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "protocolVersion": {
+          "const": 4,
+          "type": "integer"
+        },
+        "schemaId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sessionId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": {
+          "const": "quoteCrossoverContact",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "draft",
+        "expectedStateRevision",
+        "protocolVersion",
+        "schemaId",
+        "sessionId",
+        "type"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioQuoteCrossoverContactRequest"
+    },
+    "StudioQuoteCrossoverInvitationRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "commandId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "draft": {
+          "$ref": "#/$defs/StudioCrossoverInvitationDraft"
+        },
+        "expectedStateRevision": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "protocolVersion": {
+          "const": 4,
+          "type": "integer"
+        },
+        "schemaId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sessionId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": {
+          "const": "quoteCrossoverInvitation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "draft",
+        "expectedStateRevision",
+        "protocolVersion",
+        "schemaId",
+        "sessionId",
+        "type"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioQuoteCrossoverInvitationRequest"
+    },
     "StudioQuoteDiligenceRequest": {
       "additionalProperties": false,
       "properties": {
@@ -19330,6 +19868,9 @@
     },
     "StudioQuoteSnapshot": {
       "anyOf": [
+        {
+          "$ref": "#/$defs/StudioCrossoverOutreachQuote"
+        },
         {
           "$ref": "#/$defs/StudioScreenplayTitleQuoteSnapshot"
         },
@@ -21363,6 +21904,9 @@
         "development": {
           "$ref": "#/$defs/StudioEmployeeDevelopmentSnapshot"
         },
+        "outreach": {
+          "$ref": "#/$defs/StudioCastingOutreachBoard"
+        },
         "rows": {
           "items": {
             "$ref": "#/$defs/StudioRosterRowSnapshot"
@@ -21373,6 +21917,7 @@
       "required": [
         "counts",
         "development",
+        "outreach",
         "rows"
       ],
       "type": "object",
@@ -24724,7 +25269,7 @@
       "x-csharp-name": "StudioWrapReceiptSnapshot"
     }
   },
-  "$id": "urn:project-studio:bridge:protocol-4:projection-82",
+  "$id": "urn:project-studio:bridge:protocol-4:projection-83",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Canonical wire contract owned by the authoritative TypeScript runtime.",
   "oneOf": [
@@ -24783,7 +25328,7 @@
   "title": "Project Studio TypeScript to Unity Bridge",
   "x-project-studio": {
     "contractId": "project-studio-current-game-unity-bridge",
-    "projectionVersion": 82,
+    "projectionVersion": 83,
     "protocolVersion": 4,
     "routes": {
       "campaignExport": "GET /campaigns/export",

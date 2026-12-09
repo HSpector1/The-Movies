@@ -1,7 +1,26 @@
-import type { CustomTalentInput, Genre, Persona } from './types.js'
+import { stream } from './rng.js'
+import type { CustomTalentInput, GameState, Genre, Persona, Talent } from './types.js'
 
 export const CROSSOVER_BACKGROUNDS = ['wrestling', 'football', 'music', 'stage'] as const
 export type CrossoverBackground = typeof CROSSOVER_BACKGROUNDS[number]
+
+export function crossoverBackground(person: Pick<Talent, 'id' | 'authored'>): CrossoverBackground | null {
+  const match = person.authored
+    ? /^authored-crossover-(wrestling|football|music|stage)-[0-9]{4,}$/.exec(person.id)
+    : /^intake-\d+-(wrestling|football|music|stage)$/.exec(person.id)
+  return match ? match[1] as CrossoverBackground : null
+}
+
+/** An outside engagement survives a signed studio contract or a closed approach. */
+export function outsideWorkConflict(state: GameState, talentId: string, fromWeek: number, untilWeekExclusive: number): boolean {
+  const first = state.castingOutreach?.find(row => row.talentId === talentId && row.responseWeek !== null)
+  return !!first && fromWeek <= first.outsideThroughWeek && first.openedWeek < untilWeekExclusive
+}
+
+export function engagementEndWeek(seed: string, talentId: string, firstContactWeek: number): number {
+  const diary = stream(seed, 'worldgen', `outside-diary/v1:${talentId}`)
+  return firstContactWeek + Math.floor(diary.uniform(0, 4))
+}
 
 export const CROSSOVER_LABELS: Record<CrossoverBackground, string> = {
   wrestling: 'Professional wrestling', football: 'Professional football',

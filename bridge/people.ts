@@ -25,7 +25,8 @@
 
 import { deliveredTvCreditsByPerson, type DeliveredTvCredit } from '../src/core/tvReaders.js'
 import { employeeDevelopment, EMPLOYEE_DEVELOPMENT_WEEKS } from '../src/core/employeeDevelopment.js'
-import type { BridgeEmployeeDevelopmentSnapshot } from './schema/bridge-schema.ts'
+import { outreachRosterSnapshot } from './casting-outreach.ts'
+import type { BridgeCastingOutreachBoard, BridgeEmployeeDevelopmentSnapshot } from './schema/bridge-schema.ts'
 import { staffJobTitle } from '../src/core/staffJobs.ts'
 import {
   capableButUnprovenLabels,
@@ -282,6 +283,7 @@ export type BridgeRosterRowSnapshot = {
 export type BridgeRosterOvrSnapshot = { discipline: Discipline; label: string; ovr: number }
 
 export type BridgeRosterSnapshot = {
+  outreach: BridgeCastingOutreachBoard
   development: BridgeEmployeeDevelopmentSnapshot
   rows: BridgeRosterRowSnapshot[]
   counts: {
@@ -871,6 +873,7 @@ function buildRoster(state: GameState, profiles: BridgePersonProfileSnapshot[]):
   const reports = employeeDevelopment(state, employees)
   const throughWeek = state.market.tick
   return {
+    outreach: outreachRosterSnapshot(state),
     development: {
       fromWeek: Math.max(0, throughWeek - EMPLOYEE_DEVELOPMENT_WEEKS + 1), throughWeek,
       rows: [...employeeIds].map(talentId => ({ talentId, ...reports.get(talentId)! })),

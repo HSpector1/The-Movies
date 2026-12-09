@@ -1,3 +1,4 @@
+import { advanceCastingOutreach } from './castingOutreach.js'
 import { openTalentIntake } from './talentIntake.js'
 import { maintainStudioSets, openLotStaffPool } from './lotStaff.js'
 import { advanceBuyerScriptWork, buyerScriptDevelopment, carriedScriptForProduction, carriedConceptForProduction, carriedProductionAuthority, markCarriedScriptProduced, prepareQueuedCarriedValidation } from './continuedScripts.js'
@@ -1359,9 +1360,9 @@ export function tick(state: GameState, options?: TickOptions): GameState {
   // step follows the ranking record (the quarter's band and the condition read the same settled cash, and
   // a studio closing at W stays in that snapshot), the closure phase follows the condition step (closure
   // due declared at W is closed at W, before Legacy freeze), and the freeze stays last. No RNG.
-  return freezeCampaignLegacyWeek(advanceStudioClosureWeek(advanceCorporateConditionWeek(recordPowerRankingQuarter(
+  return advanceCastingOutreach(freezeCampaignLegacyWeek(advanceStudioClosureWeek(advanceCorporateConditionWeek(recordPowerRankingQuarter(
     advanceLifecycleSettlement(advanceTalentMarketWeek(advancePromisesWeek(advanceLifecycleIntent(withRights, birthdays)))))),
-    { deferPlayerClosure: options?.deferPlayerClosure === true }))
+    { deferPlayerClosure: options?.deferPlayerClosure === true })))
 }
 
 /**

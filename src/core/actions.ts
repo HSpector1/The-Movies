@@ -67,6 +67,8 @@ import {
 import { computeForecast, type ForecastContext } from './forecast.js'
 import { forecastHistoryForOwner } from './industryCareer.js'
 import { allocateFoundingSignature, closeFoundingFund } from './foundingFunding.js'
+import { applyCastingOutreach } from './castingOutreach.js'
+import { outsideWorkConflict } from './crossoverTalent.js'
 import { bookBackgroundActor, cancelBackgroundCall, cancelMatchingBackgroundCalls } from './backgroundCalls.js'
 import { recordPlayerEmployment } from './industryEmployment.js'
 import { greenlightRightsRefusal, linkContinuationAtGreenlight, mintStoryPropertyAtGreenlight } from './rights.js'
@@ -391,6 +393,8 @@ function applyGreenlight(
   for (const [talentId, profession] of requestedSeats) {
     // A new primary profession does not reopen a completed acting episode.
     // The helper also retains the current profession's global admission cap.
+    if (outsideWorkConflict(state, talentId, currentTick, Number.POSITIVE_INFINITY))
+      throw new Error(`The performer has an outside engagement during this production.`)
     const refusal = assignmentRefusal(state, talentId, currentTick, profession)
     if (refusal !== null) throw new Error(`applyActions: greenlight rejected — ${refusal}`)
   }
@@ -3297,6 +3301,11 @@ export function applyActions(state: GameState, actions: Action[]): GameState {
         next = applyMintSubProperty(next, action)
         break
       // P17 Shape A: the explicit cancellation of one unperformed featured booking.
+      case 'inviteCrossover':
+      case 'requestCrossoverAudition':
+      case 'closeCrossoverContact':
+        next = applyCastingOutreach(next, action)
+        break
       case 'bookBackgroundActor':
         next = bookBackgroundActor(next, action.productionId, action.talentId)
         break
