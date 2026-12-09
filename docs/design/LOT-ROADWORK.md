@@ -1,0 +1,29 @@
+# Player-built roads and footpaths
+
+L03 implements the editable road and path network specified in P09-REQ-034. A studio can reroute its entrance, give a previously inaccessible site vehicle frontage and show how staff reach a physical worksite after the change. The founding gate stays at its surveyed location. [Owner rollout, L01–L03](OWNER-ROLLOUT.md) · [Property and people requirements](../operations/P08-P10-DEFERRED-NOT-DROPPED-REGISTER.md)
+
+## Placing a segment
+
+Open **Build paths and roads** from the browser lot or **Build → Paths and roads** on Mac. Choose Road, Footpath or Clear, click a start cell, then click an end cell in the same row or column. Clicking the same cell twice selects a single cell. Review the highlighted cells, charge, remaining cash and any changes in staff access. Confirm to pay and change the surface. A bend takes two straight segments. Build the replacement connection before removing the old one.
+
+| Surface | Current price per changed cell | Access |
+| --- | ---: | --- |
+| Road | $1,000 | Workers and vehicles |
+| Footpath | $250 | Workers |
+| Clear | $100 | Removes either surface |
+
+These are initial tuning values. Each action charges once for the cells that change. Replacing a road with a path costs the current path rate. A running facility retains its operating costs.
+
+## Land and access
+
+The studio may change circulation inside its original perimeter or on an independently purchased tract and its access strip. The expanded survey rectangle can contain land the studio does not own. Buildings, work in progress, protected terrain and reserved construction plots block surface changes. Neighboring tracts retain the road approaches they had when the owner started editing. Older custom lots retain their own bounds.
+
+Roads join the fixed gate using orthogonally adjacent road cells. Staff can use roads and footpaths. They may cross the destination's own accessible parcel to reach the building entrance area. A road-dependent facility needs a vehicle-served parcel. A proposed cut shows which workplace would lose access, and an isolated remnant requires a detour. Some historical endowed studios start with a gap between the entrance boulevard and a production avenue. The player can reconnect them. Existing work schedules, wages and production durations continue to follow their own rules.
+
+## Repeatable acceptance
+
+On a funded bare lot, first review clearing (21,22) through (23,22). Build the road from (20,21) to (20,23), then clear the old segment and add a footpath from (19,23) to (15,23). Reopen the campaign and inspect Administration’s walk. The studio pays $4,550 and retains a single receipt for each of its three edits.
+
+In the historical endowed campaign, connect (10,21) to (14,21). A footpath at (21,6) opens pedestrian access to Stage A. Upgrade that cell to road, build a laboratory on the North Back Lot, reopen the studio and buy East Yard. Verify the new facility, paid roadwork, original gate and parcel receipts. [Core campaigns and save checks](../../tests/lot-roadwork.test.ts)
+
+In Chrome, the $2,000 connection added a 27-step walk from the gate to Administration. On reopening, the survey still showed that route. [Roadwork review](lot-road-review-chrome.png) · [Staff route after reload](lot-staff-route-chrome.png)

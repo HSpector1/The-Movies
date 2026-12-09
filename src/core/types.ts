@@ -412,6 +412,7 @@ export type LedgerKindV13 = LedgerKindV12 | 'facilityDemolitionRefund'
 export type P16LedgerKind = 'rightsConsideration' | 'dueDiligenceFee' | 'acquisitionOutlay'
 export type LedgerKind =
   | LedgerKindV13
+  | 'lotRoadwork'
   | 'landPurchase'
   | 'constructionRefund'
   | 'setCapex'
@@ -546,7 +547,7 @@ export type LedgerEntry =
   // its `note` names the rights transaction id, which the rights root reconciles.
   | {
       week: number
-      kind: P16LedgerKind | 'absorbedRunRevenue' | 'landPurchase'
+      kind: P16LedgerKind | 'absorbedRunRevenue' | 'landPurchase' | 'lotRoadwork'
       amount: number
       talentId?: never
       productionId?: never
@@ -2968,7 +2969,7 @@ export type GameStateP17 = GameStateV49 & P17StepRoots
 export type GameStateV50 = GameStateP17
 // P18 (Save51; tvSave.ts): the `television` root is absent until the first commission and never empties (no row is
 // deleted), so absence is the one encoding of "no season" and a Save50 world migrates by version alone.
-export type P18StepRoots = { talentSubmissions?: import('./talentSubmissions.js').TalentSubmissions; castingOutreach?: import('./castingOutreach.js').OutreachContact[]; television?: import('./tvTypes.js').TelevisionRoot; backgroundCalls?: import('./backgroundCalls.js').BackgroundCall[] }
+export type P18StepRoots = { lotRoadwork?: import('./lotRouteGrid.js').LotRoadwork[]; talentSubmissions?: import('./talentSubmissions.js').TalentSubmissions; castingOutreach?: import('./castingOutreach.js').OutreachContact[]; television?: import('./tvTypes.js').TelevisionRoot; backgroundCalls?: import('./backgroundCalls.js').BackgroundCall[] }
 export type GameStateP18 = GameStateP17 & P18StepRoots
 export type GameStateV51 = GameStateP18
 
@@ -3082,6 +3083,7 @@ export type Action =
   // ── Placement Core V12 ──
   | { kind: 'assignConstructionBuilder'; placementId: number; talentId: string }
   | { kind: 'unassignConstructionBuilder'; placementId: number }
+  | ({kind:'editLotRoute'; expectedCost:number} & import('./lotRouteGrid.js').LotRouteDraft)
   | { kind: 'purchaseLandParcel'; parcelId: string; expectedPrice: number }
   | { kind: 'placeFacility'; placement: PlacementRequest }
   // C1-M3a. Both take a placementId, never coordinates and never a facilityId:

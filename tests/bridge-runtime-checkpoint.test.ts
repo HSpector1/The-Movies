@@ -1136,6 +1136,7 @@ describe('prior protocol-4 acceptance boundary pins', () => {
       // C.3: genuine outgoing52 preserved in953 before the current53 cutover.
       'sha256:eed312b58cfcd6f4540c5028a43646e2f5aba60e3866bd091bfdf3521282b6a4', // Outgoing television renewals, projection 84.
       'sha256:f036ccdd62c4ac2a700a27796631e1c4f8c85f9cccfb14ac6850083fb8dba5f2',
+      'sha256:f5092bfa2d6130a47e5b87d3a20f3f72ef894843d9d161d2ba4829a46986f3b7', // Outgoing inbound casting, projection 85.
       'sha256:f84ae77ec59a0d7ca7cdd89115456504ddecbde2c6e3839936e4951bd65bce61',
       // Authentic P11 core25, preserved in the v2 public corpus and copied core control.
       'sha256:fe9bf4558dc12abc5f258ba8b8f581242e06361cfbae8ae31d8c676f6c7a6460',
@@ -2082,4 +2083,55 @@ it('reopens the Mac Season 2 return option and preserves the named campaign befo
   }).accepted).toBe(true)
   expect(session.gameState.talentSubmissions!.requests).toMatchObject([{ projectId: brief.projectId, slot: 'support', status: 'searching' }])
   expect(session.gameState.television!.renewals!.deals[0]!.signedWeek).toBe(6311)
+})
+
+it('restores the signed Mac submissions campaign and its earlier named slot before building a paid road', () => {
+  const url = new URL('./fixtures/bridge/genuine-projection85-runtime/outgoing85.library.json.gz', import.meta.url)
+  const source = gunzipSync(readFileSync(url)).toString('utf8')
+  expect(sha256(source)).toBe('6d2ca8dd64eb57b318692308c15666edaaaeb4af2020f44214a716cc660d8188')
+  const limits = DEFAULT_BRIDGE_RUNTIME_CHECKPOINT_LIMITS
+  const original = decodeCampaignStorage(JSON.parse(source), limits.maxCheckpointBytes, CAMPAIGN_LIBRARY_MAX_RECORDS) as CampaignLibrary
+  const { library, changed, session } = loadCampaignLibrary(source, limits)
+  expect(changed).toBe(true)
+  expect(library.receipts).toEqual(original.receipts)
+  expect(library.activeCampaignId).toBe(original.activeCampaignId)
+  expect(campaignDirty(library, session)).toBe(true)
+  for (const [week, legacyBytes, currentBytes] of [
+    [51, original.records[0]!.checkpointJson, library.records[0]!.checkpointJson],
+    [54, original.workingCheckpointJson, library.workingCheckpointJson],
+  ] as const) {
+    const legacy = JSON.parse(legacyBytes) as BridgeRuntimeCheckpointV1
+    expect(legacy.schemaId).toBe('sha256:f5092bfa2d6130a47e5b87d3a20f3f72ef894843d9d161d2ba4829a46986f3b7')
+    const restored = decodeBridgeRuntimeCheckpoint(currentBytes, limits)
+    expect(restored.checkpoint).toMatchObject({ schemaId: SCHEMA_ID, journal: [], currentSaveJson: legacy.currentSaveJson,
+      savedSaveJson: legacy.savedSaveJson, currentStateDigest: legacy.currentStateDigest, savedStateDigest: legacy.savedStateDigest })
+    const studio = BridgeSession.fromRuntimeCheckpoint(restored)
+    expect(studio.gameState.market.tick).toBe(week)
+    expect(studio.gameState.lotRoadwork).toBeUndefined()
+    const inbox = studio.snapshot().snapshot.talent.talent.roster.submissions!
+    if (week === 51) {
+      expect(inbox.submissions).toEqual([])
+      expect(studio.gameState.talentSubmissions).toBeUndefined()
+    } else {
+      expect(inbox.submissions).toEqual(expect.arrayContaining([
+        expect.objectContaining({ name: 'Bette Everhart', status: 'dismissed', dismissedWeek: 54 }),
+        expect.objectContaining({ name: 'Sylvia Petrov', status: 'signed', fit: 74, genreRating: 85, signedWeek: 54 }),
+      ]))
+      expect(studio.gameState.contracts.find(row => row.talentId === 't-act-24')).toMatchObject({
+        startWeek: 54, termWeeks: 52, signingBonus: 108246,
+      })
+    }
+  }
+  const request = { protocolVersion: PROTOCOL_VERSION, schemaId: SCHEMA_ID, sessionId: session.sessionId,
+    expectedStateRevision: session.stateRevision }
+  const review = session.quote({ ...request, commandId: 'review-restored-road', type: 'quoteLotRoadwork',
+    draft: { surface: 'road', from: { gx: 10, gy: 21 }, to: { gx: 14, gy: 21 } } })
+  if (!review.accepted) throw new Error('A restored operating studio should receive a road quote.')
+  expect(review.quote).toMatchObject({ ok: true, cost: 2000, cashAfter: 15286416 })
+  expect(session.command({ ...request, commandId: 'build-restored-road', type: 'submitIntent',
+    payload: { intentId: review.quote.intentId } }).accepted).toBe(true)
+  const reopened = BridgeSession.fromSaveJson(session.exportSaveJson(), 'restored-road-and-inbox')
+  expect(reopened.gameState.studio.cash).toBe(15286416)
+  expect(reopened.gameState.lotRoadwork).toHaveLength(1)
+  expect(reopened.gameState.talentSubmissions!.submissions).toHaveLength(2)
 })

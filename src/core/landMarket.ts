@@ -134,3 +134,11 @@ export function purchaseLandParcel(state: GameState, parcelId: string, expectedP
   return { ...state, studio: { ...state.studio, cash: state.studio.cash - tract.price }, property: addTract(state.property, tract),
     ledger: [...state.ledger, { kind: 'landPurchase', week: state.market.tick, amount: -tract.price, note: ledgerSite(tract) }] }
 }
+
+/** The survey underneath player circulation. Retain a custom enclosed lot and never promote it to a saleable tract. */
+export function roadworkSurvey(state:GameState) {
+  const {tracts,bought,expected}=replaySurvey(state)
+  const original=bought.size ? survey(state.property).base : state.property
+  return {original,tracts: matchesSurvey(state.property,expected)
+    ? tracts.map(tract=>({...tract,receiptNote:ledgerSite(tract)})) : []}
+}

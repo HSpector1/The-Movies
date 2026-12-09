@@ -1,3 +1,4 @@
+import { commitLotRoute } from './engine/lotRoadwork.ts'
 import { buyStudioLand } from './engine/land.ts'
 // ── App root ─────────────────────────────────────────────────────────────────
 // One authoritative GameState in React state at the root. Draft (ungreenlit)
@@ -5237,6 +5238,13 @@ export function App() {
             onPlaceFacility={handlePlaceFacility}
                   onMoveFacility={handleMoveFacility}
                   onDemolishFacility={handleDemolishFacility}
+                  onCommitLotRoute={(before, draft, cost) => {
+                    if (!currentLotWorldInputOwner() || latestStateRef.current !== before)
+                      return { ok: false, error: 'The studio changed. Review the current route.' }
+                    const result = commitLotRoute(before, draft, cost)
+                    if (result.ok) replaceAuthoritativeState(result.next)
+                    return result
+                  }}
                   onBuyStudioLand={(before, parcelId, price) => {
                     if (!currentLotWorldInputOwner() || latestStateRef.current !== before)
                       return { ok: false, error: 'The studio changed. Review the current land survey.' }

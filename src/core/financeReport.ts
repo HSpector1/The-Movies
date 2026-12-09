@@ -9,6 +9,7 @@ export const FINANCE_CATEGORIES: Record<LedgerKind, string> = {
   payroll: 'Payroll', overhead: 'Ordinary studio overhead', facilityOpex: 'Facility operating costs',
   production: 'Film production and marketing commitments', freelancerFee: 'Film freelancer fees',
   landPurchase: 'Studio land purchases',
+  lotRoadwork: 'Studio roads and footpaths',
   constructionCapex: 'Facility capital spending', facilityDemolitionRefund: 'Facility capital recovered',
   // P13B-S6: its OWN line, in the calendar year of the refund week. A refund never
   // rewrites the year its capital was committed in — that year's capex total is

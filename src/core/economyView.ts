@@ -501,6 +501,7 @@ const KIND_FIELD: Record<LedgerKind, keyof FinanceTotals> = {
   publicity: 'publicity',
   constructionCapex: 'construction',
   landPurchase: 'construction',
+  lotRoadwork: 'construction',
   constructionRefund: 'construction',
   // C1-M3a: a demolition refund recovers CAPITAL, so it reports in the same
   // bucket its capex row did. `construction` therefore reads as NET capital
@@ -657,6 +658,7 @@ export function periodSummary(state: GameState, fromWeek: number, toWeekInclusiv
       case 'publicity':
         s.publicity += e.amount
         break
+      case 'lotRoadwork':
       case 'landPurchase':
       case 'constructionCapex':
       case 'technologyAdoption':

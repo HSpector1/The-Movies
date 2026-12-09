@@ -1043,7 +1043,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 85,
+          "const": 86,
           "type": "integer"
         },
         "stateDigest": {
@@ -1160,7 +1160,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 85,
+          "const": 86,
           "type": "integer"
         },
         "stateDigest": {
@@ -1274,7 +1274,8 @@
             "requestTalentRecommendation",
             "dismissTalentSubmission",
             "closeCrossoverContact",
-            "purchaseLandParcel"
+            "purchaseLandParcel",
+            "editLotRoute"
           ],
           "type": "string"
         },
@@ -1399,6 +1400,9 @@
     },
     "StudioBridgeQuoteRequest": {
       "anyOf": [
+        {
+          "$ref": "#/$defs/StudioQuoteLotRoadworkRequest"
+        },
         {
           "$ref": "#/$defs/StudioQuoteTalentRecommendationRequest"
         },
@@ -1768,7 +1772,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 85,
+          "const": 86,
           "type": "integer"
         },
         "stateDigest": {
@@ -1847,7 +1851,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 85,
+          "const": 86,
           "type": "integer"
         },
         "stateDigest": {
@@ -2191,7 +2195,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 85,
+          "const": 86,
           "type": "integer"
         },
         "stateDigest": {
@@ -4421,6 +4425,9 @@
         },
         "placement": {
           "$ref": "#/$defs/StudioPlacementSnapshot"
+        },
+        "roadwork": {
+          "$ref": "#/$defs/StudioLotRoadworkBoard"
         }
       },
       "required": [
@@ -12125,6 +12132,51 @@
       "type": "object",
       "x-csharp-name": "StudioLoanQuoteSnapshot"
     },
+    "StudioLotAccessChange": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "before": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "label": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "after",
+        "before",
+        "id",
+        "label"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioLotAccessChange"
+    },
     "StudioLotProjection": {
       "additionalProperties": false,
       "properties": {
@@ -12178,6 +12230,178 @@
       ],
       "type": "object",
       "x-csharp-name": "StudioLotProjection"
+    },
+    "StudioLotRoadworkBoard": {
+      "additionalProperties": false,
+      "properties": {
+        "footpaths": {
+          "items": {
+            "$ref": "#/$defs/StudioGridRectSnapshot"
+          },
+          "type": "array"
+        },
+        "worksites": {
+          "items": {
+            "$ref": "#/$defs/StudioLotWorksiteAccess"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "footpaths",
+        "worksites"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioLotRoadworkBoard"
+    },
+    "StudioLotRoadworkDraft": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/StudioGridCellSnapshot"
+        },
+        "surface": {
+          "enum": [
+            "road",
+            "path",
+            "clear"
+          ],
+          "type": "string"
+        },
+        "to": {
+          "$ref": "#/$defs/StudioGridCellSnapshot"
+        }
+      },
+      "required": [
+        "from",
+        "surface",
+        "to"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioLotRoadworkDraft"
+    },
+    "StudioLotRoadworkQuote": {
+      "additionalProperties": false,
+      "properties": {
+        "accessChanges": {
+          "items": {
+            "$ref": "#/$defs/StudioLotAccessChange"
+          },
+          "type": "array"
+        },
+        "cashAfter": {
+          "type": "number"
+        },
+        "cells": {
+          "items": {
+            "$ref": "#/$defs/StudioGridCellSnapshot"
+          },
+          "type": "array"
+        },
+        "changedCells": {
+          "items": {
+            "$ref": "#/$defs/StudioGridCellSnapshot"
+          },
+          "type": "array"
+        },
+        "commitLabel": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "cost": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "draft": {
+          "$ref": "#/$defs/StudioLotRoadworkDraft"
+        },
+        "intentId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "const": "editLotRoute",
+          "type": "string"
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "queueNote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "queues": {
+          "type": "boolean"
+        },
+        "refusalReason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "startsNow": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "accessChanges",
+        "cashAfter",
+        "cells",
+        "changedCells",
+        "commitLabel",
+        "cost",
+        "draft",
+        "intentId",
+        "kind",
+        "ok",
+        "queueNote",
+        "queues",
+        "refusalReason",
+        "startsNow"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioLotRoadworkQuote"
+    },
+    "StudioLotWorksiteAccess": {
+      "additionalProperties": false,
+      "properties": {
+        "connected": {
+          "type": "boolean"
+        },
+        "id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "label": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "route": {
+          "items": {
+            "$ref": "#/$defs/StudioGridCellSnapshot"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "connected",
+        "id",
+        "label",
+        "route"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioLotWorksiteAccess"
     },
     "StudioMarketAttentionRowSnapshot": {
       "additionalProperties": false,
@@ -19773,6 +19997,50 @@
       "type": "object",
       "x-csharp-name": "StudioQuoteLoanRequest"
     },
+    "StudioQuoteLotRoadworkRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "commandId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "draft": {
+          "$ref": "#/$defs/StudioLotRoadworkDraft"
+        },
+        "expectedStateRevision": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "protocolVersion": {
+          "const": 4,
+          "type": "integer"
+        },
+        "schemaId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sessionId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": {
+          "const": "quoteLotRoadwork",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "draft",
+        "expectedStateRevision",
+        "protocolVersion",
+        "schemaId",
+        "sessionId",
+        "type"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioQuoteLotRoadworkRequest"
+    },
     "StudioQuoteMarketProposalRequest": {
       "additionalProperties": false,
       "properties": {
@@ -20039,6 +20307,9 @@
     },
     "StudioQuoteSnapshot": {
       "anyOf": [
+        {
+          "$ref": "#/$defs/StudioLotRoadworkQuote"
+        },
         {
           "$ref": "#/$defs/StudioTalentSubmissionQuote"
         },
@@ -26545,7 +26816,7 @@
       "x-csharp-name": "StudioWrapReceiptSnapshot"
     }
   },
-  "$id": "urn:project-studio:bridge:protocol-4:projection-85",
+  "$id": "urn:project-studio:bridge:protocol-4:projection-86",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Canonical wire contract owned by the authoritative TypeScript runtime.",
   "oneOf": [
@@ -26604,7 +26875,7 @@
   "title": "Project Studio TypeScript to Unity Bridge",
   "x-project-studio": {
     "contractId": "project-studio-current-game-unity-bridge",
-    "projectionVersion": 85,
+    "projectionVersion": 86,
     "protocolVersion": 4,
     "routes": {
       "campaignExport": "GET /campaigns/export",

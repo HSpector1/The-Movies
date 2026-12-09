@@ -183,8 +183,8 @@ describe('P14 1308-C: the outgoing projection55 runtime checkpoint migrates to c
 
     // The schema/projection literals the migration target must already carry.
     expect(PROTOCOL_VERSION).toBe(4)
-    expect(PROJECTION_VERSION).toBe(85)
-    expect(BRIDGE_SCHEMA.$id).toBe('urn:project-studio:bridge:protocol-4:projection-85')
+    expect(PROJECTION_VERSION).toBe(86)
+    expect(BRIDGE_SCHEMA.$id).toBe('urn:project-studio:bridge:protocol-4:projection-86')
     expect([...SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS].filter(([id]) => id === OLD_SCHEMA)).toEqual([[OLD_SCHEMA, 'projection-v55']])
     expect(SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS.has(SCHEMA_ID)).toBe(false)
     // 1308-D required change 1 / 1308-F item 1 (B55-3-style older-roster pin, mirrored from
@@ -218,10 +218,10 @@ describe('P14 1308-C: the outgoing projection55 runtime checkpoint migrates to c
     // M5.1 adds outgoing71. Compact sorted pairs reproduce the previous digest when that entry is excluded.
     // M7 adds the registered outgoing72 identity; excluding it reproduces the M5.1 pin.
     // Registering outgoing projection 74 retains the previously certified 61 identities.
-    // Compare against the complete projection-84 registry and its separately released manifest.
-    expect(sha(canonicalJson(older.filter(([id]) => id !== 'sha256:eed312b58cfcd6f4540c5028a43646e2f5aba60e3866bd091bfdf3521282b6a4')))).toBe('d4bf6a3c5240cb410081e6adb3c5abc140fc7f95f6543a620ec4c025fec3741e')
-    expect(older).toHaveLength(72)
-    expect(sha(canonicalJson(older))).toBe('7e44f22f02ff27134f5f1f9fcae8c8aa787b025ef4386fd580a4df3465291867')
+    // Compare against the complete projection-85 registry and its separately released manifest.
+    expect(sha(canonicalJson(older.filter(([id]) => id !== 'sha256:f5092bfa2d6130a47e5b87d3a20f3f72ef894843d9d161d2ba4829a46986f3b7')))).toBe('7e44f22f02ff27134f5f1f9fcae8c8aa787b025ef4386fd580a4df3465291867')
+    expect(older).toHaveLength(73)
+    expect(sha(canonicalJson(older))).toBe('281847de9ef54fc0b3dd2f69629e9191edca9c239a0da0078874836afb7c2862')
 
     const loaded = loadBridgeRuntimeCheckpoint(old.raw, undefined, factory)
     expect(loaded.migratedFromProtocolVersion).toBe(4)

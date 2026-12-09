@@ -110,6 +110,7 @@ export function buildGround(lotW: number, lotD: number, buildings: readonly Worl
   paintRects(PATHS, WARM.path, WARM.pathEdge)
   paintRects(PARKING, WARM.apron, WARM.apronEdge)
   paintRects(APRONS, WARM.apron, WARM.apronEdge)
+  paintRects(property?.footpaths ?? [], WARM.path, WARM.pathEdge)
   paintRects(roads, WARM.road, WARM.roadEdge)
 
   // road wear + centre lines, following the network rather than re-authoring it

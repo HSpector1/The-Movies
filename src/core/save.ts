@@ -5,6 +5,8 @@ import { validateConstructionBuilderEmployment } from './constructionBuilders.js
 import { absorbedPromiseAuthority } from './absorbedObligations.js'
 import { P17_ROOT_KEYS, p17DowngradeRefusal, stripP17Roots, validateP17Roots } from './continuationSave.js'
 import { P18_ROOT_KEYS, p18DowngradeRefusal, stripP18Roots, validateP18Roots } from './tvSave.js'
+import { effectiveRoutes } from './lotRouteGrid.js'
+import { validateLotRoadwork } from './lotRoadworkSave.js'
 import { validateLandPurchases } from './landMarket.js'
 import { TV_LEDGER_KINDS } from './tvTypes.js'
 import { carriedProductionAuthority, type CarriedProductionAuthority } from './continuedScripts.js'
@@ -2335,7 +2337,7 @@ function v8LedgerEntry(
             ? V11_LEDGER_KINDS
             : LEDGER_KINDS),
       ...(rightsAwarePolicy(policy) ? [...P16_LEDGER_KINDS,'absorbedRunRevenue'] : []),
-      ...(policy === "tv-p18" ? [...TV_LEDGER_KINDS, "landPurchase"] : [])],
+      ...(policy === "tv-p18" ? [...TV_LEDGER_KINDS, "landPurchase", "lotRoadwork"] : [])],
     `${label}.kind`,
   );
   v8Number(entry.amount, `${label}.amount`);
@@ -2351,7 +2353,7 @@ function v8LedgerEntry(
     }
     if (entry.kind === "claimPayment") v8String(entry.talentId, `${label}.talentId`, true);
   }
-  if (entry.kind === "landPurchase" && ["talentId", "productionId", "constructionProjectId"].some(key => Object.hasOwn(entry, key))) v8Error(label, "land purchase cannot identify a person, production or construction project");
+  if (["landPurchase","lotRoadwork"].includes(String(entry.kind)) && ["talentId", "productionId", "constructionProjectId"].some(key => Object.hasOwn(entry, key))) v8Error(label, "land and roadwork charges cannot identify a person, production or construction project");
   if (rightsAwarePolicy(policy) && entry.kind === 'absorbedRunRevenue') {
     if ((entry.amount as number) <= 0) v8Error(`${label}.amount`, 'must be positive earned run revenue');
     for(const key of ['talentId','productionId','constructionProjectId']) if(Object.hasOwn(entry,key)) v8Error(`${label}.${key}`,'is forbidden for absorption run revenue');
@@ -4708,7 +4710,6 @@ function validateSaveV13WithPolicy(
   }
 
   checkPropertyShape(rawProperty, policy === "tv-p18");
-  if (policy === "tv-p18") validateLandPurchases(state as unknown as GameState);
   try {
     assertStudioPlacementInvariants(state as unknown as GameState, { retirementWriting, carriedProduction, professionAtWeek: professionContext === undefined ? undefined : (personId: string, week: number) => professionContext.professionAtWeek(personId, week) });
   } catch (error) {
@@ -7249,6 +7250,7 @@ const LEDGER_KIND_PROVES_ENGAGEMENT = {
   publicity: true,
   constructionCapex: true,
   landPurchase: true,
+  lotRoadwork: true,
   // V12: a placed facility can only exist in a founded, engaged, managed studio,
   // so its weekly operating charge is decisive engagement evidence.
   facilityOpex: true,
@@ -12231,7 +12233,16 @@ export function validateSaveP18(save: unknown): SaveFileP18 {
   const nonFinite = nonFiniteNumberTail(raw);
   if (nonFinite !== null) throw new Error(`validateSaveP18: state${nonFinite}`);
   assertStudioEventSequenceLaw(raw, 'validateSaveP18');
-  validateSaveP17({ ...save, saveVersion: P18_PREDECESSOR_SAVE_VERSION, state: stripP18Roots(raw) }, { television: true });
+  const prior = stripP18Roots(raw)
+  if (Object.hasOwn(raw, 'lotRoadwork')) {
+    // The historical placement law must see the frontage the studio built before it can validate a later facility.
+    const property = checkPropertyShape(raw.property, true)
+    validateLotRoadwork(raw as unknown as GameState)
+    prior.property = effectiveRoutes(raw as unknown as GameState, property).property
+  }
+  validateSaveP17({ ...save, saveVersion: P18_PREDECESSOR_SAVE_VERSION, state: prior }, { television: true });
+  validateLandPurchases(raw as unknown as GameState)
+  if (!Object.hasOwn(raw, 'lotRoadwork')) validateLotRoadwork(raw as unknown as GameState)
   validateP18Roots(raw, 'validateSaveP18');
   validateCastingOutreach(raw as unknown as GameState);
   validateTalentSubmissions(raw as unknown as GameState);

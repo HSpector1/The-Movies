@@ -89,15 +89,15 @@ describe('Placement Core V12 — the blueprint catalog', () => {
   it('keeps the Annex law exactly as V11 wrote it, inside a widened catalog', () => {
     // C1-M4 widened the catalog; the Annex's own law did not move by a dollar or
     // a week, and it is still the entry every migrated V11 world points at.
-    // C2a-M2 appended the §3.4 slate (soundstage / post / scenery / baseline
-    // office). P13A added the Laboratory and its sound installations; P13B-S2 the
-    // electrical/control module and the lighting stage package. P13B-S4 appended
-    // the two Office standard conversions at the END of the installation list, so
-    // every existing index is unmoved (17 entries). P13B-S6 appended the three
-    // restoration blueprints (sound stage / lighting stage / office) after that,
-    // the same way S4 appended its own two conversions — 20 entries.
-    // The Annex is still entry ZERO and still byte-identical below.
-    expect(FACILITY_BLUEPRINTS).toHaveLength(20)
+    // The programmable lighting fit-out follows the baseline lighting package.
+    // Keep every live facility, installation and restoration visible by its stable ID.
+    expect(FACILITY_BLUEPRINTS.map(blueprint => blueprint.id)).toEqual([
+      'development-casting-annex', 'development-casting-hall', 'development-office-2', 'development-office-3',
+      'craft-annex', 'stage-standard', 'post-building', 'scenery-shop', 'development-casting-office',
+      'research-laboratory', 'acoustic-instruments', 'synchronized-sound-stage', 'electrical-control-instruments',
+      'lighting-control-stage', 'programmable-lighting-stage', 'synchronized-sound-post', 'office-conversion-ii',
+      'office-conversion-iii', 'restoration-sound-stage', 'restoration-lighting-stage', 'restoration-office',
+    ])
     expect(FACILITY_BLUEPRINTS[0]).toBe(DEVELOPMENT_CASTING_ANNEX_BLUEPRINT)
     expect(DEVELOPMENT_CASTING_ANNEX_BLUEPRINT).toEqual({
       id: 'development-casting-annex',

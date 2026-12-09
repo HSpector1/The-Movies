@@ -2,6 +2,7 @@ import type { TalentSubmissionAction } from '../../../src/core/talentSubmissions
 export { talentSubmissionsBoard, type TalentSubmissionAction } from '../../../src/core/talentSubmissions.ts'
 import type { OutreachAction } from '../../../src/core/castingOutreach.ts'
 export { castingOutreachBoard, type OutreachAction } from '../../../src/core/castingOutreach.ts'
+import { lotFootpathRects } from '../../../src/core/lotRoadwork.ts'
 import { ownedLandRects } from '../../../src/core/landMarket.ts'
 import { buyerScriptConcepts, isStudioSupportStaff } from '../../../src/core/index.ts'
 // ── Engine adapter — the ONE boundary crossing ───────────────────────────────
@@ -7167,6 +7168,7 @@ function lotPropertyProjection(
     // P09 §16: exact founding history rides with the property; never inferred here.
     regime: state.foundingRegime,
     ...(state.ledger?.some(row => row.kind === 'landPurchase') ? { ownedLandRects: ownedLandRects(state) } : {}),
+    ...(state.lotRoadwork?.length ? { footpaths: lotFootpathRects(state) } : {}),
     roads: property.roads.map((road) => ({ x0: road.x0, y0: road.y0, x1: road.x1, y1: road.y1 })),
   }
 }

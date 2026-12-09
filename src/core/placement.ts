@@ -1,3 +1,5 @@
+import { connectedVehicleRoads, hasVehicleFrontage } from './lotAccess.js'
+import { effectiveRoutes } from './lotRouteGrid.js'
 import { hasOperationalFacilityInstallation } from './facilityEffects.js'
 import { activeConstructionBuilder, bookedCompletionWeek, unassignConstructionBuilder, validateConstructionBuilderBookings } from './constructionBuilders.js'
 import type { CarriedProductionAuthority } from './continuedScripts.js'
@@ -639,6 +641,7 @@ export function quoteForBlueprint(
   // close?". See the module header for why the clearance ring keeps the narrower
   // input.
   const occupied = groundOccupiedCellKeys(property, effectivePlacement)
+  const modified = state.lotRoadwork ? effectiveRoutes(state, state.property).grid : null
   const placementOccupied = occupiedCellKeys(effectivePlacement)
   const found = new Set<PlacementRejection>()
 
@@ -655,7 +658,7 @@ export function quoteForBlueprint(
       // origin's parcel: a footprint that only overlaps the reserved ground would
       // still occupy it, and would still leave the contract unable to build.
       else if (reservedAgainst(parcel.id, blueprint, isMove)) rejection = 'groundReserved'
-      else if (occupied.has(cellKey(cell))) rejection = 'occupied'
+      else if (occupied.has(cellKey(cell)) || modified?.has(cellKey(cell))) rejection = 'occupied'
     }
     if (rejection !== null) found.add(rejection)
     return { cell, ok: rejection === null, rejection }
@@ -673,7 +676,8 @@ export function quoteForBlueprint(
   // a road. A footprint on no owned parcel at all trivially has no frontage.
   if (blueprint.requiresRoadAccess) {
     const parcels = distinctParcels(property, cells)
-    if (!parcels.some((parcel) => parcelHasRoadFrontage(property, parcel))) {
+    const connected = modified ? connectedVehicleRoads(property, modified) : null
+    if (!parcels.some((parcel) => connected ? hasVehicleFrontage(parcel, connected) : parcelHasRoadFrontage(property, parcel))) {
       found.add('noRoadAccess')
     }
   }
@@ -1674,7 +1678,7 @@ function assertBlueprintCatalogInvariants(): void {
   }
 }
 
-function assertPropertyInvariants(property: PropertyState): void {
+export function assertPropertyInvariants(property: PropertyState): void {
   invariant(
     Number.isInteger(property.bounds.width) &&
       Number.isInteger(property.bounds.depth) &&
@@ -2659,6 +2663,8 @@ export type StudioPlacementView = {
  */
 export function studioPlacementView(state: GameState): StudioPlacementView {
   const property = propertyOf(state)
+  const edited = state.lotRoadwork ? effectiveRoutes(state, state.property).grid : null
+  const connected = edited ? connectedVehicleRoads(property, edited) : null
   const parcels: PlacementParcelView[] = property.parcels.map((parcel) => {
     const ids: number[] = []
     let cells = 0
@@ -2682,7 +2688,7 @@ export function studioPlacementView(state: GameState): StudioPlacementView {
       label: parcel.label,
       terrain: parcel.terrain,
       rect: parcel.rect,
-      roadFrontage: parcelHasRoadFrontage(property, parcel),
+      roadFrontage: connected ? hasVehicleFrontage(parcel, connected) : parcelHasRoadFrontage(property, parcel),
       occupiedCells: cells,
       placedFacilityIds: ids,
     }

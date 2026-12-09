@@ -817,6 +817,7 @@ export class TycoonScene extends Phaser.Scene {
     paint(PATHS, 'tw-t-path')
     paint(this.snapshot.property?.roads ?? ROADS, 'tw-t-road', 'tw-t-road-line')
     paint(APRONS, 'tw-t-apron')
+    paint(this.snapshot.property?.footpaths ?? [], 'tw-t-path')
     this.scorchGround(grid)
     return grid
   }
@@ -3275,7 +3276,14 @@ export class TycoonScene extends Phaser.Scene {
   applySnapshot(snapshot: StudioLotSnapshot): void {
     const previousStage7 = this.authoritativeStage7Operation(this.snapshot)
     const previousScenery = sceneryLoadInContext(this.snapshot)
+    const oldProperty = this.snapshot.property
     this.snapshot = snapshot
+    const ground = this.children?.getByName?.('tier:ground')
+    if (ground && oldProperty !== snapshot.property && (oldProperty?.footpaths || snapshot.property?.footpaths) &&
+      JSON.stringify([oldProperty?.roads, oldProperty?.footpaths]) !== JSON.stringify([snapshot.property?.roads, snapshot.property?.footpaths])) {
+      ground.destroy()
+      this.buildGround()
+    }
     this.reconcileGateVisitor()
     // Law 3: a batch of weeks is not witnessed time. A playback belongs to ONE week's
     // beat timeline, so any snapshot that moves the studio off that week ends it — the

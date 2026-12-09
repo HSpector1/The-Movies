@@ -81,6 +81,7 @@ import { backgroundSpecs, type BackgroundIntent } from './backgroundCasting.ts'
 import {cameoCancelSpecs,type CameoIntent} from './appearances.ts'
 import { screenplayTitleQuoteSnapshot } from './development.ts'
 import { renameScreenplayAction } from '../ui/src/engine/screenplay.ts'
+import { copyLotRoadworkDraft, roadworkBoard, roadworkQuoteSnapshot } from './lot-roadwork.ts'
 import { submissionQuote } from './talent-submissions.ts'
 import type { TalentSubmissionAction } from '../src/core/talentSubmissions.js'
 import { outreachQuoteSnapshot } from './casting-outreach.ts'
@@ -121,6 +122,7 @@ import type {
   BridgeQuoteLoanRequest,
   BridgeLoanQuoteSnapshot,
   BridgeScreenplayTitleDraftPayload, BridgeQuoteScreenplayTitleRequest, BridgeScreenplayTitleQuoteSnapshot,
+  BridgeLotRoadworkDraft, BridgeLotRoadworkQuote, BridgeQuoteLotRoadworkRequest,
   BridgeQuoteTalentRecommendationRequest, BridgeQuoteDismissSubmissionRequest, BridgeTalentSubmissionQuote,
   BridgeQuoteTvPilotRequest,
   BridgeQuoteFirstTvSeasonRequest, BridgeQuoteSecondTvSeasonRequest, BridgeQuoteTvReturnRequest, BridgeTvReturnDraft, BridgeTvReturnQuoteSnapshot,
@@ -218,6 +220,7 @@ type PendingQuote =
   | { family:'absorption'; draft:BridgeAbsorptionDraftPayload; quotedAtWeek:number; quoteAgePolicyVersion:typeof QUOTE_AGE_POLICY_VERSION; stateDigest:string; kind:'absorbStudio'; commitLabel:string }
   | { family: 'loan'; draft: BridgeLoanDraftPayload; stateDigest: string; kind: 'takeLoan'; commitLabel: string }
   | { family: 'screenplayTitle'; draft: BridgeScreenplayTitleDraftPayload; stateDigest: string; kind: 'renameScreenplay'; commitLabel: string }
+  | { family: 'lotRoadwork'; draft: BridgeLotRoadworkDraft; expectedCost: number; stateDigest: string; kind: 'editLotRoute'; commitLabel: string }
   | { family: 'tvReturn'; draft: BridgeTvReturnDraft; stateDigest: string; kind: 'offerTvReturn'; commitLabel: string }
   | { family: 'television'; action: TvQuoteAction; stateDigest: string; kind: TvQuoteAction['kind']; commitLabel: string }
   // ASTRA Sprint 27 (projection 71): the sealed bid, and the title offer with the digest of the disclosed season consequence
@@ -1700,6 +1703,7 @@ export class BridgeSession {
     // so the shared context facts never reach a served envelope by reference.
     const lot = context.lotSnapshot()
     const snapshot = projectStudioProjectionBundle({
+      roadwork: roadworkBoard(state),
       landOffers: landOfferProjection(state),
       ownedLandRects: ownedLandRects(state),
       industry:context.industry(),
@@ -1848,6 +1852,13 @@ export class BridgeSession {
       return { option: { intentId, kind: pending.kind, label: pending.commitLabel, detail: '',
         projectId: null, castingSessionId: null, productionId: null, confirmation: intentConfirmation(pending.kind) },
         apply: current => renameScreenplayAction(current, pending.draft.conceptId, pending.draft.title) }
+    }
+    if (pending.family === 'lotRoadwork') {
+      return { option: { intentId, kind: pending.kind, label: pending.commitLabel, detail: '',
+        projectId: null, castingSessionId: null, productionId: null, confirmation: intentConfirmation(pending.kind) },
+        apply: current => caught(() => ({ ok: true, next: applyActions(current, [
+          { kind: 'editLotRoute', ...pending.draft, expectedCost: pending.expectedCost },
+        ]) })) }
     }
     if (pending.family === 'tvReturn') {
       return { option: { intentId, kind: pending.kind, label: pending.commitLabel, detail: '',
@@ -2051,6 +2062,7 @@ export class BridgeSession {
   quote(request: BridgeQuoteLoanRequest): AcceptedQuoteResponseFor<BridgeLoanQuoteSnapshot> | RejectedResponse
   quote(request: BridgeQuoteScreenplayTitleRequest): AcceptedQuoteResponseFor<BridgeScreenplayTitleQuoteSnapshot> | RejectedResponse
   quote(request: BridgeQuoteTalentRecommendationRequest | BridgeQuoteDismissSubmissionRequest): AcceptedQuoteResponseFor<BridgeTalentSubmissionQuote> | RejectedResponse
+  quote(request: BridgeQuoteLotRoadworkRequest): AcceptedQuoteResponseFor<BridgeLotRoadworkQuote> | RejectedResponse
   quote(request: BridgeQuoteTvReturnRequest): AcceptedQuoteResponseFor<BridgeTvReturnQuoteSnapshot> | RejectedResponse
   quote(request: BridgeQuoteTvCommissionRequest | BridgeQuoteTvPilotRequest | BridgeQuoteFirstTvSeasonRequest | BridgeQuoteSecondTvSeasonRequest): AcceptedQuoteResponseFor<BridgeTvCommissionQuoteSnapshot> | RejectedResponse
   quote(request: BridgeQuoteEstateBidRequest): AcceptedQuoteResponseFor<BridgeEstateBidQuoteSnapshot> | RejectedResponse
@@ -2110,6 +2122,15 @@ export class BridgeSession {
       const quote = screenplayTitleQuoteSnapshot(this.state, draft, intentId)
       return this.mintQuoteResponse(request, started, stateDigest, quote, quote.ok
         ? { intentId, entry: { family: 'screenplayTitle', draft, stateDigest, kind: 'renameScreenplay', commitLabel: quote.commitLabel } }
+        : undefined)
+    }
+    if (request.type === 'quoteLotRoadwork') {
+      const draft = copyLotRoadworkDraft(request.draft)
+      const stateDigest = authoritativeDigest(this.state)
+      const intentId = opaqueIntentId(stateDigest, { type: request.type, sessionId: this.sessionId, revision: this.revision, draft })
+      const quote = roadworkQuoteSnapshot(this.state, draft, intentId)
+      return this.mintQuoteResponse(request, started, stateDigest, quote, quote.ok
+        ? { intentId, entry: { family: 'lotRoadwork', draft, expectedCost: quote.cost, stateDigest, kind: quote.kind, commitLabel: quote.commitLabel } }
         : undefined)
     }
     if (request.type === 'quoteTvReturn') {

@@ -1,22 +1,14 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { applyActions, beginFounding, contractOffer, exportSave, FOUNDING_MINIMUMS, generateWorld, importSave,
+import { applyActions, exportSave, importSave,
   makeSave, migrateToLive, migrateToV50, queryPlacement, tick, type GameState } from '../src/core/index.js'
 import { landOffers, ownedLandRects } from '../src/core/landMarket.js'
 import { industryManagedStudio } from './helpers/p16-fixtures.js'
 
+import { foundedBareLot } from './helpers/lot-roadwork.js'
+
 function studio(regime: 'endowed' | 'bare-lot') {
-  if (regime === 'endowed') return industryManagedStudio('expanded-land', {})
-  let game = beginFounding(generateWorld('expanded-bare-land', { regime }))
-  for (const role of ['actor', 'director', 'writer', 'craft'] as const) {
-    const people = game.talent.filter(person => game.founding!.applicantIds.includes(person.id) && person.role === role)
-      .sort((a,b) => contractOffer(game, a.id, 104).annualSalary - contractOffer(game,b.id,104).annualSalary)
-    for (const person of people.slice(0, FOUNDING_MINIMUMS[role])) {
-      game = applyActions(game,[{ kind:'signContract', talentId: person.id, termWeeks:104 }])
-    }
-  }
-  return applyActions(game, [{ kind: 'foundStudio' }, { kind: 'activateStudioOperations' },
-    { kind: 'activateScriptDevelopment' }, { kind: 'activateCastingSessions' }])
+  return regime === 'endowed' ? industryManagedStudio('expanded-land', {}) : foundedBareLot()
 }
 const buy = (state: GameState, id: string, price?: number) => applyActions(state, [{kind:'purchaseLandParcel', parcelId:id,
   expectedPrice:price ?? landOffers(state).find(offer => offer.parcelId === id)!.price }])

@@ -361,7 +361,7 @@ export class ThreeLotScene {
           b.status,
           b.placedFacilityId === null ? null : placementProgress.get(b.placedFacilityId) ?? null,
         ])
-    const terrain = [this.lotW, this.lotD, snapshot.property?.ownedLandRects, snapshot.property?.roads]
+    const terrain = [this.lotW, this.lotD, snapshot.property?.ownedLandRects, snapshot.property?.roads, snapshot.property?.footpaths]
     const signature = JSON.stringify([...terrain, ...buildingRecords])
     const environmentSignature = JSON.stringify([
       ...terrain,

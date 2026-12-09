@@ -330,7 +330,7 @@ export const PROTOCOL_VERSION = 4 as const
 // Projection 79 adds reviewed one-week background work and the active film desk.
 // T03 publishes programmable lighting cues and the public research requirements for every technology.
 // Projection 82 adds outside pilot offers, pilot and first-season quotes, and distinct television credits.
-export const PROJECTION_VERSION = 85 as const
+export const PROJECTION_VERSION = 86 as const
 
 const nonEmptyText = () => text({ minLength: 1 })
 const nonNegativeInteger = () => integer({ minimum: 0 })
@@ -2088,6 +2088,15 @@ const StudioTvRosterPayload = object('StudioTvRosterPayload', {
 const StudioTvCommissionDraftPayload = object('StudioTvCommissionDraftPayload', {
   seriesTitle: text(), propertyId: nonEmptyText(), roster: reference('StudioTvRosterPayload', StudioTvRosterPayload), adoptionId: nonEmptyText(),
 })
+const StudioLotRoadworkDraft = object('StudioLotRoadworkDraft', {
+  surface: enumeration(['road', 'path', 'clear']), from: reference('StudioGridCellSnapshot', StudioGridCellSnapshot),
+  to: reference('StudioGridCellSnapshot', StudioGridCellSnapshot),
+})
+const StudioQuoteLotRoadworkRequest = object('StudioQuoteLotRoadworkRequest', {
+  protocolVersion: literal(PROTOCOL_VERSION), schemaId: nonEmptyText(), sessionId: nonEmptyText(),
+  expectedStateRevision: nonNegativeInteger(), commandId: nonEmptyText(), type: literal('quoteLotRoadwork'),
+  draft: reference('StudioLotRoadworkDraft', StudioLotRoadworkDraft),
+})
 const StudioRecommendationBriefDraft = object('StudioRecommendationBriefDraft', {
   projectId: nonEmptyText(), slot: enumeration(['lead', 'antagonist', 'support']),
 })
@@ -2191,6 +2200,7 @@ const StudioQuoteRightsOfferRequest = object('StudioQuoteRightsOfferRequest', {
 })
 
 const StudioBridgeQuoteRequest = union('StudioBridgeQuoteRequest', [
+  reference('StudioQuoteLotRoadworkRequest', StudioQuoteLotRoadworkRequest),
   reference('StudioQuoteTalentRecommendationRequest', StudioQuoteTalentRecommendationRequest),
   reference('StudioQuoteDismissSubmissionRequest', StudioQuoteDismissSubmissionRequest),
   reference('StudioQuoteCrossoverInvitationRequest', StudioQuoteCrossoverInvitationRequest),
@@ -2605,6 +2615,17 @@ const StudioTvAgreementTerms = object('StudioTvAgreementTerms', {
   dueWeek: nonNegativeInteger(), finalWeek: nonNegativeInteger(), lateDeductionPerWeek: number(), lateDeductionMax: number(),
   cancellationCharge: number(), distributionWeeks: nonNegativeInteger(),
 })
+const StudioLotAccessChange = object('StudioLotAccessChange', {
+  id: nonEmptyText(), label: nonEmptyText(), before: nullable(nonNegativeInteger()), after: nullable(nonNegativeInteger()),
+})
+const StudioLotRoadworkQuote = object('StudioLotRoadworkQuote', {
+  intentId: nonEmptyText(), kind: literal('editLotRoute'), commitLabel: nonEmptyText(),
+  startsNow: bool(), queues: bool(), queueNote: nullable(text()), ok: bool(), refusalReason: nullable(text()),
+  draft: reference('StudioLotRoadworkDraft', StudioLotRoadworkDraft),
+  cells: array(reference('StudioGridCellSnapshot', StudioGridCellSnapshot)),
+  changedCells: array(reference('StudioGridCellSnapshot', StudioGridCellSnapshot)),
+  cost: nonNegativeInteger(), cashAfter: number(), accessChanges: array(reference('StudioLotAccessChange', StudioLotAccessChange)),
+})
 const StudioTalentSubmissionQuote = object('StudioTalentSubmissionQuote', {
   intentId: nonEmptyText(), kind: enumeration(['requestTalentRecommendation', 'dismissTalentSubmission']),
   commitLabel: nonEmptyText(), startsNow: bool(), queues: bool(), queueNote: nullable(text()),
@@ -2698,6 +2719,7 @@ const StudioRightsOfferQuoteSnapshot = object('StudioRightsOfferQuoteSnapshot', 
 })
 
 const StudioQuoteSnapshot = union('StudioQuoteSnapshot', [
+  reference('StudioLotRoadworkQuote', StudioLotRoadworkQuote),
   reference('StudioTalentSubmissionQuote', StudioTalentSubmissionQuote),
   reference('StudioCrossoverOutreachQuote', StudioCrossoverOutreachQuote),
   reference('StudioScreenplayTitleQuoteSnapshot', StudioScreenplayTitleQuoteSnapshot),
@@ -3497,9 +3519,17 @@ export const StudioPeopleProjectionSchema = object('StudioPeopleProjection', {
   presence: studioLotSnapshotProperties.presence,
 })
 
+const StudioLotWorksiteAccess = object('StudioLotWorksiteAccess', {
+  id: nonEmptyText(), label: nonEmptyText(), connected: bool(), route: array(reference('StudioGridCellSnapshot', StudioGridCellSnapshot)),
+})
+const StudioLotRoadworkBoard = object('StudioLotRoadworkBoard', {
+  footpaths: array(reference('StudioGridRectSnapshot', StudioGridRectSnapshot)),
+  worksites: array(reference('StudioLotWorksiteAccess', StudioLotWorksiteAccess)),
+})
 export const StudioConstructionProjectionSchema = object('StudioConstructionProjection', {
   placement: studioLotSnapshotProperties.placement,
   landOffers: array(reference('StudioLandOfferSnapshot', StudioLandOfferSnapshot)),
+  roadwork: optional(reference('StudioLotRoadworkBoard', StudioLotRoadworkBoard)),
   ownedLandRects: array(reference('StudioGridRectSnapshot', StudioGridRectSnapshot)),
 })
 
@@ -4194,6 +4224,7 @@ const definitions = {
   StudioLoanDraftPayload,
   StudioQuoteLoanRequest,
   StudioLoanQuoteSnapshot,
+  StudioLotRoadworkDraft, StudioQuoteLotRoadworkRequest, StudioLotAccessChange, StudioLotRoadworkQuote, StudioLotWorksiteAccess, StudioLotRoadworkBoard,
   StudioRecommendationBriefDraft, StudioDismissSubmissionDraft, StudioQuoteTalentRecommendationRequest, StudioQuoteDismissSubmissionRequest,
   StudioTalentSubmissionQuote, StudioTalentSubmission, StudioTalentRecommendation, StudioAvailableRecommendationBrief, StudioTalentSubmissionsBoard,
   StudioCrossoverInvitationDraft, StudioCrossoverContactDraft, StudioQuoteCrossoverInvitationRequest,
@@ -4547,6 +4578,10 @@ export type BridgeAbsorptionQuoteSnapshot = InferSchema<typeof StudioAbsorptionQ
 
 export type BridgeEmployeeDevelopmentSnapshot = InferSchema<typeof StudioEmployeeDevelopmentSnapshot>
 
+export type BridgeLotRoadworkDraft = InferSchema<typeof StudioLotRoadworkDraft>
+export type BridgeQuoteLotRoadworkRequest = InferSchema<typeof StudioQuoteLotRoadworkRequest>
+export type BridgeLotRoadworkQuote = InferSchema<typeof StudioLotRoadworkQuote>
+export type BridgeLotRoadworkBoard = InferSchema<typeof StudioLotRoadworkBoard>
 export type BridgeTalentSubmissionsBoard = InferSchema<typeof StudioTalentSubmissionsBoard>
 export type BridgeTalentSubmissionQuote = InferSchema<typeof StudioTalentSubmissionQuote>
 export type BridgeQuoteTalentRecommendationRequest = InferSchema<typeof StudioQuoteTalentRecommendationRequest>

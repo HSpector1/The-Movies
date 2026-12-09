@@ -1,3 +1,4 @@
+import { effectiveRoutes, type LotRoadwork } from './lotRouteGrid.js'
 // ── Property Geometry (C1-M1a) — the studio property, as state ────────────────
 //
 // The engine owns the property. Through V12 that ownership was expressed as
@@ -437,8 +438,8 @@ export function clonePropertyState(property: PropertyState): PropertyState {
  * proving V12 files with the ONE live placement authority instead of a second
  * historical copy of the rules. Every live surface passes a real V13 state.
  */
-export function propertyOf(state: { property?: PropertyState }): PropertyState {
-  return state.property ?? INITIAL_PROPERTY
+export function propertyOf(state: { property?: PropertyState; lotRoadwork?: LotRoadwork[] }): PropertyState {
+  return effectiveRoutes(state, state.property ?? INITIAL_PROPERTY).property
 }
 
 /** Canonical cell key. The one string form used by every occupancy index. */

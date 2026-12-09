@@ -30,7 +30,7 @@ import type { GameState } from './types.js'
 /** Cancellations the tick writes at boundary T, whose settlement rows are dated the advance week T − 1. */
 const TICK_CANCELLATION_CAUSES: ReadonlySet<unknown> = new Set(['deadline', 'rights', 'participant'])
 
-export const P18_ROOT_KEYS = ['television', 'backgroundCalls', 'castingOutreach', 'talentSubmissions'] as const
+export const P18_ROOT_KEYS = ['television', 'backgroundCalls', 'castingOutreach', 'talentSubmissions', 'lotRoadwork'] as const
 const ROOT_KEYS = ['agreements', 'nextId', 'receipts', 'seasons', 'series', 'version']
 const SERIES_KEYS = ['createdWeek', 'producerStudioId', 'propertyId', 'seasonIds', 'seriesId', 'title']
 const SEASON_KEYS = ['adoptionId', 'agreementId', 'commissionerId', 'commitWeek', 'credits', 'distributionLicenceId', 'dueWeek', 'episodes', 'finalWeek',
@@ -71,6 +71,7 @@ export function p18DowngradeRefusal(state: Record<string, unknown>): string | nu
   if (root?.version === 2) return 'cannot downgrade or discard a recorded television pilot pitch or order'
   if (root !== undefined) return `cannot downgrade or discard ${root.seasons.length} recorded television season(s)`
   const ledger = state.ledger as readonly { kind: string }[] | undefined
+  if (Object.hasOwn(state, 'lotRoadwork') || ledger?.some(row => row.kind === 'lotRoadwork')) return 'cannot discard paid studio roadwork and its circulation network'
   if (ledger?.some((row) => row.kind === 'landPurchase')) return 'cannot downgrade purchased land and its cash receipt'
   if (ledger?.some((row) => (TV_LEDGER_KINDS as readonly string[]).includes(row.kind))) return 'cannot downgrade or discard a television ledger row'
   const licences = (state.rights as { licences?: Licence[] } | undefined)?.licences ?? []

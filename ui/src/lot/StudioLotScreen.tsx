@@ -1,3 +1,5 @@
+import { Roadwork } from './Roadwork.tsx'
+import type { CommitLotRoute } from '../engine/lotRoadwork.ts'
 import { LandMarket } from './LandMarket.tsx'
 import type { BuyStudioLand } from '../engine/land.ts'
 // ── StudioLotScreen — React host for the Studio Lot overview (Gate D1) ─────────
@@ -651,6 +653,7 @@ type Props = {
    * legality, price and refund are the Engine's, re-derived inside the action.
    */
   onMoveFacility?: (move: FacilityMoveRequest) => ActionOutcome
+  onCommitLotRoute?: CommitLotRoute
   onBuyStudioLand?: BuyStudioLand
   onConstructionStaff?: CommitConstructionStaff
   onDemolishFacility?: (demolition: FacilityDemolitionRequest) => ActionOutcome
@@ -1022,6 +1025,7 @@ export function StudioLotScreen({
   onMoveFacility,
   onDemolishFacility,
   onConstructionStaff,
+  onCommitLotRoute,
   onBuyStudioLand,
   onOpenAnnexWorkDetails,
   onOpenStage7ProductionDetails,
@@ -1039,6 +1043,16 @@ export function StudioLotScreen({
 }: Props) {
   useLayoutEffect(() => onPresentationMount?.(), [onPresentationMount])
 
+  const [roadworkOpen, setRoadworkOpen] = useState(false)
+  const routeDialog = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    const dialog = routeDialog.current
+    if (roadworkOpen && dialog && !dialog.open) {
+      if (typeof dialog.showModal === 'function') dialog.showModal()
+      else dialog.setAttribute('open', '')
+    }
+  }, [roadworkOpen])
+  const openRoadwork = () => { if (!worldInputSuspended) setRoadworkOpen(true) }
   const arrivalFrom = Math.max(0, state.market.tick - 3)
   const recentSubmissions = talentSubmissionUpdates(state, arrivalFrom - 1, state.market.tick)
   const recentArrivals = [...prospectArrivalWeeks(state).values()].filter(week => week >= arrivalFrom && week <= state.market.tick).length
@@ -6944,6 +6958,7 @@ export function StudioLotScreen({
               <h4 id="lot-build-catalog-heading" data-testid="lot-build-catalog-heading">
                 Studio catalog
               </h4>
+              {onCommitLotRoute && <button type="button" disabled={worldInputSuspended} onClick={openRoadwork}>Paths and roads</button>}
               <ul className="lot-build-catalog" data-testid="lot-build-catalog">
                 {buildCatalog.map((entry) => {
                   const chosen = buildDraft?.blueprintId === entry.blueprintId
@@ -8366,6 +8381,11 @@ export function StudioLotScreen({
       data-entry-focus={entryFocus ?? 'none'}
       inert={worldInputSuspended || undefined}
     >
+          {roadworkOpen && onCommitLotRoute && <dialog ref={routeDialog} className="roadwork-dialog" aria-label="Build paths and roads"
+            onClose={() => setRoadworkOpen(false)} onCancel={() => setRoadworkOpen(false)}>
+            <button type="button" className="roadwork-close" onClick={() => { routeDialog.current?.close?.(); setRoadworkOpen(false) }}>Close route editor</button>
+            <Roadwork state={state} buildings={snapshot.property?.buildings ?? []} commit={onCommitLotRoute} suspended={worldInputSuspended} />
+          </dialog>}
       <div
         className="visually-hidden"
         role="status"
@@ -9718,6 +9738,8 @@ export function StudioLotScreen({
               )
             })}
           </ul>
+          {tycoon && onCommitLotRoute && state.property && <button type="button" className="ghost" disabled={worldInputSuspended}
+            onClick={openRoadwork}>Build paths and roads</button>}
           {tycoon && onBuyStudioLand && state.property && <LandMarket state={state} buy={onBuyStudioLand} suspended={worldInputSuspended}
             inspect={id => { if (enterParcelInspectorContext(id)) viewRef.current?.focusWorldParcel?.(id) }} />}
           {companionParcels.length > 0 && (

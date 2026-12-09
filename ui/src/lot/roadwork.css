@@ -1,0 +1,24 @@
+.roadwork-dialog { width: min(95vw, 48rem); max-height: 88vh; padding: .8rem 1rem; overflow: auto; color: var(--ink, #f2ead9); background: var(--panel, #282b2a); border: 1px solid #94856c; }
+.roadwork-dialog::backdrop { background: #101412b8; }
+.roadwork-close { float: right; }
+.lot-roadwork { display: grid; gap: .55rem; padding: .65rem; }
+.lot-roadwork h3, .lot-roadwork p { margin: 0; }
+.lot-roadwork fieldset, .roadwork-coordinates, .roadwork-key { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.lot-roadwork fieldset { border: 1px solid var(--line, #6e6556); }
+.lot-roadwork label { display: inline-flex; align-items: center; gap: .4rem; }
+.roadwork-map { position: relative; overflow: hidden; display: block; width: 100%; max-width: 42rem; padding: 0; border: 1px solid #9c947d; border-radius: 0; background: #242b24; cursor: crosshair; }
+.roadwork-map > span { position: absolute; pointer-events: none; }
+.roadwork-map::after { content: ''; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(to right, #24241a42 1px, transparent 1px), linear-gradient(to bottom, #24241a42 1px, transparent 1px); background-size: var(--route-x) var(--route-y); }
+.roadwork-buildable { background: #867c57; }
+.roadwork-blocked { background: #454c3f; }
+.roadwork-road { background: #454954; }
+.roadwork-path { background: #ddc59d; }
+.roadwork-building { background: #80544a; box-shadow: inset 0 0 0 1px #b48d74; }
+.roadwork-access { background: #6ed8d9; opacity: .85; }
+.roadwork-proposed { background: #efb437; }
+.roadwork-refused { background: #ed786e; }
+.roadwork-start, .roadwork-cursor { box-sizing: border-box; z-index: 1; border: 2px solid white; }
+.roadwork-cursor { border: 2px dashed black; outline: 1px solid white; }
+.roadwork-key { font-size: .82rem; }
+.roadwork-key span { display: inline-flex; align-items: center; gap: .25rem; }
+.roadwork-key i { width: .8rem; height: .8rem; border: 1px solid #a39b88; }
