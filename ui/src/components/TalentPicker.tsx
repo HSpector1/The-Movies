@@ -321,6 +321,7 @@ function RichPicker({
           // it never said which role the press would fill. The same
           // `${title}: …` grammar every other control in this picker already uses.
           aria-label={`Select ${t.name} for ${title}`}
+          aria-description={elig.eligible ? undefined : elig.reason}
         >
           <div className="spread">
             <span className="opt-title">
@@ -649,6 +650,7 @@ function MinimalPicker({
               aria-pressed={selected}
               // Same defect, same grammar, on the minimal fallback card.
               aria-label={`Select ${t.name} for ${title}`}
+              aria-description={elig.eligible ? undefined : elig.reason}
             >
               <div className="spread">
                 <span className="opt-title">

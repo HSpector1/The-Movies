@@ -32,6 +32,8 @@ import { expect, test, type Page } from '@playwright/test'
 import { livingStudioUnderPressure } from '../../tests/_m5Fixtures.ts'
 import {
   advanceWeek,
+  commitPictureToReleaseAction,
+  studioDecision,
   exportSaveJson,
   findConcept,
   foundManagedStudioAction,
@@ -54,7 +56,7 @@ import {
 } from '../src/engine/adapter.ts'
 
 /** The SHIPPED world. The 5178 origin is pinned to the retained plate. */
-const GRID_BASE_URL = 'http://localhost:5179'
+const GRID_BASE_URL = process.env.STUDIO_GRID_BASE_URL ?? 'http://localhost:5179'
 
 const ACTIVE_SESSION_KEY = 'project-studio.active-session.v4'
 const ACTIVE_SESSION_CORRUPT_KEY = 'project-studio.active-session.v4.corrupt'
@@ -205,6 +207,13 @@ function pauseClassRunway(start: GameState): { weeks: number; reason: SimStopRea
 function answerBoard(state: GameState): GameState {
   let next = state
   for (let guard = 0; guard < 8; guard += 1) {
+    const decision = studioDecision(next)
+    if (decision?.kind === 'releaseReview') {
+      const release = commitPictureToReleaseAction(next, decision.decision.productionId)
+      if (!release.ok) throw new Error(release.error)
+      next = release.next
+      continue
+    }
     const command = productionDecision(next)?.command
     if (command === null || command === undefined) return next
     const outcome = runProductionCommand(next, command)

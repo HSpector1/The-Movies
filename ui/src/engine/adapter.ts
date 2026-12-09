@@ -31,7 +31,7 @@ import { staffJobTitle as coreStaffJobTitle } from '../../../src/core/staffJobs.
 import { releaseRefusal } from '../../../src/core/corporateConditionLive.ts'
 import { constructionDuty } from '../../../src/core/constructionBuilders.ts'
 import { technologyEntry } from '../../../src/core/technologyCatalogue.ts'
-import { tvSeasonEngaging } from '../../../src/core/tvReaders.ts'
+import { tvAssignmentLabel, tvReservedPeople, tvSeasonEngaging } from '../../../src/core/tvReaders.ts'
 import {
   flattenParticipants,
   forecastHistoryForOwner,
@@ -226,6 +226,7 @@ import {
   nextStudioDecision as coreNextStudioDecision,
   activeScriptWriterAssignments,
   readyScriptPerceivedStrength,
+  returnWeek,
   linkedScriptStrengthOverride,
   // Casting Sessions V1 — narrow advisory evidence and project workflow.
   castingSessionsReadModel as coreCastingSessionsReadModel,
@@ -1427,13 +1428,15 @@ export type PlayerVisibleTalent = {
   salary: number
   authored: boolean
   available: boolean
+  expectedReturnWeek?: number | null
   engagedIn: string | null // named assignment label, never a raw id
-  assignmentKind: 'production' | 'script' | 'research' | null
+  assignmentKind: TalentAssignmentView['kind'] | null
 }
 
 export type TalentAssignmentView = {
-  kind: 'production' | 'script' | 'research'
+  kind: 'production' | 'script' | 'research' | 'television'
   label: string
+  expectedReturnWeek?: number | null
 }
 
 export type TalentAssignmentContext =
@@ -1443,7 +1446,8 @@ export type TalentAssignmentContext =
       assignment:
         | { kind: 'production'; assignmentId: string; label: string }
         | { kind: 'script'; assignmentId: string; label: string }
-    | { kind: 'research'; assignmentId: string; label: string }
+        | { kind: 'research'; assignmentId: string; label: string }
+        | { kind: 'television'; assignmentId: string; label: string }
     }
   | { kind: 'ambiguous' }
 
@@ -1476,10 +1480,7 @@ export function talentAssignmentContext(
   state: GameState,
   talentId: string,
 ): TalentAssignmentContext {
-  type Assignment =
-    | { kind: 'production'; assignmentId: string; label: string }
-    | { kind: 'script'; assignmentId: string; label: string }
-    | { kind: 'research'; assignmentId: string; label: string }
+  type Assignment = Extract<TalentAssignmentContext, { kind: 'assigned' }>['assignment']
   // Real current work — production seats, then active screenplay tasks.
   const work: Assignment[] = []
   // Permanent film credits — presentation only, and only when work is empty.
@@ -1516,6 +1517,11 @@ export function talentAssignmentContext(
     }
   }
 
+  if (state.television) {
+    const season = tvSeasonEngaging(state.television, talentId)
+    if (season) work.push({ kind: 'television', assignmentId: season.seasonId, label: tvAssignmentLabel(state.television, season) })
+  }
+
   if (work.length > 0) {
     return work.length === 1 ? { kind: 'assigned', assignment: work[0]! } : { kind: 'ambiguous' }
   }
@@ -1533,24 +1539,12 @@ export function talentAssignmentContext(
   return { kind: 'assigned', assignment: canonicalCredit }
 }
 
-// One generalized assignment truth for every player talent surface.
-//
-// P04A.2 (Owner ruling A/B/C): this map's key set MUST equal the core's
-// `busyTalentIds` — which is exactly `activeProductionCompanyTalentIds` ∪
-// `activeWritingAssignmentIds`. It is mirrored here rather than imported because
-// this map carries a player-facing LABEL per id that the core sets do not have
-// (`available`/`engagedIn`/`assignmentKind` on `PlayerVisibleTalent`), so the two
-// loops below are the label-bearing twins of those two core helpers, in the same
-// order. A production's `writerId` is a permanent film CREDIT, never work, so it
-// is deliberately NOT in the production loop; a writer is busy only while an
-// active script assignment names them. Adding the credit back here is what drove
-// `available: false` and the "Already working on …" refusal for a writer whose
-// screenplay is finished.
+// These labels describe the current booking. A screenplay credit alone leaves its writer free.
 function engagedTalentIds(state: GameState): Map<string, TalentAssignmentView> {
   const busy = new Map<string, TalentAssignmentView>()
   for (const prod of state.studio.activeProductions) {
     const title = findConcept(state, prod.conceptId)?.title ?? prod.conceptId
-    const assignment: TalentAssignmentView = { kind: 'production', label: title }
+    const assignment: TalentAssignmentView = { kind: 'production', label: title, expectedReturnWeek: returnWeek(state, prod.directorId) }
     busy.set(prod.directorId, assignment)
     for (const slot of CAST_SLOTS) busy.set(prod.cast[slot], assignment)
     for (const cid of prod.craftIds) busy.set(cid, assignment)
@@ -1564,6 +1558,13 @@ function engagedTalentIds(state: GameState): Map<string, TalentAssignmentView> {
   for (const project of state.technology?.projects ?? []) {
     if (project.status !== 'active') continue
     for (const seat of project.seats) if (seat.releasedWeek === null) busy.set(seat.talentId, { kind: 'research', label: `${technologyEntry(project.technologyId).name} research` })
+  }
+  if (state.television) {
+    for (const season of state.television.seasons) {
+      if (season.status !== 'live') continue
+      const booking: TalentAssignmentView = { kind: 'television', label: tvAssignmentLabel(state.television, season) }
+      for (const personId of tvReservedPeople(season)) busy.set(personId, booking)
+    }
   }
   return busy
 }
@@ -1585,6 +1586,7 @@ export function toPlayerVisible(
     salary: t.salary,
     authored: t.authored,
     available: assignment === null,
+    expectedReturnWeek: assignment?.expectedReturnWeek ?? null,
     engagedIn: assignment?.label ?? null,
     assignmentKind: assignment?.kind ?? null,
   }
@@ -1625,15 +1627,16 @@ export function talentEligibility(
     return { eligible: false, reason: `Wrong role — this is a ${talent.role}, needs a ${wantRole}.` }
   }
   if (!talent.available) {
-    return {
-      eligible: false,
-      reason:
-        talent.assignmentKind === 'script'
-          ? `Already assigned: ${talent.engagedIn} — busy until the screenplay reaches review.`
-          : talent.assignmentKind === 'research'
-            ? `${talent.engagedIn} — pause or cancel research to free this Scientist.`
-            : `Already working on ${talent.engagedIn} — busy until it releases.`,
+    let reason = `Already working on ${talent.engagedIn} — busy until it releases.`
+    if (talent.assignmentKind === 'script') reason = `Already assigned to ${talent.engagedIn} until the screenplay reaches review.`
+    if (talent.assignmentKind === 'research') reason = `${talent.engagedIn} — pause or cancel research to free this Scientist.`
+    if (talent.assignmentKind === 'television') {
+      reason = talent.role === 'writer'
+        ? `Writing ${talent.engagedIn} until its scripts are complete or the order is cancelled.`
+        : `Working on ${talent.engagedIn} until delivery or cancellation.`
     }
+    if (talent.expectedReturnWeek != null) reason += ` Estimated return in week ${talent.expectedReturnWeek}.`
+    return { eligible: false, reason }
   }
   if (chosenElsewhere.includes(talent.id)) {
     return {
@@ -3901,16 +3904,14 @@ export type ImportOutcome =
   | { ok: true; state: GameState; converted: boolean }
   | { ok: false; error: string }
 
-// Import a save. Accepts V16 (current) and every legacy version V1–V15, all deterministic.
-// `converted` tells the caller a legacy save was upgraded so the UI can inform the player
-// — their original file is never overwritten (a fresh V16 is returned).
+// importSave validates the complete current envelope. Only older envelopes need a migration.
 export function importSaveJson(json: string): ImportOutcome {
   try {
     const save: SaveFile = importSave(json)
     // P13B-S5-R07-T3: the live version is the constant beside `makeSave`, never a
     // literal — a stale one reported every current save as a migration.
     const converted = save.saveVersion !== LIVE_SAVE_VERSION
-    const state = migrateToLive(save).state
+    const state = save.saveVersion === LIVE_SAVE_VERSION ? save.state : migrateToLive(save).state
     // Genuine47 imports receive empty prospective roots. Only unsupported old deferred48 drafts
     // with a due cause but no actual closure are withheld before App can replace/autosave anything.
     const closure = state.hollywood === null ? undefined : closureRecordOf(state, state.hollywood.playerStudioId)
@@ -4759,7 +4760,7 @@ export type TalentProfile = {
   authored: boolean
   available: boolean
   engagedIn: string | null
-  assignmentKind: 'production' | 'script' | 'research' | null
+  assignmentKind: TalentAssignmentView['kind'] | null
   perceived: Persona // NEVER actual
   temperament: string // temperamentSummary(perceived) — persona, not ability
   workEthic: number // visible 1..99
@@ -5498,7 +5499,7 @@ export type CandidateCard = {
   authored: boolean
   available: boolean
   engagedIn: string | null
-  assignmentKind: 'production' | 'script' | 'research' | null
+  assignmentKind: TalentAssignmentView['kind'] | null
   discipline: Discipline
   slot: CastSlot | undefined
   ovr: number // role-specific OVR (perceived) for THIS assignment's discipline

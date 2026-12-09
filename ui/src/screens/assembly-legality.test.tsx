@@ -25,6 +25,8 @@ import {
   rangeFrom,
 } from '../engine/adapter.ts'
 import type { DraftPackage, GameState } from '../engine/adapter.ts'
+import { liveOutsideSeason } from '../../../tests/helpers/outside-season-renewal.ts'
+import { tickUntil } from '../../../tests/helpers/p18-route.ts'
 import { moneyExact } from '../format.ts'
 import { newFoundedGame, foundedRosterIds } from '../test/founding.ts'
 
@@ -216,7 +218,27 @@ describe('assembly legality: an engaged actor cannot be selected and the conflic
     expect(engaged.disabled).toBe(true)
     // D-12 beta: the busy reason names the FILM (a title), never a raw production id.
     expect(engaged.textContent ?? '').toMatch(/already working on .+ — busy until it releases/i)
+    expect(engaged).toHaveAccessibleDescription(expect.stringContaining('Estimated return in week ' + (state.market.tick + state.studio.activeProductions[0]!.remainingTicks)))
     expect(engaged.textContent ?? '').not.toMatch(/prod-\d/)
+  })
+
+  it('shows a live television booking, frees the writer after scripts and the cast after delivery', () => {
+    const { state, first } = liveOutsideSeason()
+    const title = state.television!.series.find(series => series.seriesId === first.seriesId)!.title
+    const lead = first.roster.cast.lead
+    const writer = first.roster.writerId
+    const picker = (current: GameState) => <TalentPicker title="Lead" role="actor"
+      pool={talentByRole(current, 'actor')} chosenElsewhere={[]} selectedId={null} onSelect={() => {}} />
+    const view = render(picker(state))
+    const leadButton = screen.getByTestId('talent-' + lead)
+    expect(leadButton).toBeDisabled()
+    expect(leadButton).toHaveAccessibleDescription('Working on ' + title + ' · Season 1 until delivery or cancellation.')
+    expect(talentByRole(state, 'writer').find(person => person.id === writer)?.available).toBe(false)
+    const scriptsComplete = tickUntil(state, next => next.television!.seasons.at(-1)!.writerReleasedWeek !== null, 18, 'scripts complete')
+    expect(talentByRole(scriptsComplete, 'writer').find(person => person.id === writer)?.available).toBe(true)
+    const delivered = tickUntil(scriptsComplete, next => next.television!.seasons.at(-1)!.status === 'delivered', 18, 'television delivery')
+    view.rerender(picker(delivered))
+    expect(leadButton).toBeEnabled()
   })
 
   it('the engine itself rejects a greenlight that reuses engaged talent (adapter surfaces it as data)', () => {

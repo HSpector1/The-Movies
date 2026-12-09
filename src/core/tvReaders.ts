@@ -72,6 +72,11 @@ export function tvWorkLabel(season: TvSeason): string {
   return season.rulesetVersion === TV_PILOT_RULESET ? 'Pilot' : 'Season ' + String(season.seasonNumber)
 }
 
+export function tvAssignmentLabel(root: TelevisionRoot, season: TvSeason): string {
+  const series = root.series.find(series => series.seriesId === season.seriesId)
+  return series ? series.title + ' · ' + tvWorkLabel(season) : tvWorkLabel(season)
+}
+
 export function tvBlockDefinition(block: TvWorkBlock, ruleset = ''): TvWorkBlockDefinition {
   const found = tvWorkBlocks(ruleset).find((row) => row.block === block)
   if (found === undefined) throw new Error(`tv season: unknown work block ${String(block)}`)

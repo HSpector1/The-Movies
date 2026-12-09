@@ -46,6 +46,7 @@ import {
 import { playerOfferOptions } from './talentMarket.js'
 import { offerObligation } from './economyView.js'
 import { releaseCommitmentFor } from './releaseAuthority.js'
+import { tvSeasonEngaging, tvAssignmentLabel } from './tvReaders.js'
 import { TUNING } from './tuning.js'
 import { requiredNegative } from './filmPackage.js'
 import { NEGATIVE_BUDGET_MULTIPLIERS } from './grid.js'
@@ -310,6 +311,10 @@ function currentWorkLabel(state: GameState, talentId: string): string | null {
     (assignment) => assignment.talentId === talentId,
   )
   if (writing !== undefined) return writing.label
+  if (state.television) {
+    const season = tvSeasonEngaging(state.television, talentId)
+    if (season) return 'Working on ' + tvAssignmentLabel(state.television, season)
+  }
   return 'Currently otherwise engaged'
 }
 
