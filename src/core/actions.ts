@@ -67,6 +67,7 @@ import {
 import { computeForecast, type ForecastContext } from './forecast.js'
 import { forecastHistoryForOwner } from './industryCareer.js'
 import { allocateFoundingSignature, closeFoundingFund } from './foundingFunding.js'
+import { applyTalentSubmission } from './talentSubmissions.js'
 import { applyCastingOutreach } from './castingOutreach.js'
 import { outsideWorkConflict } from './crossoverTalent.js'
 import { bookBackgroundActor, cancelBackgroundCall, cancelMatchingBackgroundCalls } from './backgroundCalls.js'
@@ -3304,6 +3305,10 @@ export function applyActions(state: GameState, actions: Action[]): GameState {
         next = applyMintSubProperty(next, action)
         break
       // P17 Shape A: the explicit cancellation of one unperformed featured booking.
+      case 'requestTalentRecommendation':
+      case 'dismissTalentSubmission':
+        next = applyTalentSubmission(next, action)
+        break
       case 'inviteCrossover':
       case 'requestCrossoverAudition':
       case 'closeCrossoverContact':

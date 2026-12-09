@@ -1,3 +1,4 @@
+import { recommendationInProgress } from './talentSubmissions.js'
 import { auditionObservation } from './castingSessions.js'
 import { CROSSOVER_LABELS, crossoverBackground, engagementEndWeek, type CrossoverBackground } from './crossoverTalent.js'
 import { assignmentBlockedTalentIds, hiringMarketIds } from './employment.js'
@@ -54,7 +55,7 @@ function invitationRefusal(state: GameState, projectId: string | undefined, slot
   const rows = state.castingOutreach ?? []
   if (rows.some(row => row.projectId === projectId && row.talentId === talentId && row.slot === slot))
     return 'This performer has already been approached about this part.'
-  if (officeBusy(rows)) return 'The casting office is handling another enquiry or self-tape this week.'
+  if (recommendationInProgress(state) || officeBusy(rows)) return 'The casting office is handling another enquiry, recommendation or self-tape this week.'
   if (!rows.some(row => row.talentId === talentId)) {
     const through = engagementEndWeek(state.seed, talentId, state.market.tick)
     if (assignmentBlockedTalentIds(state, state.market.tick, through + 1).has(talentId))
@@ -74,7 +75,7 @@ function auditionRefusal(state: GameState, row: OutreachContact, freeAgents: Rea
   if (row.status !== 'interested') return 'A self-tape needs a willing response to this part.'
   if (!projectAndPersonAvailable(state, row, freeAgents)) return 'The script or performer is no longer available for this approach.'
   if (state.market.tick <= row.outsideThroughWeek) return `Their outside engagement runs through week ${row.outsideThroughWeek}. A self-tape can start in week ${row.outsideThroughWeek + 1}.`
-  if (officeBusy(state.castingOutreach ?? [])) return 'The casting office is handling another enquiry or self-tape this week.'
+  if (recommendationInProgress(state) || officeBusy(state.castingOutreach ?? [])) return 'The casting office is handling another enquiry, recommendation or self-tape this week.'
   if (assignmentBlockedTalentIds(state, state.market.tick, state.market.tick + 1).has(row.talentId)) return 'The performer already has work booked this week.'
   return null
 }

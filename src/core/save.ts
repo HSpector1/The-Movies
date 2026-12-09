@@ -1,3 +1,4 @@
+import { validateTalentSubmissions } from './talentSubmissionsSave.js'
 import { validateCastingOutreach } from './castingOutreachSave.js'
 import { validateBackgroundCalls } from './backgroundCalls.js'
 import { validateConstructionBuilderEmployment } from './constructionBuilders.js'
@@ -12233,6 +12234,7 @@ export function validateSaveP18(save: unknown): SaveFileP18 {
   validateSaveP17({ ...save, saveVersion: P18_PREDECESSOR_SAVE_VERSION, state: stripP18Roots(raw) }, { television: true });
   validateP18Roots(raw, 'validateSaveP18');
   validateCastingOutreach(raw as unknown as GameState);
+  validateTalentSubmissions(raw as unknown as GameState);
   validateBackgroundCalls(raw as unknown as GameState);
   validateConstructionBuilderEmployment(raw as unknown as GameState);
   return save as SaveFileP18;

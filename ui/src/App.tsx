@@ -66,6 +66,7 @@ import {
   runPublicity,
   commitPictureToReleaseAction,
   runCastingOutreach,
+  talentSubmissionUpdates,
   runProductionCommand,
   runScriptProjectAction,
   startDevelopmentCastingAnnexAction,
@@ -360,7 +361,7 @@ type Screen =
       focusHeadingOnMount?: boolean
     }
   | { kind: 'laboratory'; returnContext: StudioReturnContext; buildingId: string }
-  | { kind: 'hiring'; castingOutreach?: { projectId?: string }; arrivalPeriod?: { from: number; to: number }; returnContext: StudioReturnContext; focusTalentId?: string; initialJob?: JobFilter }
+  | { kind: 'hiring'; submissions?: boolean; castingOutreach?: { projectId?: string }; arrivalPeriod?: { from: number; to: number }; returnContext: StudioReturnContext; focusTalentId?: string; initialJob?: JobFilter }
   | { kind: 'writersRoom'; returnContext: StudioReturnContext; focusProjectId?: string }
   | {
       kind: 'castingRoom'
@@ -4820,6 +4821,8 @@ export function App() {
       {screen.kind === 'hiring' && (
         <HiringMarket
           initialOutreach={screen.castingOutreach}
+          initialSubmissions={screen.submissions}
+          onSubmission={action => runSeasonAction(current => runCastingOutreach(current, action))}
           onOutreach={action => runSeasonAction(current => runCastingOutreach(current, action))}
           arrivalPeriod={screen.arrivalPeriod}
           initialJob={screen.initialJob}
@@ -5011,6 +5014,8 @@ export function App() {
           summary={screen.summary}
           arrivals={[...prospectArrivalWeeks(state).values()].filter(week =>
             week > screen.summary.fromWeek && week <= screen.summary.toWeekInclusive + 1).length}
+          submissionUpdates={talentSubmissionUpdates(state, screen.summary.fromWeek, screen.summary.toWeekInclusive + 1)}
+          onViewSubmissions={() => setScreen({ kind: 'hiring', submissions: true, returnContext: screen.returnContext })}
           onViewArrivals={() => setScreen({ kind: 'hiring', returnContext: screen.returnContext,
             arrivalPeriod: { from: screen.summary.fromWeek + 1, to: screen.summary.toWeekInclusive + 1 } })}
           stopReason={screen.stopReason}

@@ -49,6 +49,12 @@ In a 2040 studio, recording artist Marlowe Rivers and wrestler Hedy Brandt both 
 
 On Mac, Riley King was on a concert tour through week 3. The studio requested a supporting-role tape in week 4 and received a 48/100 estimate (42–54) in week 5. Riley signed for two years at $15,241 per week with a $142,659 bonus. The casting desk kept the result after reopening. [Mac casting desk](crossover-signed-tape-mac.png) · [Browser employee roster after signing](crossover-signed-roster-chrome.png)
 
+## Incoming submissions and representative recommendations
+
+The lot and period summary announce recent submissions. Open **Free Agents → Talent submissions** to read them. A performer may submit after joining the annual class. If you need someone for a particular part, choose a ready screenplay and a part and request a recommendation. The casting office replies the following week. A recommendation gives a dated assessment of the role and genre. You can compare performers using your selected scouting columns and review ordinary contract terms from the same screen. Dismissing a submission files it away and keeps the person in the free-agent market if they are still available.
+
+In Chrome, Bette Everhart submitted in week 53. The studio asked for a supporting actor for *The Crimson Archipelago*. Sylvia Petrov’s week-54 recommendation recorded 74 for the part and 85 for Crime. Her profile showed age 27, Looks 67, potential 95–99 and work ethic 53. She signed for 52 weeks with $108,246 due immediately and $601,380 in guaranteed salary. After restarting, the inbox recorded Sylvia’s signing and Bette’s dismissal. [Compare the performers](talent-submissions-comparison-chrome.png) · [Reopened submissions](talent-submissions-after-restart-chrome.png)
+
 ## Reviewing the current roster
 
 Open **My Studio** from the lot. Pick a job and compare people against the same two genre or skill columns. The browser includes OVR change and credited films in the main table. On Mac, select **Development · 52 weeks** to sort by those columns. The period counts each employee's primary-role film work at any studio. A performer can have no credits, a measured zero change, or a partial older record. **Worked without a gain** includes employees whose complete record shows a flat or declining OVR on credited work. Select the employee and review the actual release charge and next payroll before confirming.

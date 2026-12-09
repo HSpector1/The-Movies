@@ -535,6 +535,7 @@ describe('CF-08 sound union-to-C# generation', () => {
         ['StudioQuoteCrossoverContactRequest', ['quoteCrossoverContact'], ['draft', 'type']],
         ['StudioQuoteCrossoverInvitationRequest', ['quoteCrossoverInvitation'], ['draft', 'type']],
         ['StudioQuoteDiligenceRequest', ['quotePaidDueDiligence'], ['draft', 'type']],
+        ['StudioQuoteDismissSubmissionRequest', ['quoteDismissSubmission'], ['draft', 'type']],
         // ASTRA Sprint 27 (projection 71): the estate bid and the rights offer quote families join the same envelope.
         ['StudioQuoteEstateBidRequest', ['quoteEstateBid'], ['draft', 'type']],
         ['StudioQuoteFirstTvSeasonRequest', ['quoteFirstTvSeason'], ['draft', 'type']],
@@ -548,6 +549,7 @@ describe('CF-08 sound union-to-C# generation', () => {
         ['StudioQuoteSecondTvSeasonRequest', ['quoteSecondTvSeason'], ['draft', 'type']],
         ['StudioQuoteSetCommissionRequest', ['quoteSetCommission'], ['draft', 'type']],
         // P18 Sprint 13 slice B (projection 68): the season commission quote family joins the same envelope.
+        ['StudioQuoteTalentRecommendationRequest', ['quoteTalentRecommendation'], ['draft', 'type']],
         ['StudioQuoteTvCommissionRequest', ['quoteTvCommission'], ['draft', 'type']],
         ['StudioQuoteTvPilotRequest', ['quoteTvPilot'], ['draft', 'type']],
         ['StudioQuoteTvReturnRequest', ['quoteTvReturn'], ['draft', 'type']],
@@ -565,6 +567,9 @@ describe('CF-08 sound union-to-C# generation', () => {
       const television = response.cases.find((member) => member.className === 'StudioTvCommissionQuoteSnapshot')!
       expect(television.discriminatorValues).toEqual(['commissionTvSeason', 'pitchTvPilot', 'orderFirstTvSeason', 'orderSecondTvSeason'])
       expect(television.properties.map((property) => property.wireName)).toEqual(expect.arrayContaining(['secondSeasonDraft', 'renewalConditionLabel', 'castFees', 'totalRequired']))
+      const submission = response.cases.find(member => member.className === 'StudioTalentSubmissionQuote')!
+      expect(submission.discriminatorValues).toEqual(['requestTalentRecommendation', 'dismissTalentSubmission'])
+      expect(submission.properties.map(property => property.wireName)).toEqual(expect.arrayContaining(['projectId', 'slot', 'submissionId', 'talentId', 'expectedReplyWeek']))
       const performer = response.cases.find((member) => member.className === 'StudioTvReturnQuoteSnapshot')!
       expect(performer.discriminatorValues).toEqual(['offerTvReturn'])
       expect(performer.properties.map((property) => property.wireName)).toEqual(expect.arrayContaining(['draft', 'ask', 'optionFee', 'fromWeek', 'throughWeekExclusive', 'expiresWeekExclusive']))
@@ -611,10 +616,10 @@ describe('CF-08 sound union-to-C# generation', () => {
       // Projection 84 adds Season 2 renewal terms and orders.
       const generated = generateCsharpContract({ schema, protocolVersion: 4, projectionVersion: 59 })
       expect(generated).toContain(
-        '// Schema identity: sha256:eed312b58cfcd6f4540c5028a43646e2f5aba60e3866bd091bfdf3521282b6a4',
+        '// Schema identity: sha256:f5092bfa2d6130a47e5b87d3a20f3f72ef894843d9d161d2ba4829a46986f3b7',
       )
       expect(schemaIdentity(schema)).toBe(
-        'sha256:eed312b58cfcd6f4540c5028a43646e2f5aba60e3866bd091bfdf3521282b6a4',
+        'sha256:f5092bfa2d6130a47e5b87d3a20f3f72ef894843d9d161d2ba4829a46986f3b7',
       )
       expect(generated).toContain('public sealed partial class StudioQuoteCastingRequest : StudioBridgeQuoteRequest')
       expect(generated).toContain('public StudioCastingDraftPayload draft;')
@@ -804,9 +809,9 @@ describe('CF-08 sound union-to-C# generation', () => {
         // quote's `instrument` and closed the licence `use` enumeration); measured on the FIX-1 tree by a standalone vite-node run
         // of the same pure function over the same fixture schema before this pin was written (F10 and F11 the same body by
         // construction); F12 unchanged.
-        // Projection 84 includes performer terms and a second-season order. Both fixtures independently emitted 629,976 bytes.
-        F10_CURRENT_QUOTE_UNIONS: '5dba8d8e1eb149887cd871886f7cb30b2b8a9d8ba0fcad4b932a0bc432acdb87',
-        F11_CURRENT_COMMAND_UNION: '5dba8d8e1eb149887cd871886f7cb30b2b8a9d8ba0fcad4b932a0bc432acdb87',
+        // Projection 85 includes talent submissions and recommendation briefs. Both fixtures independently emitted 645,453 bytes.
+        F10_CURRENT_QUOTE_UNIONS: 'd4b9db478a9d98b9bbdcc9f4a82a8b5fab41ce9e55b67d75a809cbe13fe15ad5',
+        F11_CURRENT_COMMAND_UNION: 'd4b9db478a9d98b9bbdcc9f4a82a8b5fab41ce9e55b67d75a809cbe13fe15ad5',
         F12_P05_PRODUCTION_SENTINEL: '78d68a2d7670585946f79ebbfc449c85c8ad98ac381b422a8a9abea66702bde6',
       } as const
       for (const [name, expectedHash] of Object.entries(expected)) {

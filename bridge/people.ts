@@ -25,6 +25,7 @@
 
 import { deliveredTvCreditsByPerson, type DeliveredTvCredit } from '../src/core/tvReaders.js'
 import { employeeDevelopment, EMPLOYEE_DEVELOPMENT_WEEKS } from '../src/core/employeeDevelopment.js'
+import { submissionRosterSnapshot } from './talent-submissions.ts'
 import { outreachRosterSnapshot } from './casting-outreach.ts'
 import type { BridgeCastingOutreachBoard, BridgeEmployeeDevelopmentSnapshot } from './schema/bridge-schema.ts'
 import { staffJobTitle } from '../src/core/staffJobs.ts'
@@ -873,6 +874,7 @@ function buildRoster(state: GameState, profiles: BridgePersonProfileSnapshot[]):
   const reports = employeeDevelopment(state, employees)
   const throughWeek = state.market.tick
   return {
+    ...submissionRosterSnapshot(state),
     outreach: outreachRosterSnapshot(state),
     development: {
       fromWeek: Math.max(0, throughWeek - EMPLOYEE_DEVELOPMENT_WEEKS + 1), throughWeek,

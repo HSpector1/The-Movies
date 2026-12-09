@@ -854,6 +854,56 @@
       "type": "object",
       "x-csharp-name": "StudioAssignShootingDirectorCommand"
     },
+    "StudioAvailableRecommendationBrief": {
+      "additionalProperties": false,
+      "properties": {
+        "genre": {
+          "enum": [
+            "comedy",
+            "drama",
+            "crime",
+            "romance",
+            "horror",
+            "adventure"
+          ],
+          "type": "string"
+        },
+        "projectId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "refusal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "slot": {
+          "enum": [
+            "lead",
+            "antagonist",
+            "support"
+          ],
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "genre",
+        "projectId",
+        "refusal",
+        "slot",
+        "title"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioAvailableRecommendationBrief"
+    },
     "StudioBackgroundFilm": {
       "additionalProperties": false,
       "properties": {
@@ -993,7 +1043,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 84,
+          "const": 85,
           "type": "integer"
         },
         "stateDigest": {
@@ -1110,7 +1160,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 84,
+          "const": 85,
           "type": "integer"
         },
         "stateDigest": {
@@ -1221,6 +1271,8 @@
             "createCrossoverTalent",
             "inviteCrossover",
             "requestCrossoverAudition",
+            "requestTalentRecommendation",
+            "dismissTalentSubmission",
             "closeCrossoverContact",
             "purchaseLandParcel"
           ],
@@ -1347,6 +1399,12 @@
     },
     "StudioBridgeQuoteRequest": {
       "anyOf": [
+        {
+          "$ref": "#/$defs/StudioQuoteTalentRecommendationRequest"
+        },
+        {
+          "$ref": "#/$defs/StudioQuoteDismissSubmissionRequest"
+        },
         {
           "$ref": "#/$defs/StudioQuoteCrossoverInvitationRequest"
         },
@@ -1710,7 +1768,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 84,
+          "const": 85,
           "type": "integer"
         },
         "stateDigest": {
@@ -1789,7 +1847,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 84,
+          "const": 85,
           "type": "integer"
         },
         "stateDigest": {
@@ -2133,7 +2191,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 84,
+          "const": 85,
           "type": "integer"
         },
         "stateDigest": {
@@ -5890,6 +5948,20 @@
         }
       ],
       "x-csharp-name": "StudioDiligenceTarget"
+    },
+    "StudioDismissSubmissionDraft": {
+      "additionalProperties": false,
+      "properties": {
+        "submissionId": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "submissionId"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioDismissSubmissionDraft"
     },
     "StudioEmployeeDevelopmentRow": {
       "additionalProperties": false,
@@ -19525,6 +19597,50 @@
       "type": "object",
       "x-csharp-name": "StudioQuoteDiligenceRequest"
     },
+    "StudioQuoteDismissSubmissionRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "commandId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "draft": {
+          "$ref": "#/$defs/StudioDismissSubmissionDraft"
+        },
+        "expectedStateRevision": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "protocolVersion": {
+          "const": 4,
+          "type": "integer"
+        },
+        "schemaId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sessionId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": {
+          "const": "quoteDismissSubmission",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "draft",
+        "expectedStateRevision",
+        "protocolVersion",
+        "schemaId",
+        "sessionId",
+        "type"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioQuoteDismissSubmissionRequest"
+    },
     "StudioQuoteEstateBidRequest": {
       "additionalProperties": false,
       "properties": {
@@ -19924,6 +20040,9 @@
     "StudioQuoteSnapshot": {
       "anyOf": [
         {
+          "$ref": "#/$defs/StudioTalentSubmissionQuote"
+        },
+        {
           "$ref": "#/$defs/StudioCrossoverOutreachQuote"
         },
         {
@@ -19973,6 +20092,50 @@
         }
       ],
       "x-csharp-name": "StudioQuoteSnapshot"
+    },
+    "StudioQuoteTalentRecommendationRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "commandId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "draft": {
+          "$ref": "#/$defs/StudioRecommendationBriefDraft"
+        },
+        "expectedStateRevision": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "protocolVersion": {
+          "const": 4,
+          "type": "integer"
+        },
+        "schemaId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sessionId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": {
+          "const": "quoteTalentRecommendation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "draft",
+        "expectedStateRevision",
+        "protocolVersion",
+        "schemaId",
+        "sessionId",
+        "type"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioQuoteTalentRecommendationRequest"
     },
     "StudioQuoteTvCommissionRequest": {
       "additionalProperties": false,
@@ -20149,6 +20312,29 @@
       ],
       "type": "object",
       "x-csharp-name": "StudioQuoteWaivePromiseRequest"
+    },
+    "StudioRecommendationBriefDraft": {
+      "additionalProperties": false,
+      "properties": {
+        "projectId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "slot": {
+          "enum": [
+            "lead",
+            "antagonist",
+            "support"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "projectId",
+        "slot"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioRecommendationBriefDraft"
     },
     "StudioRelationshipBlock": {
       "additionalProperties": false,
@@ -22014,6 +22200,9 @@
             "$ref": "#/$defs/StudioRosterRowSnapshot"
           },
           "type": "array"
+        },
+        "submissions": {
+          "$ref": "#/$defs/StudioTalentSubmissionsBoard"
         }
       },
       "required": [
@@ -23470,6 +23659,74 @@
       "type": "object",
       "x-csharp-name": "StudioTalentProjection"
     },
+    "StudioTalentRecommendation": {
+      "additionalProperties": false,
+      "properties": {
+        "completedWeek": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "projectId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "requestedWeek": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "slot": {
+          "enum": [
+            "lead",
+            "antagonist",
+            "support"
+          ],
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "searching",
+            "recommended",
+            "noMatch",
+            "unavailable"
+          ],
+          "type": "string"
+        },
+        "submissionId": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "completedWeek",
+        "projectId",
+        "requestedWeek",
+        "slot",
+        "status",
+        "submissionId",
+        "title"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioTalentRecommendation"
+    },
     "StudioTalentSnapshot": {
       "additionalProperties": false,
       "properties": {
@@ -23493,6 +23750,356 @@
       ],
       "type": "object",
       "x-csharp-name": "StudioTalentSnapshot"
+    },
+    "StudioTalentSubmission": {
+      "additionalProperties": false,
+      "properties": {
+        "canDismiss": {
+          "type": "boolean"
+        },
+        "dismissedWeek": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fit": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "genre": {
+          "anyOf": [
+            {
+              "enum": [
+                "comedy",
+                "drama",
+                "crime",
+                "romance",
+                "horror",
+                "adventure"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "genreRating": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "projectId": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "receivedWeek": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "signedWeek": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "slot": {
+          "anyOf": [
+            {
+              "enum": [
+                "lead",
+                "antagonist",
+                "support"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "enum": [
+            "performer",
+            "representative"
+          ],
+          "type": "string"
+        },
+        "sourceLabel": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "available",
+            "signed",
+            "dismissed",
+            "unavailable"
+          ],
+          "type": "string"
+        },
+        "statusLabel": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "talentId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "canDismiss",
+        "dismissedWeek",
+        "fit",
+        "genre",
+        "genreRating",
+        "id",
+        "name",
+        "projectId",
+        "receivedWeek",
+        "signedWeek",
+        "slot",
+        "source",
+        "sourceLabel",
+        "status",
+        "statusLabel",
+        "talentId",
+        "title"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioTalentSubmission"
+    },
+    "StudioTalentSubmissionQuote": {
+      "additionalProperties": false,
+      "properties": {
+        "commitLabel": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "expectedReplyWeek": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "intentId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "requestTalentRecommendation",
+            "dismissTalentSubmission"
+          ],
+          "type": "string"
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "personName": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "projectId": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "queueNote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "queues": {
+          "type": "boolean"
+        },
+        "refusalReason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "slot": {
+          "anyOf": [
+            {
+              "enum": [
+                "lead",
+                "antagonist",
+                "support"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "startsNow": {
+          "type": "boolean"
+        },
+        "submissionId": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "talentId": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "commitLabel",
+        "expectedReplyWeek",
+        "intentId",
+        "kind",
+        "ok",
+        "personName",
+        "projectId",
+        "queueNote",
+        "queues",
+        "refusalReason",
+        "slot",
+        "startsNow",
+        "submissionId",
+        "talentId",
+        "title"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioTalentSubmissionQuote"
+    },
+    "StudioTalentSubmissionsBoard": {
+      "additionalProperties": false,
+      "properties": {
+        "briefs": {
+          "items": {
+            "$ref": "#/$defs/StudioAvailableRecommendationBrief"
+          },
+          "type": "array"
+        },
+        "requests": {
+          "items": {
+            "$ref": "#/$defs/StudioTalentRecommendation"
+          },
+          "type": "array"
+        },
+        "submissions": {
+          "items": {
+            "$ref": "#/$defs/StudioTalentSubmission"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "briefs",
+        "requests",
+        "submissions"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioTalentSubmissionsBoard"
     },
     "StudioTechnologyForecast": {
       "additionalProperties": false,
@@ -25938,7 +26545,7 @@
       "x-csharp-name": "StudioWrapReceiptSnapshot"
     }
   },
-  "$id": "urn:project-studio:bridge:protocol-4:projection-84",
+  "$id": "urn:project-studio:bridge:protocol-4:projection-85",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Canonical wire contract owned by the authoritative TypeScript runtime.",
   "oneOf": [
@@ -25997,7 +26604,7 @@
   "title": "Project Studio TypeScript to Unity Bridge",
   "x-project-studio": {
     "contractId": "project-studio-current-game-unity-bridge",
-    "projectionVersion": 84,
+    "projectionVersion": 85,
     "protocolVersion": 4,
     "routes": {
       "campaignExport": "GET /campaigns/export",
