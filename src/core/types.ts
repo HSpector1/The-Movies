@@ -1350,7 +1350,19 @@ export type PlacementMutationRefusal =
 
 export type StudioPlacementMode = 'legacy' | 'managed'
 
+export type ConstructionBuilderBooking = {
+  placementId: number
+  projectId: string
+  talentId: string
+  assignedWeek: number
+  throughWeekExclusive: number
+  previousCompletionWeek: number
+  endedWeek: number | null
+}
+
 export type StudioPlacement = {
+  /** Optional for historical saves; retained after the physical asset is demolished. */
+  builderBookings?: ConstructionBuilderBooking[]
   mode: StudioPlacementMode
   nextPlacementId: number
   facilities: PlacedFacility[]
@@ -3066,6 +3078,8 @@ export type Action =
   // `development-casting-annex` blueprint at the legacy expansion parcel's origin.
   | { kind: 'startDevelopmentCastingAnnex' }
   // ── Placement Core V12 ──
+  | { kind: 'assignConstructionBuilder'; placementId: number; talentId: string }
+  | { kind: 'unassignConstructionBuilder'; placementId: number }
   | { kind: 'placeFacility'; placement: PlacementRequest }
   // C1-M3a. Both take a placementId, never coordinates and never a facilityId:
   // a placement is the only thing either verb may touch, so founding property

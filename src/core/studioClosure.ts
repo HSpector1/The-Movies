@@ -1,3 +1,4 @@
+import { returnUnemployedConstructionBuilders } from './constructionBuilders.js'
 import { acquiredActiveRunFilms } from './absorbedRuns.js'
 import { absorbedPromiseAuthority, type AbsorptionWithdrawalAuthority } from './absorbedObligations.js'
 import { buyerOperatedProductions, buyerContinuedProductions } from './continuedWork.js'
@@ -319,7 +320,9 @@ function prepareStudioClosure(state: GameState, studioId: string, causeEventId: 
   const releasedSet = new Set(released)
   hollywood.activeEmploymentOrdinals = hollywood.activeEmploymentOrdinals.filter((i) => !(hollywood.employment[i]!.studioId === studioId))
   let next: GameState = { ...state, hollywood }
-  if (player) next = { ...next, contracts: next.contracts.filter((c) => !releasedSet.has(c.talentId)) }
+  if (player) next = returnUnemployedConstructionBuilders({
+    ...next, contracts: next.contracts.filter((c) => !releasedSet.has(c.talentId)),
+  })
   // §3 "People become ordinary free agents in week C", every studio alike (1362-O 5.1; the expiry path's order).
   next = { ...next, freeAgents: [...new Set([...next.freeAgents, ...released])] }
   const promiseAuthority=absorbedPromiseAuthority(next)

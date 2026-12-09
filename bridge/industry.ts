@@ -369,7 +369,7 @@ export function industryPage(state:GameState,sessionId:string,stateRevision:numb
   } else if(q.view==='plans') {
     // P13B-S3: the studio's own ordered physical intentions. Player-safe by construction —
     // `plansPage` reads the player studio's plans alone; a rival's row never reaches here.
-    const page=plansPage(state,planIntents,q.page,q.pageSize)
+    const page=plansPage(state,planIntents,q.page,q.pageSize,q.targetId)
     result.plans=page.plans;result.totalRows=page.totalRows;result.pageCount=page.pageCount
     result.title=page.plans.title;result.notice=page.plans.notice
   } else if(q.view==='laboratory') {

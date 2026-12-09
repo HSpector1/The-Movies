@@ -1,3 +1,4 @@
+import { assignConstructionBuilder, unassignConstructionBuilder } from './constructionBuilders.js'
 import { CROSSOVER_BACKGROUNDS } from './crossoverTalent.js'
 import { openTalentIntake } from './talentIntake.js'
 import { openLotStaffPool } from './lotStaff.js'
@@ -3249,6 +3250,12 @@ export function applyActions(state: GameState, actions: Action[]): GameState {
         break
       case 'startDevelopmentCastingAnnex':
         next = applyStartDevelopmentCastingAnnex(next, action, writingContext)
+        break
+      case 'assignConstructionBuilder':
+        next = assignConstructionBuilder(next, action.placementId, action.talentId)
+        break
+      case 'unassignConstructionBuilder':
+        next = unassignConstructionBuilder(next, action.placementId)
         break
       case 'placeFacility':
         next = applyPlaceFacility(next, action, writingContext)

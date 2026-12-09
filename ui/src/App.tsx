@@ -53,6 +53,7 @@ import {
   advanceWeek,
   advanceToNextEvent,
   acknowledgeCastingSessionAction,
+  commitConstructionStaff,
   explainRelease,
   buildReleaseDevelopment,
   autopsyCompare,
@@ -5205,6 +5206,13 @@ export function App() {
             onPlaceFacility={handlePlaceFacility}
                   onMoveFacility={handleMoveFacility}
                   onDemolishFacility={handleDemolishFacility}
+                  onConstructionStaff={(before, action) => {
+                    if (!currentLotWorldInputOwner() || latestStateRef.current !== before)
+                      return { ok: false, error: 'The studio changed. Review the current construction schedule.' }
+                    const result = commitConstructionStaff(before, action)
+                    if (result.ok) replaceAuthoritativeState(result.next)
+                    return result
+                  }}
             onOpenAnnexWorkDetails={handleOpenAnnexWorkDetails}
             onOpenStage7ProductionDetails={handleOpenStage7ProductionDetails}
             onOpenGateCandidateProfile={handleOpenGateCandidateProfile}

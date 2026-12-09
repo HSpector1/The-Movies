@@ -1,3 +1,4 @@
+import { activeConstructionBuilder, bookedCompletionWeek, unassignConstructionBuilder, validateConstructionBuilderBookings } from './constructionBuilders.js'
 import type { CarriedProductionAuthority } from './continuedScripts.js'
 import type { RetirementWritingAuthority } from './retirementWriting.js'
 import { liveRetirementWritingAuthority, type LiveWritingContext } from './liveRetirementWriting.js'
@@ -1409,6 +1410,7 @@ export function demolishFacility(
   request: FacilityDemolitionRequest,
 ): GameState {
   if (facilityDemolitionRefusal(state, request) !== null) return state
+  if (activeConstructionBuilder(state, request.placementId)) state = unassignConstructionBuilder(state, request.placementId)
   const placed = state.placement.facilities.find(
     (candidate) => candidate.id === request.placementId,
   )
@@ -1765,12 +1767,11 @@ export function expectedWeeklyOperatingCostAt(
   // The ledger is the durable accounting record and already holds everything
   // needed: the capex row gives the week the building started and, through its
   // canonical note, WHICH blueprint it was; the refund row gives the week it
-  // stopped. A demolished facility is reconstructed from that pair and charged for
-  // exactly the weeks it stood. Nothing is stored twice.
+  // stopped. Builder bookings supply its revised opening where named labor shortened construction.
   ledger: readonly LedgerEntry[],
   week: number,
 ): number {
-  return expectedOperatingCostFromHistory(placement, demolishedFacilityHistory(ledger), cancellationWeeksFromLedger(ledger), week)
+  return expectedOperatingCostFromHistory(placement, demolishedFacilityHistory(ledger, placement), cancellationWeeksFromLedger(ledger), week)
 }
 
 /** The week each cancelled installation stopped, by project id: its `constructionRefund` row
@@ -1822,10 +1823,8 @@ function expectedOperatingCostFromHistory(
 }
 
 /**
- * Every facility that once stood and no longer does, reconstructed from the two
- * ledger rows that bracket its life. Pure derivation — a demolished facility has
- * no record anywhere else, and deliberately so: a second store would be a second
- * thing to keep true.
+ * Recover each demolished facility from its capital and refund rows. A named Builder's
+ * retained booking supplies the revised opening when a project finished early.
  *
  * A refund row whose capex row is missing or unrecognisable is SKIPPED here and
  * caught loudly by the correlation invariant; this function's job is arithmetic,
@@ -1833,6 +1832,7 @@ function expectedOperatingCostFromHistory(
  */
 export function demolishedFacilityHistory(
   ledger: readonly LedgerEntry[],
+  placement?: StudioPlacement,
 ): { projectId: string; blueprint: FacilityBlueprint; completesWeek: number; demolishedWeek: number }[] {
   const capexByProjectId = new Map<string, LedgerEntry>()
   for (const entry of ledger) {
@@ -1850,10 +1850,11 @@ export function demolishedFacilityHistory(
     if (capex === undefined) continue
     const blueprint = blueprintByLedgerNote(capex.note)
     if (blueprint === null) continue
+    const booking = placement?.builderBookings?.filter(b => b.projectId === entry.constructionProjectId).at(-1)
     out.push({
       projectId: entry.constructionProjectId,
       blueprint,
-      completesWeek: capex.week + blueprint.buildWeeks,
+      completesWeek: booking ? bookedCompletionWeek(booking) : capex.week + blueprint.buildWeeks,
       demolishedWeek: entry.week,
     })
   }
@@ -2230,7 +2231,8 @@ export function assertStudioPlacementInvariants(
   // from the durable placement record. Weeks with no row are legal: a migrated
   // V11 history predates the charge entirely.
   const opexWeeks = new Set<number>()
-  const demolishedHistory = demolishedFacilityHistory(state.ledger)
+  validateConstructionBuilderBookings(state)
+  const demolishedHistory = demolishedFacilityHistory(state.ledger, placement)
   const cancelledAt = cancellationWeeksFromLedger(state.ledger)
   for (const entry of opexRows) {
     invariant(
@@ -2486,12 +2488,13 @@ export function studioConstructionView(
         : placed.status === 'underConstruction'
           ? 'building'
           : 'operational'
+  const plannedDuration = placed ? placed.completesWeek - placed.placedWeek : blueprint.buildWeeks
   const completedAdvances =
     placed === null
       ? 0
       : placed.status === 'operational'
-        ? blueprint.buildWeeks
-        : Math.max(0, Math.min(blueprint.buildWeeks, state.market.tick - placed.placedWeek))
+        ? plannedDuration
+        : Math.max(0, Math.min(plannedDuration, state.market.tick - placed.placedWeek))
   const remainingAdvances =
     placed === null || placed.status === 'operational'
       ? 0
@@ -2514,7 +2517,7 @@ export function studioConstructionView(
     facilityId: placed?.facilityId ?? null,
     name: blueprint.name,
     capex: blueprint.capex,
-    durationWeeks: blueprint.buildWeeks,
+    durationWeeks: plannedDuration,
     currentWeek: state.market.tick,
     cash: state.studio.cash,
     cashAfter: state.studio.cash - blueprint.capex,

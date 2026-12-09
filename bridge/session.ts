@@ -411,7 +411,7 @@ const CONFIRMATION_REQUIRED_KINDS: ReadonlySet<AvailableIntent['kind']> = new Se
  * ASTRA Sprint 27: the one-gesture acceptance of a rival's offer closes a purchase or a licence grant at once (money
  * moves; the title or licence passes), the same class as the loan shortcut, so its verb marks it required. The quoted
  * acceptance of a held title's sale (the decision B disclosure) is a quote-minted commit and stays `none`. */
-const CONFIRMATION_REQUIRED_ACTIONS: ReadonlySet<string> = new Set(['cancelPhysicalPlan', 'takeLoan', 'commitPictureToRelease', 'acceptRightsOffer'])
+const CONFIRMATION_REQUIRED_ACTIONS: ReadonlySet<string> = new Set(['cancelPhysicalPlan', 'takeLoan', 'commitPictureToRelease', 'acceptRightsOffer', 'assignConstructionBuilder', 'unassignConstructionBuilder'])
 export const intentConfirmation = (kind: AvailableIntent['kind'], hiddenAction: unknown = null): AvailableIntent['confirmation'] => {
   if (CONFIRMATION_REQUIRED_KINDS.has(kind)) return 'required'
   const verb = typeof hiddenAction === 'object' && hiddenAction !== null ? (hiddenAction as { kind?: unknown }).kind : undefined

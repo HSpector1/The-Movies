@@ -1,3 +1,4 @@
+import { validateConstructionBuilderEmployment } from './constructionBuilders.js'
 import { absorbedPromiseAuthority } from './absorbedObligations.js'
 import { P17_ROOT_KEYS, p17DowngradeRefusal, stripP17Roots, validateP17Roots } from './continuationSave.js'
 import { P18_ROOT_KEYS, p18DowngradeRefusal, stripP18Roots, validateP18Roots } from './tvSave.js'
@@ -4388,6 +4389,7 @@ function checkPlacementShape(value: unknown, policy: LiveStateValidationPolicy =
     placement,
     ["mode", "nextPlacementId", "facilities"],
     "state.placement",
+    policy === "tv-p18" ? ["builderBookings"] : [],
   );
   if (placement.mode !== "legacy" && placement.mode !== "managed") {
     v12Error("state.placement.mode", 'must be "legacy" or "managed"');
@@ -12222,6 +12224,7 @@ export function validateSaveP18(save: unknown): SaveFileP18 {
   assertStudioEventSequenceLaw(raw, 'validateSaveP18');
   validateSaveP17({ ...save, saveVersion: P18_PREDECESSOR_SAVE_VERSION, state: stripP18Roots(raw) }, { television: true });
   validateP18Roots(raw, 'validateSaveP18');
+  validateConstructionBuilderEmployment(raw as unknown as GameState);
   return save as SaveFileP18;
 }
 
@@ -12234,6 +12237,7 @@ export function convertPredecessorToP18(save: SaveFileP17): SaveFileP18 {
 /** Lossless only while nothing television was recorded; otherwise refuses once, by name, after validation. */
 export function convertP18ToPredecessor(save: SaveFileP18): SaveFileP17 {
   const validated = validateSaveP18(save);
+  if (validated.state.placement.builderBookings) throw new Error('Cannot downgrade construction Builder bookings');
   const refusal = p18DowngradeRefusal(validated.state as unknown as Record<string, unknown>);
   if (refusal !== null) throw new Error(`migrateToV${P18_PREDECESSOR_SAVE_VERSION}: ${refusal}`);
   const detached = JSON.parse(JSON.stringify(validated)) as SaveFileP18;

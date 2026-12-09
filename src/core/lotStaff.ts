@@ -1,3 +1,4 @@
+import { isBuilderWorking } from './constructionBuilders.js'
 import { withTalentProvenance } from './aging.js'
 import { retirementRecordFor } from './careerLifecycle.js'
 import { productionBoundToSet } from './sets.js'
@@ -41,6 +42,8 @@ export function maintainStudioSets(state: GameState): readonly StudioSet[] {
     const person = state.talent.find(candidate => candidate.id === contract.talentId)
     const job = person && supportJob(person)
     if (!person || !job) continue
+    if (job === 'Builder' && state.placement.builderBookings?.some(b =>
+      b.talentId === person.id && isBuilderWorking(b, state.market.tick))) continue
     let target: StudioSet | undefined
     for (const set of sets) {
       const needsBuilder = set.condition < TUNING.SET_CONDITION_UNUSABLE_THRESHOLD

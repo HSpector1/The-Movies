@@ -1272,6 +1272,13 @@ export function developmentOfficeUplift(
   return null
 }
 
+export type ConstructionStaffAction = Extract<import('../../../src/core/types.ts').Action, { kind: 'assignConstructionBuilder' | 'unassignConstructionBuilder' }>
+export type CommitConstructionStaff = (before: GameState, action: ConstructionStaffAction) => ActionOutcome
+export function commitConstructionStaff(state: GameState, action: ConstructionStaffAction): ActionOutcome {
+  try { return { ok: true, next: applyActions(state, [action]) } }
+  catch (error) { return { ok: false, error: (error as Error).message } }
+}
+
 export function moveFacilityAction(state: GameState, move: FacilityMoveRequest): ActionOutcome {
   try {
     return { ok: true, next: applyActions(state, [{ kind: 'moveFacility', move }]) }

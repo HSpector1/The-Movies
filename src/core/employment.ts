@@ -1,3 +1,4 @@
+import { isBuilderWorking } from './constructionBuilders.js'
 import { isStudioSupportStaff } from './staffJobs.js'
 import { buyerScriptDevelopment, buyerScriptConcepts } from './continuedScripts.js'
 import { productionCompanyTalentIds } from './productionPeople.js'
@@ -194,6 +195,9 @@ export function busyTalentIds(state: GameState): Set<string> {
   // P18 (contract §4): a live season's five company members, and its writer until the scripts complete. One union,
   // so greenlights, commissions, casting, research seats, markets and cameo quotes all see the season (review P17-06).
   for (const id of tvEngagedTalentIds(state.television)) busy.add(id)
+  for (const booking of state.placement?.builderBookings ?? []) {
+    if (isBuilderWorking(booking, state.market.tick)) busy.add(booking.talentId)
+  }
   return busy
 }
 

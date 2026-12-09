@@ -1,3 +1,4 @@
+import { commitConstructionStaff, type CommitConstructionStaff } from '../engine/adapter.ts'
 // ── World Inspector Default V1 (M1.5) — no building click ever ejects ─────────
 //
 // Playtest 1's loudest world-first violation: an ordinary building activation fell
@@ -115,6 +116,7 @@ async function onlyView() {
 function renderLot(
   state: GameState,
   extra: {
+    onConstructionStaff?: CommitConstructionStaff
     onOpenAuditionPlanning?: (state: GameState, origin: LotAuditionPlanningOrigin) => boolean
   } = {},
 ) {
@@ -125,6 +127,7 @@ function renderLot(
       onNavigate={(route) => routes.push(route)}
       onExit={vi.fn()}
       onAdvance={vi.fn()}
+      {...(extra.onConstructionStaff ? { onConstructionStaff: extra.onConstructionStaff } : {})}
       {...(extra.onOpenAuditionPlanning
         ? { onOpenAuditionPlanning: extra.onOpenAuditionPlanning }
         : {})}
@@ -354,6 +357,23 @@ describe('World Inspector Default V1 — no building click ever ejects', () => {
       resetLotSelectedBuilding()
     }
   }, 30_000)
+
+  it('assigns a contracted Builder from the selected construction site after reviewing its deadline', async () => {
+    const hired = signContractAction(managedWeekZero('browser-site-builder'), 'lot-builder-01', 52)
+    if (!hired.ok) throw new Error(hired.error)
+    const placed = placeFacilityAction(hired.next, { blueprintId: 'research-laboratory', origin: { gx: 0, gy: 9 } })
+    if (!placed.ok) throw new Error(placed.error)
+    const onConstructionStaff = vi.fn(commitConstructionStaff)
+    renderLot(placed.next, { onConstructionStaff })
+    await onlyView()
+    fireEvent.click(screen.getByTestId('lot-nav-placed-1'))
+    fireEvent.click(screen.getByRole('button', { name: /opens week 6/ }))
+    expect(onConstructionStaff).not.toHaveBeenCalled()
+    expect(screen.getByText(/Opening moves from week 12 to week 6/)).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: 'Confirm Builder assignment' }))
+    const result = onConstructionStaff.mock.results[0]!.value!
+    expect(result.ok && result.next.placement.facilities[0]!.completesWeek).toBe(6)
+  })
 
   it('opens the exact player-built research laboratory from its inspector, without mutating the campaign', async () => {
     const result = placeFacilityAction(managedWeekZero('browser-lab-route'), {

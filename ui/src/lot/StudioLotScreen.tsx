@@ -66,6 +66,9 @@ import {
   LotCastingReviewPanel,
   type LotCastingReviewPanelFeedback,
 } from './LotCastingReviewPanel.tsx'
+import { ConstructionStaff } from './ConstructionStaff.tsx'
+import type { CommitConstructionStaff } from '../engine/adapter.ts'
+import { legacyAnnexPlacement } from '../../../src/core/placement.ts'
 import { moneyExact } from '../format.ts'
 import { hasPlacedLaboratory } from '../engine/laboratory.ts'
 import type {
@@ -646,6 +649,7 @@ type Props = {
    * legality, price and refund are the Engine's, re-derived inside the action.
    */
   onMoveFacility?: (move: FacilityMoveRequest) => ActionOutcome
+  onConstructionStaff?: CommitConstructionStaff
   onDemolishFacility?: (demolition: FacilityDemolitionRequest) => ActionOutcome
   /** Navigate to the exact current Annex occupant's existing deep owner after revalidation. */
   onOpenAnnexWorkDetails?: (intent: LotAnnexWorkOwnerIntent) => boolean
@@ -1014,6 +1018,7 @@ export function StudioLotScreen({
   onPlaceFacility,
   onMoveFacility,
   onDemolishFacility,
+  onConstructionStaff,
   onOpenAnnexWorkDetails,
   onOpenStage7ProductionDetails,
   onOpenGateCandidateProfile,
@@ -6457,6 +6462,10 @@ export function StudioLotScreen({
         )
       : null
   const laboratorySelected = buildingInspector !== null && hasPlacedLaboratory(state, buildingInspector.buildingId)
+  const renderConstructionStaff = (id: number | null) => id !== null && onConstructionStaff
+    ? <ConstructionStaff key={id} state={state} placementId={id} disabled={worldInputSuspended}
+        onCommit={onConstructionStaff} onHire={() => onNavigateRef.current({ kind: 'hiring' })} />
+    : null
   const buildingInspectorCommand =
     buildingInspector?.commandOperation?.currentCommand ?? null
   const buildingInspectorCommandProductionId =
@@ -6624,6 +6633,8 @@ export function StudioLotScreen({
           <p data-testid="lot-building-inspector-status">
             {maskStageText(buildingInspector.status)}
           </p>
+          {renderConstructionStaff(buildingInspector.buildingId === 'expansion'
+            ? legacyAnnexPlacement(state.placement)?.id ?? null : placedFacilityIdOf(buildingInspector.buildingId))}
           {buildingInspector.attentionNote !== null &&
             buildingInspector.attentionNote !==
               ATTENTION_META[buildingInspector.attention].word && (
@@ -7472,6 +7483,7 @@ export function StudioLotScreen({
           >
             <span style={{ width: `${(annexView.completedAdvances / annexView.durationWeeks) * 100}%` }} />
           </div>
+          {renderConstructionStaff(legacyAnnexPlacement(state.placement)?.id ?? null)}
           <strong className="hollywood-annex-progress-text" data-testid="lot-annex-progress-text">
             {annexView.completedAdvances} of {annexView.durationWeeks} weekly advances complete
           </strong>

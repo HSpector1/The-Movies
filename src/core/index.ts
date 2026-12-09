@@ -1865,3 +1865,6 @@ export { scoutingReport, prospectArrivalWeeks } from './scouting.js'
 export type { StaffScoutingReport } from './scouting.js'
 
 export { CROSSOVER_BACKGROUNDS, crossoverTalentInput, type CrossoverBackground } from './crossoverTalent.js'
+
+export { isConstructionBuilderSite, constructionBuilderOffers, constructionBuilderWithdrawalWeek, activeConstructionBuilder, type ConstructionBuilderOffer } from './constructionBuilders.js'
+export type { ConstructionBuilderBooking } from './types.js'

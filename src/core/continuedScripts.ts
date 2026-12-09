@@ -1,3 +1,4 @@
+import { observedConstructionDeadline } from './constructionBuilders.js'
 import { rivalStartingFacilities } from './hollywood.js'
 import type { RivalProjectCosts } from './hollywoodTypes.js'
 import { liveRetirementWritingAuthority, prepareLiveWritingContext, type LiveWritingContext } from './liveRetirementWriting.js'
@@ -431,7 +432,7 @@ function validateDevelopmentObservation(state:GameState,ctx:AbsorptionScriptComp
       ||p.status==='underConstruction'&&p.completesWeek<=inputWeek)fail('native facility observation timing differs')
      placementIds.add(p.id)
      const retained=state.placement.facilities.find(now=>now.id===p.id)
-     if(retained&&(retained.blueprintId!==p.blueprintId||retained.projectId!==p.projectId||retained.facilityId!==p.facilityId||retained.placedWeek!==p.placedWeek||retained.completesWeek!==p.completesWeek||!same(retained.installation,p.installation)))fail('native facility observation source differs')
+     if(retained&&(retained.blueprintId!==p.blueprintId||retained.projectId!==p.projectId||retained.facilityId!==p.facilityId||retained.placedWeek!==p.placedWeek||!observedConstructionDeadline(state.placement,p.id,inputWeek,p.completesWeek,retained.completesWeek)||!same(retained.installation,p.installation)))fail('native facility observation source differs')
      const paid=state.ledger.filter(l=>l.kind==='constructionCapex'&&l.constructionProjectId===p.projectId&&l.week===p.placedWeek)
      if(paid.length===0||paid.some(l=>!Number.isFinite(l.amount)||l.amount>=0))fail('native facility observation has no paid source')
     }

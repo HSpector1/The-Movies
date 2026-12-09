@@ -130,7 +130,7 @@ export function useStaffDirectory(kind: 'roster' | 'market', initialJob: JobFilt
 export function StaffDuties({ card }: { card: EmploymentCard }) {
   const title = staffJobTitle(card.profile)
   if (title === 'Cleaner') return <p className="hint">Each week, this cleaner maintains an idle set that is still fit for shooting.</p>
-  if (title === 'Builder') return <p className="hint">Each week, this builder repairs an idle set that is too damaged for shooting.</p>
+  if (title === 'Builder') return <p className="hint">This Builder restores idle sets that are too damaged for shooting. Assign them to a construction site to open a new facility earlier.</p>
   return null
 }
 

@@ -1,4 +1,5 @@
 /** P13B-S3's private player Plans read side. The engine's plan law is the authority. */
+import { constructionCrewSpecs, constructionSite, type ConstructionCrewAction } from './constructionBuilders.ts'
 import { applyActions } from '../src/core/actions.js'
 import { campaignDate } from '../src/core/calendar.js'
 import { cancellationQuote } from '../src/core/installationCancellation.js'
@@ -14,11 +15,11 @@ type PlanRow = PlansPage['rows'][number]
 type ActionQuoteRow = NonNullable<PlansPage['actions'][number]['quote']>
 export type PlanActionSpec = {
   id: string
-  /** The plan this row acts on: the page publishes only the rows its own page of plans owns. */
+  /** The physical plan or exact placed-building target for this row. */
   planId: string
   // P13B-S6: a STARTED plan owns a committed placement, and stopping that placement is
   // not a plan verb — the plan itself is already permanent at admission.
-  action: PhysicalPlanAction | CancellationAction
+  action: PhysicalPlanAction | CancellationAction | ConstructionCrewAction
   label: string
   detail: string
   enabled: boolean
@@ -153,6 +154,7 @@ export function planActionSpecs(state: GameState): readonly PlanActionSpec[] {
         : 'This plan is already the last the studio will admit; there is nothing to move it after.',
       at < movable.length - 1 ? null : 'This plan is already last in the admission order.')
   }
+  specs.push(...constructionCrewSpecs(state))
   quotes.set(state, specs)
   return specs
 }
@@ -179,30 +181,40 @@ function planRow(state: GameState, plan: PhysicalPlan): PlanRow {
 }
 
 /** The player studio's plans in admission order. Rivals' plans never reach this page. */
-export function plansPage(state: GameState, intents: readonly PlanIntent[], page: number, pageSize: number): {
+export function plansPage(state: GameState, intents: readonly PlanIntent[], page: number, pageSize: number, target: string | null = null): {
   plans: PlansPage; totalRows: number; pageCount: number
 } {
   const own = state.hollywood?.playerStudioId
   if (own === undefined) throw new Error('This campaign has no studio with physical plans.')
+  const enabled = new Map(intents.map(intent => [intent.spec.id, intent.option]))
+  const actionRow = (spec: PlanActionSpec): PlansPage['actions'][number] => ({
+    id: spec.id, label: spec.label, detail: spec.detail, enabled: spec.enabled && enabled.has(spec.id),
+    disabledReason: spec.disabledReason ?? (enabled.has(spec.id) ? null : 'Refresh this page to review the current decision.'),
+    intent: enabled.get(spec.id) ?? null, quote: spec.quote,
+  })
+  if (target !== null) {
+    const site = constructionSite(state, target)
+    const choices = planActionSpecs(state).filter(spec => spec.planId === target)
+    const pageCount = Math.ceil(choices.length / pageSize)
+    if (page > 0 && page >= pageCount) throw new Error('That crew page is no longer available. Return to the first page.')
+    const name = blueprintById(site.blueprintId)!.name
+    const notice = `Scheduled opening: week ${site.completesWeek}. ` + (choices.length
+      ? 'A contracted Builder can help the ordinary crew. Their studio salary continues during this assignment.'
+      : site.completesWeek - state.market.tick < 2 ? 'The ordinary crew finishes next week.'
+      : 'The ordinary crew is building this site. To speed up construction, hire a Builder from Free Agents.')
+    return { totalRows: choices.length, pageCount, plans: { title: `${name} · lot ${site.origin.gx},${site.origin.gy}`, notice,
+      rows: [], actions: choices.slice(page * pageSize, (page + 1) * pageSize).map(actionRow) } }
+  }
   const plans = studioPhysicalPlans(state, own)
   const pageCount = Math.ceil(plans.length / pageSize)
   if (page > 0 && page >= pageCount) throw new Error('That plans page is outside this snapshot. Return to the first page.')
   const shown = plans.slice(page * pageSize, (page + 1) * pageSize)
   const owned = new Set(shown.map(plan => plan.id))
-  const enabled = new Map(intents.map(intent => [intent.spec.id, intent.option]))
   return { totalRows: plans.length, pageCount, plans: {
     title: 'Physical plans',
     notice: `Your studio's physical plans in admission order, at ${campaignDate(state.market.tick).label}. ` +
       'A waiting plan reserves nothing: no cash, weekly commitment, capacity or engagement moves until it starts at a weekly boundary, and each plan is quoted again before it starts.',
     rows: shown.map(plan => planRow(state, plan)),
-    actions: planActionSpecs(state).filter(spec => owned.has(spec.planId)).map(spec => ({
-      id: spec.id, label: spec.label, detail: spec.detail,
-      enabled: spec.enabled && enabled.has(spec.id),
-      disabledReason: spec.disabledReason ?? (enabled.has(spec.id) ? null : 'Refresh this page to review the current decision.'),
-      intent: enabled.get(spec.id) ?? null,
-      // P13B-S5/S6: the shared action row's quote. A plan verb never carries one; a
-      // P13B-S6 `cancel-*` row carries the engine's own cancellation quote.
-      quote: spec.quote,
-    })),
+    actions: planActionSpecs(state).filter(spec => owned.has(spec.planId)).map(actionRow),
   } }
 }
