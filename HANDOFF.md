@@ -22,6 +22,10 @@ Projection 79 / protocol 4 / Save51. Engine 00b813cf pairs with canonical native
 
 The 79 browser suite passed 2,781 tests with five skips. Mac passed 22 Build/appearance tests, 263 integration EditMode tests, one PlayMode test, 44 release-control tests and the final build. Native 1dba238d contains the direct release review. The previous historical relationship regressions have genuine archival controls plus four current 416-week runs. All 65 integrated Trust and Relationship cases passed. A genuine outgoing-78 dual-slot land campaign is in the checkpoint tests.
 
+## In progress
+
+December 9. The Mac playtest is running on a disposable copy of the M5 week-428 campaign under `~/Studio-Roster/checks/d03-dec9`. Public development for T03 started from d2391552c. Core research and stage setup are on `t03-research`, bridge compatibility on `t03-wire`, and shared laboratory presentation and integration on `expansion-80`. The release player profile remains at projection 79. Record results against D03 and T03 as each lands.
+
 ## Next work
 
 D03 in Chrome commissioned *The Long Night* in week 428, delivered in week 441, earned and received $600,000, then reloaded with distribution through week 492. The prepared $30 million studio used player controls from commission onward. The first run reached one unit and then exceeded the former four-minute test budget. The full journey passed in 5.2 minutes with an eight-minute limit. [Played result](docs/design/limited-season-delivered.png)
