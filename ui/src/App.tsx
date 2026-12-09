@@ -112,7 +112,10 @@ import { Saves } from './screens/Saves.tsx'
 import { FoundingScreen } from './screens/FoundingScreen.tsx'
 import type { JobFilter } from './screens/StaffDirectory.tsx'
 import { StudioRoster } from './screens/StudioRoster.tsx'
+import { prospectArrivalWeeks } from './engine/adapter.ts'
 import { HiringMarket } from './screens/HiringMarket.tsx'
+import { Laboratory } from './screens/Laboratory.tsx'
+import { hasPlacedLaboratory } from './engine/laboratory.ts'
 import { FilmRecord } from './screens/FilmRecord.tsx'
 import { NewspaperReveal } from './screens/NewspaperReveal.tsx'
 import { WeeklySummary } from './screens/WeeklySummary.tsx'
@@ -352,7 +355,8 @@ type Screen =
       focusTalentId?: string
       focusHeadingOnMount?: boolean
     }
-  | { kind: 'hiring'; returnContext: StudioReturnContext; focusTalentId?: string; initialJob?: JobFilter }
+  | { kind: 'laboratory'; returnContext: StudioReturnContext; buildingId: string }
+  | { kind: 'hiring'; arrivalPeriod?: { from: number; to: number }; returnContext: StudioReturnContext; focusTalentId?: string; initialJob?: JobFilter }
   | { kind: 'writersRoom'; returnContext: StudioReturnContext; focusProjectId?: string }
   | {
       kind: 'castingRoom'
@@ -2802,8 +2806,13 @@ export function App() {
       case 'castingRoom':
         setScreen({ kind: 'castingRoom', returnContext })
         break
+      case 'laboratory':
+        if (hasPlacedLaboratory(originState, route.buildingId)) {
+          setScreen({ kind: 'laboratory', buildingId: route.buildingId, returnContext })
+        }
+        break
       case 'hiring':
-        setScreen({ kind: 'hiring', returnContext })
+        setScreen({ ...route, returnContext })
         break
       case 'hub':
         setScreen({ kind: 'hub', returnContext })
@@ -4783,8 +4792,18 @@ export function App() {
         />
       )}
 
+      {screen.kind === 'laboratory' && (
+        <Laboratory state={state} buildingId={screen.buildingId}
+          onBack={() => returnToStudioContext(screen.returnContext)}
+          onChange={(next) => {
+            if (latestStateRef.current === state && latestScreenRef.current === screen) replaceAuthoritativeState(next)
+          }}
+        />
+      )}
+
       {screen.kind === 'hiring' && (
         <HiringMarket
+          arrivalPeriod={screen.arrivalPeriod}
           initialJob={screen.initialJob}
           onOpenRoster={(initialJob) => setScreen({ kind: 'roster', initialJob, returnContext: withoutTransientWorldReturnIntent(screen.returnContext) })}
           state={state}
@@ -4963,6 +4982,10 @@ export function App() {
       {screen.kind === 'periodSummary' && (
         <WeeklySummary
           summary={screen.summary}
+          arrivals={[...prospectArrivalWeeks(state).values()].filter(week =>
+            week > screen.summary.fromWeek && week <= screen.summary.toWeekInclusive + 1).length}
+          onViewArrivals={() => setScreen({ kind: 'hiring', returnContext: screen.returnContext,
+            arrivalPeriod: { from: screen.summary.fromWeek + 1, to: screen.summary.toWeekInclusive + 1 } })}
           stopReason={screen.stopReason}
           stopMessage={screen.stopMessage}
           weeks={screen.weeks}

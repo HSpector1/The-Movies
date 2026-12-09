@@ -1076,6 +1076,7 @@ describe('prior protocol-4 acceptance boundary pins', () => {
       // pinned independently by bridge-p14b4-runtime47-compatibility.test.ts.
       'sha256:6f6b48805aadcf14d456614d87bf1571eb1ce0d9aa0bc44f604e7976f4f85538',
       'sha256:71529afdcb8e5cf645ab136efb9685256da0039e86d989bfab97b7b2cc5d9a8b',
+      'sha256:74229ef2ed01a0b4a27867e6c52248e74263413bf756a0e637f47bbed0b6d287', // outgoing projection 75
       // Actual shipped projection57, independent of unlanded candidate57 identity.
       C17_SHIPPED_OUTGOING_57,
       // P16: outgoing61, the candidate's generated C# header (PATCH.diff d59d331b).
@@ -1754,4 +1755,27 @@ it('recovers a genuine projection-74 campaign with distinct saved and working we
     payload: { intentId: advance.intentId } })
   expect(receipt.accepted).toBe(true)
   expect(reopened.gameState.talent.filter(person => person.id.startsWith('intake-0-'))).toHaveLength(5)
+})
+
+it('reprojects a signed actor from a genuine projection-75 player campaign with arrival and biography', () => {
+  const bytes = readFileSync(new URL('./fixtures/bridge/genuine-projection75-runtime/outgoing75.checkpoint.json.gz', import.meta.url))
+  expect(createHash('sha256').update(bytes).digest('hex')).toBe('c273f6c395535a178aacc00e78635b53054abdb300d91cb98d61295994c869b5')
+  const raw = gunzipSync(bytes).toString('utf8')
+  const prior = JSON.parse(raw) as BridgeRuntimeCheckpointV1
+  expect(prior.schemaId).toBe('sha256:74229ef2ed01a0b4a27867e6c52248e74263413bf756a0e637f47bbed0b6d287')
+  expect(prior.journal).toHaveLength(1)
+  const recovered = loadBridgeRuntimeCheckpoint(raw, undefined, () => 'scout-history-recovery')
+  expect(recovered.migratedFromProtocolVersion).toBe(4)
+  expect(recovered.hydrated.checkpoint).toMatchObject({
+    sessionId: 'scout-history-recovery', schemaId: SCHEMA_ID, journal: [],
+    currentSaveJson: prior.currentSaveJson, currentStateDigest: prior.currentStateDigest, savedSaveJson: null,
+  })
+  const session = BridgeSession.fromRuntimeCheckpoint(recovered.hydrated)
+  const snapshot = session.snapshot().snapshot
+  const id = 'intake-0-drama'
+  expect(session.gameState.contracts.some(contract => contract.talentId === id)).toBe(true)
+  const person = snapshot.talent.talent.profiles.find(profile => profile.talentId === id)
+  expect(person?.scouting).toMatchObject({ arrivalWeek: 0, biography: expect.any(String) })
+  expect(person!.scouting.biography!.trim().length).toBeGreaterThan(0)
+  expect(snapshot.casting.casting.board!.hiringCandidates.every(candidate => candidate.talentId !== id)).toBe(true)
 })

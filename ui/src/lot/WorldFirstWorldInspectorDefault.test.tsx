@@ -24,6 +24,7 @@ import {
   foundingApplicantCards,
   foundManagedStudioAction,
   newGame,
+  placeFacilityAction,
   runScriptProjectAction,
   scriptProjectsBoard,
   signContractAction,
@@ -353,6 +354,21 @@ describe('World Inspector Default V1 — no building click ever ejects', () => {
       resetLotSelectedBuilding()
     }
   }, 30_000)
+
+  it('opens the exact player-built research laboratory from its inspector, without mutating the campaign', async () => {
+    const result = placeFacilityAction(managedWeekZero('browser-lab-route'), {
+      blueprintId: 'research-laboratory', origin: { gx: 0, gy: 9 },
+    })
+    if (!result.ok) throw new Error(result.error)
+    const before = JSON.stringify(result.next)
+    const { routes } = renderLot(result.next)
+    await onlyView()
+    fireEvent.click(screen.getByTestId('lot-nav-placed-1'))
+    expect(routes).toEqual([])
+    fireEvent.click(screen.getByRole('button', { name: 'Manage research' }))
+    expect(routes).toEqual([{ kind: 'laboratory', buildingId: 'placed-1' }])
+    expect(JSON.stringify(result.next)).toBe(before)
+  })
 
   it('routes canvas intent and semantic companion activation to the same owner', async () => {
     const { routes } = renderLot(managedWeekZero('world-inspector-canvas-parity'))

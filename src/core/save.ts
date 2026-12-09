@@ -8790,7 +8790,7 @@ function validateSaveV24WithPolicy(save: unknown, policy: 'technology-v20' | 'ca
   if (!Object.hasOwn(raw, 'technology')) throw new Error('validateSaveV24: technology root missing');
   if (!Object.hasOwn(raw, 'physicalPlans')) throw new Error('validateSaveV24: physicalPlans root missing');
   const typed = save as SaveFileV24;
-  validateTechnology(typed.state as unknown as GameState, cancellationAwarePolicy(policy), era.rights ? era.absorptions : undefined);
+  validateTechnology(typed.state as unknown as GameState, cancellationAwarePolicy(policy), era.rights ? era.absorptions : undefined, policy === "tv-p18");
   validatePhysicalPlans(typed.state as unknown as GameState, era.rights ? era.absorptions : undefined);
   const { technology, physicalPlans: _physicalPlans, ...legacy } = raw;
   validateSaveV19WithPolicy({ saveVersion: 19, seed: save.seed, state: legacy, broadcastCache: save.broadcastCache }, policy, technology as StudioTechnology, typed.state.physicalPlans.plans, terminationLaw, retirementWriting, professionContext, rivalTermination, rivalShelving, rivalCostCutting, rivalFacilityDisposal, foundingFunding, era);

@@ -183,6 +183,25 @@ describe('HiringMarket — sign a free agent; freelancers shown separately', () 
     checkOrder(skill.label, (card) => card.profile.scouting.attributes.find((attribute) => attribute.key === skill.key)!.rating)
   })
 
+  it('opens the exact reported intake, preserves its biographies and allows the full market to be restored', () => {
+    const state = newFoundedGame('staff-directory')
+    const market = hiringMarketCards(state).filter(card => card.employment.offerOptions.length > 0)
+    const arrivals = market.filter(card => card.profile.scouting.arrivalWeek === 0)
+    expect(arrivals).toHaveLength(5)
+    render(<HiringMarket state={state} arrivalPeriod={{ from: 0, to: 0 }} onChange={() => {}} onCreate={() => {}} onBack={() => {}} />)
+    const list = screen.getByTestId('hiring-list')
+    expect(within(list).getAllByRole('heading')).toHaveLength(5)
+    const actor = arrivals.find(card => card.profile.id === 'intake-0-comedy')!
+    const row = screen.getByTestId('hiring-card-' + actor.profile.id)
+    fireEvent.click(within(row).getByRole('button', { name: /review terms/i }))
+    expect(screen.getByText(actor.profile.scouting.biography!)).toBeVisible()
+    fireEvent.change(screen.getByLabelText('Min star power'), { target: { value: '40' } })
+    expect(within(list).getAllByRole('heading')).toHaveLength(1)
+    fireEvent.change(screen.getByLabelText('Min star power'), { target: { value: '' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Reported arrivals' }))
+    expect(within(list).getAllByRole('heading')).toHaveLength(market.length)
+  })
+
   it('uses each job’s own scouted skills when comparing writers and directors by genre', () => {
     const state = newFoundedGame('writing-and-directing')
     const market = hiringMarketCards(state)

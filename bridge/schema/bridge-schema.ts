@@ -324,7 +324,8 @@ export const PROTOCOL_VERSION = 4 as const
 // Projection72 (M5.1): the player television page carries the property, roster and sound-chain choices from tvCommissionChoices.
 // Projection 73 adds native campaign print import and export. The portable file remains the engine save.
 // M8 exposes the player-owned release autopsy retained in Save51.
-export const PROJECTION_VERSION = 75 as const
+// Projection 76 adds the public scouting biography and the first eligible arrival week.
+export const PROJECTION_VERSION = 76 as const
 
 const nonEmptyText = () => text({ minLength: 1 })
 const nonNegativeInteger = () => integer({ minimum: 0 })
@@ -3192,6 +3193,7 @@ const StudioScoutedGenre = object('StudioScoutedGenre', {
   genre: genreEnum(), rating: integer({ minimum: 1, maximum: 99 }),
 })
 const StudioStaffScoutingSnapshot = object('StudioStaffScoutingSnapshot', {
+  biography: nullable(nonEmptyText()), arrivalWeek: nullable(nonNegativeInteger()),
   originLabel: nullable(nonEmptyText()), beauty: nullable(integer({ minimum: 0, maximum: 100 })),
   attributes: array(reference('StudioScoutedAttribute', StudioScoutedAttribute)),
   genres: array(reference('StudioScoutedGenre', StudioScoutedGenre)),

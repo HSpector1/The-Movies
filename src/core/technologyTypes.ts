@@ -8,6 +8,8 @@ export type ResearchSeat = {
   laboratoryFacilityId: string
   assignedWeek: number
   releasedWeek: number | null
+  /** The effective research grade when this assignment began. Earlier projects use their original staffing policy. */
+  researchRating?: number
 }
 /** P13B-S2: one Laboratory's part of a worked project week — its own seats, its share of the funding, its raw output in 1/20,000 units. */
 export type ResearchLabContribution = {
@@ -165,8 +167,8 @@ export type StudioTechnologyV1 = Omit<StudioTechnologyV2, 'version' | 'projects'
 export type TechnologyAction =
   | { kind: 'installAcousticInstruments'; laboratoryFacilityId: string }
   | { kind: 'recruitScientist'; laboratoryFacilityId: string; scientistId?: string }
-  /** `technologyId` omitted = 'synchronized-sound': the P13A single-brief intent stays lawful and means sound. */
-  | { kind: 'assignResearchScientist'; laboratoryFacilityId: string; scientistId: string; technologyId?: TechnologyId }
+  /** Earlier action records omitted the technology and team policy; replay them as flat-rate sound. New laboratory intents request a rated team. */
+  | { kind: 'assignResearchScientist'; laboratoryFacilityId: string; scientistId: string; technologyId?: TechnologyId; useScientistRatings?: true }
   | { kind: 'releaseResearchSeat'; projectId: string; scientistId: string }
   | { kind: 'beginResearch'; projectId: string; budgetPerWeek: number }
   | { kind: 'setResearchBudget'; projectId: string; budgetPerWeek: number }

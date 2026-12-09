@@ -20,6 +20,8 @@ export function WeeklySummary({
   weeks,
   cashNow,
   constructionCompletion,
+  arrivals = 0,
+  onViewArrivals,
   onContinue,
 }: {
   summary: PeriodSummary
@@ -30,6 +32,8 @@ export function WeeklySummary({
   weeks: number
   cashNow: number
   constructionCompletion?: ConstructionCompletionSummary | null
+  arrivals?: number
+  onViewArrivals?: () => void
   onContinue: () => void
 }) {
   const alert = stopReason === 'cashNegative' || stopReason === 'limit'
@@ -50,6 +54,11 @@ export function WeeklySummary({
         <p className="hint" data-testid="stop-reason" style={alert ? { color: 'var(--neg)' } : undefined}>
           {stopMessage}
         </p>
+
+        {arrivals > 0 && onViewArrivals && <p>
+          {arrivals} new {arrivals === 1 ? 'prospect arrived' : 'prospects arrived'}.{' '}
+          <button type="button" onClick={onViewArrivals}>View arrivals</button>
+        </p>}
 
         <div className="row" style={{ gap: 24, flexWrap: 'wrap', marginTop: 8 }}>
           <Metric label="Studio Revenue" small testid="sum-studio-revenue">

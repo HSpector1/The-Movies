@@ -18,7 +18,8 @@ export type LotRoute =
   | { kind: 'dashboard' } // overview + finances section + in-production + recent releases
   | { kind: 'castingRoom' } // Casting Sessions workspace
   | { kind: 'roster' } // Studio Roster
-  | { kind: 'hiring' } // Hiring Market
+  | { kind: 'laboratory'; buildingId: string }
+  | { kind: 'hiring'; arrivalPeriod?: { from: number; to: number } } // Hiring Market
   | { kind: 'hub' } // Talent Hub (read-only browse)
   | { kind: 'assembly' } // Assemble a Film wizard
   | { kind: 'saves' } // Saves

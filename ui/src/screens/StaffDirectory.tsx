@@ -61,13 +61,15 @@ function sortValue(card: EmploymentCard, key: SortKey, kind: ListKind, scoutColu
 export function useStaffDirectory(kind: 'roster' | 'market', initialJob: JobFilter = 'all', scoutColumns?: readonly ScoutingColumn[]) {
   const [job, setJob] = useState(initialJob)
   const [maxAge, setMaxAge] = useState('')
+  const [minStar, setMinStar] = useState('')
   const [sort, setSort] = useState<SortKey>(kind === 'roster' ? 'name' : 'ovr')
   const [ascending, setAscending] = useState(kind === 'roster')
   const listId = kind === 'roster' ? 'roster' : 'hiring'
 
   function list(cards: EmploymentCard[], listKind: ListKind = kind) {
     const filtered = cards.filter(({ profile }) =>
-      (job === 'all' || staffJobTitle(profile) === job) && (!maxAge || Math.floor(profile.age) <= Number(maxAge)))
+      (job === 'all' || staffJobTitle(profile) === job) && (!maxAge || Math.floor(profile.age) <= Number(maxAge)) &&
+      (!minStar || Math.round(profile.fame) >= Number(minStar)))
     return filtered.sort((a, b) => {
       const av = sortValue(a, sort, listKind, scoutColumns)
       const bv = sortValue(b, sort, listKind, scoutColumns)
@@ -99,6 +101,9 @@ export function useStaffDirectory(kind: 'roster' | 'market', initialJob: JobFilt
       {kind === 'market' && <label>Max age
         <input type="number" min={18} max={120} placeholder="Any" value={maxAge} onChange={(event) => setMaxAge(event.target.value)} />
       </label>}
+      {kind === 'market' && <label>Min star power
+        <input type="number" min={0} max={100} placeholder="Any" value={minStar} onChange={(event) => setMinStar(event.target.value)} />
+      </label>}
       <label>Sort by
         <select data-testid={listId + '-sort'} value={sort} onChange={(e) => {
           const key = e.target.value as SortKey
@@ -117,8 +122,9 @@ export function useStaffDirectory(kind: 'roster' | 'market', initialJob: JobFilt
   function resetFilters() {
     setJob('all')
     setMaxAge('')
+    setMinStar('')
   }
-  return { job, maxAge, controls, list, sort, ascending, orderBy, resetFilters }
+  return { job, maxAge, minStar, controls, list, sort, ascending, orderBy, resetFilters }
 }
 
 export function StaffDuties({ card }: { card: EmploymentCard }) {

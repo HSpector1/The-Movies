@@ -69,6 +69,8 @@ import { describe, expect, it, vi } from 'vitest'
 import { applyActions } from '../src/core/actions.js'
 import { hiringMarketIds } from '../src/core/employment.js'
 import { tick } from '../src/core/tick.js'
+import { openLotStaffPool } from '../src/core/lotStaff.js'
+import { openTalentIntake } from '../src/core/talentIntake.js'
 import * as marketModule from '../src/core/talentMarket.js'
 import { publicPreferredTerm, publicPriorityOrder, submitProposal, type FreezeDrop } from '../src/core/talentMarket.js'
 import { attachPromise } from '../src/core/promises.js'
@@ -387,6 +389,29 @@ const bytes = (state: GameState | GameStateV45): string => {
 // so it stays, undecided-by-omission on purpose, not by oversight.
 function stripRoot(state: GameState): GameState { const { relationships: _r, ...rest } = state as unknown as Record<string, unknown>; return rest as unknown as GameState }
 
+// The first live tick of this week-60 historical save admits these nine named entrants.
+// Reconstruct their full profiles and all indexes before comparing the earlier population
+// with its original digest. Changes to the other 84 people remain visible to the control.
+function beforeFirstIntake(state: GameState): GameState {
+  const entrantIds = new Set(['lot-cleaner-01', 'lot-cleaner-02', 'lot-builder-01', 'lot-builder-02',
+    'intake-1-comedy', 'intake-1-drama', 'intake-1-writer', 'intake-1-director', 'intake-1-wrestling'])
+  const historicalId = (id: string) => !entrantIds.has(id)
+  expect(state.talent.filter(p => entrantIds.has(p.id)).map(p => p.id)).toEqual([...entrantIds])
+  const prior = {
+    ...state,
+    talent: state.talent.filter(p => historicalId(p.id)),
+    freeAgents: state.freeAgents.filter(historicalId),
+    talentProvenance: { ...state.talentProvenance,
+      rows: state.talentProvenance.rows.filter(row => historicalId(row.personId)),
+      due: state.talentProvenance.due.map(bucket => ({ ...bucket, personIds: bucket.personIds.filter(historicalId) }))
+        .filter(bucket => bucket.personIds.length > 0) },
+    careerLifecycle: { ...state.careerLifecycle,
+      professionAnchors: state.careerLifecycle.professionAnchors.filter(row => historicalId(row.personId)) },
+  }
+  expect(openTalentIntake(openLotStaffPool(prior))).toEqual(state)
+  return prior
+}
+
 // ── the family-1 world: the genuine player picture at remainingTicks 5, the take scheduled, ONE tick ──
 let takeCache: { pre: GameState; after: GameState; production: Production } | undefined
 function takeWorld() {
@@ -671,7 +696,7 @@ describe('family 1 — EDGE MINTING at the tick tail from the advance\'s delta (
     expect(JSON.stringify(edges(replayed))).toBe(JSON.stringify(six))
   })
 
-  it('no RNG reaches the seam: rngState is byte-equal before/after the seam and the tick\'s rngState equals the frozen control; everything but the root is byte-identical to the frozen post-tick state', () => {
+  it('no RNG reaches the seam: rngState is byte-equal before/after the seam and the tick\'s rngState equals the frozen control; the historical population matches the frozen post-tick state', () => {
     const { pre, after } = takeWorld()
     expect(JSON.stringify(after.rngState)).toBe(JSON.stringify(pre.rngState)) // the take week consumes no sim RNG (measured)
     expect(after.rngState).toBe(FROZEN.rngAfterTake)
@@ -681,7 +706,8 @@ describe('family 1 — EDGE MINTING at the tick tail from the advance\'s delta (
     // tick, since `bytes()` receives one state at a time and cannot compare.
     expect(after.firstTakeSubjects.version).toBe(1)
     expect(after.firstTakeSubjects.cutoverOrdinal).toBe(pre.firstTakeSubjects.cutoverOrdinal)
-    expect(sha(bytes(historicalSave45Comparison(after)))).toBe(FROZEN.postTakeDigestStripped) // CANNOT-MOVE class: the pre-settlement chain
+    live(after) // validate the complete contemporary outcome before projecting the historical view
+    expect(sha(bytes(historicalSave45Comparison(beforeFirstIntake(after))))).toBe(FROZEN.postTakeDigestStripped) // CANNOT-MOVE class: the pre-settlement chain
     const production = pre.studio.activeProductions.find((p) => p.id === FROZEN.productionId)!
     const direct = advanceRelationshipsWeek(withEdges(pre, []), { takes: [{ studioId: player(pre), production }], releases: [] }, pre.market.tick + 1)
     expect(JSON.stringify(direct.rngState)).toBe(JSON.stringify(pre.rngState))

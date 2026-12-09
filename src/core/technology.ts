@@ -250,19 +250,41 @@ function seatsByLaboratory(seats: readonly ResearchSeat[], seatTalentIds: readon
   }
   return [...groups.keys()].sort().map(laboratoryFacilityId => ({laboratoryFacilityId, seatTalentIds: groups.get(laboratoryFacilityId)!}))
 }
-/**
- * Proportional per-Laboratory funding (companion §4): `floor(spend · n_L / n_total)`
- * with the whole-dollar remainder — always fewer dollars than there are Laboratories
- * — going one each to the lowest stable Lab ids. Raw output is S1's own formula.
- * `byLab` must already be in ascending stable Lab id order.
- */
-function fundingSplit(byLab: readonly {laboratoryFacilityId: string; seatTalentIds: string[]}[], spend: number): ResearchLabShare[] {
+const researchSpecialty: Record<TechnologyId, 'acoustics' | 'engineering'> = {
+  'synchronized-sound': 'acoustics',
+  'lighting-control-01': 'engineering',
+}
+
+/** The public estimate uses scouted skills. A seat records the actual grade when its assignment begins. */
+export function scientistResearchRating(person: Talent, technology: TechnologyId, source: 'perceived' | 'actual' = 'perceived'): number {
+  const science = person.skills.research
+  const specialty = researchSpecialty[technology]
+  return Math.round((35 * science[specialty]![source] + 15 * science.instrumentation![source] +
+    15 * science.scientificMethod![source] + 10 * science.experimentation![source] +
+    5 * science.documentation![source] + 20 * person.workEthic) / 100)
+}
+
+/** Each point supplies one percent of an additional base work unit per occupied week. Capture the
+ * original seat grade to keep historical receipts independent of later skill or staff changes. */
+function scientistWorkBonus(seats: readonly ResearchSeat[], week: number, id: string, lab: string): number {
+  if (seats[0]?.researchRating === undefined) return 0
+  const seat = seats.find(s => s.talentId === id && s.laboratoryFacilityId === lab &&
+    s.assignedWeek <= week && (s.releasedWeek === null || s.releasedWeek > week))
+  if (seat?.researchRating === undefined) throw new Error('Rated research output requires the credited scientist’s original assignment.')
+  return seat.researchRating * (WORK_UNIT / 100)
+}
+
+/** Split the budget by headcount. Assign leftover whole dollars in stable Laboratory order. */
+function fundingSplit(byLab: readonly {laboratoryFacilityId: string; seatTalentIds: string[]}[], spend: number, seats: readonly ResearchSeat[], week: number): ResearchLabShare[] {
   const total = byLab.reduce((n, lab) => n + lab.seatTalentIds.length, 0)
   const shares = byLab.map(lab => ({laboratoryFacilityId: lab.laboratoryFacilityId, seats: lab.seatTalentIds.length,
     seatTalentIds: lab.seatTalentIds, spend: total === 0 ? 0 : Math.floor(spend * lab.seatTalentIds.length / total), rawUnits: 0}))
   let remainder = spend - shares.reduce((sum, lab) => sum + lab.spend, 0)
   for (const share of shares) if (remainder > 0) {share.spend += 1; remainder -= 1}
-  for (const share of shares) share.rawUnits = share.seats * WORK_UNIT + share.spend
+  for (const share of shares) {
+    const bonus = share.seatTalentIds.reduce((sum, id) => sum + scientistWorkBonus(seats, week, id, share.laboratoryFacilityId), 0)
+    share.rawUnits = share.seats * WORK_UNIT + bonus + share.spend
+  }
   return shares
 }
 /** Project credit for one week over PROJECT_UNIT: the larger Laboratory's raw output in full, the second at five eighths. */
@@ -275,8 +297,8 @@ export type ResearchWeekQuote = {spend: number; output: number; remainingWeeks: 
 /**
  * Paper formula (P13B document 03 / companion §4): n eligible seats across at most
  * two Laboratories, spend = min(ceiling, 10,000·n) split proportionally, each
- * Laboratory's raw output n_L·20,000 + spend_L, and the project credit
- * 8·raw_a + 5·raw_b over 160,000 — one Laboratory alone keeps S1's n + spend/20,000.
+ * Laboratory's raw output n_L·20,000 + spend_L + its assigned researchers’ grade bonuses, and the project credit
+ * 8·raw_a + 5·raw_b over 160,000, where a is the higher-output laboratory.
  */
 export function researchWeekQuote(state: GameState, project: ResearchProject,
   context: StudioContext = contextFor(state, project)): ResearchWeekQuote {
@@ -290,7 +312,7 @@ export function researchWeekQuote(state: GameState, project: ResearchProject,
   const spend = Math.min(project.budgetPerWeek, usable)
   if (!context.affordable(spend)) return {...idle, bottleneck: 'Insufficient cash for this week’s usable research budget.'}
   const byLab = seatsByLaboratory(project.seats, seatTalentIds)
-  const labs = fundingSplit(byLab, spend)
+  const labs = fundingSplit(byLab, spend, project.seats, state.market.tick)
   const units = cooperationUnits(labs)
   const remaining = entry.work * PROJECT_UNIT - Math.round(project.verifiedWork * PROJECT_UNIT)
   const who = seats === 1 ? 'One assigned Scientist' : `${seats} assigned Scientists`
@@ -298,7 +320,7 @@ export function researchWeekQuote(state: GameState, project: ResearchProject,
   return {spend, output: units / PROJECT_UNIT, seats, seatTalentIds, labs, remainingWeeks: Math.ceil(remaining / units),
     bottleneck: spend >= usable
       ? `${who}: ${money(usable)}/week is usable. A higher budget adds no work and is not charged.`
-      : `The research budget limits acceleration. ${money(usable)}/week reaches ${cooperationUnits(fundingSplit(byLab, usable)) / PROJECT_UNIT} work units with ${withWhom}.`}
+      : `The research budget limits acceleration. ${money(usable)}/week reaches ${cooperationUnits(fundingSplit(byLab, usable, project.seats, state.market.tick)) / PROJECT_UNIT} work units with ${withWhom}.`}
 }
 export function weeklyResearchSpend(state: GameState): number {
   if (!economyEngaged(state) || state.founding !== null) return 0
@@ -368,11 +390,12 @@ export function adoptionRefusal(state: GameState, studioId: string, stageId: str
  * week, two-Laboratory limit and the body's four-seat cap — governs every studio.
  */
 export function assignSeat(state: GameState, context: StudioContext,
-  request: {laboratoryFacilityId: string; scientistId: string; technologyId: TechnologyId}): GameState {
+  request: {laboratoryFacilityId: string; scientistId: string; technologyId: TechnologyId; useScientistRatings?: true}): GameState {
   const own = context.studioId
   const lab = context.facilities.find(f => f.id === request.laboratoryFacilityId && f.capability === 'laboratory')
   if (!lab) throw new Error('Complete this Research Laboratory before assigning its seats.')
-  if (state.talent.find(t => t.id === request.scientistId)?.role !== 'scientist' || !context.employed(request.scientistId, state.market.tick)) throw new Error('Employ this Scientist before assigning a Laboratory seat.')
+  const scientist = state.talent.find(t => t.id === request.scientistId)
+  if (scientist?.role !== 'scientist' || !context.employed(request.scientistId, state.market.tick)) throw new Error('Employ this Scientist before assigning a Laboratory seat.')
   if (state.technology.projects.some(p => occupiedSeats(p).some(s => s.talentId === request.scientistId))) throw new Error('This Scientist already holds a Laboratory seat.')
   // P17 Shape A: an open-ended Laboratory seat may not consume a reserved guest week (cameo contract §4).
   if (assignmentBlockedTalentIds(state).has(request.scientistId)) throw new Error('This Scientist already has an active assignment.')
@@ -389,7 +412,9 @@ export function assignSeat(state: GameState, context: StudioContext,
   // The four-seat cap belongs to the Laboratory, not to one brief: every
   // project's occupied seats on this body count against it.
   if (state.technology.projects.reduce((n, p) => n + occupiedSeats(p, lab.id).length, 0) >= lab.capacity) throw new Error(`This Laboratory's ${spelled(lab.capacity)} seats are occupied. Release a seat or review another lawful Laboratory.`)
-  const seat: ResearchSeat = {talentId: request.scientistId, laboratoryFacilityId: lab.id, assignedWeek: state.market.tick, releasedWeek: null}
+  const rated = existing ? existing.seats[0]?.researchRating !== undefined : request.useScientistRatings
+  const seat: ResearchSeat = {talentId: request.scientistId, laboratoryFacilityId: lab.id, assignedWeek: state.market.tick, releasedWeek: null,
+    ...(rated ? { researchRating: scientistResearchRating(scientist, entry.id, 'actual') } : {})}
   if (existing) return changeProject(state, existing.id, p => ({...p, seats: [...p.seats, seat]}), own)
   const project: ResearchProject = {id: `${own}:research:${request.technologyId}`, studioId: own, technologyId: request.technologyId,
     laboratoryFacilityId: lab.id, status: 'paused', budgetPerWeek: 10_000,
@@ -421,7 +446,8 @@ export function applyTechnologyAction(state: GameState, action: Exclude<Technolo
   }
   if (action.kind === 'assignResearchScientist') {
     return assignSeat(state, studioContext(state, own), {laboratoryFacilityId: action.laboratoryFacilityId,
-      scientistId: action.scientistId, technologyId: action.technologyId ?? SYNCHRONIZED_SOUND.id})
+      scientistId: action.scientistId, technologyId: action.technologyId ?? SYNCHRONIZED_SOUND.id,
+      ...(action.useScientistRatings ? {useScientistRatings: true} : {})})
   }
   if (action.kind === 'releaseResearchSeat') return changeProject(state, action.projectId, p => {
     const seat = occupiedSeats(p).find(s => s.talentId === action.scientistId)
@@ -962,8 +988,8 @@ function validateRootShape(state: TechnologyBearingState, v: Validator, version:
 }
 
 /** Exact, campaign-local P13B boundary for the live v4 root. It never repairs or invents a receipt. */
-export function validateTechnology(state: GameState, cancellationAwarePolicy = false, absorptions?: ReadonlyMap<string, AbsorptionRecord>): void {
-  validateTechnologyRoot(state, 4, cancellationAwarePolicy, absorptions)
+export function validateTechnology(state: GameState, cancellationAwarePolicy = false, absorptions?: ReadonlyMap<string, AbsorptionRecord>, ratedSeats = true): void {
+  validateTechnologyRoot(state, 4, cancellationAwarePolicy, absorptions, ratedSeats)
 }
 /**
  * Frozen P13B-S3 validator for a genuine V23 (and V22) root — technology root v3:
@@ -974,7 +1000,7 @@ export function validateTechnology(state: GameState, cancellationAwarePolicy = f
 export function validateTechnologyV3(state: GameStateV23): void {
   validateTechnologyRoot(state as unknown as GameState, 3)
 }
-function validateTechnologyRoot(state: GameState, version: 3 | 4, cancellationAwarePolicy = false, absorptions?: ReadonlyMap<string, AbsorptionRecord>): void {
+function validateTechnologyRoot(state: GameState, version: 3 | 4, cancellationAwarePolicy = false, absorptions?: ReadonlyMap<string, AbsorptionRecord>, ratedSeats = false): void {
   const v = validator(state)
   const {fail, exact, integer, text, week, studio, own} = v
   validateRootShape(state, v, version)
@@ -1047,8 +1073,11 @@ function validateTechnologyRoot(state: GameState, version: 3 | 4, cancellationAw
     }
     if (!Array.isArray(p.seats) || !Array.isArray(p.weeks)) fail('array required')
     const seatLabs = new Set<string>(), staffedLabs = new Set<string>()
+    const rated = ratedSeats && p.seats[0]?.researchRating !== undefined
+    if (rated && (p.legacy !== null || p.seats[0]!.assignedWeek < root.cooperationFromWeek)) fail('rated research cannot precede its own work policy')
     for (const s of p.seats) {
-      exact(s,['talentId','laboratoryFacilityId','assignedWeek','releasedWeek']);text(s.talentId)
+      exact(s,['talentId','laboratoryFacilityId','assignedWeek','releasedWeek', ...(rated ? ['researchRating'] : [])]);text(s.talentId)
+      if (rated) integer(s.researchRating!, 1, 99)
       if (state.talent.find(t => t.id === s.talentId)?.role !== 'scientist') fail('unknown Scientist')
       if (!context.facilities.some(f => f.id === s.laboratoryFacilityId && f.capability === 'laboratory')) fail('seat outside a Laboratory of this studio')
       if (!player && !(state.hollywood?.receipts ?? []).some(r => r.kind === 'researchSeatAssigned' && r.studioId === p.studioId && r.projectId === p.id && r.talentId === s.talentId)) {
@@ -1071,7 +1100,9 @@ function validateTechnologyRoot(state: GameState, version: 3 | 4, cancellationAw
     if (p.completedWeek !== null) completed.set(`${p.studioId}/${p.id}`, p.completedWeek)
     // Elapsed capacity is bounded by every Laboratory this project's seats ever named, not only its home body.
     const seatCapacity = [...seatLabs].reduce((sum,labId) => sum + (context.facilities.find(f => f.id === labId)?.capacity ?? 0), 0) || lab!.capacity
-    if (p.startedWeek !== null && verifiedWorkUnits > ((p.completedWeek ?? state.market.tick) - p.startedWeek) * seatCapacity * 240_000) fail('verified work exceeds elapsed capacity of the Laboratory seats')
+    const highestGrade = rated ? p.seats.reduce((highest, seat) => Math.max(highest, seat.researchRating!), 0) : 0
+    const maxUnitsPerSeat = FIRST_LAB_FACTOR * (WORK_UNIT + highestGrade * (WORK_UNIT / 100) + entry.usableBudgetPerScientist)
+    if (p.startedWeek !== null && verifiedWorkUnits > ((p.completedWeek ?? state.market.tick) - p.startedWeek) * seatCapacity * maxUnitsPerSeat) fail('verified work exceeds elapsed capacity of the Laboratory seats')
     let units = 0, spend = 0, receiptsFrom = p.startedWeek
     const legacy = p.legacy
     if (legacy !== null) {
@@ -1120,7 +1151,7 @@ function validateTechnologyRoot(state: GameState, version: 3 | 4, cancellationAw
       }
       if (r.week >= root.cooperationFromWeek) {
         const rows = labs ?? fail('single-pool receipt after cooperation began')
-        const split = fundingSplit(rows.map(l => ({laboratoryFacilityId: l.laboratoryFacilityId, seatTalentIds: l.seatTalentIds})), r.spend)
+        const split = fundingSplit(rows.map(l => ({laboratoryFacilityId: l.laboratoryFacilityId, seatTalentIds: l.seatTalentIds})), r.spend, p.seats, r.week)
         if (rows.some((l,labIndex) => split[labIndex]!.spend !== l.spend)) fail('per-Lab research split does not match the funding rule')
         if (rows.some((l,labIndex) => split[labIndex]!.rawUnits !== l.rawUnits)) fail('per-Laboratory raw research output does not match its seats and charge')
         const earned = cooperationUnits(rows)

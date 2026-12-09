@@ -961,7 +961,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 75,
+          "const": 76,
           "type": "integer"
         },
         "stateDigest": {
@@ -1078,7 +1078,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 75,
+          "const": 76,
           "type": "integer"
         },
         "stateDigest": {
@@ -1643,7 +1643,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 75,
+          "const": 76,
           "type": "integer"
         },
         "stateDigest": {
@@ -1722,7 +1722,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 75,
+          "const": 76,
           "type": "integer"
         },
         "stateDigest": {
@@ -2066,7 +2066,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 75,
+          "const": 76,
           "type": "integer"
         },
         "stateDigest": {
@@ -21781,6 +21781,18 @@
     "StudioStaffScoutingSnapshot": {
       "additionalProperties": false,
       "properties": {
+        "arrivalWeek": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "attributes": {
           "items": {
             "$ref": "#/$defs/StudioScoutedAttribute"
@@ -21793,6 +21805,17 @@
               "maximum": 100,
               "minimum": 0,
               "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "biography": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
             },
             {
               "type": "null"
@@ -21818,8 +21841,10 @@
         }
       },
       "required": [
+        "arrivalWeek",
         "attributes",
         "beauty",
+        "biography",
         "genres",
         "originLabel"
       ],
@@ -23990,7 +24015,7 @@
       "x-csharp-name": "StudioWrapReceiptSnapshot"
     }
   },
-  "$id": "urn:project-studio:bridge:protocol-4:projection-75",
+  "$id": "urn:project-studio:bridge:protocol-4:projection-76",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Canonical wire contract owned by the authoritative TypeScript runtime.",
   "oneOf": [
@@ -24049,7 +24074,7 @@
   "title": "Project Studio TypeScript to Unity Bridge",
   "x-project-studio": {
     "contractId": "project-studio-current-game-unity-bridge",
-    "projectionVersion": 75,
+    "projectionVersion": 76,
     "protocolVersion": 4,
     "routes": {
       "campaignExport": "GET /campaigns/export",

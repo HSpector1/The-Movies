@@ -38,8 +38,10 @@ export function HiringMarket({
   onBack,
   focusTalentId,
   initialJob,
+  arrivalPeriod,
   onOpenRoster,
 }: {
+  arrivalPeriod?: { from: number; to: number } | undefined
   initialJob?: JobFilter | undefined
   onOpenRoster?: (job: JobFilter) => void
   state: GameState
@@ -77,7 +79,12 @@ export function HiringMarket({
 
   const cash = selectCash(state)
   const freelancers = useMemo(() => freelancerMarketCards(state), [state])
-  const contractCards = directory.list(market)
+  const [arrivalFilter, setArrivalFilter] = useState(arrivalPeriod)
+  const yearStart = Math.floor(state.market.tick / 52) * 52
+  const contractCards = directory.list(market).filter(({ profile }) => {
+    const week = profile.scouting.arrivalWeek
+    return !arrivalFilter || (week != null && week >= arrivalFilter.from && week <= arrivalFilter.to)
+  })
   const freelancerCards = directory.list(freelancers, 'freelance')
   const extraColumn = directory.sort === 'contractValue' ? 'Term value' :
     directory.sort === 'specialty' ? 'Peak rating' : undefined
@@ -168,6 +175,7 @@ export function HiringMarket({
       }} onCreated={(next, id, name) => {
         createdPerson.current = id
         directory.resetFilters()
+        setArrivalFilter(undefined)
         setShowCrossover(false)
         setError(null)
         setReceipt(`${name} joined the free-agent pool.`)
@@ -184,9 +192,13 @@ export function HiringMarket({
         <div className="spread">
           <h2 ref={contractHeadingRef} tabIndex={-1} data-testid="hiring-contract-heading">
             Free agents <span className="staff-count" data-testid="hiring-count">
-              {directory.job === 'all' && !directory.maxAge ? market.length : `${contractCards.length} of ${market.length}`}
+              {directory.job === 'all' && !directory.maxAge && !directory.minStar && !arrivalFilter ? market.length : `${contractCards.length} of ${market.length}`}
             </span>
           </h2>
+          <button type="button" aria-pressed={arrivalFilter !== undefined}
+            onClick={() => setArrivalFilter(arrivalFilter ? undefined : { from: yearStart, to: state.market.tick })}>
+            {arrivalFilter === arrivalPeriod && arrivalPeriod ? 'Reported arrivals' : 'This year’s prospects'}
+          </button>
           {directory.controls}
         </div>
         <div className="staff-controls scouting-controls">
@@ -328,6 +340,7 @@ function HiringCard({
       </tr>
       {reviewOpen && <tr className="staff-terms-row"><td colSpan={baseColumns.length + scoutColumns.length + 1 + Number(showExtra)}>
         <div className="stack">
+          {profile.scouting.biography && <p>{profile.scouting.biography}</p>}
           <StaffDuties card={card} />
           <div className="spread">
             <span className="hint">Star power: {starPower(profile.fame)}</span>

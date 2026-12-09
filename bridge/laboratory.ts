@@ -7,7 +7,7 @@ import { weeklyBurn, weeklyOverhead } from '../src/core/economyView.js'
 import { hasOperationalFacilityInstallation } from '../src/core/facilityEffects.js'
 import { blueprintById, facilityInstallationPhase, queryFacilityInstallation } from '../src/core/placement.js'
 import { TUNING } from '../src/core/tuning.js'
-import { occupiedSeats, playerTechnologyAccess, PROJECT_UNIT, researchCandidates, researchWeekQuote, SYNCHRONIZED_SOUND, weeklyResearchPayroll, RESEARCH_SCIENTISTS_PER_STUDIO } from '../src/core/technology.js'
+import { occupiedSeats, playerTechnologyAccess, PROJECT_UNIT, researchCandidates, researchWeekQuote, scientistResearchRating, SYNCHRONIZED_SOUND, weeklyResearchPayroll, RESEARCH_SCIENTISTS_PER_STUDIO } from '../src/core/technology.js'
 import type { ResearchWeekQuote } from '../src/core/technology.js'
 import { TECHNOLOGY_CATALOGUE, technologyEntry } from '../src/core/technologyCatalogue.js'
 import { replacementDescriptor, technologyForecast } from '../src/core/technologyDisclosure.js'
@@ -125,7 +125,7 @@ function cooperationLabelFor(quote: ResearchWeekQuote): string {
   if (!first) return `No research week is quoted: ${quote.bottleneck}`
   if (!second) return `One Laboratory: ${first.seats} seats, ${money(first.spend)} usable, ${first.rawUnits} raw units/week.`
   return `Two Laboratories: ${first.laboratoryFacilityId} ${first.seats} seats ${money(first.spend)} (${first.rawUnits} raw) + ` +
-    `${second.laboratoryFacilityId} ${second.seats} seats ${money(second.spend)} (${second.rawUnits} raw) → ${quote.output} units/week; the second Laboratory counts at 0.625.`
+    `${second.laboratoryFacilityId} ${second.seats} seats ${money(second.spend)} (${second.rawUnits} raw) → ${quote.output} units/week. The higher-output Laboratory contributes in full and the other contributes 0.625 of its output.`
 }
 /**
  * P13B-S7: the ONE sentence every forecast row states its own provenance with. The engine's
@@ -265,10 +265,12 @@ export function laboratoryActionSpecs(state: GameState): readonly LaboratoryActi
     if (scientists.length < RESEARCH_SCIENTISTS_PER_STUDIO) for (const candidate of researchCandidates(state)) {
         if (activeContract(state, candidate.id) || withdrawn.has(candidate.id)) continue
         const offer = offerForTalent(state.seed, candidate, 208, state.market.tick)
+        const grades = TECHNOLOGY_CATALOGUE.map(entry =>
+          `${entry.name} ${scientistResearchRating(candidate, entry.id)}/99`).join(' · ')
         add(`recruit-${lab.id}-${candidate.id}`, { kind: 'recruitScientist', laboratoryFacilityId: lab.facilityId, scientistId: candidate.id },
           `Employ ${candidate.name} · Scientist`,
           `Offer ${candidate.name} a ${offer.termWeeks}-week contract: ${money(weeklySalary(offer.annualSalary))}/week, ` +
-          `${money(offer.signingBonus)} signing bonus. ` +
+          `${money(offer.signingBonus)} signing bonus. Scouted research fit · ${grades} · Work ethic ${candidate.workEthic}/99. ` +
           (seatedProject(state, own, candidate.id) !== undefined
             ? 'Employment resumes now. The existing Laboratory seat and verified work are retained. '
             : 'Employment begins now; assigning a Laboratory seat is a separate decision. ') +
@@ -286,9 +288,14 @@ export function laboratoryActionSpecs(state: GameState): readonly LaboratoryActi
     const occupiedHere = state.technology.projects.reduce((n, p) => n + occupiedSeats(p, lab.facilityId).length, 0)
     for (const person of scientists) for (const entry of briefs) {
       if (seatedProject(state, own, person.id)?.technologyId === entry.id) continue
+      const project = state.technology.projects.find(p => p.studioId === own && p.technologyId === entry.id)
+      const staffing = project && project.seats[0]?.researchRating === undefined
+        ? 'This project retains its original per-scientist rate.'
+        : 'Skill and work ethic contribute to weekly research progress.'
       add(`assign-${lab.id}-${person.id}-${entry.id}`,
-        { kind: 'assignResearchScientist', laboratoryFacilityId: lab.facilityId, scientistId: person.id, technologyId: entry.id },
+        { kind: 'assignResearchScientist', laboratoryFacilityId: lab.facilityId, scientistId: person.id, technologyId: entry.id, useScientistRatings: true },
         `Assign ${person.name} · ${entry.name}`,
+        `Scouted fit ${scientistResearchRating(person, entry.id)}/99 · Work ethic ${person.workEthic}/99. ${staffing} ` +
         `Seat this named Scientist on this Laboratory's ${entry.name.toLowerCase()} project (${occupiedHere} of ${capacity} seats occupied). No R&D is charged until the project runs.` +
         (state.market.tick < entry.researchableWeek ? ` Research opens ${campaignDate(entry.researchableWeek).label}.` : ''), buildingId)
     }

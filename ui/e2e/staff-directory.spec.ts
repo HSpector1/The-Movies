@@ -24,6 +24,14 @@ for (const scenario of ['new studio', 'older save'] as const) {
     if (scenario === 'older save') {
       await page.getByTestId('lot-advance-week').press('Enter')
     }
+    if (scenario === 'new studio') {
+      await page.getByRole('button', { name: '5 new prospects' }).press('Enter')
+      await expect(page.getByTestId('hiring-count')).toContainText('5 of ')
+      const debut = page.getByTestId('hiring-card-intake-0-drama')
+      await debut.getByRole('button', { name: 'Review terms' }).click()
+      await expect(page.getByText(/crowd scenes and stayed|stand-in, learning|background work through/)).toBeVisible()
+      await page.getByTestId('hiring-back').click()
+    }
     await page.getByTestId('lot-open-roster').press('Enter')
     await page.getByRole('button', { name: 'Browse free agents' }).click()
     await expect(page.getByTestId('hiring-filter-profession')).toHaveValue('all')

@@ -5,7 +5,7 @@ import { beforeAll, describe, expect, it } from 'vitest'
 import { applyActions } from '../src/core/actions.js'
 import { campaignDate } from '../src/core/calendar.js'
 import { commitPlacement } from '../src/core/placement.js'
-import { occupiedSeats, PROJECT_UNIT, researchCandidates, researchWeekQuote } from '../src/core/technology.js'
+import { occupiedSeats, PROJECT_UNIT, researchCandidates, researchWeekQuote, scientistResearchRating } from '../src/core/technology.js'
 import { technologyEntry } from '../src/core/technologyCatalogue.js'
 import { tick } from '../src/core/tick.js'
 import type { GameState } from '../src/core/types.js'
@@ -51,6 +51,13 @@ function rowLabId(state: GameState, laboratoryFacilityId: string): string {
 }
 function buildingIdOf(state: GameState, laboratoryFacilityId: string): string {
   return `placed-${rowLabId(state, laboratoryFacilityId)}`
+}
+
+function fullyFundedLabUnits(state: GameState, technology: 'synchronized-sound' | 'lighting-control-01', scientistIds: readonly string[]): number {
+  return scientistIds.reduce((units, id) => {
+    const person = required(state.talent.find(candidate => candidate.id === id), `Missing scientist ${id}`)
+    return units + 20_000 + 10_000 + 200 * scientistResearchRating(person, technology, 'actual')
+  }, 0)
 }
 
 let requestCounter = 0
@@ -113,7 +120,7 @@ function dispatch(session: BridgeSession, buildingId: string, rowId: string): vo
 
 describe('P13B-S2 T6 Laboratory bridge page: projection bump', () => {
   it('bumps PROJECTION_VERSION to the S2 wire contract (34; 38 after the S5-R07-T3 bump)', () => {
-    expect(PROJECTION_VERSION).toBe(75)
+    expect(PROJECTION_VERSION).toBe(76)
   })
 })
 
@@ -124,7 +131,7 @@ describe('case 1: a fresh Laboratory publishes snapshotVersion 38 and an empty p
     const buildingId = buildingIdOf(state, laboratoryFacilityId)
     const session = new BridgeSession(state, 'p13b-s2-labs-1-fresh')
     const response = labResponse(session, buildingId, nextRequestId('fresh'))
-    expect(response.snapshotVersion).toBe(75)
+    expect(response.snapshotVersion).toBe(76)
     expect(response.laboratory.projects).toEqual([])
   })
 })
@@ -197,7 +204,7 @@ describe('case 3: two full Laboratories — the shared project reads identically
   let world: ReturnType<typeof p13bTwoLabWorld>
   beforeAll(() => { world = p13bTwoLabWorld() }, 240_000)
 
-  it('dispatches 4+4 sound assign rows through the bridge on both Laboratories, funds the full $80,000 ceiling through the bridge\'s own budget row (the S2-T6 gap that used to cap this menu at $40,000 was closed 2026-09-16 — the menu now reaches 60,000/80,000) and begins through the bridge; before the first tick both pages already report companion test 4 case (i) (7 funded weeks remain, 0 of 64 verified units); one bridge-advanced week reproduces case (i) exactly (output 9.75, units 1,560,000) on both pages', () => {
+  it('forecasts and credits the skill-rated contributions of two fully staffed, fully funded laboratories on both pages', () => {
     const [lab1, lab2] = world.laboratoryFacilityIds
     const ids = world.candidateIds
     const rl1 = rowLabId(world.state, lab1), rl2 = rowLabId(world.state, lab2)
@@ -225,9 +232,13 @@ describe('case 3: two full Laboratories — the shared project reads identically
     dispatch(session, building1, `run-${projectId}`)
     const staged = required(session.gameState.technology.projects.find(p => p.id === projectId), 'sound project absent after begin')
     const stagedQuote = researchWeekQuote(session.gameState, staged)
+    const raws = [fullyFundedLabUnits(world.state, staged.technologyId, ids.slice(0, 4)), fullyFundedLabUnits(world.state, staged.technologyId, ids.slice(4, 8))] as const
+    const expectedUnits = 8 * Math.max(...raws) + 5 * Math.min(...raws)
+    const output = expectedUnits / PROJECT_UNIT
+    const weeks = Math.ceil(64 / output)
     expect(stagedQuote.spend).toBe(80_000) // companion test 4 case (i): the full 8-seat ceiling, now reached through the bridge itself
-    expect(stagedQuote.output).toBe(9.75)
-    expect(stagedQuote.remainingWeeks).toBe(7)
+    expect(stagedQuote.output).toBe(output)
+    expect(stagedQuote.remainingWeeks).toBe(weeks)
 
     // Before the first tick, both pages already report the pre-work shape (case 9's requirement).
     for (const [laboratoryFacilityId, buildingId] of [[lab1, building1], [lab2, building2]] as const) {
@@ -236,17 +247,17 @@ describe('case 3: two full Laboratories — the shared project reads identically
       expect(beforeProject.work).toBe(64)
       expect(beforeProject.verifiedWork).toBe(0)
       expect(beforeProject.progressLabel).toMatch(/^0 of 64/)
-      expect(beforeProject.estimateLabel).toMatch(/7 funded weeks remain/)
+      expect(beforeProject.estimateLabel).toContain(`${weeks} funded weeks remain`)
     }
 
     const ticked = tick(session.gameState)
     const tickedProject = required(ticked.technology.projects.find(p => p.id === projectId), 'sound project absent after the first tick')
     const receipt = required(tickedProject.weeks.at(-1), 'no receipt recorded after the first tick')
     expect(receipt.spend).toBe(80_000)
-    expect(receipt.units).toBe(1_560_000) // 8*120,000 + 5*120,000, test 4 case (i)
+    expect(receipt.units).toBe(expectedUnits)
     expect(receipt.labs).toEqual(expect.arrayContaining([
-      { laboratoryFacilityId: lab1, seatTalentIds: ids.slice(0, 4), spend: 40_000, rawUnits: 120_000 },
-      { laboratoryFacilityId: lab2, seatTalentIds: ids.slice(4, 8), spend: 40_000, rawUnits: 120_000 },
+      { laboratoryFacilityId: lab1, seatTalentIds: ids.slice(0, 4), spend: 40_000, rawUnits: raws[0] },
+      { laboratoryFacilityId: lab2, seatTalentIds: ids.slice(4, 8), spend: 40_000, rawUnits: raws[1] },
     ]))
     expect(receipt.labs).toHaveLength(2)
 
@@ -256,26 +267,26 @@ describe('case 3: two full Laboratories — the shared project reads identically
       const project = required(lab.projects.find(p => p.projectId === projectId), `sound project absent on ${laboratoryFacilityId} after the first tick`)
       expect(project.laboratoryFacilityIds).toEqual([lab1, lab2].slice().sort())
       expect(project.weekly).toEqual({
-        ceiling: 80_000, usable: 80_000, seats: 8, output: 9.75, units: 1_560_000,
+        ceiling: 80_000, usable: 80_000, seats: 8, output, units: expectedUnits,
         labs: expect.arrayContaining([
-          { laboratoryFacilityId: lab1, seats: 4, spend: 40_000, rawUnits: 120_000 },
-          { laboratoryFacilityId: lab2, seats: 4, spend: 40_000, rawUnits: 120_000 },
+          { laboratoryFacilityId: lab1, seats: 4, spend: 40_000, rawUnits: raws[0] },
+          { laboratoryFacilityId: lab2, seats: 4, spend: 40_000, rawUnits: raws[1] },
         ]),
       })
       expect(project.weekly.labs).toHaveLength(2)
       expect(project.cooperationLabel).toMatch(/Two Laboratories/)
       expect(project.cooperationLabel).toMatch(/0\.625/)
       expect(project.cooperationLabel).toMatch(/\$40,000/)
-      expect(project.cooperationLabel).toMatch(/120000 raw/) // raw units are printed unformatted (no thousands separator), unlike dollar spend
+      for (const raw of raws) expect(project.cooperationLabel).toContain(`${raw} raw`)
       const lastReceipt = required(project.receipts.at(-1), `no receipt published on ${laboratoryFacilityId} after the first tick`)
-      expect(lastReceipt.units).toBe(1_560_000)
+      expect(lastReceipt.units).toBe(expectedUnits)
       expect(lastReceipt.labs).toHaveLength(2)
     }
     // The retained top-level S1b members describe the sound project from its
     // HOME Laboratory (lab1, per bridge/laboratory.ts's own project lookup);
     // every seat row on that page carries its own laboratoryFacilityId.
     const lab1Page = labPage(nextSession, building1, nextRequestId('after-top'))
-    expect(lab1Page.weekly.output).toBe(9.75)
+    expect(lab1Page.weekly.output).toBe(output)
     for (const seat of lab1Page.seats) expect(seat.laboratoryFacilityId).toBe(lab1)
     expect(new Set(lab1Page.seats.map(s => s.talentId))).toEqual(new Set(ids.slice(0, 4)))
   }, 60_000)
@@ -285,7 +296,7 @@ describe('case 4: two technologies staffed on one Laboratory', () => {
   let world: ReturnType<typeof p13bTwoLabWorld>
   beforeAll(() => { world = p13bTwoLabWorld() }, 240_000)
 
-  it('lists two projects rows in stable id order; every project\'s progressLabel names its own verifiedWork/work; each fully-funded 2-seat project\'s cooperationLabel reads "One Laboratory: 2 seats" with the real $20,000/60,000 figures; the fifth assign for EITHER technology on this Laboratory is refused with "four seats"', () => {
+  it('shows each project’s rated output and progress on a shared laboratory and refuses a fifth scientist', () => {
     const [, lab2] = world.laboratoryFacilityIds
     const ids = world.candidateIds
     const rl2 = rowLabId(world.state, lab2)
@@ -309,7 +320,8 @@ describe('case 4: two technologies staffed on one Laboratory', () => {
       expect(project.progressLabel).toMatch(new RegExp(`^${String(project.verifiedWork)} of ${String(entry.work)}`))
       expect(project.cooperationLabel).toMatch(/One Laboratory: 2 seats/)
       expect(project.cooperationLabel).toMatch(/\$20,000 usable/)
-      expect(project.cooperationLabel).toMatch(/60000 raw units\/week/) // raw units are printed unformatted (no thousands separator), unlike dollar spend
+      const scientistIds = project.technologyId === 'synchronized-sound' ? ids.slice(0, 2) : ids.slice(2, 4)
+      expect(project.cooperationLabel).toContain(`${fullyFundedLabUnits(world.state, entry.id, scientistIds)} raw units/week`)
     }
 
     const fifthCandidate = ids[4]!

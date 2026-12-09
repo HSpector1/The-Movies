@@ -86,8 +86,8 @@ export function greenlightWith(state: GameState, crew: FilmCrew): { state: GameS
 }
 
 /** About 440 real ticks; callers cache and deep-copy. */
-export function buildSeasonWorld(): SeasonRoute {
-  let state = advanceTo(fund(p13aGeneratedStudio(SEED)), 416)
+export function buildSeasonWorld(seed: string = SEED): SeasonRoute {
+  let state = advanceTo(fund(p13aGeneratedStudio(seed)), 416)
   const taken = new Set<string>()
   const pick = (role: CreativeRole): string => {
     const signed = sign(state, role, taken)

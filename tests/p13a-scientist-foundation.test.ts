@@ -9,8 +9,9 @@ import { SKILL_ORDER } from '../src/core/tuning.js'
 
 // Independently emitted from an archive of the accepted product 592e926bfbf4574d
 // (whole src/core dependency tree), before this implementation. Only the P13
-// additive research profile is removed from the candidate comparison. The D4
-// soundRequired correction is excluded explicitly and proved separately below.
+// additive research profile is removed from each person. P14C.1 stores the floor
+// of the original drawn age on talent and retains that draw in genesis provenance.
+// The D4 soundRequired correction is excluded explicitly and proved separately below.
 const ACCEPTED = [
   ['p13a-person-regression-1', '16857a2609206c58bfb34ba3be7b67d95276e5c96048c5674cb5987aa8a94a17'],
   ['p13a-person-regression-2', 'd71583f6fc04af2d251e2010ca6725e6bcc0104fb727d3735155aa5235df01b8'],
@@ -28,7 +29,15 @@ function acceptedPerson(person: ReturnType<typeof generateScientist>) {
 describe('P13A Scientist identity and employment foundation', () => {
   it.each(ACCEPTED)('preserves accepted people, concepts, market, era and RNG for %s', (seed, digest) => {
     const state = generateWorld(seed)
-    const data = { talent: state.talent.map(acceptedPerson), concepts: state.concepts, market: state.market, era: { televisionCompetition: state.era.televisionCompetition, censorship: state.era.censorship, costScale: state.era.costScale }, rngState: state.rngState }
+    const people = state.talent.map((person, index) => {
+      const anchor = state.talentProvenance.rows[index]
+      if (anchor?.kind !== 'authored_exact_week' || anchor.personId !== person.id || anchor.entryWeek !== 0) {
+        throw new Error(`Missing genesis age for ${person.id}`)
+      }
+      expect(person.age).toBe(Math.floor(anchor.ageAtEntry))
+      return { ...acceptedPerson(person), age: anchor.ageAtEntry }
+    })
+    const data = { talent: people, concepts: state.concepts, market: state.market, era: { televisionCompetition: state.era.televisionCompetition, censorship: state.era.censorship, costScale: state.era.costScale }, rngState: state.rngState }
     expect(createHash('sha256').update(JSON.stringify(data)).digest('hex')).toBe(digest)
     expect(state.talent).toHaveLength(60)
     expect(state.era.soundRequired).toBe(false)

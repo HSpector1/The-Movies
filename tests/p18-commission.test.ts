@@ -18,6 +18,7 @@ import { permittedBidderRefusal } from '../src/core/rightsFinance.js'
 import { validatedLiveProfessionContext } from '../src/core/save.js'
 import { tick } from '../src/core/tick.js'
 import { STABLE } from './helpers/p16-fixtures.js'
+import { buildSeasonWorld } from './helpers/p18-season-world.js'
 import { assertNoDoubleBookedResourceSlots, occupiedResourceSlots } from '../src/core/occupancy.js'
 import type { GameState } from '../src/core/types.js'
 import { sellTitle } from './helpers/p17-route.js'
@@ -248,9 +249,11 @@ describe('P18 commission — shared capacity and availability through the film o
     // RED at 5710f748: buyerOperations did not count the season's hold, so the allocator seated the picture on it.
     // STABLE readers, disclosed: they decide only the condition gates (stable, no loan), never the allocator verdict
     // under test. Retention is the explicit empty choice so the consent ask does not move with the consideration.
-    let full = commissioned(route)
+    // This seed has an operating rival with a picture in development in the current talent market.
+    const capacityRoute = buildSeasonWorld('p18-lot-capacity-2')
+    let full = commissioned(capacityRoute)
     const capacity = full.operations.facilities.filter((f) => f.capability === 'development-casting').reduce((n, f) => n + f.capacity, 0)
-    for (const crew of route.crews) if (occupiedResourceSlots(full, { capability: 'development-casting' }).size < capacity) full = greenlightWith(full, crew).state
+    for (const crew of capacityRoute.crews) if (occupiedResourceSlots(full, { capability: 'development-casting' }).size < capacity) full = greenlightWith(full, crew).state
     const claims = [...occupiedResourceSlots(full, { capability: 'development-casting' }).values()].flat()
     expect(claims.length, 'premise: the season and films hold every Development & Casting slot').toBe(capacity)
     expect(claims.filter((c) => c.owner === 'tvSeason').map((c) => c.ownerId)).toEqual([season(full).seasonId])

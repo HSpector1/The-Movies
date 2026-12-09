@@ -92,6 +92,7 @@ import {
   // NEVER recompute from raw actual skills — always call these public functions).
   roleOVR,
   scoutingReport,
+  prospectArrivalWeeks,
   roleTier,
   projectFit,
   expectedPerformance,
@@ -4734,6 +4735,7 @@ export function toTalentProfile(
   t: Talent,
   seed: string,
   engaged: Map<string, TalentAssignmentView>,
+  arrivalWeek: number | null = null,
 ): TalentProfile {
   const primary = ROLE_TO_DISCIPLINE[t.role]
   const assignment = engaged.get(t.id) ?? null
@@ -4761,7 +4763,7 @@ export function toTalentProfile(
     workEthic: t.workEthic,
     workEthicLabel: workEthicLabel(t.workEthic),
     disciplines: (t.role === 'scientist' ? PERSON_DISCIPLINE_ORDER : DISCIPLINE_ORDER).map((d) => disciplineSummary(t, d, seed, primary)),
-    scouting: scoutingReport(t, seed),
+    scouting: scoutingReport(t, seed, arrivalWeek),
     genreExperience: genreExp,
     careerIdentity: careerIdentity(t), // RULING B: capability vs credited identity
   }
@@ -4791,7 +4793,8 @@ export function talentCareerIdentity(state: GameState, id: string): CareerIdenti
 // The whole roster as read-only Hub profiles (ascending talent id = worldgen order).
 export function talentHubRoster(state: GameState): TalentProfile[] {
   const engaged = engagedTalentIds(state)
-  return state.talent.map((t) => toTalentProfile(t, state.seed, engaged))
+  const arrivals = prospectArrivalWeeks(state)
+  return state.talent.map((t) => toTalentProfile(t, state.seed, engaged, arrivals.get(t.id)))
 }
 
 // A single talent's profile, or undefined if the id is unknown.
@@ -4799,7 +4802,7 @@ export function talentProfile(state: GameState, id: string): TalentProfile | und
   const t = findTalent(state, id)
   if (!t) return undefined
   const engaged = engagedTalentIds(state)
-  return toTalentProfile(t, state.seed, engaged)
+  return toTalentProfile(t, state.seed, engaged, prospectArrivalWeeks(state).get(t.id))
 }
 
 // ── Cross-role assessment (D-9.9) ─────────────────────────────────────────────
@@ -8187,3 +8190,5 @@ export type {
   WarningSeverity,
 } from '../../../src/core/index.ts'
 export { campaignDate } from '../../../src/core/index.js'
+
+export { prospectArrivalWeeks }

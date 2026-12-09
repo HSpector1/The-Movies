@@ -105,6 +105,11 @@ describe('P13B-S8 rival Scientist staffing witness (1305-F amendment 2 suspected
       .map((i) => state.hollywood!.employment[i]!)
       .filter((e) => e.studioId === r01.studioId && state.talent.find((t) => t.id === e.terms.talentId)?.role === 'scientist')
       .map((e) => e.terms.talentId)
+    const rated = state.technology.projects.find(p => p.studioId === r01.studioId && p.technologyId === 'synchronized-sound')!
+    expect(rated.seats).toHaveLength(4)
+    expect(rated.seats.every(seat => (seat.researchRating ?? 0) > 0)).toBe(true)
+    expect(rated.weeks[0]!.labs![0]!.rawUnits).toBe(4 * 20_000 + rated.weeks[0]!.spend +
+      rated.seats.reduce((sum, seat) => sum + seat.researchRating! * 200, 0))
     expect(employedScientistIds).toHaveLength(4) // the 1308-Q measured fact, state week 266
   })
 

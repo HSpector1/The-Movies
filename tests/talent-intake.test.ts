@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { exportSave, hiringMarketView, importSave, makeSave, migrateToLive, roleOVR, scoutingReport, tick } from '../src/core/index.js'
+import { exportSave, hiringMarketView, importSave, makeSave, migrateToLive, prospectArrivalWeeks, roleOVR, scoutingReport, tick } from '../src/core/index.js'
 import { openTalentIntake } from '../src/core/talentIntake.js'
 import { industryManagedStudio } from './helpers/p16-fixtures.js'
 
@@ -51,6 +51,12 @@ it('replenishes a full industry annually, occasionally introduces a famous cross
   expect(state.talent.filter(person => person.id.startsWith('intake-2-'))).toHaveLength(4)
   const arrivals = state.talent.filter(p => p.id.startsWith('intake-3-'))
   expect(arrivals).toHaveLength(5)
+  expect(prospectArrivalWeeks(state).get('intake-3-comedy')).toBe(156)
+  expect(prospectArrivalWeeks(state).get('intake-0-comedy')).toBe(0)
+  expect(scoutingReport(state.talent.find(person => person.id === 'intake-0-comedy')!, state.seed).biography)
+    .toBe(scoutingReport(original.find(person => person.id === 'intake-0-comedy')!, state.seed).biography)
+  expect(scoutingReport(original.find(person => person.id === 'intake-0-comedy')!, state.seed).biography)
+    .not.toBe(scoutingReport(original.find(person => person.id === 'intake-0-drama')!, state.seed).biography)
   const nextCrossover = arrivals.find(p => p.fame >= 40)!
   expect(scoutingReport(nextCrossover, state.seed).originLabel).not.toBe(scoutingReport(crossover, state.seed).originLabel)
   expect(openTalentIntake(state)).toBe(state)

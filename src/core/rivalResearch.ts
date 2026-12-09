@@ -255,7 +255,7 @@ export function advanceRivalResearch(state: GameState, h: HollywoodState, busine
         let next: GameState
         try {
           next = assignSeat(working(), studioContext(working(), business.studioId),
-            { laboratoryFacilityId: laboratory.id, scientistId: employment.terms.talentId, technologyId: row.technologyId })
+            { laboratoryFacilityId: laboratory.id, scientistId: employment.terms.talentId, technologyId: row.technologyId, useScientistRatings: true })
         } catch { break }
         technology = next.technology
         appendReceipt(h, { week, studioId: business.studioId, kind: 'researchSeatAssigned', projectId, talentId: employment.terms.talentId })

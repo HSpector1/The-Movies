@@ -122,6 +122,8 @@ export function TalentProfileDrawer({
           </button>
         </div>
 
+        {profile.scouting?.biography && <p className="card">{profile.scouting.biography}</p>}
+
         {/* Overview — the distinct axes a player must be able to tell apart. */}
         <div className="card">
           <table className="data" data-testid="talent-profile-overview">

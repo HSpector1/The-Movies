@@ -1740,7 +1740,7 @@ export type { GameStateV37 } from './types.js'
 // P14C.2b (record 806 §8.4)
 export { openMarketCaseFor } from './talentMarket.js'
 export { campaignDate } from './calendar.js'
-export { SYNCHRONIZED_SOUND, researchWeekQuote, playerTechnologyAccess, technologyAccess, validateTechnologyV2, validateTechnologyV3, liftTechnologyV2, liftTechnologyV3 } from './technology.js'
+export { SYNCHRONIZED_SOUND, scientistResearchRating, researchWeekQuote, playerTechnologyAccess, technologyAccess, validateTechnologyV2, validateTechnologyV3, liftTechnologyV2, liftTechnologyV3 } from './technology.js'
 export { adoptionQuote, equipmentAssets } from './technologyAdoption.js'
 export type { AdoptionQuote, AdoptionRequest } from './technologyAdoption.js'
 export { productionTechnologyView } from './technologyProduction.js'
@@ -1861,7 +1861,7 @@ export type { ContinuationType, LineageEdge, LineageEdgeType, PropertyMeter, Fra
 // ASTRA Sprint 22 (review finding 1): the browser's release-commit review must see continued (absorbed) pictures too.
 export { buyerOperatedProductions } from './continuedWork.js'
 
-export { scoutingReport } from './scouting.js'
+export { scoutingReport, prospectArrivalWeeks } from './scouting.js'
 export type { StaffScoutingReport } from './scouting.js'
 
 export { CROSSOVER_BACKGROUNDS, crossoverTalentInput, type CrossoverBackground } from './crossoverTalent.js'

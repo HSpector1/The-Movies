@@ -12,6 +12,7 @@
 // canvas cannot expose a reliable accessibility tree. Neither surface owns GameState:
 // they emit identity/intent and the host dispatches only engine-projected commands.
 
+import { prospectArrivalWeeks } from '../engine/adapter.ts'
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type {
   ActionOutcome,
@@ -66,6 +67,7 @@ import {
   type LotCastingReviewPanelFeedback,
 } from './LotCastingReviewPanel.tsx'
 import { moneyExact } from '../format.ts'
+import { hasPlacedLaboratory } from '../engine/laboratory.ts'
 import type {
   AttentionState,
   BuildingId,
@@ -1028,6 +1030,8 @@ export function StudioLotScreen({
 }: Props) {
   useLayoutEffect(() => onPresentationMount?.(), [onPresentationMount])
 
+  const arrivalFrom = Math.max(0, state.market.tick - 3)
+  const recentArrivals = [...prospectArrivalWeeks(state).values()].filter(week => week >= arrivalFrom && week <= state.market.tick).length
   const advanceFeedback = cadenceFeedback?.kind === 'week'
     ? cadenceFeedback
     : cadenceFeedback === null
@@ -6452,6 +6456,7 @@ export function StudioLotScreen({
           inspectorScriptBoardView(state),
         )
       : null
+  const laboratorySelected = buildingInspector !== null && hasPlacedLaboratory(state, buildingInspector.buildingId)
   const buildingInspectorCommand =
     buildingInspector?.commandOperation?.currentCommand ?? null
   const buildingInspectorCommandProductionId =
@@ -6810,10 +6815,11 @@ export function StudioLotScreen({
             onClick={() => {
               if (worldInputSuspendedRef.current) return
               // The ONLY way a building reaches a deep screen now: an explicit choice.
-              dispatchRoute(buildingActionFor(buildingInspector.buildingId))
+              if (laboratorySelected) onNavigateRef.current({ kind: 'laboratory', buildingId: buildingInspector.buildingId })
+              else dispatchRoute(buildingActionFor(buildingInspector.buildingId))
             }}
           >
-            Open {buildingInspector.deepLabel} details
+            {laboratorySelected ? 'Manage research' : 'Open ' + buildingInspector.deepLabel + ' details'}
           </button>
         </div>
       )
@@ -8540,6 +8546,12 @@ export function StudioLotScreen({
               </span>
             )}
           </div>
+          {recentArrivals > 0 && <button type="button" className="ghost" disabled={worldInputSuspended}
+            onPointerDown={containWorldInput} onMouseDown={containWorldInput} onTouchStart={containWorldInput}
+            onClick={() => { if (!worldInputSuspendedRef.current) onNavigateRef.current({ kind: 'hiring',
+              arrivalPeriod: { from: arrivalFrom, to: state.market.tick } }) }}>
+            {recentArrivals} new {recentArrivals === 1 ? 'prospect' : 'prospects'}
+          </button>}
           <button
             type="button"
             className="ghost"
@@ -9641,6 +9653,15 @@ export function StudioLotScreen({
                 </button>
               </li>
             )}
+            {tycoon && state.placement.facilities.filter(p => p.blueprintId === 'research-laboratory' && p.installation === undefined).map(lab => {
+              const id = placedBuildingId(lab.id)
+              return <li key={id}><button type="button" className="lot-nav-item" data-testid={'lot-nav-' + id}
+                ref={node => { companionButtonRefs.current[id] = node }} disabled={worldInputSuspended}
+                aria-current={selected === id ? 'true' : undefined} onClick={() => activate(id)}>
+                <span className="lot-nav-name">Research Laboratory</span>
+                <span className="lot-nav-state">Lot position {lab.origin.gx}, {lab.origin.gy}</span>
+              </button></li>
+            })}
             {rows.map((row) => {
               const isSemanticStage7Selection =
                 row.id === 'stage-a' &&
