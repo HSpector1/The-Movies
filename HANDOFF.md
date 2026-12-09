@@ -24,7 +24,7 @@ Projection 83 pairs the [engine and browser](https://github.com/HSpector1/The-Mo
 
 In Chrome, wrestler Hedy Brandt signed for 52 weeks with a $120,748 bonus and $670,800 guaranteed salary. On Mac, recording artist Riley King’s concert delayed the supporting-role tape for *The Crimson Archipelago* until week 4. The studio received a 48/100 result (42–54) in week 5, then signed Riley for 104 weeks at $15,241 per week with a $142,659 bonus. [Mac tape after reopening](docs/design/crossover-signed-tape-mac.png) · [Chrome employee roster](docs/design/crossover-signed-roster-chrome.png)
 
-The full browser suite passed 2,791 tests with five skipped. All 78 bridge consumer checks passed. The native build passed 565 EditMode tests, one PlayMode test and deep signing checks. All 184 files in the installed player matched the staged build. The migration test restores a genuine working week-525 campaign and its week-500 named save from projection 82.
+The full browser suite passed 2,791 tests with five skipped. The Part selector regression uses an anchored accessible name compatible with the project’s Testing Library types. All 78 bridge consumer checks passed. The native build passed 565 EditMode tests, one PlayMode test and deep signing checks. All 184 files in the installed player matched the staged build. The migration test restores a genuine working week-525 campaign and its week-500 named save from projection 82.
 
 ## Previous releases
 

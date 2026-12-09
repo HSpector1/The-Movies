@@ -63,7 +63,7 @@ describe('crossover auditions on the free-agent comparison', () => {
     const row = within(screen.getByTestId(`hiring-card-${artist.id}`))
     expect(row.getByRole('button', { name: 'Invite Riley King to audition' })).toBeDisabled()
     fireEvent.change(screen.getByLabelText('Ready screenplay'), { target: { value: projectId } })
-    fireEvent.change(screen.getByRole('combobox', { name: 'Part', exact: true }), { target: { value: slot } })
+    fireEvent.change(screen.getByRole('combobox', { name: /^Part$/ }), { target: { value: slot } })
     expect(screen.getByLabelText('First scouting column')).toBeEnabled()
     expect(row.getByRole('button', { name: 'Review terms' })).toBeEnabled()
     fireEvent.click(row.getByRole('button', { name: 'Invite Riley King to audition' }))
