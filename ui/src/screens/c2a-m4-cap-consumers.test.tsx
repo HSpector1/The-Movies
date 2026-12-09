@@ -20,6 +20,9 @@ import { Dashboard } from './Dashboard.tsx'
 import {
   cycleInclusiveBreakEvenGross,
   greenlight,
+  hiringMarketCards,
+  signContractAction,
+  staffJobTitle,
   requiredNegative,
 } from '../engine/adapter.ts'
 import type { DraftPackage, GameState } from '../engine/adapter.ts'
@@ -60,6 +63,7 @@ function pickFirstEligible(pickerTestId: string) {
   const button = within(picker)
     .getAllByRole('button')
     .find((candidate) => candidate.hasAttribute('aria-pressed') && !(candidate as HTMLButtonElement).disabled)!
+  if (!button) throw new Error(pickerTestId + " has no eligible hire")
   fireEvent.click(button)
 }
 
@@ -105,6 +109,17 @@ describe('C2a-M4 — the break-even second line counts the films that actually s
     }
     expect(state.studio.activeProductions.length).toBe(2)
 
+    // The founding roster staffs two films. Hire the additional seats so that
+    // this test of a third package never depends on a weekly freelancer draw.
+    for (const role of ['director', 'actor', 'craft']) {
+      const hire = hiringMarketCards(state).find(card =>
+        card.profile.role === role && card.employment.offerOptions.length > 0 &&
+        (role !== 'craft' || staffJobTitle(card.profile) === 'Crew'))
+      if (!hire) throw new Error('No third-picture hire for ' + role)
+      const signed = signContractAction(state, hire.profile.id, 52)
+      if (!signed.ok) throw new Error(signed.error)
+      state = signed.next
+    }
     openBudgetStep(state)
     const committed = committedOnScreen()
     const shared = cycleInclusiveBreakEvenGross(state, committed, { concurrency: 3 })

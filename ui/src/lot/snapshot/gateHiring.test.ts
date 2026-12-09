@@ -137,12 +137,12 @@ describe('Gate Hiring adapter authority', () => {
     })
   })
 
-  it('keeps the known freelancer-overlap/no-offer Hiring row out of Gate truth', () => {
+  it('keeps dual-listed one-film freelancers on Hiring and outside contract-only Gate visitors', () => {
     const state = generateWorld('audit-7')
-    const first = hiringMarketCards(state)[0]!
+    const first = hiringMarketCards(state).find(card => card.employment.status === 'availableFreelancer')!
 
-    expect(first.employment.status).toBe('availableFreelancer')
-    expect(first.employment.offerOptions).toEqual([])
+    expect(first).toBeDefined()
+    expect(first.employment.offerOptions.length).toBeGreaterThan(0)
     expect(gateHiringEligibleCards(state)?.some((card) => card.profile.id === first.profile.id)).toBe(false)
     expect(
       studioLotSnapshot(state).gateHiringMarket?.candidates.some(

@@ -162,7 +162,7 @@ describe('P04A.2 — the credited writer of an active picture, drafting the next
     // appears in neither.
     const busy = busyTalentIds(state)
     const engagedIds = new Set(
-      state.talent.filter((talent) => !studioVisible(state, talent.id)?.available).map((t) => t.id),
+      state.talent.filter((talent) => studioVisible(state, talent.id)?.available === false).map((t) => t.id),
     )
     expect([...engagedIds].sort()).toEqual([...busy].sort())
     expect(busy.has(production.directorId)).toBe(true)

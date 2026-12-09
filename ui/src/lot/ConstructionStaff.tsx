@@ -15,7 +15,7 @@ export function ConstructionStaff({ state, placementId, disabled, onCommit, onHi
   const person = active && state.talent.find(p => p.id === active.talentId)
   const quote = offers.find(o => o.talentId === review?.talentId)
   const current = review && review.before === state
-  function confirm() {
+  function commitStaffChange() {
     if (!review || !current || disabled) return
     const action: ConstructionStaffAction = review.talentId
       ? { kind: 'assignConstructionBuilder', placementId, talentId: review.talentId }
@@ -43,7 +43,7 @@ export function ConstructionStaff({ state, placementId, disabled, onCommit, onHi
         {' '}{moneyExact(quote.capexPaid)} capital already paid. Your existing {moneyExact(quote.weeklyWage)}/week payroll covers the work.
         {' '}Extra charge today {moneyExact(0)}. The building costs {moneyExact(quote.weeklyOperatingCost)}/week from opening. Idle set repairs resume in week {quote.throughWeekExclusive}.</p>
         : <p>Return {person?.name} to idle set repairs this week. Work already completed stays with the site. Opening moves to week {constructionBuilderWithdrawalWeek(state, placementId)}.</p>}
-      <button disabled={disabled} onClick={confirm}>{quote ? 'Confirm Builder assignment' : 'Confirm return to set repairs'}</button>
+      <button disabled={disabled} onClick={commitStaffChange}>{quote ? 'Confirm Builder assignment' : 'Confirm return to set repairs'}</button>
       <button disabled={disabled} onClick={() => setReview(null)}>Cancel</button>
     </div>}
     {review && !current && <p role="status">The studio has changed. Review the current schedule before confirming.</p>}

@@ -52,7 +52,7 @@ export function Laboratory({ state, buildingId, onChange, onBack }: {
     if (review) (choiceButtons.current.get(review.id) ?? decisionHeading.current)?.focus()
   }
 
-  function confirm() {
+  function commitDecision() {
     if (!review || !current) return
     const result = confirmLaboratoryDecision(state, buildingId, review.id)
     if (!result.ok) { setError(result.error); return }
@@ -100,7 +100,7 @@ export function Laboratory({ state, buildingId, onChange, onBack }: {
               {current.quote?.components.map((line, i) => <div key={i}>{line.label} · {moneyExact(line.cost)}</div>)}
               {current.quote?.total !== undefined && <strong>Total {moneyExact(current.quote.total)}</strong>}
               {current.quote?.refund !== undefined && <strong>Refund {moneyExact(current.quote.refund)}</strong>}
-              <button className="primary" onClick={confirm} disabled={!current.enabled}>Confirm decision</button>
+              <button className="primary" onClick={commitDecision} disabled={!current.enabled}>Confirm decision</button>
             </> : <p>The campaign changed. Review the current decision and its terms.</p>}
             <button onClick={closeReview}>Back to decisions</button>
           </section>}

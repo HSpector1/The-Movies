@@ -42,7 +42,10 @@ describe('D-11.A — Star Power and age display as whole numbers', () => {
     const { container } = render(<StudioRoster state={s} onChange={() => {}} onBack={() => {}} />)
     const text = container.textContent ?? ''
     expect(text).not.toContain(String(t.fame)) // no long fractional Star Power
-    expect(text).toContain(`Star power: ${Math.round(t.fame)}`)
+    const table = screen.getByRole('table', { name: 'My Studio employees' })
+    const column = within(table).getAllByRole('columnheader').findIndex(th => th.textContent === 'Star power')
+    const person = screen.getByTestId('roster-card-' + t.id)
+    expect(within(person).getByRole('row').children[column]?.textContent).toBe(String(Math.round(t.fame)))
   })
 
   it('no player-facing screen emits a long floating-point value (4+ decimals)', () => {
