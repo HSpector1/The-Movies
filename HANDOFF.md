@@ -24,13 +24,13 @@ The 79 browser suite passed 2,781 tests with five skips. Mac passed 22 Build/app
 
 ## In progress
 
-December 9. The Mac playtest is running on a disposable copy of the M5 week-428 campaign under `~/Studio-Roster/checks/d03-dec9`. Public development for T03 started from d2391552c. Core research and stage setup are on `t03-research`, bridge compatibility on `t03-wire`, and shared laboratory presentation and integration on `expansion-80`. The release player profile remains at projection 79. Record results against D03 and T03 as each lands.
+T03 adds programmable lighting cues from the facility catalogue. Integration is in `~/Studio-Roster/expansion-80`, core development in `t03-research` and compatibility in `t03-wire`. The released player remains at projection 79. Update T03 after checking the integrated engine, public player controls, genuine outgoing campaign and rebuilt Unity player.
 
 ## Next work
 
-D03 in Chrome commissioned *The Long Night* in week 428, delivered in week 441, earned and received $600,000, then reloaded with distribution through week 492. The prepared $30 million studio used player controls from commission onward. The first run reached one unit and then exceeded the former four-minute test budget. The full journey passed in 5.2 minutes with an eight-minute limit. [Played result](docs/design/limited-season-delivered.png)
+D03 is complete. From the prepared $30 million week-428 studio, Chrome and the packaged Mac commissioned *The Long Night*, delivered all twelve units in week 441 and collected the full $600,000. A fresh Mac process recovered the same season, payment and rights through week 492. [Browser delivery](docs/design/limited-season-delivered.png) · [Mac after relaunch](docs/design/limited-season-mac.png). Local before/after evidence is in `~/Studio-Roster/checks/d03-dec9`.
 
-For television, finish D03's delivered-season proof on the packaged Mac using a disposable funded campaign. D04a then covers the first pilot, returning cast decision and recast. P19 is the adult talent milestone for role-based invitations and auditions. The youth program and owned channel each have their own source, rules and acceptance criteria. [Recovered plan and source index](docs/design/OWNER-ROLLOUT.md#recovered-stars-tv-and-expansion-plans)
+D04a covers the first TV pilot, returning cast decision and recast. P19 is the adult talent milestone for role-based invitations and auditions. The youth program and owned channel each have their own source, rules and acceptance criteria. [Recovered plan and source index](docs/design/OWNER-ROLLOUT.md#recovered-stars-tv-and-expansion-plans)
 
 T03 adds a third research technology with prerequisites. L03 adds editable roads. F01 needs a client release of an original after catalogue exhaustion. H10 needs the owner’s own playtest. Run `npm run proof:background-career` for the existing extra-to-lead career. [Full rollout](docs/design/OWNER-ROLLOUT.md)
 
