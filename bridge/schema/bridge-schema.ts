@@ -1654,7 +1654,7 @@ const StudioCastingBoardSnapshot = object('StudioCastingBoardSnapshot', {
 
 const StudioCastingSnapshot = object('StudioCastingSnapshot', {
   mode: enumeration(['legacy', 'managed']),
-  /** Null outside a managed screenplay studio (legacy mode or an open founding draft). */
+  /** Founded industry studios publish hiring even before enabling casting sessions. */
   board: nullable(reference('StudioCastingBoardSnapshot', StudioCastingBoardSnapshot)),
 })
 

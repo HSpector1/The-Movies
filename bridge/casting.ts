@@ -309,15 +309,21 @@ function expiryNotices(state: GameState): BridgeCastingExpiryNoticeSnapshot[] {
     })
 }
 
-/**
- * The role-first Casting board the Unity client renders. `board` is null
- * outside a managed screenplay studio (legacy mode, or an open founding
- * draft) — the client then shows the authored world and offers nothing,
- * exactly like `developmentProjection`.
- */
+/** Operating studios can sign staff before activating camera tests or screenplay packaging. */
 export function castingProjection(state: GameState): BridgeCastingSnapshot {
-  if (state.castingSessions.mode !== 'managed' || state.founding !== null) {
-    return { mode: state.castingSessions.mode, board: null }
+  const mode = state.castingSessions.mode
+  if (state.founding !== null || (mode !== 'managed' && (!state.hollywood || !state.economyEngagedEver))) {
+    return { mode, board: null }
+  }
+  const market = {
+    hiringCandidates: hiringMarketView(state).map(view => hiringCandidateSnapshot(state, view)),
+    freelancerMarketRefreshWeek: freelancerMarketRefreshWeek(state),
+  }
+  if (mode !== 'managed') {
+    return { mode, board: {
+      capacityLine: 'Development & Casting sessions are inactive.',
+      projects: [], expiryNotices: [], ...market,
+    } }
   }
   const sessionsBoard = castingSessionsReadModel(state)
   const packageModel = castingPackageReadModel(state)
@@ -364,11 +370,9 @@ export function castingProjection(state: GameState): BridgeCastingSnapshot {
       `${capacity.capacity === 1 ? 'slot' : 'slots'} available.`,
     projects,
     expiryNotices: expiryNotices(state),
-    // P05A.3 §8/§13: the signable market + the authoritative rotation week.
-    hiringCandidates: hiringMarketView(state).map((view) => hiringCandidateSnapshot(state, view)),
-    freelancerMarketRefreshWeek: freelancerMarketRefreshWeek(state),
+    ...market,
   }
-  return { mode: 'managed', board }
+  return { mode, board }
 }
 
 // ── The casting-draft seam ────────────────────────────────────────────────

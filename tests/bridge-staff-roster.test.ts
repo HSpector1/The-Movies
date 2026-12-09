@@ -3,10 +3,32 @@ import { PROTOCOL_VERSION, SCHEMA_ID } from '../bridge/protocol.ts'
 import { BRIDGE_SCHEMA } from '../bridge/schema/bridge-schema.ts'
 import { parseWireValue } from '../bridge/schema/runtime.ts'
 import { BridgeSession } from '../bridge/session.ts'
+import { castingProjection } from '../bridge/casting.ts'
+import { hiringMarketView } from '../src/core/index.js'
+import { newGame } from '../ui/src/engine/adapter.ts'
+import { newFoundedGame, newHistoricalFoundedGame } from '../ui/src/test/founding.ts'
 import { industryManagedStudio } from './helpers/p16-fixtures.js'
 
-it('projects both support jobs and signs them through the native market without a selected movie', () => {
-  let session = new BridgeSession(industryManagedStudio('staff-market-wire', {}), 'market-wire')
+it('keeps the operating market closed during founding and in the historical control without an industry', () => {
+  expect(castingProjection(newGame('staff-directory')).board).toBeNull()
+  expect(castingProjection(newHistoricalFoundedGame('staff-directory')).board).toBeNull()
+})
+
+it.each([
+  ['legacy', () => newFoundedGame('staff-directory')],
+  ['managed', () => industryManagedStudio('staff-market-wire', {})],
+] as const)('publishes and signs staff through the native market with %s casting', (mode, createStudio) => {
+  const state = createStudio()
+  const projected = castingProjection(state)
+  expect(projected.mode).toBe(mode)
+  expect(projected.board).not.toBeNull()
+  expect(projected.board!.hiringCandidates.map(person => person.talentId)).toEqual(hiringMarketView(state).map(person => person.talentId))
+  if (mode === 'legacy') {
+    expect(projected.board).toMatchObject({ projects: [], expiryNotices: [] })
+    expect(projected.board!.capacityLine).toContain('inactive')
+    expect(projected.board!.hiringCandidates.some(person => person.talentId === 'intake-0-comedy')).toBe(true)
+  }
+  let session = new BridgeSession(state, 'market-wire')
   for (const job of ['Builder', 'Cleaner']) {
     const candidate = session.snapshot().snapshot.casting.casting.board!.hiringCandidates.find(row => row.professionLabel === job)!
     const term = candidate.offers[0]!
