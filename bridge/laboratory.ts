@@ -479,7 +479,7 @@ export function laboratoryActionSpecs(state: GameState): readonly LaboratoryActi
       ' The equipment set this adoption bought is retained and can be reused at no equipment cost by a later adoption of the same technology; the knowledge access is unaffected.',
       null, quote.refusal, row)
   }
-  const adoptions = state.technology.adoptions.filter(a => a.studioId === own && a.operationalWeek !== null)
+  const adoptions = state.technology.adoptions.filter(a => a.studioId === own && a.technologyId === SYNCHRONIZED_SOUND.id && a.operationalWeek !== null)
   for (const production of ordered(state.studio.activeProductions)) {
     const loadout = state.technology.productions.find(p => p.studioId === own && p.productionId === production.id)
     const title = state.concepts.find(c => c.id === production.conceptId)?.title ?? production.id
@@ -507,10 +507,11 @@ export function laboratoryPage(state: GameState, buildingId: string | null, inte
   // P13B-S2: the retained top-level members keep their S1b meaning — the synchronized-sound
   // project homed on this exact body. `projects` below carries every project this body works.
   const project = state.technology.projects.find(p => p.studioId === own && p.technologyId === SYNCHRONIZED_SOUND.id && p.laboratoryFacilityId === lab.facilityId) ?? null
-  const seats = project ? occupiedSeats(project) : []
+  // Staffing belongs to the selected building even when two labs share a project or one lab works several briefs.
+  const seats = state.technology.projects.filter(p => p.studioId === own).flatMap(p => occupiedSeats(p, lab.facilityId))
   const seatedPeople = seats.map(seat => state.talent.find(t => t.id === seat.talentId)).filter((t): t is NonNullable<typeof t> => t !== undefined)
   const person = seatedPeople[0] ?? null
-  const employedScientist = ordered(state.talent.filter(t => t.role === 'scientist' && activeContract(state, t.id) && !seats.some(seat => seat.talentId === t.id)))[0]
+  const employedScientist = ordered(state.talent.filter(t => t.role === 'scientist' && activeContract(state, t.id) && !seatedProject(state, own, t.id)))[0]
   const capacity = state.operations.facilities.find(f => f.id === lab.facilityId)?.capacity ?? 4
   const seatLine = (t: NonNullable<typeof person>) => `${t.name} · ${activeContract(state, t.id) ? 'employed Scientist' : 'contract no longer active'} · ${scientistEmploymentDetail(state, t.id)}`
   const instrumentsOperational = hasOperationalFacilityInstallation(state, lab.facilityId, 'acoustic-instruments')
@@ -531,7 +532,7 @@ export function laboratoryPage(state: GameState, buildingId: string | null, inte
     scientistLabel: seatedPeople.length ? seatedPeople.map(seatLine).join('\n')
       : employedScientist ? `${employedScientist.name} is employed. Assign this Scientist to a Laboratory seat to create the research project. ${scientistEmploymentDetail(state, employedScientist.id)}`
         : 'No Scientist assigned. Employ a named Scientist, then assign a Laboratory seat.',
-    budgetLabel: project ? `${money(project.budgetPerWeek)}/week requested ceiling · ${money(quote?.spend ?? 0)}/week currently usable R&D · ${money(Math.max(0, project.budgetPerWeek - (quote?.spend ?? 0)))}/week of the ceiling is not currently charged · ${money(project.expenditure)} spent on this project. Payroll and employment overhead are separate. A $0 ceiling allows baseline work while active and prerequisites are met.` : 'No research budget is active.',
+    budgetLabel: project ? `${money(project.budgetPerWeek)}/week requested ceiling · ${money(quote?.spend ?? 0)}/week currently usable R&D · ${money(Math.max(0, project.budgetPerWeek - (quote?.spend ?? 0)))}/week of the ceiling is not currently charged · ${money(project.expenditure)} spent on this project. Payroll and employment overhead are separate. A $0 ceiling allows baseline work while active and prerequisites are met.` : 'No synchronized-sound research budget is active.',
     bottleneckLabel: project && quote ? bottleneckLabelFor(state, own, project, quote) : instrumentsOperational
       ? 'Acoustic instruments are operational. Assign one Scientist before research can begin.'
       : 'Assign one Scientist and install acoustic instruments before research can begin.',
@@ -544,7 +545,7 @@ export function laboratoryPage(state: GameState, buildingId: string | null, inte
       ? access.route === 'acquired'
         ? `Knowledge acquired through studio absorption at ${campaignDate(access.acquiredWeek).label}. Access alone does not provide physical sound capability.`
         : `Access acquired by ${access.route} at ${campaignDate(access.acquiredWeek).label}. Access alone does not provide physical sound capability.`
-      : `Commercial access ${state.market.tick >= SYNCHRONIZED_SOUND.commercialWeek ? 'is available' : 'opens'} ${campaignDate(SYNCHRONIZED_SOUND.commercialWeek).label} for ${money(SYNCHRONIZED_SOUND.accessCost)}. ${access?.route === 'wait' ? 'Your studio has chosen to wait. ' : ''}Silent films remain lawful.`,
+      : `Commercial sound access ${state.market.tick >= SYNCHRONIZED_SOUND.commercialWeek ? 'is available' : 'opens'} ${campaignDate(SYNCHRONIZED_SOUND.commercialWeek).label} for ${money(SYNCHRONIZED_SOUND.accessCost)}. ${access?.route === 'wait' ? 'Your studio has chosen to wait. ' : ''}Silent films remain lawful.`,
     installationLabel: committedInstallationLabel(state, lab.facilityId, 'acoustic-instruments') + '\n' +
       (physical.length ? physical.map(a => `${name(a.stageFacilityId)} + ${name(a.postFacilityId)} · ${a.operationalWeek === null ? 'chain installation underway' : 'chain operational since ' + campaignDate(a.operationalWeek).label}. ` +
         `Committed installation payment ${money(a.installationCost)}; equipment payment ${money(a.equipmentCost)}.\n` +

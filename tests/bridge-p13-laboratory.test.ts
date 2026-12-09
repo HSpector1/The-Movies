@@ -116,11 +116,11 @@ describe('P13A Laboratory bridge', () => {
     if (!('laboratory' in current) || !current.laboratory) throw new Error('Laboratory page absent')
     expect(current.laboratory.scientistId).toBeNull()
     expect(current.laboratory.scientistLabel).toContain(session.gameState.talent.find(t => t.role === 'scientist')!.name + ' is employed')
-    // Owner decision 10A (L-33): at week 12 neither brief's research is open, so the engine refuses
-    // both seats; each row carries that sentence and no paused, zero-work project is created.
+    // All three briefs open after week 12. Each explains when a seat becomes available.
     const assigns = current.laboratory.actions.filter(a => a.id.startsWith('assign-'))
     expect(assigns.map(a => [a.id, a.enabled, a.intent, a.disabledReason])).toEqual([
       ['assign-1-t-sci-00-lighting-control-01', false, null, `Lighting control research opens ${campaignDate(780).label}. Assign a Laboratory seat from that week.`],
+      ['assign-1-t-sci-00-programmable-lighting-cues', false, null, `Programmable lighting cues research opens ${campaignDate(1820).label}. Assign a Laboratory seat from that week.`],
       ['assign-1-t-sci-00-synchronized-sound', false, null, `Synchronized sound research opens ${campaignDate(260).label}. Assign a Laboratory seat from that week.`],
     ])
     expect(session.gameState.technology.projects).toEqual([])

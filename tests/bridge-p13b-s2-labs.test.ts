@@ -317,6 +317,10 @@ describe('case 4: two technologies staffed on one Laboratory', () => {
     dispatch(session, building2, `run-${lightingId}`)
 
     const lab = labPage(session, building2, nextRequestId('two-tech-after'))
+    expect(lab.seatLabel).toContain('Seats assigned: 4 of 4')
+    for (const scientistId of ids.slice(0, 4)) {
+      expect(lab.scientistLabel).toContain(session.gameState.talent.find(t => t.id === scientistId)!.name)
+    }
     expect(lab.projects.map(p => p.projectId)).toEqual([soundId, lightingId].slice().sort())
     expect(lab.projects.map(p => p.technologyId).sort()).toEqual(['lighting-control-01', 'synchronized-sound'])
     for (const project of lab.projects) {
