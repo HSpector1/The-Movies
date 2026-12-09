@@ -14,7 +14,7 @@ import type { BuyStudioLand } from '../engine/land.ts'
 // canvas cannot expose a reliable accessibility tree. Neither surface owns GameState:
 // they emit identity/intent and the host dispatches only engine-projected commands.
 
-import { prospectArrivalWeeks } from '../engine/adapter.ts'
+import { prospectArrivalWeeks, talentSubmissionUpdates } from '../engine/adapter.ts'
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type {
   ActionOutcome,
@@ -1040,6 +1040,7 @@ export function StudioLotScreen({
   useLayoutEffect(() => onPresentationMount?.(), [onPresentationMount])
 
   const arrivalFrom = Math.max(0, state.market.tick - 3)
+  const recentSubmissions = talentSubmissionUpdates(state, arrivalFrom - 1, state.market.tick)
   const recentArrivals = [...prospectArrivalWeeks(state).values()].filter(week => week >= arrivalFrom && week <= state.market.tick).length
   const advanceFeedback = cadenceFeedback?.kind === 'week'
     ? cadenceFeedback
@@ -8564,6 +8565,11 @@ export function StudioLotScreen({
               </span>
             )}
           </div>
+          {recentSubmissions > 0 && <button type="button" className="ghost" disabled={worldInputSuspended}
+            onPointerDown={containWorldInput} onMouseDown={containWorldInput} onTouchStart={containWorldInput}
+            onClick={() => { if (!worldInputSuspendedRef.current) onNavigateRef.current({ kind: 'hiring', submissions: true }) }}>
+            {recentSubmissions} casting inbox {recentSubmissions === 1 ? 'update' : 'updates'}
+          </button>}
           {recentArrivals > 0 && <button type="button" className="ghost" disabled={worldInputSuspended}
             onPointerDown={containWorldInput} onMouseDown={containWorldInput} onTouchStart={containWorldInput}
             onClick={() => { if (!worldInputSuspendedRef.current) onNavigateRef.current({ kind: 'hiring',

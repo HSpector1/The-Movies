@@ -94,6 +94,8 @@ export const AVAILABLE_INTENT_KINDS = [
   'createCrossoverTalent',
   'inviteCrossover',
   'requestCrossoverAudition',
+  'requestTalentRecommendation',
+  'dismissTalentSubmission',
   'closeCrossoverContact',
   'purchaseLandParcel',
 ] as const

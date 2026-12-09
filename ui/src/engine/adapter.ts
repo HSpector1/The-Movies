@@ -1,3 +1,5 @@
+import type { TalentSubmissionAction } from '../../../src/core/talentSubmissions.ts'
+export { talentSubmissionsBoard, type TalentSubmissionAction } from '../../../src/core/talentSubmissions.ts'
 import type { OutreachAction } from '../../../src/core/castingOutreach.ts'
 export { castingOutreachBoard, type OutreachAction } from '../../../src/core/castingOutreach.ts'
 import { ownedLandRects } from '../../../src/core/landMarket.ts'
@@ -4033,7 +4035,15 @@ export function runProductionCommand(state: GameState, command: ProductionComman
       return scheduleShootingTakeAction(state, command.productionId)
   }
 }
-export function runCastingOutreach(state: GameState, action: OutreachAction): ActionOutcome {
+export function talentSubmissionUpdates(state: GameState, fromWeekExclusive: number, toWeek: number): number {
+  const inbox = state.talentSubmissions
+  if (!inbox) return 0
+  const within = (week: number | null) => week !== null && week > fromWeekExclusive && week <= toWeek
+  return inbox.submissions.filter(row => within(row.receivedWeek)).length +
+    inbox.requests.filter(row => !row.submissionId && within(row.completedWeek)).length
+}
+
+export function runCastingOutreach(state: GameState, action: OutreachAction | TalentSubmissionAction): ActionOutcome {
   try {
     return { ok: true, next: applyActions(state, [action]) }
   } catch (error) {

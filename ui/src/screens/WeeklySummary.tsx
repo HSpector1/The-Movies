@@ -22,6 +22,8 @@ export function WeeklySummary({
   constructionCompletion,
   arrivals = 0,
   onViewArrivals,
+  submissionUpdates = 0,
+  onViewSubmissions,
   onContinue,
 }: {
   summary: PeriodSummary
@@ -34,6 +36,8 @@ export function WeeklySummary({
   constructionCompletion?: ConstructionCompletionSummary | null
   arrivals?: number
   onViewArrivals?: () => void
+  submissionUpdates?: number
+  onViewSubmissions?: () => void
   onContinue: () => void
 }) {
   const alert = stopReason === 'cashNegative' || stopReason === 'limit'
@@ -58,6 +62,11 @@ export function WeeklySummary({
         {arrivals > 0 && onViewArrivals && <p>
           {arrivals} new {arrivals === 1 ? 'prospect arrived' : 'prospects arrived'}.{' '}
           <button type="button" onClick={onViewArrivals}>View arrivals</button>
+        </p>}
+
+        {submissionUpdates > 0 && onViewSubmissions && <p>
+          {submissionUpdates} casting {submissionUpdates === 1 ? 'inbox update' : 'inbox updates'}.{' '}
+          <button type="button" onClick={onViewSubmissions}>View talent submissions</button>
         </p>}
 
         <div className="row" style={{ gap: 24, flexWrap: 'wrap', marginTop: 8 }}>

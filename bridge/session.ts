@@ -81,6 +81,8 @@ import { backgroundSpecs, type BackgroundIntent } from './backgroundCasting.ts'
 import {cameoCancelSpecs,type CameoIntent} from './appearances.ts'
 import { screenplayTitleQuoteSnapshot } from './development.ts'
 import { renameScreenplayAction } from '../ui/src/engine/screenplay.ts'
+import { submissionQuote } from './talent-submissions.ts'
+import type { TalentSubmissionAction } from '../src/core/talentSubmissions.js'
 import { outreachQuoteSnapshot } from './casting-outreach.ts'
 import type { OutreachAction } from '../src/core/castingOutreach.js'
 import {tvReturnQuote} from './tv-return-quote.ts'
@@ -119,6 +121,7 @@ import type {
   BridgeQuoteLoanRequest,
   BridgeLoanQuoteSnapshot,
   BridgeScreenplayTitleDraftPayload, BridgeQuoteScreenplayTitleRequest, BridgeScreenplayTitleQuoteSnapshot,
+  BridgeQuoteTalentRecommendationRequest, BridgeQuoteDismissSubmissionRequest, BridgeTalentSubmissionQuote,
   BridgeQuoteTvPilotRequest,
   BridgeQuoteFirstTvSeasonRequest, BridgeQuoteSecondTvSeasonRequest, BridgeQuoteTvReturnRequest, BridgeTvReturnDraft, BridgeTvReturnQuoteSnapshot,
   BridgeQuoteTvCommissionRequest,
@@ -210,7 +213,7 @@ export type AcceptedQuoteResponseFor<TQuote> = Omit<BridgeQuoteResponse, 'quote'
  * clear-on-load stay generic over intentId regardless of which family minted it.
  */
 type PendingQuote =
-  | { family: 'outreach'; action: OutreachAction; stateDigest: string; kind: OutreachAction['kind']; commitLabel: string }
+  | { family: 'outreach'; action: OutreachAction | TalentSubmissionAction; stateDigest: string; kind: OutreachAction['kind'] | TalentSubmissionAction['kind']; commitLabel: string }
   | { family:'diligence'; draft:BridgeDiligenceDraftPayload; stateDigest:string; kind:'requestDueDiligence'; commitLabel:string }
   | { family:'absorption'; draft:BridgeAbsorptionDraftPayload; quotedAtWeek:number; quoteAgePolicyVersion:typeof QUOTE_AGE_POLICY_VERSION; stateDigest:string; kind:'absorbStudio'; commitLabel:string }
   | { family: 'loan'; draft: BridgeLoanDraftPayload; stateDigest: string; kind: 'takeLoan'; commitLabel: string }
@@ -1837,7 +1840,7 @@ export class BridgeSession {
     }
     if (pending.family === 'outreach') {
       return { option: { intentId, kind: pending.kind, label: pending.commitLabel, detail: '',
-        projectId: pending.action.kind === 'inviteCrossover' ? pending.action.projectId : null,
+        projectId: 'projectId' in pending.action ? pending.action.projectId : null,
         castingSessionId: null, productionId: null, confirmation: intentConfirmation(pending.kind) },
         apply: current => caught(() => ({ ok: true, next: applyActions(current, [pending.action]) })) }
     }
@@ -2047,6 +2050,7 @@ export class BridgeSession {
   quote(request: BridgeQuoteAbsorptionRequest): AcceptedQuoteResponseFor<BridgeAbsorptionQuoteSnapshot> | RejectedResponse
   quote(request: BridgeQuoteLoanRequest): AcceptedQuoteResponseFor<BridgeLoanQuoteSnapshot> | RejectedResponse
   quote(request: BridgeQuoteScreenplayTitleRequest): AcceptedQuoteResponseFor<BridgeScreenplayTitleQuoteSnapshot> | RejectedResponse
+  quote(request: BridgeQuoteTalentRecommendationRequest | BridgeQuoteDismissSubmissionRequest): AcceptedQuoteResponseFor<BridgeTalentSubmissionQuote> | RejectedResponse
   quote(request: BridgeQuoteTvReturnRequest): AcceptedQuoteResponseFor<BridgeTvReturnQuoteSnapshot> | RejectedResponse
   quote(request: BridgeQuoteTvCommissionRequest | BridgeQuoteTvPilotRequest | BridgeQuoteFirstTvSeasonRequest | BridgeQuoteSecondTvSeasonRequest): AcceptedQuoteResponseFor<BridgeTvCommissionQuoteSnapshot> | RejectedResponse
   quote(request: BridgeQuoteEstateBidRequest): AcceptedQuoteResponseFor<BridgeEstateBidQuoteSnapshot> | RejectedResponse
@@ -2076,6 +2080,17 @@ export class BridgeSession {
       if(quote.ok){this.pendingQuotes.set(intentId,{family:'absorption',draft,quotedAtWeek:quote.quotedAtWeek,quoteAgePolicyVersion:quote.quoteAgePolicyVersion,
         stateDigest,kind:'absorbStudio',commitLabel:quote.commitLabel});this.capPendingQuotes()}
       return this.mintQuoteResponse(request,started,stateDigest,quote)
+    }
+    if (request.type === 'quoteTalentRecommendation' || request.type === 'quoteDismissSubmission') {
+      const action: TalentSubmissionAction = request.type === 'quoteTalentRecommendation'
+        ? { kind: 'requestTalentRecommendation', projectId: request.draft.projectId, slot: request.draft.slot }
+        : { kind: 'dismissTalentSubmission', submissionId: request.draft.submissionId }
+      const stateDigest = authoritativeDigest(this.state)
+      const intentId = opaqueIntentId(stateDigest, { type: request.type, sessionId: this.sessionId, revision: this.revision, action })
+      const quote = submissionQuote(this.state, action, intentId)
+      return this.mintQuoteResponse(request, started, stateDigest, quote, quote.ok
+        ? { intentId, entry: { family: 'outreach', action, stateDigest, kind: action.kind, commitLabel: quote.commitLabel } }
+        : undefined)
     }
     if (request.type === 'quoteCrossoverInvitation' || request.type === 'quoteCrossoverContact') {
       const action: OutreachAction = request.type === 'quoteCrossoverInvitation'

@@ -1134,6 +1134,7 @@ describe('prior protocol-4 acceptance boundary pins', () => {
       'sha256:eb78fa162f65f5b4d953a2b7c7f22d150a0b11a6416c70b46df6cd9f2badb384', // Land acquisition, outgoing projection 78.
       'sha256:eb95add0fc06a54d19998c4707dd0b0ba861a22cfee6d8e6631499beeea18e25',
       // C.3: genuine outgoing52 preserved in953 before the current53 cutover.
+      'sha256:eed312b58cfcd6f4540c5028a43646e2f5aba60e3866bd091bfdf3521282b6a4', // Outgoing television renewals, projection 84.
       'sha256:f036ccdd62c4ac2a700a27796631e1c4f8c85f9cccfb14ac6850083fb8dba5f2',
       'sha256:f84ae77ec59a0d7ca7cdd89115456504ddecbde2c6e3839936e4951bd65bce61',
       // Authentic P11 core25, preserved in the v2 public corpus and copied core control.
@@ -2003,4 +2004,82 @@ it('recovers the packaged projection-83 library with its signed performer, saved
     expect(contact).toMatchObject({ name: 'Riley King', title: 'The Crimson Archipelago', slot: 'support', status: 'tested',
       result: { talentId: performer.id, estimate: 48, low: 42, high: 54 } })
   }
+})
+
+it('reopens the Mac Season 2 return option and preserves the named campaign before the option was signed', () => {
+  const fixture = new URL('./fixtures/bridge/genuine-projection84-runtime/outgoing84.library.json.gz', import.meta.url)
+  const source = gunzipSync(readFileSync(fixture)).toString('utf8')
+  expect(sha256(source)).toBe('18e45340fe2d8e8a9ed23504544f457f42dff57bfcab9a73347e0d7dd7ccf965')
+  const limits = DEFAULT_BRIDGE_RUNTIME_CHECKPOINT_LIMITS
+  const original = decodeCampaignStorage(JSON.parse(source), limits.maxCheckpointBytes, CAMPAIGN_LIBRARY_MAX_RECORDS) as CampaignLibrary
+  const working: BridgeRuntimeCheckpointV1 = JSON.parse(original.workingCheckpointJson)
+  const named: BridgeRuntimeCheckpointV1 = JSON.parse(original.records[0]!.checkpointJson)
+  const outgoing = 'sha256:eed312b58cfcd6f4540c5028a43646e2f5aba60e3866bd091bfdf3521282b6a4'
+  expect(working.schemaId).toBe(outgoing)
+  expect(named.schemaId).toBe(outgoing)
+  expect(working.journal).toHaveLength(3)
+  expect(named.journal).toEqual([])
+  expect(working.currentStateDigest).not.toBe(named.currentStateDigest)
+
+  const { library, session, changed } = loadCampaignLibrary(source, limits)
+  expect(changed).toBe(true)
+  expect(library.records).toHaveLength(1)
+  expect(library.records[0]).toMatchObject({ id: library.activeCampaignId, label: 'After the Last Reel Television — Season 2' })
+  expect(library.receipts).toEqual(original.receipts)
+  expect(campaignDirty(library, session)).toBe(true)
+
+  for (const [bytes, prior, week] of [
+    [library.workingCheckpointJson, working, 6312],
+    [library.records[0]!.checkpointJson, named, 6311],
+  ] as const) {
+    const restored = decodeBridgeRuntimeCheckpoint(bytes, limits)
+    expect(restored.checkpoint).toMatchObject({
+      schemaId: SCHEMA_ID, journal: [], currentSaveJson: prior.currentSaveJson, savedSaveJson: prior.savedSaveJson,
+      currentStateDigest: prior.currentStateDigest, savedStateDigest: prior.savedStateDigest,
+    })
+    const recovered = BridgeSession.fromRuntimeCheckpoint(restored)
+    const state = recovered.gameState
+    expect(state.market.tick).toBe(week)
+    expect(state.television!.seasons.map(row => [row.seasonNumber, row.status])).toEqual([[0, 'delivered'], [1, 'live']])
+    expect(state.talentSubmissions).toBeUndefined()
+    const page = recovered.industry({
+      protocolVersion: PROTOCOL_VERSION, schemaId: SCHEMA_ID, sessionId: recovered.sessionId, requestId: 'restored-renewal',
+      expectedStateRevision: recovered.stateRevision, type: 'industryQuery', view: 'television', targetId: null,
+      page: 0, pageSize: 50, lane: 'recent', period: 'all',
+    })
+    if (!('television' in page) || !page.television) throw new Error('Expected a restored television page.')
+    const renewal = page.television.renewals[0]!
+    expect(renewal).toMatchObject({ firstSeasonId: 'tv-season-26', status: 'inProduction', secondSeasonId: null })
+    const receipts = state.television!.receipts.filter(row => row.kind === 'returnOptionFee')
+    if (week === 6311) {
+      expect(renewal.deals).toEqual([])
+      expect(receipts).toEqual([])
+    } else {
+      expect(renewal.deals).toMatchObject([{
+        id: 'tv-return-1', talentId: 'intake-121-comedy', name: 'Loretta Cortland', slot: 'support', form: 'option',
+        signedWeek: 6311, status: 'signed', optionFee: 2574, agreedFee: 6435, exercisedWeek: null,
+      }])
+      expect(receipts).toMatchObject([{ receiptId: 'tv-receipt-31', week: 6311, dealId: 'tv-return-1', amount: 2574 }])
+      expect(state.ledger.filter(row => row.note === receipts[0]!.receiptId)).toMatchObject([{
+        week: 6311, kind: 'tvProductionSpend', amount: -2574,
+      }])
+    }
+  }
+
+  const inbox = session.snapshot().snapshot.talent.talent.roster.submissions!
+  expect(inbox.submissions).toEqual([])
+  const brief = inbox.briefs.find(row => row.slot === 'support' && row.refusal === null)!
+  expect(brief).toBeDefined()
+  const quote = session.quote({
+    protocolVersion: PROTOCOL_VERSION, schemaId: SCHEMA_ID, sessionId: session.sessionId, commandId: 'restored-brief',
+    expectedStateRevision: session.stateRevision, type: 'quoteTalentRecommendation', draft: { projectId: brief.projectId, slot: brief.slot },
+  })
+  if (!quote.accepted) throw new Error('Expected the restored studio to be able to request a representative.')
+  expect(quote.quote).toMatchObject({ ok: true, kind: 'requestTalentRecommendation', expectedReplyWeek: 6313 })
+  expect(session.command({
+    protocolVersion: PROTOCOL_VERSION, schemaId: SCHEMA_ID, sessionId: session.sessionId, commandId: 'start-restored-search',
+    expectedStateRevision: session.stateRevision, type: 'submitIntent', payload: { intentId: quote.quote.intentId },
+  }).accepted).toBe(true)
+  expect(session.gameState.talentSubmissions!.requests).toMatchObject([{ projectId: brief.projectId, slot: 'support', status: 'searching' }])
+  expect(session.gameState.television!.renewals!.deals[0]!.signedWeek).toBe(6311)
 })
