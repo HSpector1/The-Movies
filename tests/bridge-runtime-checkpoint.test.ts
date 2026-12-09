@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest'
 import {
   BRIDGE_RUNTIME_CHECKPOINT_FORMAT,
   BRIDGE_RUNTIME_CHECKPOINT_VERSION,
+  DEFAULT_BRIDGE_RUNTIME_CHECKPOINT_LIMITS,
   BridgeRuntimeCheckpointError,
   LEGACY_BRIDGE_RUNTIME_PROTOCOL_VERSION,
   LEGACY_BRIDGE_RUNTIME_SCHEMA_ID,
@@ -34,6 +35,8 @@ import {
   BridgeSession,
   createBridgeInitialState,
 } from '../bridge/session.ts'
+import { CAMPAIGN_LIBRARY_MAX_RECORDS, campaignDirty, loadCampaignLibrary, type CampaignLibrary } from '../bridge/runtime/campaign-library.ts'
+import { decodeCampaignStorage } from '../bridge/runtime/campaign-storage-codec.ts'
 import { canonicalJson } from '../bridge/schema/canonical.ts'
 import { exportSaveJson } from '../ui/src/engine/adapter.ts'
 import { LIVE_SAVE_VERSION, exportSave, makeSaveV14 } from '../src/core/index.js'
@@ -1102,6 +1105,7 @@ describe('prior protocol-4 acceptance boundary pins', () => {
       'sha256:a690e6f9e6f93f3a78f8eed8eaa20a1532a9ebd82812b0bc9414a04fdcb5968f',
       'sha256:a6f374596e956800f9547ad538fdd859c01bda3460aac8b877279c67686c6f4b',
       // Projection71 (ASTRA Sprint 27): outgoing70 (the 6ddeeb00 snapshot's identity, tag p18-sprint26-candidate-20261030), prior beneath current71 (its genuine capture below).
+      'sha256:a9da72ae366dc7224387d460e5876bf21bf7d8623f18b16b1af309a4d94037d9', // Outgoing crossover auditions, projection 83.
       'sha256:aaafd0bdf597d3538acc5cb77568dd38de43dd50c7f052767ee40bb8e16ea448',
       'sha256:ad07fa0f59b2cab4ea1291798aa3a33555bf475a0cab520edb06476e32eaa46f', // Laboratory staffing and programmable lighting, projection 80.
       'sha256:b28cae3a53668d679f92fd65d10ada24224675c9126d6c2b40516010ce337557', // outgoing projection 76
@@ -1961,4 +1965,42 @@ it('reopens a signed broadcaster order and keeps the earlier named studio before
   const saved = JSON.parse(result.hydrated.checkpoint.savedSaveJson!).state
   expect(saved.market.tick).toBe(500)
   expect(saved.television.seasons).toHaveLength(1)
+})
+
+it('recovers the packaged projection-83 library with its signed performer, saved audition and later working week', () => {
+  const fixture = new URL('./fixtures/bridge/genuine-projection83-runtime/outgoing83.library.json.gz', import.meta.url)
+  const bytes = gunzipSync(readFileSync(fixture)).toString('utf8')
+  expect(sha256(bytes)).toBe('feb3be4c43682863d256c6516e03503f115c3c41420babba218bbdd77964632a')
+  const limits = DEFAULT_BRIDGE_RUNTIME_CHECKPOINT_LIMITS
+  const original = decodeCampaignStorage(JSON.parse(bytes), limits.maxCheckpointBytes, CAMPAIGN_LIBRARY_MAX_RECORDS) as CampaignLibrary
+  const priorWorking: BridgeRuntimeCheckpointV1 = JSON.parse(original.workingCheckpointJson)
+  const priorNamed: BridgeRuntimeCheckpointV1 = JSON.parse(original.records[0]!.checkpointJson)
+  expect(priorWorking.schemaId).toBe('sha256:a9da72ae366dc7224387d460e5876bf21bf7d8623f18b16b1af309a4d94037d9')
+  expect(priorWorking.journal).toHaveLength(9)
+  expect(priorNamed.journal).toHaveLength(8)
+  expect(priorWorking.currentStateDigest).not.toBe(priorNamed.currentStateDigest)
+  const { library, session, changed } = loadCampaignLibrary(bytes, limits)
+  expect(changed).toBe(true)
+  expect(library.receipts).toHaveLength(2)
+  expect(library.records[0]).toMatchObject({ id: library.activeCampaignId, label: 'Crossover casting — The Crimson Archipelago' })
+  expect(campaignDirty(library, session)).toBe(true)
+
+  for (const [checkpoint, originalSlot, week] of [
+    [library.workingCheckpointJson, priorWorking, 6],
+    [library.records[0]!.checkpointJson, priorNamed, 5],
+  ] as const) {
+    const restored = decodeBridgeRuntimeCheckpoint(checkpoint, limits)
+    expect(restored.checkpoint).toMatchObject({ schemaId: SCHEMA_ID, journal: [],
+      currentSaveJson: originalSlot.currentSaveJson, savedSaveJson: originalSlot.savedSaveJson })
+    const recovered = BridgeSession.fromRuntimeCheckpoint(restored)
+    const state = recovered.gameState
+    expect(state.market.tick).toBe(week)
+    const performer = state.talent.find(person => person.name === 'Riley King')!
+    expect(state.contracts.find(contract => contract.talentId === performer.id)).toMatchObject({
+      startWeek: 5, endWeekExclusive: 109, termWeeks: 104, signingBonus: 142659,
+    })
+    const [contact] = recovered.snapshot().snapshot.talent.talent.roster.outreach.contacts
+    expect(contact).toMatchObject({ name: 'Riley King', title: 'The Crimson Archipelago', slot: 'support', status: 'tested',
+      result: { talentId: performer.id, estimate: 48, low: 42, high: 54 } })
+  }
 })

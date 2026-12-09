@@ -23,6 +23,7 @@ export const TV_COMMISSIONER_ID = 'p18-limited-season-commissioner-v1' as const
 export const TV_WORK_BLOCK_ORDER = ['scripts', 'preparation', 'rehearsal', 'shooting', 'post'] as const
 export const TV_PILOT_RULESET = 'tv-outside-pilot/v1' as const
 export const TV_FIRST_SEASON_RULESET = 'tv-outside-first-season/v1' as const
+export const TV_SECOND_SEASON_RULESET = 'tv-outside-second-season/v1' as const
 export const TV_PITCH_WEEKS = 4
 
 export type TvPilotPitch = {
@@ -193,6 +194,8 @@ type TvReceiptBase = { receiptId: string; week: number; seasonId: string; agreem
 export type TvReceipt = TvReceiptBase & (
   | { kind: 'commissioned'; seriesId: string; distributionLicenceId: string }
   | { kind: 'advancePaid'; amount: number }
+  | { kind: 'returnOptionFee'; amount: number; dealId: string }
+  | { kind: 'returnRoleFee'; amount: number; dealId: string }
   | { kind: 'unitCredited'; block: TvWorkBlock; creditedUnits: number; amount: number }
   | { kind: 'blockCompleted'; block: TvWorkBlock }
   | { kind: 'writerReleased'; talentId: string }
@@ -213,7 +216,8 @@ export type TvReceiptDraft = DistributiveOmit<TvReceipt, 'receiptId'>
 
 /** The lazy P18 root: absent until the first commission, never emptied (no row is ever deleted). */
 export type TelevisionRoot = {
-  version: 1 | 2
+  version: 1 | 2 | 3
+  renewals?: import('./tvRenewal.js').TvRenewals
   pilotPitches?: TvPilotPitch[]
   /** The one P18 allocator: every series, season, work, agreement and receipt id takes `next++`. */
   nextId: number

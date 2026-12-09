@@ -42,9 +42,11 @@ Projection 81 added the original-film workflow. The [engine](https://github.com/
 
 ## In progress and next work
 
-D04a continues with broadcaster renewal after Season 1 and performer options, negotiation and recasting for Season 2. The engine is in `~/Studio-Roster/d04-renewal`, browser in `d04-renewal-browser`, and version 84 bridge in `d04-wire84`. Use `checks/d04-renewal/mature-season-one-live.save.json` for a legally funded, active first season in week 6311. Its distribution window ends at the start of week 6383. Reopen all three works with separate agreements and credits in Chrome and the signed Mac before marking this delivery verified.
+Projection 84 is in native qualification. The engine, browser and bridge are in `~/Studio-Roster/d04-wire84`. The native project is in `d04-native84`. The released pair remains projection 83. The browser played the opening, negotiated all three roles, ordered Season 2 in week 6383 and reopened the delivered season in week 6396. Its $600,000 agreement and six named credits were distinct from the earlier works. [Negotiation](docs/design/outside-season-return-counter-chrome.png) · [Reopened credits](docs/design/outside-three-season-credits-chrome.png)
 
-P19 outbound auditions are playable in the release. Inbound approaches, representative recommendations and historical prospect class design remain outstanding. Editable roads (L03) and the owner playtest (H10) are also open. Browser and Mac signing receipts live under `~/Studio-Roster/checks/p19-browser/signed` and `checks/p19-native-play`. [Full expansion and source index](docs/design/OWNER-ROLLOUT.md)
+Use `checks/d04-renewal/mature-season-one-live.save.json` to begin the packaged Mac journey in week 6311. It was built from player actions and an existing film property. The distribution grant ends at the start of week 6383. `checks/d04-renewal/wire84` has 55 original packets from the same campaign, including the roster and quote for $19,430 in role fees. Run the native fixture, editor and build gates, play through the signed application and recover all three sets of credits on a fresh launch before promoting the pair. The full 84 browser suite passed 2,794 with five skips.
+
+P19 inbound performer submissions and requested representative recommendations are under development in `~/Studio-Roster/p19-inbound`. The source is the September talent outreach design. Preserve the original annual intake, performer identity, catch-up on older saves and normal contract negotiation. Editable roads (L03), historical prospect classes (P19b) and the owner playtest (H10) remain open. [Full expansion and source index](docs/design/OWNER-ROLLOUT.md)
 
 ## Auto snapshot
 <!-- AUTO:BEGIN (handoff_guard.py rewrites this block) -->

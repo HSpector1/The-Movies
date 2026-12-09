@@ -11,6 +11,7 @@ import {
   tvPilotPreview,
   tvPilotOffers,
   tvPilotPickupLabel,
+  tvRenewalConditionLabel,
   firstTvSeasonPreview,
   deliveredTvCreditsByPerson,
   type HandleTvPilotAction,
@@ -27,7 +28,7 @@ import {
 import { moneyExact } from '../format.ts'
 
 /** The refusal voiced in the player's words, with the core's own sentence behind a disclosure (P17Continuation's Refusal). */
-function SeasonRefusal({ state, message, testid }: { state: GameState; message: string; testid: string }) {
+export function SeasonRefusal({ state, message, testid }: { state: GameState; message: string; testid: string }) {
   const voiced = seasonRefusalVoice(state)(message)
   return (
     <div className="errbox stack" role="alert" data-testid={testid} style={{ gap: 2 }}>
@@ -97,7 +98,7 @@ function RosterFields({ state, choices, picks, onPick, returning, prefix }: {
   })}</>
 }
 
-function SeasonQuote({ preview, pilot = false }: { preview: TvCommissionPreview; pilot?: boolean }) {
+export function SeasonQuote({ preview, pilot = false }: { preview: TvCommissionPreview; pilot?: boolean }) {
   const q = preview.quote
   return (
       <div className="inset stack" data-testid="season-quote" style={{ gap: 2 }}>
@@ -243,6 +244,7 @@ function FirstSeasonOffer({ state, offer, act }: {
         onPick={(key, value) => { setPicks({ ...picks, [key]: value }); setError(null) }} />
       <span>Delivery due week {preview.terms.dueWeek}, final week {preview.terms.finalWeek}.
         {' '}The commissioner’s exclusive licence runs through week {preview.distributionLicenceEndWeekExclusive - 1}.</span>
+      <span>{tvRenewalConditionLabel(preview.terms.dueWeek)}</span>
       <SeasonQuote preview={preview} />
       {preview.refusal && <SeasonRefusal state={state} message={preview.refusal} testid="first-season-refusal" />}
       {error && <SeasonRefusal state={state} message={error} testid="first-season-error" />}

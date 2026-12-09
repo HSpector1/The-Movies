@@ -69,6 +69,12 @@ Alma Nakamura started with 3 Star Power at age 18. After a background credit, su
 
 After a season is delivered, open a participant’s talent profile to see the series, season number, job and delivery week. On Mac, **Public Credits & Studio Record** opens their paged history alongside later films. The season credit stays when their employment contract ends. The screen also credits the writer, director and craft lead. [Sylvia Lane’s lead credit in the Mac game](sylvia-television-credit-mac.png)
 
+### Returning for another season
+
+Open **Industry → Television → Series renewals**. During Season 1, you can offer a returning actor an option on their part. Review the service dates, the premium payable on signing, and the role fee payable if the studio orders Season 2. After Season 1 delivers, negotiate fresh offers with the returning cast or approach replacement actors. The desk shows each response and lets you accept a counteroffer or waive the deal. Review all three signed performers and the full cash requirement before ordering.
+
+In the played Chrome campaign, Loretta Cortland signed a $2,574 option for the supporting role. Vera Fenwick declined the lead fee, and Gary Fairbanks took the part for $7,935. Gary Vance countered at $5,060 for the antagonist. Season 2 delivered six episodes in week 6396. Opening the three credit lists after restarting showed Vera on the pilot and first season, and Gary Fairbanks on Season 2. [Negotiations](outside-season-return-counter-chrome.png) · [Reopened credits](outside-three-season-credits-chrome.png)
+
 ## Putting the Research Laboratory to work
 
 Open a placed **Research Laboratory**, compare scientists for the project, assign a seat and choose a budget. Synchronized sound rewards acoustics skill. Lighting control rewards engineering. After research, pay to equip the facility and use the equipment on a new picture. In two matched campaigns, early research brought sound and lighting into operation 126 weeks before commercial purchase. Lighting cut preparation for a ballroom reveal from four units to two. An ordinary interior still took one. [Research and purchase playthroughs in the simulation](../../tests/bridge-technology-acquisition-to-release.test.ts)

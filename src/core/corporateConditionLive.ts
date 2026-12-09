@@ -1,3 +1,4 @@
+import { reservedTvReturnActors } from './tvReaders.js'
 import { buyerScriptDevelopment, buyerScriptConcepts } from './continuedScripts.js'
 import { absorbedWeekOf } from './operatingState.js'
 // ── P15B Wave 2 and Wave 3 (record 1370-ar): the condition in the live game ───────────────────────
@@ -233,6 +234,8 @@ export function applyTakeLoan(state: GameState, principal: number): GameState {
 /** The refusal of releasing `talentId` from `studioId` now, or null when the release is legal. The
  * sentences are the player's own (actions.ts applyReleaseTalent), so refusals read identically. */
 export function releaseRefusal(state: GameState, studioId: string, talentId: string): string | null {
+  if (studioId === state.hollywood?.playerStudioId && reservedTvReturnActors(state, state.market.tick, Number.POSITIVE_INFINITY).has(talentId))
+    return 'Waive the signed television return before releasing this performer from the studio.'
   const h = state.hollywood
   const player = h === null || studioId === h.playerStudioId
   if (player) {

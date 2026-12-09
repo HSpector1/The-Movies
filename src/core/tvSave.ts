@@ -1,3 +1,4 @@
+import { validateTvRenewals } from './tvRenewalSave.js'
 import { isBackgroundCost } from './backgroundCalls.js'
 // ── P18 save step (Save51 over P17's Save50): the lazy `television` root ──────────────────────────────
 //
@@ -22,7 +23,7 @@ import { assertNoDoubleBookedResourceSlots } from './occupancy.js'
 import { RIGHTS_COUNTERPARTY_IDS, holderBeforeWrite, resolveTitles, type Licence } from './rights.js'
 import { TUNING } from './tuning.js'
 import { tvWorkBlocks, tvWorkUnits, tvBlockDefinition, tvEngagedTalentIds, tvTermsFor, tvUnitsThrough } from './tvReaders.js'
-import { TV_COMMISSIONER_ID, TV_LEDGER_KINDS, TV_RULESET_VERSION, TV_PILOT_RULESET, TV_FIRST_SEASON_RULESET, TV_PITCH_WEEKS, TV_WORK_BLOCK_ORDER } from './tvTypes.js'
+import { TV_COMMISSIONER_ID, TV_LEDGER_KINDS, TV_RULESET_VERSION, TV_PILOT_RULESET, TV_FIRST_SEASON_RULESET, TV_SECOND_SEASON_RULESET, TV_PITCH_WEEKS, TV_WORK_BLOCK_ORDER } from './tvTypes.js'
 import type { TelevisionRoot, TvAgreement, TvAgreementTerms, TvMilestoneKind, TvReceipt, TvSeason } from './tvTypes.js'
 import type { GameState } from './types.js'
 
@@ -39,6 +40,7 @@ const WORK_KEYS = ['block', 'blockCredited', 'creditedUnits', 'lastCreditedWeek'
 const AGREEMENT_KEYS = ['agreementId', 'commissionerId', 'earned', 'milestones', 'received', 'rulesetVersion', 'seasonId', 'studioId', 'terms']
 const RECEIPT_KEYS: Record<TvReceipt['kind'], string[]> = {
   commissioned: ['seriesId', 'distributionLicenceId'],
+  returnOptionFee: ['amount', 'dealId'], returnRoleFee: ['amount', 'dealId'],
   advancePaid: ['amount'],
   unitCredited: ['block', 'creditedUnits', 'amount'],
   blockCompleted: ['block'],
@@ -65,6 +67,7 @@ export function p18DowngradeRefusal(state: Record<string, unknown>): string | nu
   if (Object.hasOwn(state, 'castingOutreach')) return 'cannot discard recorded crossover casting outreach'
   if (Object.hasOwn(state, 'backgroundCalls') || (state.ledger as { note?: string }[] | undefined)?.some(row => isBackgroundCost(row.note))) return 'cannot discard recorded background calls or day fees'
   const root = state.television as TelevisionRoot | undefined
+  if (root?.version === 3) return 'cannot discard recorded television renewal decisions or performer terms'
   if (root?.version === 2) return 'cannot downgrade or discard a recorded television pilot pitch or order'
   if (root !== undefined) return `cannot downgrade or discard ${root.seasons.length} recorded television season(s)`
   const ledger = state.ledger as readonly { kind: string }[] | undefined
@@ -95,10 +98,10 @@ export function validateP18Roots(raw: Record<string, unknown>, label: string): v
     return
   }
   const root = raw.television as TelevisionRoot
-  const rootKeys = root?.version === 2 ? [...ROOT_KEYS, 'pilotPitches'] : ROOT_KEYS
+  const rootKeys = root?.version === 3 ? [...ROOT_KEYS, 'pilotPitches', 'renewals'] : root?.version === 2 ? [...ROOT_KEYS, 'pilotPitches'] : ROOT_KEYS
   if (!sameKeys(root, rootKeys)) fail(`root must carry exactly ${rootKeys.join(', ')}`)
-  if (root.version !== 1 && root.version !== 2) fail('root version must be 1 or 2')
-  if (root.version === 2 && (!Array.isArray(root.pilotPitches) || root.pilotPitches.length === 0)) fail('version 2 records at least one pilot pitch')
+  if (root.version !== 1 && root.version !== 2 && root.version !== 3) fail('unknown root version')
+  if (root.version >= 2 && (!Array.isArray(root.pilotPitches) || root.pilotPitches.length === 0)) fail('version 2 records at least one pilot pitch')
   if (!whole(root.nextId) || root.nextId < 1) fail('nextId must be a whole number of at least 1')
   for (const key of ['series', 'seasons', 'agreements', 'receipts'] as const) if (!Array.isArray(root[key])) fail(`${key} must be an array`)
   if (root.version === 1 && root.series.length === 0) fail('root is present but records nothing (absence is the empty encoding)')
@@ -113,6 +116,7 @@ export function validateP18Roots(raw: Record<string, unknown>, label: string): v
     ids.add(value as string)
     return value as string
   }
+  validateTvRenewals(root, rest, fail)
   const claimedPilots = new Set<string>()
   for (const pitch of root.pilotPitches ?? []) {
     if (!sameKeys(pitch, ['pitchId', 'offeredWeek', 'expiresWeekExclusive', 'commission', 'pilotSeasonId'])) fail('pilot pitch fields')
@@ -139,8 +143,10 @@ export function validateP18Roots(raw: Record<string, unknown>, label: string): v
     if (typeof s.title !== 'string' || s.title.trim().length === 0) fail(`series ${s.seriesId} needs a title`)
     if (s.producerStudioId !== player) fail(`series ${s.seriesId} producer must be the player studio`)
     if (!whole(s.createdWeek) || s.createdWeek > week) fail(`series ${s.seriesId} createdWeek is not a past week`)
-    if (!Array.isArray(s.seasonIds) || s.seasonIds.length < 1 || s.seasonIds.length > 2
+    if (!Array.isArray(s.seasonIds) || s.seasonIds.length < 1 || s.seasonIds.length > (root.version === 3 ? 3 : 2)
       || s.seasonIds.some(seasonId => !root.seasons.some(row => row.seasonId === seasonId && row.seriesId === s.seriesId))) fail(`series ${s.seriesId} must name its recorded productions`)
+    if (s.seasonIds.length === 3 && root.seasons.find(row => row.seasonId === s.seasonIds[2])?.rulesetVersion !== TV_SECOND_SEASON_RULESET)
+      fail('third production in a series must be the outside second season')
     if (s.seasonIds.length > 1) {
       const pilot = root.seasons.find(row => row.seasonId === s.seasonIds[0])!
       const first = root.seasons.find(row => row.seasonId === s.seasonIds[1])!
@@ -168,12 +174,13 @@ export function validateP18Roots(raw: Record<string, unknown>, label: string): v
     if (s.status === 'live' && whole(s.finalWeek) && week >= s.finalWeek) fail(`season ${s.seasonId} is live at week ${week}, at or past its final boundary ${s.finalWeek}`)
     const pilot = s.rulesetVersion === TV_PILOT_RULESET
     const first = s.rulesetVersion === TV_FIRST_SEASON_RULESET
-    const lawfulFormat = s.rulesetVersion === TV_RULESET_VERSION || (root.version === 2 && (pilot || first))
-    if (!lawfulFormat || (pilot && !claimedPilots.has(s.seasonId)) || (first && series!.seasonIds[1] !== s.seasonId)
-      || s.producerStudioId !== player || s.commissionerId !== TV_COMMISSIONER_ID || s.seasonNumber !== (pilot ? 0 : 1) || s.episodes !== (pilot ? 1 : TUNING.TV_SEASON_EPISODES)) {
+    const second = s.rulesetVersion === TV_SECOND_SEASON_RULESET
+    const lawfulFormat = s.rulesetVersion === TV_RULESET_VERSION || (root.version >= 2 && (pilot || first)) || (root.version === 3 && second)
+    if (!lawfulFormat || (pilot && !claimedPilots.has(s.seasonId)) || (first && series!.seasonIds[1] !== s.seasonId) || (second && series!.seasonIds[2] !== s.seasonId)
+      || s.producerStudioId !== player || s.commissionerId !== TV_COMMISSIONER_ID || s.seasonNumber !== (pilot ? 0 : second ? 2 : 1) || s.episodes !== (pilot ? 1 : TUNING.TV_SEASON_EPISODES)) {
       fail(`season ${s.seasonId} parties, ruleset or episode metadata are not the contract's`)
     }
-    if (!whole(s.commitWeek) || s.commitWeek > week || (first ? s.commitWeek < series!.createdWeek : s.commitWeek !== series!.createdWeek)) fail(`season ${s.seasonId} commitWeek is not its series' creation week`)
+    if (!whole(s.commitWeek) || s.commitWeek > week || ((first || second) ? s.commitWeek < series!.createdWeek : s.commitWeek !== series!.createdWeek)) fail(`season ${s.seasonId} commitWeek is not its series' creation week`)
     // The agreement's terms must be exactly the frozen v1 terms (contract §5; a change is a versioned contract amendment);
     // the season's schedule and licence term then read that exact record.
     const agreement = root.agreements.find((row) => row.agreementId === s.agreementId)
@@ -230,6 +237,7 @@ export function validateP18Roots(raw: Record<string, unknown>, label: string): v
   for (const row of tvRows) {
     const r = receiptRows.get(row.note)
     const expected = r === undefined ? null
+      : r.kind === 'returnOptionFee' || r.kind === 'returnRoleFee' ? {kind: 'tvProductionSpend', amount: -r.amount, week:r.week}
       : r.kind === 'advancePaid' ? { kind: 'tvAdvance', amount: r.amount, week: r.week }
         : r.kind === 'unitCredited' ? { kind: 'tvProductionSpend', amount: -r.amount, week: r.week - 1 }
           : r.kind === 'milestonePaid' ? { kind: 'tvMilestonePayment', amount: r.amount, week: r.week - 1 }
@@ -241,7 +249,7 @@ export function validateP18Roots(raw: Record<string, unknown>, label: string): v
     carried.add(row.note)
   }
   for (const r of root.receipts) {
-    if ((r.kind === 'advancePaid' || r.kind === 'unitCredited' || r.kind === 'milestonePaid' || r.kind === 'advanceRefundPaid' || r.kind === 'cancellationChargePaid')
+    if ((r.kind === 'returnOptionFee' || r.kind === 'returnRoleFee' || r.kind === 'advancePaid' || r.kind === 'unitCredited' || r.kind === 'milestonePaid' || r.kind === 'advanceRefundPaid' || r.kind === 'cancellationChargePaid')
       && !carried.has(r.receiptId)) fail(`receipt ${r.receiptId} has no ledger row carrying it`)
   }
   for (const l of tvLicences) if (!root.seasons.some((s) => s.distributionLicenceId === l.id)) fail(`counterparty licence ${l.id} belongs to no season`)

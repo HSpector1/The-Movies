@@ -4,9 +4,10 @@
 // root without an import cycle through tvSeason.ts. Every reader accepts an absent root: absence is "no season".
 
 import { TUNING } from './tuning.js'
-import { TV_WORK_BLOCK_ORDER, TV_PILOT_RULESET } from './tvTypes.js'
+import { TV_WORK_BLOCK_ORDER, TV_PILOT_RULESET, TV_FIRST_SEASON_RULESET } from './tvTypes.js'
 import type { TelevisionRoot, TvAgreement, TvAgreementTerms, TvReceipt, TvReceiptDraft, TvRole, TvSeason, TvWorkBlock } from './tvTypes.js'
-import type { FacilityCapability } from './types.js'
+import type { TvReturnDeal } from './tvRenewal.js'
+import type { FacilityCapability, GameState } from './types.js'
 
 export type DeliveredTvCredit = {
   seasonId: string
@@ -188,4 +189,36 @@ export function tvOutstanding(agreement: TvAgreement): number {
 /** The commissioner's licence term: the whole possible availability interval [C, C + 20 + 52) (contract §3). */
 export function tvDistributionLicenceEnd(commitWeek: number): number {
   return commitWeek + TUNING.TV_FINAL_WEEKS + TUNING.TV_DISTRIBUTION_WEEKS
+}
+
+export function outsideFirstSeason(state: GameState, id: string) {
+  return state.television?.seasons.find(row => row.seasonId === id && row.rulesetVersion === TV_FIRST_SEASON_RULESET)
+}
+
+export function outsideRenewalWindow(state: GameState, first: TvSeason) {
+  const series = state.television!.series.find(row => row.seriesId === first.seriesId)!
+  const fromWeek = state.rights.licences.find(row => row.id === first.distributionLicenceId)!.endWeekExclusive
+  const expiresWeekExclusive = fromWeek + 4
+  const latestEndWeekExclusive = expiresWeekExclusive - 1 + (first.finalWeek-first.commitWeek)
+  const decline = state.television?.renewals?.declines.find(row => row.firstSeasonId === first.seasonId)
+  const status = series.seasonIds.length >= 3 ? 'ordered' : decline ? 'declined' : first.status === 'live' ? 'inProduction'
+    : first.status === 'cancelled' || first.deliveredWeek! > first.dueWeek ? 'passed'
+    : state.market.tick >= expiresWeekExclusive ? 'expired' : 'offered'
+  return { series, fromWeek, expiresWeekExclusive, latestEndWeekExclusive, status } as const
+}
+
+export const signedTvReturn = (deal: TvReturnDeal) => deal.signedWeek !== null && deal.waivedWeek === null && deal.exercisedWeek === null
+
+/** Closed or passed series release their unexercised term. An active hold only covers the signed service dates. */
+export function reservedTvReturnActors(state: GameState, start: number, end: number, exceptFirstId?: string): Set<string> {
+  const held = new Set<string>()
+  for (const deal of state.television?.renewals?.deals ?? []) {
+    if (!signedTvReturn(deal) || deal.firstSeasonId === exceptFirstId) continue
+    const first = outsideFirstSeason(state,deal.firstSeasonId)
+    if (!first) continue
+    const decision = outsideRenewalWindow(state,first)
+    if ((decision.status === 'offered' || decision.status === 'inProduction') &&
+      start < decision.latestEndWeekExclusive && end > decision.fromWeek) held.add(deal.talentId)
+  }
+  return held
 }

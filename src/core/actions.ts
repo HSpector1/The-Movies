@@ -81,10 +81,11 @@ import { requestDiligence } from './dueDiligence.js'
 import { closeAbsorption } from './acquisition.js'
 import { submitEstateBid } from './estate.js'
 // ── P18 bounded first season: the commission verb and the season's slot holds ──
+import { acceptTvReturnCounter, declineTvRenewal, offerTvReturn, orderSecondTvSeason, waiveTvReturn } from './tvRenewal.js'
 import { acceptTvPilot, orderFirstTvSeason, pitchTvPilot } from './tvPilot.js'
 import { commissionTvSeason } from './tvCommission.js'
 import { cancelTvSeason, settleTvObligations } from './tvSettlement.js'
-import { televisionOccupiedFacilitySlots } from './tvReaders.js'
+import { televisionOccupiedFacilitySlots, reservedTvReturnActors } from './tvReaders.js'
 import { breakPromisesOnCancel, breakPromisesOnGreenlight, breakPromisesOnTermination, waivePromise } from './promises.js'
 import { applyTakeLoan, releaseRefusal } from './corporateConditionLive.js'
 import { purchaseLandParcel } from './landMarket.js'
@@ -372,6 +373,8 @@ function applyGreenlight(
   // writer reaches `engagedIds` only through a seat, and `requireCommissionableWriter`
   // applies the same one set on the writing side.
   assertGreenlightStaffingIdle(staffing.engagedIds, busyTalentIds(state))
+  const tvReturnHolds = reservedTvReturnActors(state, currentTick, currentTick + TUNING.PRODUCTION_TICKS)
+  if (staffing.engagedIds.some(id => tvReturnHolds.has(id))) throw new Error('A performer has a signed television return on the planned shooting dates.')
   // P17 Shape A (cameo contract §4): a seat holds from greenlight through release, so it may not consume any reserved
   // guest week; a long assignment never silently swallows a previously reserved appearance.
   const reservedGuests = reservedCameoTalentIds(state.cameos, currentTick)
@@ -3358,6 +3361,21 @@ export function applyActions(state: GameState, actions: Action[]): GameState {
         break
       case 'acceptTvPilot':
         next = acceptTvPilot(next, action.pitchId)
+        break
+      case 'offerTvReturn':
+        next = offerTvReturn(next, action)
+        break
+      case 'acceptTvReturnCounter':
+        next = acceptTvReturnCounter(next, action.dealId)
+        break
+      case 'waiveTvReturn':
+        next = waiveTvReturn(next, action.dealId)
+        break
+      case 'declineTvRenewal':
+        next = declineTvRenewal(next, action.firstSeasonId)
+        break
+      case 'orderSecondTvSeason':
+        next = orderSecondTvSeason(next, action.firstSeasonId, action.roster)
         break
       case 'orderFirstTvSeason':
         next = orderFirstTvSeason(next, action.pilotSeasonId, action.roster)

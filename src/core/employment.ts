@@ -24,7 +24,7 @@ import { activeScriptWriterAssignments } from './scriptDevelopment.js'
 import { SCIENTIST_ANNUAL_SALARY, TUNING } from './tuning.js'
 import { freelancerFeeMultiplier } from './facilityEffects.js'
 import { contractEndRefusal, lifecycleStatus, withdrawnPersonIds } from './careerLifecycle.js'
-import { tvEngagedTalentIds } from './tvReaders.js'
+import { tvEngagedTalentIds, reservedTvReturnActors } from './tvReaders.js'
 import type {
   GameStateV3,
   Contract,
@@ -211,11 +211,12 @@ export function busyTalentIds(state: GameState, week = state.market.tick): Set<s
  * stays usable. Hiring, markets and `employmentStatus` keep `busyTalentIds`: a booking accepted while freelance
  * survives later employment and the person stays signable.
  */
-export function assignmentBlockedTalentIds(state: GameState, week: number = state.market.tick, untilWeekExclusive = Number.POSITIVE_INFINITY): Set<string> {
+export function assignmentBlockedTalentIds(state: GameState, week: number = state.market.tick, untilWeekExclusive = Number.POSITIVE_INFINITY, exceptTvFirstSeasonId?: string): Set<string> {
   const blocked = busyTalentIds(state, week)
   for (const row of state.castingOutreach ?? []) {
     if (row.responseWeek !== null && week <= row.outsideThroughWeek && row.openedWeek < untilWeekExclusive) blocked.add(row.talentId)
   }
+  for (const id of reservedTvReturnActors(state, week, untilWeekExclusive, exceptTvFirstSeasonId)) blocked.add(id)
   for (const id of reservedCameoTalentIds(state.cameos, week, untilWeekExclusive)) blocked.add(id)
   return blocked
 }

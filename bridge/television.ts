@@ -2,22 +2,25 @@
  * the core's own: the quote is `tvCommissionPreview` (the same admission the action runs), the view is `tvView`, and the
  * commit, cancel and settle verbs are the core `commissionTvSeason`, `cancelTvSeason` and `settleTvObligations` actions,
  * which revalidate everything at commit. Rivals produce no seasons; the view is the player's own record. */
+import { renewalIntents, renewalPageRows } from './television-renewals.ts'
 import { applyActions } from '../src/core/actions.js'
 import { tvCommissionPreview, type TvCommissionPreview } from '../src/core/tvCommission.js'
 import { firstTvSeasonPreview, tvPilotOffers, tvPilotPickupLabel, tvPilotPreview } from '../src/core/tvPilot.js'
+import { secondTvSeasonPreview, tvRenewalConditionLabel } from '../src/core/tvRenewal.js'
 import { tvCommissionChoices, tvView, TV_BLOCK_LABEL } from '../src/core/tvView.js'
 import type { CommissionTvSeasonRequest } from '../src/core/tvTypes.js'
 import type { Action, GameState } from '../src/core/types.js'
 import type { AvailableIntent } from './protocol.ts'
-import type { BridgeFirstTvSeasonDraftPayload, BridgeTvCommissionDraftPayload, BridgeTvCommissionQuoteSnapshot } from './schema/bridge-schema.ts'
+import type { BridgeSecondTvSeasonDraftPayload, BridgeFirstTvSeasonDraftPayload, BridgeTvCommissionDraftPayload, BridgeTvCommissionQuoteSnapshot } from './schema/bridge-schema.ts'
 import type { TelevisionPage } from './schema/industry-schema.ts'
 
+type TvImmediateKind = 'cancelTvSeason' | 'settleTvObligations' | 'acceptTvPilot' | 'acceptTvReturnCounter' | 'waiveTvReturn' | 'declineTvRenewal'
 export type TvIntentSpec = {
   targetId: string
-  kind: 'cancelTvSeason' | 'settleTvObligations' | 'acceptTvPilot'
+  kind: TvImmediateKind
   label: string
   detail: string
-  action: Extract<Action, { kind: 'cancelTvSeason' | 'settleTvObligations' | 'acceptTvPilot' }>
+  action: Extract<Action, { kind: TvImmediateKind }>
 }
 export type TvIntent = { spec: TvIntentSpec; option: AvailableIntent }
 
@@ -34,7 +37,11 @@ export function firstSeasonDraftCopy(draft: BridgeFirstTvSeasonDraftPayload): Br
   return { pilotSeasonId: draft.pilotSeasonId, roster: { ...draft.roster, cast: { ...draft.roster.cast } } }
 }
 
-export type TvQuoteAction = Extract<Action, { kind: 'commissionTvSeason' | 'pitchTvPilot' | 'orderFirstTvSeason' }>
+export function secondSeasonDraftCopy(draft: BridgeSecondTvSeasonDraftPayload): BridgeSecondTvSeasonDraftPayload {
+  return { firstSeasonId: draft.firstSeasonId, roster: { ...draft.roster, cast: { ...draft.roster.cast } } }
+}
+
+export type TvQuoteAction = Extract<Action, { kind: 'commissionTvSeason' | 'pitchTvPilot' | 'orderFirstTvSeason' | 'orderSecondTvSeason' }>
 
 export function tvQuoteApply(current: GameState, action: TvQuoteAction) {
   try { return { ok: true as const, next: applyActions(current, [action]) } }
@@ -44,6 +51,7 @@ export function tvQuoteApply(current: GameState, action: TvQuoteAction) {
 export function tvQuoteSnapshot(state: GameState, action: TvQuoteAction, intentId: string): BridgeTvCommissionQuoteSnapshot {
   let preview: TvCommissionPreview
   let commitLabel: string
+  let additionalTerms: Partial<BridgeTvCommissionQuoteSnapshot> = {}
   switch (action.kind) {
     case 'commissionTvSeason':
       preview = tvCommissionPreview(state, action.commission)
@@ -56,7 +64,15 @@ export function tvQuoteSnapshot(state: GameState, action: TvQuoteAction, intentI
     case 'orderFirstTvSeason':
       preview = firstTvSeasonPreview(state, action.pilotSeasonId, action.roster)
       commitLabel = 'Accept the first-season order'
+      additionalTerms = { renewalConditionLabel: tvRenewalConditionLabel(preview.terms.dueWeek) }
       break
+    case 'orderSecondTvSeason': {
+      const renewal = secondTvSeasonPreview(state, action.firstSeasonId, action.roster)
+      preview = renewal
+      additionalTerms = { secondSeasonDraft: secondSeasonDraftCopy(action), castFees: renewal.castFees, totalRequired: renewal.totalRequired }
+      commitLabel = 'Order Season 2 and pay the agreed cast fees'
+      break
+    }
   }
   const ok = preview.refusal === null
   const { firstSeasonCondition, ...terms } = preview.terms
@@ -67,6 +83,7 @@ export function tvQuoteSnapshot(state: GameState, action: TvQuoteAction, intentI
     terms: { ...terms, milestones: { ...terms.milestones } },
     commissionerLicenceConsideration: preview.commissionerLicenceConsideration,
     distributionLicenceEndWeekExclusive: preview.distributionLicenceEndWeekExclusive,
+    ...additionalTerms,
     ...(pickupLabel ? { pilotPickupLabel: pickupLabel } : {}),
   }
 }
@@ -99,7 +116,7 @@ export function tvIntentSpecs(state: GameState): TvIntentSpec[] {
       action: { kind: 'acceptTvPilot', pitchId: offer.pitchId },
     })
   }
-  return specs
+  return specs.concat(renewalIntents(state))
 }
 
 export function televisionPage(state: GameState, targetId: string | null, page: number, pageSize: number, intents: readonly TvIntent[]): { television: TelevisionPage; totalRows: number; pageCount: number } {
@@ -137,6 +154,7 @@ export function televisionPage(state: GameState, targetId: string | null, page: 
     }
   })
   return { totalRows, pageCount, television: {
+    renewals: renewalPageRows(state, start, end, option),
     pilotOffers, firstSeasons: offers.firstSeasons.slice(start, end), pilotChoices: tvCommissionChoices(state, 'pilot'),
     title: 'Television',
     notice: 'Review outside pilot offers, season orders and signed agreements. The outlet pays as work is delivered. Cancelling early can leave a refund and cancellation charge due.',

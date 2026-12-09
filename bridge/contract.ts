@@ -20,7 +20,7 @@
 // change, no morale/reputation consequence. A refused preview is an ACCEPTED answer
 // (`ok:false`) carrying the engine's reason in player words; only a legal preview mints
 // the ONE digest-bound commit intent, and the commit re-asks the same authorities.
-import { tvSeasonEngaging } from '../src/core/tvReaders.ts'
+import { reservedTvReturnActors, tvSeasonEngaging } from '../src/core/tvReaders.ts'
 import {
   activeContract,
   activeScriptWriterAssignments,
@@ -200,6 +200,10 @@ export function releaseRefusal(state: GameState, talent: Talent, contract: Contr
     const title = state.television?.series.find(s => s.seriesId === season.seriesId)?.title ?? season.seasonId
     return { code: 'seatedOnActiveProduction', reason: `${talent.name} is working on the television season for ${title}.`,
       remedy: 'Release after the season is delivered or cancelled.' }
+  }
+  if (reservedTvReturnActors(state, state.market.tick, Infinity).has(talent.id)) {
+    return { code: 'seatedOnActiveProduction', reason: `${talent.name} has signed for a future television role.`,
+      remedy: 'Waive the signed television return or wait until the commitment ends.' }
   }
   return null
 }

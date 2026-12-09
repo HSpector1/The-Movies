@@ -18,6 +18,8 @@ import {
   type TvSeasonView,
 } from '../../../src/core/index.ts'
 import { tvPilotPreview, firstTvSeasonPreview, tvPilotOffers, tvPilotPickupLabel } from '../../../src/core/tvPilot.ts'
+import type { TvRenewalAction } from '../../../src/core/tvRenewal.ts'
+export { secondTvSeasonPreview, tvRenewalBoard, tvRenewalConditionLabel, tvReturnChoices, tvReturnPreview, type TvRenewalAction, type TvReturnDraft } from '../../../src/core/tvRenewal.ts'
 import type { ActionOutcome } from './adapter.ts'
 import { refusalHumaniser } from './continuation.ts'
 
@@ -99,3 +101,6 @@ export { tvPilotPreview, firstTvSeasonPreview, tvPilotOffers, tvPilotPickupLabel
 export type TvPilotAction = Extract<Parameters<typeof applyActions>[1][number], { kind: 'pitchTvPilot' | 'acceptTvPilot' | 'orderFirstTvSeason' }>
 export type HandleTvPilotAction = (action: TvPilotAction) => ActionOutcome | undefined
 export const applyTvPilotAction = (state: GameState, action: TvPilotAction): ActionOutcome => run(state, action)
+
+export type HandleTvRenewalAction = (action: TvRenewalAction) => ActionOutcome | undefined
+export const applyTvRenewalAction = (state: GameState, action: TvRenewalAction): ActionOutcome => run(state, action)

@@ -19,7 +19,7 @@ import { TUNING } from './tuning.js'
 import { allocateTvId, appendTvReceipt, liveTvSeason, tvWorkUnits, tvDistributionLicenceEnd, tvOutstanding, tvTermsFor } from './tvReaders.js'
 
 export { allocateTvId, appendTvReceipt, tvDistributionLicenceEnd, tvTermsFor }
-import { TV_COMMISSIONER_ID, TV_RULESET_VERSION, TV_PILOT_RULESET } from './tvTypes.js'
+import { TV_COMMISSIONER_ID, TV_RULESET_VERSION, TV_PILOT_RULESET, TV_SECOND_SEASON_RULESET } from './tvTypes.js'
 import type {
   CommissionTvSeasonRequest, TelevisionRoot, TvAgreement, TvAgreementTerms, TvCredit, TvReservation, TvRole, TvSeason, TvSeries,
 } from './tvTypes.js'
@@ -151,7 +151,7 @@ export function commissionShapeRefusal(request: unknown): string | null {
 }
 
 /** The fixed-order admission. A string is the refusal; otherwise the facts the commitment needs. */
-export function admitTvCommission(state: GameState, request: CommissionTvSeasonRequest, ruleset = ''): string | Admitted {
+export function admitTvCommission(state: GameState, request: CommissionTvSeasonRequest, ruleset = '', exceptTvFirstSeasonId?: string): string | Admitted {
   const shape = commissionShapeRefusal(request)
   if (shape !== null) return shape
   const C = state.market.tick
@@ -189,7 +189,7 @@ export function admitTvCommission(state: GameState, request: CommissionTvSeasonR
   const ids = ROSTER_ROLES.map(([role]) => rosterId(request, role))
   if (new Set(ids).size !== ids.length) return 'the six roster people must be distinct'
   // The ONE availability union plus every reserved guest week inside the season's window (review P17-06).
-  const blocked = assignmentBlockedTalentIds(state, C, final)
+  const blocked = assignmentBlockedTalentIds(state, C, final, exceptTvFirstSeasonId)
   const credits: TvCredit[] = []
   for (const [role, profession] of ROSTER_ROLES) {
     const id = rosterId(request, role)
@@ -233,8 +233,8 @@ export type TvCommissionPreview = {
   distributionLicenceEndWeekExclusive: number
 }
 
-export function tvCommissionPreview(state: GameState, request: CommissionTvSeasonRequest, ruleset = ''): TvCommissionPreview {
-  const admitted = admitTvCommission(state, request, ruleset)
+export function tvCommissionPreview(state: GameState, request: CommissionTvSeasonRequest, ruleset = '', exceptTvFirstSeasonId?: string): TvCommissionPreview {
+  const admitted = admitTvCommission(state, request, ruleset, exceptTvFirstSeasonId)
   return tvTermsPreview(state, ruleset, typeof admitted === 'string' ? admitted : null)
 }
 
@@ -251,7 +251,7 @@ export function commissionTvSeason(state: GameState, request: CommissionTvSeason
 }
 
 export function commitTelevisionWork(state: GameState, request: CommissionTvSeasonRequest, ruleset: string, existingSeries?: TvSeries): GameState {
-  const admitted = admitTvCommission(state, request, ruleset)
+  const admitted = admitTvCommission(state, request, ruleset, ruleset === TV_SECOND_SEASON_RULESET ? existingSeries?.seasonIds[1] : undefined)
   if (typeof admitted === 'string') throw new Error(`applyActions: commissionTvSeason rejected — ${admitted}`)
   const C = admitted.commitWeek
   const terms = tvTermsFor(C, ruleset)
@@ -273,7 +273,7 @@ export function commitTelevisionWork(state: GameState, request: CommissionTvSeas
     producerStudioId: admitted.player,
     propertyId: request.propertyId,
     commissionerId: TV_COMMISSIONER_ID,
-    seasonNumber: ruleset === TV_PILOT_RULESET ? 0 : 1,
+    seasonNumber: ruleset === TV_PILOT_RULESET ? 0 : ruleset === TV_SECOND_SEASON_RULESET ? 2 : 1,
     episodes: ruleset === TV_PILOT_RULESET ? 1 : TUNING.TV_SEASON_EPISODES,
     rulesetVersion: ruleset,
     productionAuthority: { via: admitted.productionAuthority.via, licenceId: admitted.productionAuthority.licenceId },

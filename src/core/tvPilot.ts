@@ -33,7 +33,7 @@ export function pitchTvPilot(state: GameState, commission: CommissionTvSeasonReq
     pitchId: allocated.id, offeredWeek: state.market.tick, expiresWeekExclusive: state.market.tick + TV_PITCH_WEEKS,
     commission: { ...commission, roster: { ...commission.roster, cast: { ...commission.roster.cast } } }, pilotSeasonId: null,
   }
-  return { ...state, television: { ...allocated.root, version: 2, pilotPitches: [...root.pilotPitches ?? [], pitch] } }
+  return { ...state, television: { ...allocated.root, version: root.version === 3 ? 3 : 2, pilotPitches: [...root.pilotPitches ?? [], pitch] } }
 }
 
 export function acceptTvPilot(state: GameState, pitchId: string): GameState {

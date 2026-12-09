@@ -6,7 +6,7 @@ import { greenlightWith } from '../../../tests/helpers/p18-season-world.ts'
 import { request, seasonRoute, tickUntil } from '../../../tests/helpers/p18-route.ts'
 import { PilotOrders, SeasonCard } from '../components/P18Season.tsx'
 import { TalentProfileDrawer } from '../components/TalentProfileDrawer.tsx'
-import { applyTvPilotAction, deliveredTvCreditsByPerson, seasonChoices, tvPilotOffers, type HandleTvPilotAction } from '../engine/television.ts'
+import { applyTvPilotAction, deliveredTvCreditsByPerson, firstTvSeasonPreview, seasonChoices, tvPilotOffers, tvRenewalConditionLabel, type HandleTvPilotAction } from '../engine/television.ts'
 import { talentProfile, type GameState } from '../engine/adapter.ts'
 import { Assembly } from './Assembly.tsx'
 
@@ -89,6 +89,8 @@ it('waits for the pilot licence, replaces just the lead and preserves both perfo
   while (state.market.tick < offer.fromWeek) state = tick(state)
   render(<Studio initial={state} onChange={next => { state = next }} />)
   fireEvent.click(screen.getByRole('button', {name: 'Review first-season order'}))
+  const seasonOneDue = firstTvSeasonPreview(state, offer.pilotSeasonId, offer.returningRoster).terms.dueWeek
+  expect(screen.getByTestId('first-season-offer')).toHaveTextContent(tvRenewalConditionLabel(seasonOneDue))
   const replacement = seasonChoices(state).people.actor.find(person => !Object.values(offer.returningRoster.cast).includes(person.talentId))!
   const pilotLead = offer.returningRoster.cast.lead
   expect(screen.getByTestId('first-season-lead')).toHaveValue(pilotLead)

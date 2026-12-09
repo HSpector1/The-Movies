@@ -1,3 +1,4 @@
+import { reservedTvReturnActors } from './tvReaders.js'
 // ── P17 Shape A — cameo bookings on the live GameState ──────────────────────────────────────────────────
 //
 // Binds the pure law (cameo.ts) to the real owners: the quote and the eligibility matrix read the ONE availability set
@@ -99,6 +100,7 @@ export function cameoQuote(state: GameState, args: { talentId: string; workWeek:
   if (studioId === undefined) return refuse('a featured booking needs the living industry (its studio-aware employment law is read there)')
   if (!economyEngaged(state)) return refuse('a featured booking needs the engaged studio economy (its fee and the employment law it reads)')
   if (featuredCapacity(week) === 0) return refuse(`featured/cameo bookings unlock at week ${TUNING.P17_CAMEO_UNLOCK_WEEK} (1956 Week 1); week ${week} has no capability`)
+  if (reservedTvReturnActors(state, workWeek, workWeek+1).has(args.talentId)) return refuse('The guest has a signed television role that week.')
   const talent = state.talent.find((t) => t.id === args.talentId)
   if (talent === undefined) return refuse(`guest ${args.talentId} is not an existing person of this world`)
   if (!(Number.isInteger(workWeek) && week < workWeek && workWeek <= week + TUNING.PRODUCTION_TICKS)) {
