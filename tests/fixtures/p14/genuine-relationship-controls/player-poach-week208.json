@@ -1,0 +1,20 @@
+{
+  "seed": "p13-public-commercial-adoption",
+  "incumbentId": "studio-5a47d054-r04",
+  "receipt": {
+    "kind": "settled",
+    "week": 208,
+    "talentId": "person-studio-5a47d054-r04-3",
+    "studioId": "studio-5a47d054-player",
+    "reasons": [
+      "their compensation band ranked above the others",
+      "their term matched what this person prefers"
+    ],
+    "dropped": [
+      "Bellwether Pictures had no seat open for this person's role at the decision week.",
+      "Rose Lantern Films had no seat open for this person's role at the decision week.",
+      "Night Orchard Productions had no seat open for this person's role at the decision week."
+    ],
+    "eventId": "talent-market-event-145"
+  }
+}

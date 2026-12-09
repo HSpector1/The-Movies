@@ -1,0 +1,7 @@
+# P14 relationship evidence
+
+`week208-and416.json.gz` retains the original evidence used by the four-seed R-D5 settlement audit. Record 1094 identifies engine commit `aa9acec52f4e6a393358cedd2f72689f0476938e` as the source for the bridge seed's final receipt digest. This commit reproduces all four sets of recorded digests. Each entry contains the relevant receipt, contract, first-take and relationship arrays from real Save38 worlds at weeks 208 and 416. Replay the historical engine with the checked-in capture script to reproduce the bytes. See [record 1094](../../../../docs/engineering/playability-launch-review/evidence/p14b4-20260919/1094-c3-b5-receipt-attribution.json).
+
+`player-poach-week208.json` is the winning settlement receipt from `poachingFixture().bound` at original Save31 commit `438171175f587cc86a74f8d9ee7bc1c97920b9a5`. In a Vitest test at that commit, find the settled receipt in week 208 for the fixture's `talentId`. Save the seed, the fixture's `incumbentId`, and the unaltered receipt. [Original verdict and reasons](../../../../docs/engineering/playability-launch-review/evidence/p14b4-20260919/654-T-ledger.md)
+
+The historical receipt checks and current gameplay tests share the same relationship audit. Each current seed also plays 416 live weeks. The active poaching fixture uses the veteran's currently disclosed preferred term, his employer's shorter offer and a real appearance promise.

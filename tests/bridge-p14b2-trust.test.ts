@@ -163,7 +163,7 @@ describe('P14B.2 group1 — projection46, unchanged Save29/intents, closed wire 
       // P18 Sprint 13 slice B (projection 68): the season verbs; commissionTvSeason is minted only by quoteTvCommission.
       'commissionTvSeason', 'cancelTvSeason', 'settleTvObligations',
       // ASTRA Sprint 27 (projection 71): the Rights desk and estate verbs (bridge/schema/intent-schema.ts).
-      'makeRightsOffer', 'acceptRightsOffer', 'rejectRightsOffer', 'withdrawRightsOffer', 'submitEstateBid'])
+      'makeRightsOffer', 'acceptRightsOffer', 'rejectRightsOffer', 'withdrawRightsOffer', 'submitEstateBid', 'createCrossoverTalent'])
   })
   it('validates actual session profile, Market, Pulse and studio DTOs without stripping the new members', () => {
     const f = retentionFixture()

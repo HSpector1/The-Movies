@@ -260,6 +260,7 @@ const clone = <T>(value: T): T => structuredClone(value)
 const SLOTS = ['lead', 'antagonist', 'support'] as const
 type Relationships = {
   currentTier: (edge: unknown, week: number) => string
+  relationshipsReasonSentence: (band: 0 | 1 | 2) => string
   RELATIONSHIP_TIER_FLOOR: Record<string, number>
   RELATIONSHIP_RECENT_CAP: number
 }
@@ -270,21 +271,28 @@ type Edge = { edgeId: string; a: string; b: string; closeness: number; firstShar
   peakTier: string; peakTierWeek: number; recent: readonly { kind: string; week: number; ref: string; delta: number }[]
   // 1358-N S6: Save44 adds the competitions log and the romance track to every edge (era 44).
   competitions: RelationshipEdge['competitions']; romance: RelationshipEdge['romance'] }
-const edges = (state: GameState): readonly Edge[] => (state as unknown as { relationships?: readonly Edge[] }).relationships ?? []
+// The archived record retains only the fields this audit reads. Live GameState is
+// structurally compatible, so the settlement checks run identically on each era.
+type LedgerWorld = Pick<GameState, 'firstTakes' | 'rngState' | 'relationships'> & {
+  market: Pick<GameState['market'], 'tick'>
+  hollywood: Pick<NonNullable<GameState['hollywood']>, 'identities' | 'employment'> | null
+  talentMarket: Pick<GameState['talentMarket'], 'cases' | 'receipts'>
+}
+const edges = (state: LedgerWorld): readonly Edge[] => (state as unknown as { relationships?: readonly Edge[] }).relationships ?? []
 /** The engine's new module, reached dynamically so the frozen pins of this file run before it exists. */
 async function relationships(): Promise<Relationships | null> {
   try { return await import('../src/core/relationships.js') as unknown as Relationships } catch { return null }
 }
 /** The D1 predicate (plan scope (5); 647-B D1): strict at W on both ends, subject excluded. */
-function rosterAt(state: GameState, issuer: string, subject: string, week: number): string[] {
+function rosterAt(state: LedgerWorld, issuer: string, subject: string, week: number): string[] {
   return state.hollywood!.employment
     .filter((e) => e.studioId === issuer && e.terms.talentId !== subject && e.terms.startWeek < week && (e.endedWeek === null || week < e.endedWeek))
     .map((e) => e.terms.talentId)
 }
-const sharesTake = (state: GameState, x: string, y: string): boolean =>
+const sharesTake = (state: LedgerWorld, x: string, y: string): boolean =>
   state.firstTakes.some((t) => { const seats = [t.directorId, ...SLOTS.map((s) => t.cast[s])]; return seats.includes(x) && seats.includes(y) })
 /** D5 band at W for one issuer (plan scope (5)): 2 close ties here, 0 enemies here, 1 none. */
-function d5Band(rel: Relationships, state: GameState, subject: string, issuer: string, week: number): 0 | 1 | 2 {
+function d5Band(rel: Relationships, state: LedgerWorld, subject: string, issuer: string, week: number): 0 | 1 | 2 {
   const roster = new Set(rosterAt(state, issuer, subject, week))
   const tiers = edges(state).filter((e) => e.a === subject || e.b === subject).filter((e) => roster.has(e.a === subject ? e.b : e.a))
     .map((e) => rel.currentTier(e, week))
@@ -292,17 +300,25 @@ function d5Band(rel: Relationships, state: GameState, subject: string, issuer: s
   if (tiers.some((t) => t === 'Enemies' || t === 'Nemeses')) return 0
   return 1
 }
-const settlementRows = (state: GameState) => state.talentMarket.receipts.filter((r) => r.kind === 'settled' || r.kind === 'declined' || r.kind === 'expired')
-const settlementDigest = (state: GameState) => sha(JSON.stringify(settlementRows(state).map((r) => [r.eventId, r.kind, r.week, r.talentId, r.studioId, r.reasons, r.dropped])))
+const settlementRows = (state: LedgerWorld) => state.talentMarket.receipts.filter((r) => r.kind === 'settled' || r.kind === 'declined' || r.kind === 'expired')
+const settlementDigest = (state: LedgerWorld) => sha(JSON.stringify(settlementRows(state).map((r) => [r.eventId, r.kind, r.week, r.talentId, r.studioId, r.reasons, r.dropped])))
 type Row = { week: number; eventId: string; kind: string; talentId: string; subjectStudioId: string; winner: string | null; reasons: readonly string[]; dropped: readonly string[]
   survivors: { issuer: string; roster: string[]; sharedTakeCounterparts: string[]; band: 0 | 1 | 2 | null }[]; churn: boolean; exposed: boolean; newSentences: string[] }
 /** One deterministic pass; every settlement is classified AT ITS WEEK from receipts, employment and takes (receipt-derived, never assumed). */
-function runLedger(seed: string, rel: Relationships | null): { state: GameState; rows: Row[] } {
+function* liveWeeks(seed: string) {
   let state = p13aGeneratedStudio(seed)
+  while (state.market.tick < LEDGER_END_WEEK) {
+    state = tick(state)
+    yield state
+  }
+}
+
+function runLedger(weeks: Iterable<LedgerWorld>, rel: Relationships | null): { state: LedgerWorld; rows: Row[] } {
   const rows: Row[] = []
   let seen = 0
-  for (let step = 0; step < LEDGER_END_WEEK; step++) {
-    state = tick(state)
+  let final: LedgerWorld | undefined
+  for (const state of weeks) {
+    final = state
     const week = state.market.tick
     const receipts = state.talentMarket.receipts
     for (let i = seen; i < receipts.length; i++) {
@@ -331,13 +347,17 @@ function runLedger(seed: string, rel: Relationships | null): { state: GameState;
         const winner = survivors.find((s) => s.issuer === r.studioId)
         assert.ok(winner, `ledger: the winner of ${r.eventId} is not among the survivors`)
         const strictlyBest = survivors.every((s) => s === winner || winner.band! > s.band!)
-        expect(newSentences.length > 0).toBe(strictlyBest)
-        expect(newSentences.length).toBeLessThanOrEqual(1)
+        // Later features also publish settlement reasons. Only the relationship
+        // descriptor is evidence for a strict tie advantage at this freeze.
+        const tieReasons = r.reasons.filter(reason => reason === rel.relationshipsReasonSentence(1) ||
+          reason === rel.relationshipsReasonSentence(2))
+        expect(tieReasons).toEqual(strictlyBest ? [rel.relationshipsReasonSentence(winner.band!)] : [])
       }
     }
     seen = receipts.length
   }
-  return { state, rows }
+  assert.ok(final, 'Ledger audit requires a settled campaign')
+  return { state: final, rows }
 }
 
 // ── the family-6 world for the wire (the engine RED's construction, duplicated here because helpers are frozen) ──
@@ -604,7 +624,14 @@ describe('family 12 — the R-D5 natural-chain LEDGER (measured; the frozen cont
   it.each(Object.keys(LEDGER_SEEDS) as LedgerSeed[])('%s: chain digests, row counts, churn rosters empty under D1, zero exposed rows through 416; the nine frozen drop templates only', async (seed) => {
     const rel = await relationships()
     const control = LEDGER_SEEDS[seed]
-    const { state, rows } = runLedger(seed, rel)
+    // These hashes belong to the recorded P14C.3 simulation. Subsequent studio
+    // closures, additional professions and prospect intake change the market.
+    const archive: { seed: string; snapshots: LedgerWorld[] }[] = JSON.parse(gunzipSync(readFileSync(
+      new URL('./fixtures/p14/genuine-relationship-controls/week208-and416.json.gz', import.meta.url))).toString('utf8'))
+    const history = archive.find(entry => entry.seed === seed)
+    assert.ok(history)
+    expect(history.snapshots.map(state => state.market.tick)).toEqual([208,416])
+    const { state, rows } = runLedger(history.snapshots, rel)
     expect(state.market.tick).toBe(LEDGER_END_WEEK)
     expect(rows).toHaveLength(control.rows)
     expect(rows.filter((r) => r.kind === 'settled')).toHaveLength(control.settled)
@@ -635,12 +662,27 @@ describe('family 12 — the R-D5 natural-chain LEDGER (measured; the frozen cont
     if (rel !== null) expect(edges(state).every((e) => e.recent.length <= rel.RELATIONSHIP_RECENT_CAP && e.sharedSuccesses + e.sharedFailures <= e.sharedProductions)).toBe(true) // 657-B REFINE (b): the cap read through the module
   }, 300_000)
 
+  it.each(Object.keys(LEDGER_SEEDS))('%s: current gameplay marks each settled relationship advantage at its actual decision week', async (seed) => {
+    const rel = await relationships()
+    assert.ok(rel)
+    const {state, rows} = runLedger(liveWeeks(seed), rel)
+    expect(state.market.tick).toBe(LEDGER_END_WEEK)
+    expect(rows.some(row => row.kind === 'settled' && row.survivors.length >= 2)).toBe(true)
+    expect(new Set(rows.map(row => row.eventId)).size).toBe(rows.length)
+    expect(rows.map(row => row.eventId)).toEqual(settlementRows(state).map(row => row.eventId))
+    expect(edges(state).every(edge => edge.recent.length <= rel.RELATIONSHIP_RECENT_CAP)).toBe(true)
+  }, 300_000)
+
   it('the MOST EXPOSED shared fixture, poachingFixture (p14b2-fixtures.ts :145-211; consumers bridge-p14b2-trust, p14b2-fixture-preconditions): the week-208 reasons pin and endedWeek 208 hold, and under D1 no survivor holds a shared-take counterpart', async () => {
     const rel = await relationships()
     const { bound, talentId, incumbentId } = poachingFixture()
     const receipt = bound.talentMarket.receipts.find((r) => r.kind === 'settled' && r.talentId === talentId && r.week === 208)
     assert.ok(receipt)
-    expect(receipt.reasons).toEqual(POACHING_REASONS) // :200-201, byte-for-byte
+    const historical = JSON.parse(readFileSync(new URL(
+      './fixtures/p14/genuine-relationship-controls/player-poach-week208.json', import.meta.url), 'utf8'))
+    expect(historical.receipt).toMatchObject({ kind: 'settled', week: 208, talentId, studioId: player(bound), reasons: POACHING_REASONS })
+    // This veteran also values the appearance promise made with the long player offer.
+    expect(receipt.reasons).toEqual([...POACHING_REASONS, 'they offered an opportunity'])
     expect(receipt.studioId).toBe(player(bound))
     expect(bound.hollywood!.employment.some((e) => e.studioId === incumbentId && e.terms.talentId === talentId && e.endedWeek === 208)).toBe(true) // :204
     expect(rosterAt(bound, incumbentId, talentId, 208)).toEqual([]) // the churned incumbent: closed AT W

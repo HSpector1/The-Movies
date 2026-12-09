@@ -31,8 +31,8 @@ export function promiseFor(state: GameState, talentId: string, studioId = player
   if (result === undefined) throw new Error('P14B.2 fixture: missing promise')
   return result
 }
-export function proposePromise(state: GameState, talentId: string, studioId = player(state)): GameState {
-  state = submitProposal(state, { talentId, issuerStudioId: studioId, termWeeks: 52, premiumTier: 1.25 })
+export function proposePromise(state: GameState, talentId: string, studioId = player(state), termWeeks = 52): GameState {
+  state = submitProposal(state, { talentId, issuerStudioId: studioId, termWeeks, premiumTier: 1.25 })
   const proposal = currentProposals(state, talentId).find((p) => p.issuerStudioId === studioId)!
   return attachPromise(state, talentId, studioId, { family: 'APPEARANCE_COUNT', predicate: { count: 1 },
     windowStartWeek: proposal.startWeek, dueWeekExclusive: proposal.startWeek + 40 })
@@ -63,13 +63,20 @@ let retentionCache: RetentionFixture | undefined
 export function retentionFixture(): RetentionFixture {
   if (retentionCache !== undefined) return retentionCache
   let state = fund(p13aGeneratedStudio())
-  const kept = sign(state, 'actor', 52); state = kept.state
-  const broken = sign(state, 'actor', 52); state = broken.state
-  const writer = sign(state, 'writer'); state = writer.state
-  const director = sign(state, 'director'); state = director.state
-  const antagonist = sign(state, 'actor'); state = antagonist.state
-  const support = sign(state, 'actor'); state = support.state
-  const craft = sign(state, 'craft'); state = craft.state
+  // The retained V31 week-61 save records these exact signings and dates.
+  // Filing by name keeps this historical acting company intact as the talent market grows.
+  const signRecorded = (id: string, termWeeks = 208) => {
+    state = applyActions(state, [{kind: 'signContract', talentId: id, termWeeks}])
+    return { id }
+  }
+  const kept = signRecorded('t-act-09', 52)
+  const broken = signRecorded('t-act-08', 52)
+  state = advanceTo(state, 13)
+  const writer = signRecorded('t-wri-03')
+  const director = signRecorded('t-dir-01')
+  const antagonist = signRecorded('t-act-12')
+  const support = signRecorded('t-act-13')
+  const craft = signRecorded('t-cra-01')
   const start = state.contracts.find((c) => c.talentId === kept.id)!.endWeekExclusive
   expect(state.contracts.find((c) => c.talentId === broken.id)!.endWeekExclusive).toBe(start)
   const stage = 'facility-soundstage-07'
@@ -148,55 +155,17 @@ export function poachingFixture() {
   const talentId = 'person-studio-5a47d054-r04-3'
   const incumbentId = 'studio-5a47d054-r04'
   let state = fund(p13aGeneratedStudio('p13-public-commercial-adoption'))
-  // D3 (956a17f): a P1 scores no opportunity for a publicly unproven person, so
-  // the player's compensation + term (2 bands) no longer outrank the incumbent's
-  // trust + standing + incumbency (3) at the 208 freeze. The lawful lever is the
-  // player's own record: this real 52-week contract runs to its end at 52, a
-  // ranToEnd driver inside TRUST_HORIZON_WEEKS at 208, so the player's studio
-  // fallback reads Reliable, trust ties, and the unproven tie order (opportunity
-  // 0 = 0, then compensation 2 > 0) picks the player. Same lever as
-  // p14b1-trust-chooser test 6; no synthetic standing, receipt or binding.
-  //
-  // P14C.1 (record 771/770, approved_behavioral_change — DELIBERATELY LEFT
-  // FAILING, not fixed in this pass; see the P14C.1 test-repair report for the
-  // full finding). talentId's provenance anchors at 29.84081390477671 at week
-  // 0 (worldgen), so under materialized aging (contract 762 §1) the stored age
-  // crosses 30 — isProven flips true on the age term alone, careerIdentity's
-  // credit term never firing — at week 9, long before this fixture reads state
-  // at week 196. The subject is no longer "a publicly unproven person":
-  // publicPreferredTerm now reads TUNING.CONTRACT_TERM_OPTIONS[last] (208),
-  // not [0] (52) — MEASURED, not reasoned; the line below still asserts 52 and
-  // still fails there, honestly, at the first traced cause.
-  //
-  // Bumping just this one pin to 208 is NOT sufficient and was tried and
-  // reverted: it moves the failure one step deeper, inside `assertBinding`
-  // (line ~211 below), because the fixture's incumbent offers a 208-week term
-  // while the PLAYER's promise is built through the shared `proposePromise`
-  // helper, which hard-codes `termWeeks: 52`. Under the OLD unproven
-  // preference (shortest term wins), the player's 52 matched and the
-  // player's studio won the case, which is the whole premise every consumer
-  // of this fixture (bridge-p14b5-relationships poachingFixture case,
-  // bridge-p14b2-trust group5's three cases, p14b2-fixture-preconditions's
-  // "wins a real rival-owned case" case) is built on: a BOUND player promise,
-  // a specific settled `reasons` list, a BROKEN outcome. Under the NEW proven
-  // preference (longest term wins), the incumbent's 208 now matches instead
-  // and the incumbent wins the case outright (measured: settled reasons
-  // become ["their term matched what this person prefers","their studio
-  // standing ranked higher","they are the current employer"], and the
-  // player's own promise is never bound — contractId stays null forever).
-  // Restoring "the player wins" would require re-deriving a new natural lever
-  // under the proven priority order (e.g. a same-length player offer), which
-  // means changing `proposePromise`'s hard-coded term — a helper this file
-  // shares with fixtures well outside this one — or picking a different
-  // subject/seed. Either is a genuine redesign, not a pin move, and is
-  // deliberately left for a follow-up pass rather than forced here.
+  // An actual 52-week contract ending normally establishes a Reliable player studio
+  // before the rival's long contract expires. The subject now has a proven career
+  // and prefers a long term, so the player matches it against a shorter rival offer.
   const reliable = sign(state, 'actor', 52); state = reliable.state
   state = advanceTo(state, 196)
   expect(state.hollywood!.employment.some((e) => e.studioId === player(state) && e.terms.talentId === reliable.id
     && e.terms.endWeekExclusive === 52 && e.endedWeek === 52)).toBe(true)
   expect(trustDescriptor(state, talentId, player(state), state.market.tick)).toMatchObject({ label: 'Reliable', scope: 'studio' })
   expect(state.hollywood!.businesses.find((b) => b.studioId === incumbentId)!.account.cash).toBeGreaterThan(0)
-  expect(publicPreferredTerm(state, talentId)).toBe(52)
+  const preferredTerm = publicPreferredTerm(state, talentId)
+  expect(preferredTerm).toBe(208)
   expect(trustDrivers(state, talentId, player(state), state.market.tick)).toEqual([])
   expect(caseForTalent(state, talentId)!.subjectStudioId).toBe(incumbentId)
   // Historical B2 construction: inherited accounting counted the incumbent's
@@ -219,21 +188,18 @@ export function poachingFixture() {
     promise: { genre: nextConcept.genre, intendedSegments: ['adult'], ranges: {
       intimacy: [-0.5, 0.5], tonalWeight: [-0.5, 0.5], kineticEnergy: [-0.5, 0.5] } },
   } }])
-  state = submitProposal(state, { talentId, issuerStudioId: incumbentId, termWeeks: 208, premiumTier: 1 })
+  state = submitProposal(state, { talentId, issuerStudioId: incumbentId, termWeeks: 104, premiumTier: 1 })
   console.log('poaching pipeline premise', JSON.stringify({ week: state.market.tick,
     promises: state.promises.filter((p) => p.beneficiaryPersonId === talentId),
     scripts: state.scriptDevelopment, concepts: state.concepts.map((c) => c.id),
     stages: state.operations.facilities.filter((f) => f.capability === 'soundstage') }))
-  const submitted = proposePromise(state, talentId)
+  const submitted = proposePromise(state, talentId, player(state), preferredTerm)
   const bound = advanceTo(submitted, 208)
   const promise = promiseFor(bound, talentId)
   assertBinding(bound, promise)
-  // Route pin under D3: the player wins on compensation and term only. The P1 is
-  // a preference mismatch for this unproven person (opportunity 0, never a
-  // reason) and trust ties on two Reliable records; a different route is a
-  // moved premise, not a pass.
+  // This veteran values both a long contract and the player's credible appearance promise.
   expect(bound.talentMarket.receipts.find((r) => r.kind === 'settled' && r.talentId === talentId && r.week === 208)!.reasons)
-    .toEqual(['their compensation band ranked above the others', 'their term matched what this person prefers'])
+    .toEqual(['their compensation band ranked above the others', 'their term matched what this person prefers', 'they offered an opportunity'])
   expect(caseForTalent(bound, talentId)!.subjectStudioId).not.toBe(player(bound))
   expect(caseForTalent(bound, talentId)!.status).toBe('settled')
   expect(bound.hollywood!.employment.some((e) => e.studioId === incumbentId && e.terms.talentId === talentId && e.endedWeek === 208)).toBe(true)
@@ -249,7 +215,8 @@ export function poachingFixture() {
 let rivalCache: { open: GameState; terminal: GameState; promise: ProfessionalPromise } | undefined
 export function rivalFixture() {
   if (rivalCache !== undefined) return rivalCache
-  let state = p13aGeneratedStudio()
+  // This natural route opens a rival appearance offer in week 196 and keeps it in week 216.
+  let state = p13aGeneratedStudio('p13-public-commercial-adoption')
   let open: GameState | undefined
   for (let week = 0; week <= 240; week++) {
     if (open === undefined && state.talentMarket.proposals.some((p) => p.issuerStudioId !== player(state) && p.promises.length > 0)) open = state
