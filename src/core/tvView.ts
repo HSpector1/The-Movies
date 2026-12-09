@@ -12,10 +12,10 @@ import { isOperatingStudio } from './operatingState.js'
 import type { HolderReason } from './rights.js'
 import { adoptionChainOperational } from './technologyAdoption.js'
 import { tvDistributionAvailable, tvProductionPermission } from './tvCommission.js'
-import { TV_WORK_UNITS_TOTAL, tvOutstanding, tvUnitsThrough } from './tvReaders.js'
+import { tvOutstanding, tvUnitsThrough, tvWorkLabel, tvWorkUnits, tvTermsFor } from './tvReaders.js'
 import type { TvCancellationCause, TvMilestoneKind, TvSeasonStatus, TvSettlement, TvStall, TvWorkBlock } from './tvTypes.js'
 import type { FacilityCapability, GameState } from './types.js'
-import { TUNING } from './tuning.js'
+import { TV_PILOT_RULESET } from './tvTypes.js'
 
 export const TV_BLOCK_LABEL: Record<TvWorkBlock, string> = {
   scripts: 'Season scripts', preparation: 'Preparation', rehearsal: 'Rehearsal', shooting: 'Shooting', post: 'Post and delivery master',
@@ -98,7 +98,7 @@ export function tvStallText(state: GameState, stall: TvStall): string {
 }
 
 export type TvSeasonView = {
-  seasonId: string; seriesId: string; seriesTitle: string; propertyId: string; status: TvSeasonStatus
+  workLabel: string; seasonId: string; seriesId: string; seriesTitle: string; propertyId: string; status: TvSeasonStatus
   block: TvWorkBlock; creditedUnits: number; totalUnits: number; stall: string | null
   commitWeek: number; dueWeek: number; finalWeek: number; deliveredWeek: number | null
   cancellation: { week: number; cause: TvCancellationCause } | null
@@ -128,9 +128,9 @@ export function tvView(state: GameState): TvView {
     const units = s.work.creditedUnits
     const live = s.status === 'live'
     const nextMilestone = !live ? null
-      : units < tvUnitsThrough('preparation', 0) ? { kind: 'scripts' as const, afterUnit: tvUnitsThrough('preparation', 0), amount: a.terms.milestones.scripts }
-        : units < tvUnitsThrough('post', 0) ? { kind: 'pictureLock' as const, afterUnit: tvUnitsThrough('post', 0), amount: a.terms.milestones.pictureLock }
-          : { kind: 'delivery' as const, afterUnit: TV_WORK_UNITS_TOTAL, amount: a.terms.milestones.delivery }
+      : units < tvUnitsThrough('preparation', 0, s.rulesetVersion) ? { kind: 'scripts' as const, afterUnit: tvUnitsThrough('preparation', 0, s.rulesetVersion), amount: a.terms.milestones.scripts }
+        : units < tvUnitsThrough('post', 0, s.rulesetVersion) ? { kind: 'pictureLock' as const, afterUnit: tvUnitsThrough('post', 0, s.rulesetVersion), amount: a.terms.milestones.pictureLock }
+          : { kind: 'delivery' as const, afterUnit: tvWorkUnits(s.rulesetVersion), amount: a.terms.milestones.delivery }
     const cash = payable(state.studio.cash)
     const refundDue = a.received - a.earned
     const refundPaidNow = Math.min(refundDue, cash)
@@ -138,8 +138,8 @@ export function tvView(state: GameState): TvView {
     const outstanding = tvOutstanding(a)
     const from = s.deliveredWeek ?? null
     return {
-      seasonId: s.seasonId, seriesId: s.seriesId, seriesTitle: series.title, propertyId: s.propertyId, status: s.status,
-      block: s.work.block, creditedUnits: units, totalUnits: TV_WORK_UNITS_TOTAL, stall: live && s.work.stall !== null ? tvStallText(state, s.work.stall) : null,
+      workLabel: tvWorkLabel(s), seasonId: s.seasonId, seriesId: s.seriesId, seriesTitle: series.title, propertyId: s.propertyId, status: s.status,
+      block: s.work.block, creditedUnits: units, totalUnits: tvWorkUnits(s.rulesetVersion), stall: live && s.work.stall !== null ? tvStallText(state, s.work.stall) : null,
       commitWeek: s.commitWeek, dueWeek: s.dueWeek, finalWeek: s.finalWeek, deliveredWeek: from,
       cancellation: s.cancellation === undefined ? null : { week: s.cancellation.week, cause: s.cancellation.cause },
       nextMilestone,
@@ -172,12 +172,12 @@ function facilityName(state: GameState, facilityId: string): string {
   return facility.name
 }
 
-export function tvCommissionChoices(state: GameState): TvCommissionChoices {
+export function tvCommissionChoices(state: GameState, format: 'pilot' | 'season' = 'season'): TvCommissionChoices {
   const week = state.market.tick
   const player = state.hollywood?.playerStudioId
   const people: TvCommissionChoices['people'] = { writer: [], director: [], actor: [], craft: [] }
   if (player === undefined) return { week, properties: [], people, adoptions: [] }
-  const final = week + TUNING.TV_FINAL_WEEKS
+  const final = tvTermsFor(week, format === 'pilot' ? TV_PILOT_RULESET : '').finalWeek
   const properties = state.rights.properties.map((p) => {
     const permission = tvProductionPermission(state, p.propertyId, week)
     return { propertyId: p.propertyId, title: p.title, permitted: permission.kind === 'permitted', refusal: permission.kind === 'permitted' ? null : voicePermissionReason(state, permission.reason) }

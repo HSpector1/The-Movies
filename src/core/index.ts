@@ -1872,3 +1872,5 @@ export type { ConstructionBuilderBooking } from './types.js'
 
 export { backgroundCastingBoard, BACKGROUND_DAY_FEE, BACKGROUND_MAX_FAME } from './backgroundCalls.js'
 export type { BackgroundCall, BackgroundCredit, BackgroundOffer } from './backgroundCalls.js'
+
+export { pitchTvPilot, acceptTvPilot, orderFirstTvSeason, tvPilotOffers, tvPilotPreview, tvPilotPickupLabel, firstTvSeasonPreview } from './tvPilot.js'

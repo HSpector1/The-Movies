@@ -71,6 +71,9 @@ export const AVAILABLE_INTENT_KINDS = [
   // P18 Sprint 13 slice B (projection 68): the season verbs. `commissionTvSeason` is minted only by the
   // quoteTvCommission family; `cancelTvSeason` and `settleTvObligations` map to the core actions of the same names.
   'commissionTvSeason',
+  'pitchTvPilot',
+  'acceptTvPilot',
+  'orderFirstTvSeason',
   'cancelTvSeason',
   'settleTvObligations',
   // ASTRA Sprint 27 (projection 71): the Rights desk and estate verbs the native client could not reach (Sprint 25 route

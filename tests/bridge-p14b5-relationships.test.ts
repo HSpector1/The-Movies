@@ -131,6 +131,7 @@ const OUTGOING_77 = 'sha256:a45155cd4a2a01c400289297f0f996559bcb650dee9cdb98dda8
 const OUTGOING_78 = 'sha256:eb78fa162f65f5b4d953a2b7c7f22d150a0b11a6416c70b46df6cd9f2badb384'
 const OUTGOING_79 = 'sha256:394025be78356301d389a242a3646df372ab3dd45bb1bab29c5106d25c7b37b4'
 const OUTGOING_80 = 'sha256:ad07fa0f59b2cab4ea1291798aa3a33555bf475a0cab520edb06476e32eaa46f'
+const OUTGOING_81 = 'sha256:a4dccad2105a9bc89a8282e15757d52eb3fcf92a6a89d6d848a3138dd4ae594a'
 const OUTGOING_PROJECTION = 47
 // The 35 accepted prior literals (tests/bridge-p14b4-runtime47-compatibility.test.ts :41-83); never derived from the registry.
 const EXPECTED_35_PRIOR_IDS = [
@@ -441,7 +442,7 @@ const wireEnum = (): string[] => {
 describe('P14B.5 frozen side — the OUTGOING wire identities (R-VERSION class, re-expressed by 700-T2 after P14B.8 landed projection 50 / Save V32 unchanged)', () => {
   it('live projection52/Save37 and literal current hash retain all40 independent prior identities (875)', () => {
     expect(PROTOCOL_VERSION).toBe(4)
-    expect(PROJECTION_VERSION).toBe(81)
+    expect(PROJECTION_VERSION).toBe(82)
     expect(OUTGOING_PROJECTION).toBe(47)
     // 1309-X3 ruling 5: SCHEMA_ID tracks the LIVE (projection56) schema now,
     // not projection53's identity (OUTGOING_53) -- states the received value.
@@ -463,7 +464,7 @@ describe('P14B.5 frozen side — the OUTGOING wire identities (R-VERSION class, 
     // Current71 (ASTRA Sprint 27): the Rights desk and the estates on the wire; the checked-in manifest's schemaId after the
     // generator regenerated it on the slice tree; outgoing70 is prior (its genuine capture, bridge-runtime-checkpoint.test.ts).
     // Projection 79 identity from the generated background casting contract manifest.
-    expect(SCHEMA_ID).toBe('sha256:a4dccad2105a9bc89a8282e15757d52eb3fcf92a6a89d6d848a3138dd4ae594a')
+    expect(SCHEMA_ID).toBe('sha256:9b433a36a5c9dc47e0e7961ed2d05afaedaa7dea87ea9a2ae4994bd120ef6cd8')
     expect(SCHEMA_ID).not.toBe(OUTGOING_72)
     expect(SCHEMA_ID).not.toBe(OUTGOING_74)
     expect(SCHEMA_ID).not.toBe(OUTGOING_75)
@@ -473,7 +474,7 @@ describe('P14B.5 frozen side — the OUTGOING wire identities (R-VERSION class, 
     expect(SCHEMA_ID).not.toBe(OUTGOING_68)
     expect(SCHEMA_ID).not.toBe(OUTGOING_47)
     expect(LIVE_SAVE_VERSION).toBe(EXPECTED_LIVE_SAVE_VERSION)
-    expect([...SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS.keys()].sort()).toEqual([...EXPECTED_35_PRIOR_IDS, OUTGOING_47, OUTGOING_48, OUTGOING_49, 'sha256:e2d354dcbae1a6dc93a2367756512c14243b11be202a26107de0c81a4f3e0698', OUTGOING_51, OUTGOING_52, OUTGOING_53, OUTGOING_54, OUTGOING_55, OUTGOING_56, OUTGOING_57, OUTGOING_58, OUTGOING_59, OUTGOING_60, OUTGOING_61, OUTGOING_62, OUTGOING_63, OUTGOING_64, OUTGOING_65, OUTGOING_66, OUTGOING_67, OUTGOING_68, OUTGOING_69, OUTGOING_70, OUTGOING_71, OUTGOING_72, OUTGOING_73, OUTGOING_74, OUTGOING_75, OUTGOING_76, OUTGOING_77, OUTGOING_78, OUTGOING_79, OUTGOING_80].sort())
+    expect([...SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS.keys()].sort()).toEqual([...EXPECTED_35_PRIOR_IDS, OUTGOING_47, OUTGOING_48, OUTGOING_49, 'sha256:e2d354dcbae1a6dc93a2367756512c14243b11be202a26107de0c81a4f3e0698', OUTGOING_51, OUTGOING_52, OUTGOING_53, OUTGOING_54, OUTGOING_55, OUTGOING_56, OUTGOING_57, OUTGOING_58, OUTGOING_59, OUTGOING_60, OUTGOING_61, OUTGOING_62, OUTGOING_63, OUTGOING_64, OUTGOING_65, OUTGOING_66, OUTGOING_67, OUTGOING_68, OUTGOING_69, OUTGOING_70, OUTGOING_71, OUTGOING_72, OUTGOING_73, OUTGOING_74, OUTGOING_75, OUTGOING_76, OUTGOING_77, OUTGOING_78, OUTGOING_79, OUTGOING_80, OUTGOING_81].sort())
     expect(SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS.get(OUTGOING_51)).toBe('projection-v51')
     expect(SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS.get(OUTGOING_52)).toBe('projection-v52')
     expect(SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS.get(OUTGOING_57)).toBe('projection-v57')
@@ -523,7 +524,7 @@ describe('family 11 — projection 48 THIN (RED by value): the enum, the registr
     expect(SCHEMA_ID).not.toBe(OUTGOING_47)
     expect(SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS.has(SCHEMA_ID)).toBe(false)
     expect(SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS.get(OUTGOING_47)).toBe('projection-v47')
-    expect([...SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS.keys()].sort()).toEqual([...EXPECTED_35_PRIOR_IDS, OUTGOING_47, OUTGOING_48, OUTGOING_49, 'sha256:e2d354dcbae1a6dc93a2367756512c14243b11be202a26107de0c81a4f3e0698', OUTGOING_51, OUTGOING_52, OUTGOING_53, OUTGOING_54, OUTGOING_55, OUTGOING_56, OUTGOING_57, OUTGOING_58, OUTGOING_59, OUTGOING_60, OUTGOING_61, OUTGOING_62, OUTGOING_63, OUTGOING_64, OUTGOING_65, OUTGOING_66, OUTGOING_67, OUTGOING_68, OUTGOING_69, OUTGOING_70, OUTGOING_71, OUTGOING_72, OUTGOING_73, OUTGOING_74, OUTGOING_75, OUTGOING_76, OUTGOING_77, OUTGOING_78, OUTGOING_79, OUTGOING_80].sort())
+    expect([...SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS.keys()].sort()).toEqual([...EXPECTED_35_PRIOR_IDS, OUTGOING_47, OUTGOING_48, OUTGOING_49, 'sha256:e2d354dcbae1a6dc93a2367756512c14243b11be202a26107de0c81a4f3e0698', OUTGOING_51, OUTGOING_52, OUTGOING_53, OUTGOING_54, OUTGOING_55, OUTGOING_56, OUTGOING_57, OUTGOING_58, OUTGOING_59, OUTGOING_60, OUTGOING_61, OUTGOING_62, OUTGOING_63, OUTGOING_64, OUTGOING_65, OUTGOING_66, OUTGOING_67, OUTGOING_68, OUTGOING_69, OUTGOING_70, OUTGOING_71, OUTGOING_72, OUTGOING_73, OUTGOING_74, OUTGOING_75, OUTGOING_76, OUTGOING_77, OUTGOING_78, OUTGOING_79, OUTGOING_80, OUTGOING_81].sort())
     expect(LIVE_SAVE_VERSION).toBeGreaterThan(30) // the governed inner-save step rides the same wave (R22 :610)
   })
 

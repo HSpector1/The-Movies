@@ -8,6 +8,14 @@ import type { ActionOutcome, GameState } from '../engine/adapter.ts'
 import {
   seasonChoices,
   seasonQuote,
+  tvPilotPreview,
+  tvPilotOffers,
+  tvPilotPickupLabel,
+  firstTvSeasonPreview,
+  deliveredTvCreditsByPerson,
+  type HandleTvPilotAction,
+  type TvCommissionChoices,
+  type TvCommissionPreview,
   seasonRefusalVoice,
   seasonRows,
   TV_BLOCK_LABEL,
@@ -37,8 +45,10 @@ function SeasonRefusal({ state, message, testid }: { state: GameState; message: 
 /** A property with no recorded title: the disclosed dash, never its id (P17Continuation's `untitled`). */
 const untitled = (t: string | null) => t ?? '— (no recorded title)'
 
-type Picks = { propertyId: string; writerId: string; directorId: string; lead: string; antagonist: string; support: string; craftId: string; adoptionId: string }
-const ROLE_ROWS: { key: keyof Picks; label: string; pool: 'writer' | 'director' | 'actor' | 'craft' }[] = [
+type Roster = CommissionTvSeasonRequest['roster']
+type RolePicks = { writerId: string; directorId: string; lead: string; antagonist: string; support: string; craftId: string }
+type Picks = RolePicks & { propertyId: string; adoptionId: string }
+const ROLE_ROWS: { key: keyof RolePicks; label: string; pool: 'writer' | 'director' | 'actor' | 'craft' }[] = [
   { key: 'writerId', label: 'Writer', pool: 'writer' },
   { key: 'directorId', label: 'Director', pool: 'director' },
   { key: 'lead', label: 'Lead', pool: 'actor' },
@@ -47,8 +57,7 @@ const ROLE_ROWS: { key: keyof Picks; label: string; pool: 'writer' | 'director' 
   { key: 'craftId', label: 'Craft lead', pool: 'craft' },
 ]
 
-function initialPicks(state: GameState): Picks {
-  const c = seasonChoices(state)
+function initialPicks(c: TvCommissionChoices): Picks {
   const actors = c.people.actor
   return {
     propertyId: c.properties.find((p) => p.permitted)?.propertyId ?? '',
@@ -59,35 +68,78 @@ function initialPicks(state: GameState): Picks {
   }
 }
 
+const rosterOf = (p: RolePicks): Roster => ({
+  writerId: p.writerId, directorId: p.directorId, craftId: p.craftId,
+  cast: { lead: p.lead, antagonist: p.antagonist, support: p.support },
+})
+const rolesOf = ({ writerId, directorId, cast, craftId }: Roster): RolePicks => ({ writerId, directorId, ...cast, craftId })
 const requestOf = (title: string, p: Picks): CommissionTvSeasonRequest => ({
   seriesTitle: title, propertyId: p.propertyId, adoptionId: p.adoptionId,
-  roster: { writerId: p.writerId, directorId: p.directorId, cast: { lead: p.lead, antagonist: p.antagonist, support: p.support }, craftId: p.craftId },
+  roster: rosterOf(p),
 })
+
+function RosterFields({ state, choices, picks, onPick, returning, prefix }: {
+  state: GameState; choices: TvCommissionChoices; picks: RolePicks; onPick: (key: keyof RolePicks, value: string) => void
+  returning?: RolePicks; prefix: string
+}) {
+  return <>{ROLE_ROWS.map(({key, label, pool}) => {
+    const prior = returning?.[key]
+    const previousName = prior && state.talent.find(person => person.id === prior)?.name
+    const people = choices.people[pool]
+    return <label className="stack" style={{ gap: 2 }} key={key}>
+      {label}{previousName && <small className="hint">Pilot credit · {previousName}</small>}
+      <select aria-label={label} value={picks[key]} onChange={event => onPick(key, event.target.value)} data-testid={`${prefix}-${key}`}>
+        <option value="">Choose a {label.toLowerCase()}</option>
+        {prior && !people.some(person => person.talentId === prior) && <option value={prior} disabled>{previousName ?? 'Pilot participant'} (unavailable)</option>}
+        {people.map(person => <option key={person.talentId} value={person.talentId}>{person.name}</option>)}
+      </select>
+    </label>
+  })}</>
+}
+
+function SeasonQuote({ preview, pilot = false }: { preview: TvCommissionPreview; pilot?: boolean }) {
+  const q = preview.quote
+  return (
+      <div className="inset stack" data-testid="season-quote" style={{ gap: 2 }}>
+        <span>Work floor ({pilot ? 'five' : 'twelve'} units): {moneyExact(q.floor)}</span>
+        <span>Fixed obligations over the next {q.weeks} weeks: {moneyExact(q.payroll + q.overhead + q.facilityOpex + q.loanInstallments)}
+          {' '}(payroll {moneyExact(q.payroll)}, overhead {moneyExact(q.overhead)}, facilities {moneyExact(q.facilityOpex)}, loan {moneyExact(q.loanInstallments)})</span>
+        <span>Cancellation provision: {moneyExact(q.provision)}</span>
+        <strong data-testid="season-quote-required">Cash required {moneyExact(q.required)}; cash held {moneyExact(q.cash)}</strong>
+        <span data-testid="season-quote-advance">The advance of {moneyExact(preview.terms.advance)} arrives on acceptance and is not counted.</span>
+      </div>
+  )
+}
 
 /** Assembly's "Commission a season" panel: the lawful choices, the core quote, every refusal by name, one commit. */
 export function SeasonCommissionPanel({
   state,
   onCommission,
+  format = 'season',
 }: {
   state: GameState
+  format?: 'pilot' | 'season'
   /** Returns the action's outcome so a refusal at commit shows here, verbatim. */
   onCommission?: ((request: CommissionTvSeasonRequest) => ActionOutcome | undefined) | undefined
 }) {
   const [title, setTitle] = useState('')
-  const [picks, setPicks] = useState<Picks>(() => initialPicks(state))
+  const choices = seasonChoices(state, format)
+  const pilot = format === 'pilot'
+  const [picks, setPicks] = useState<Picks>(() => initialPicks(choices))
   const [commitRefusal, setCommitRefusal] = useState<string | null>(null)
-  const choices = seasonChoices(state)
   const request = requestOf(title, picks)
-  const preview = seasonQuote(state, request)
-  const q = preview.quote
+  const preview = pilot ? tvPilotPreview(state, request) : seasonQuote(state, request)
   const set = (key: keyof Picks, value: string) => { setPicks({ ...picks, [key]: value }); setCommitRefusal(null) }
   return (
     <div className="card stack" data-testid="season-panel">
-      <h3 style={{ margin: 0 }}>Commission a season</h3>
+      <h3 style={{ margin: 0 }}>{pilot ? 'Pitch a one-episode pilot' : 'Commission a season'}</h3>
       <p className="hint">
-        One limited-series season for the commissioner: a fee of {moneyExact(preview.terms.fee)}, an
-        advance of {moneyExact(preview.terms.advance)} on acceptance, delivery due by week {preview.terms.dueWeek} and final at week {preview.terms.finalWeek}.
+        {pilot ? 'One episode for an outside commissioner' : 'One limited-series season for the commissioner'}: a fee of {moneyExact(preview.terms.fee)}, an
+        advance of {moneyExact(preview.terms.advance)} on acceptance.
+        {' '}{pilot ? 'If you accept this week, delivery is' : 'Delivery is'} due by week {preview.terms.dueWeek} and final at week {preview.terms.finalWeek}.
       </p>
+      {pilot && <p className="hint">Pitching reserves no cast or cash. The production deadlines start when you accept the outlet’s offer on your Dashboard.
+        {' '}{tvPilotPickupLabel(preview.terms)}</p>}
       <label className="stack" style={{ gap: 2 }}>
         Series title
         <input value={title} onChange={(e) => { setTitle(e.target.value); setCommitRefusal(null) }} data-testid="season-title" />
@@ -103,15 +155,7 @@ export function SeasonCommissionPanel({
           ))}
         </select>
       </label>
-      {ROLE_ROWS.map((row) => (
-        <label className="stack" style={{ gap: 2 }} key={row.key}>
-          {row.label}
-          <select value={picks[row.key]} onChange={(e) => set(row.key, e.target.value)} data-testid={`season-${row.key}`}>
-            <option value="">Choose a {row.label.toLowerCase()}</option>
-            {choices.people[row.pool].map((p) => <option key={p.talentId} value={p.talentId}>{p.name}</option>)}
-          </select>
-        </label>
-      ))}
+      <RosterFields state={state} choices={choices} picks={picks} onPick={set} prefix="season" />
       <label className="stack" style={{ gap: 2 }}>
         Sound chain
         <select value={picks.adoptionId} onChange={(e) => set('adoptionId', e.target.value)} data-testid="season-adoption">
@@ -123,14 +167,7 @@ export function SeasonCommissionPanel({
           ))}
         </select>
       </label>
-      <div className="inset stack" data-testid="season-quote" style={{ gap: 2 }}>
-        <span>Work floor (twelve units): {moneyExact(q.floor)}</span>
-        <span>Fixed obligations over the next {q.weeks} weeks: {moneyExact(q.payroll + q.overhead + q.facilityOpex + q.loanInstallments)}
-          {' '}(payroll {moneyExact(q.payroll)}, overhead {moneyExact(q.overhead)}, facilities {moneyExact(q.facilityOpex)}, loan {moneyExact(q.loanInstallments)})</span>
-        <span>Cancellation provision: {moneyExact(q.provision)}</span>
-        <strong data-testid="season-quote-required">Cash required {moneyExact(q.required)}; cash held {moneyExact(q.cash)}</strong>
-        <span data-testid="season-quote-advance">The advance of {moneyExact(preview.terms.advance)} arrives on acceptance and is not counted.</span>
-      </div>
+      <SeasonQuote preview={preview} pilot={pilot} />
       {preview.refusal !== null && <SeasonRefusal state={state} message={preview.refusal} testid="season-refusal" />}
       {commitRefusal !== null && <SeasonRefusal state={state} message={commitRefusal} testid="season-commit-refusal" />}
       <button
@@ -143,10 +180,95 @@ export function SeasonCommissionPanel({
         }}
         data-testid="season-commission"
       >
-        Commission the season
+        {pilot ? 'Send pilot pitch' : 'Commission the season'}
       </button>
     </div>
   )
+}
+
+type PilotOffers = ReturnType<typeof tvPilotOffers>
+
+function PilotOffer({ state, offer, act }: {
+  state: GameState; offer: PilotOffers['pitches'][number]; act?: HandleTvPilotAction | undefined
+}) {
+  const [reviewing, setReviewing] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const picks = rolesOf(offer.commission.roster)
+  const adoption = state.technology.adoptions.find(row => row.id === offer.commission.adoptionId)
+  const facility = (id: string | null | undefined) => state.operations.facilities.find(row => row.id === id)?.name
+  return <div className="inset stack" data-testid="pilot-offer">
+    <strong>{offer.title} · Pilot offer</strong>
+    <span>One episode · fee {moneyExact(offer.terms.fee)} · advance {moneyExact(offer.terms.advance)} on acceptance</span>
+    <span>Offered week {offer.offeredWeek}. Accept through week {offer.expiresWeekExclusive - 1}.</span>
+    <span>If signed this week: {tvPilotPickupLabel(offer.terms)}</span>
+    <button type="button" className="ghost" aria-expanded={reviewing} onClick={() => setReviewing(!reviewing)}>Review pilot offer</button>
+    {reviewing && <>
+      <p>Production dates start at signing. With acceptance this week, delivery is due week {offer.terms.dueWeek}, final week {offer.terms.finalWeek}.
+        {' '}The commissioner’s exclusive licence runs through week {offer.preview.distributionLicenceEndWeekExclusive - 1}.</p>
+      <ul>{ROLE_ROWS.map(({key, label}) => <li key={key}>{label} · {state.talent.find(person => person.id === picks[key])?.name ?? 'Name unavailable'}</li>)}</ul>
+      <span>Sound chain · {facility(adoption?.stageFacilityId) ?? 'Stage unavailable'} / {facility(adoption?.postFacilityId) ?? 'Post unavailable'}</span>
+      <SeasonQuote preview={offer.preview} pilot />
+      {offer.refusal && <SeasonRefusal state={state} message={offer.refusal} testid="pilot-accept-refusal" />}
+      {error && <SeasonRefusal state={state} message={error} testid="pilot-accept-error" />}
+      <button type="button" className="accent" disabled={offer.refusal !== null || !act} onClick={() => {
+        const result = act?.({ kind: 'acceptTvPilot', pitchId: offer.pitchId })
+        if (result && !result.ok) setError(result.error)
+      }}>Accept pilot order</button>
+    </>}
+  </div>
+}
+
+function FirstSeasonOffer({ state, offer, act }: {
+  state: GameState; offer: PilotOffers['firstSeasons'][number]; act?: HandleTvPilotAction | undefined
+}) {
+  const [editing, setEditing] = useState(false)
+  const prior = rolesOf(offer.returningRoster)
+  const [picks, setPicks] = useState<RolePicks>(prior)
+  const [error, setError] = useState<string | null>(null)
+  if (offer.decision === 'passed') return <div className="inset stack" data-testid="first-season-pass">
+    <strong>{offer.title} · The outlet passed on Season 1</strong>
+    <span>{offer.refusal}</span>
+  </div>
+  const waiting = state.market.tick < offer.fromWeek
+  const roster = rosterOf(picks)
+  const preview = editing && !waiting ? firstTvSeasonPreview(state, offer.pilotSeasonId, roster) : null
+  return <div className="inset stack" data-testid="first-season-offer">
+    <strong>{offer.title} · First-season order</strong>
+    <span>Six episodes · fee {moneyExact(offer.terms.fee)} · advance {moneyExact(offer.terms.advance)} on acceptance</span>
+    {waiting ? <span>The delivered pilot has an exclusive licence through week {offer.fromWeek - 1}. Review the first-season order from week {offer.fromWeek}.</span>
+      : <button type="button" className="ghost" aria-expanded={editing} onClick={() => setEditing(!editing)}>Review first-season order</button>}
+    {preview && <>
+      <p>Keep eligible pilot participants or replace individual roles for Season 1. The pilot keeps its original credits.</p>
+      <RosterFields state={state} choices={seasonChoices(state)} picks={picks} returning={prior} prefix="first-season"
+        onPick={(key, value) => { setPicks({ ...picks, [key]: value }); setError(null) }} />
+      <span>Delivery due week {preview.terms.dueWeek}, final week {preview.terms.finalWeek}.
+        {' '}The commissioner’s exclusive licence runs through week {preview.distributionLicenceEndWeekExclusive - 1}.</span>
+      <SeasonQuote preview={preview} />
+      {preview.refusal && <SeasonRefusal state={state} message={preview.refusal} testid="first-season-refusal" />}
+      {error && <SeasonRefusal state={state} message={error} testid="first-season-error" />}
+      <button type="button" className="accent" disabled={preview.refusal !== null || !act} onClick={() => {
+        const result = act?.({kind: 'orderFirstTvSeason', pilotSeasonId: offer.pilotSeasonId, roster})
+        if (result && !result.ok) setError(result.error)
+      }}>Confirm first-season order</button>
+    </>}
+  </div>
+}
+
+export function PilotOrders({ state, act, openPitch }: { state: GameState; act?: HandleTvPilotAction | undefined; openPitch?: (() => void) | undefined }) {
+  const { pitches, firstSeasons } = tvPilotOffers(state)
+  if (!pitches.length && !firstSeasons.length && !openPitch) return null
+  const closed = pitches.filter(pitch => pitch.status !== 'offered')
+  return <section className="card stack" aria-label="Pilot and first-season offers">
+    <h2 style={{ margin: 0 }}>Outside television orders</h2>
+    {openPitch && <button type="button" className="ghost" onClick={openPitch}>Pitch a pilot</button>}
+    {pitches.filter(pitch => pitch.status === 'offered').map(offer =>
+      <PilotOffer key={offer.pitchId} state={state} offer={offer} act={act} />)}
+    {firstSeasons.filter(offer => offer.orderedSeasonId === null).map(offer =>
+      <FirstSeasonOffer key={offer.pilotSeasonId} state={state} offer={offer} act={act} />)}
+    {closed.length > 0 && <details><summary>Past pilot offers ({closed.length})</summary>
+      <ul>{closed.map(offer => <li key={offer.pitchId}>{offer.title} · {offer.status === 'expired' ? `Expired week ${offer.expiresWeekExclusive}` : 'Accepted'}</li>)}</ul>
+    </details>}
+  </section>
 }
 
 /**
@@ -193,6 +315,21 @@ function SeasonStatus({ state, row }: { state: GameState; row: TvSeasonView }) {
   return <span data-testid={`season-state-${row.seasonId}`}>{seasonStatusText(state, row)}</span>
 }
 
+function DeliveredSeasonCredits({ state, seasonId }: { state: GameState; seasonId: string }) {
+  const [open, setOpen] = useState(false)
+  const signed = open ? state.television?.seasons.find(season => season.seasonId === seasonId) : undefined
+  const credits = signed && deliveredTvCreditsByPerson(state.television)
+  return <details onToggle={event => setOpen(event.currentTarget.open)}>
+    <summary>Cast and crew credits</summary>
+    {signed && credits && <ul>{signed.credits.map(({ talentId, role }) => {
+      const credit = credits.get(talentId)?.find(c => c.seasonId === seasonId && c.role === role)
+      if (!credit) return null
+      const person = state.talent.find(participant => participant.id === talentId)
+      return <li key={role}>{credit.roleLabel} · {person?.name ?? 'Name unavailable'}</li>
+    })}</ul>}
+  </details>
+}
+
 /** The Dashboard's season rows: live progress, the cancel with its settlement shown first, settle when owed, terminal state. */
 export function SeasonCard({
   state,
@@ -218,7 +355,8 @@ export function SeasonCard({
       {refusal !== null && <SeasonRefusal state={state} message={refusal} testid="season-action-refusal" />}
       {rows.map((row) => (
         <div className="inset stack" key={row.seasonId} data-testid={`season-row-${row.seasonId}`} style={{ gap: 4 }}>
-          <span><strong>{row.seriesTitle}</strong> · <SeasonStatus state={state} row={row} /></span>
+          <span><strong>{row.seriesTitle}</strong> · {row.workLabel} · <SeasonStatus state={state} row={row} /></span>
+          {row.status === 'delivered' && <DeliveredSeasonCredits state={state} seasonId={row.seasonId} />}
           {row.status === 'live' && (
             <>
               <span data-testid={`season-progress-${row.seasonId}`}>

@@ -81,7 +81,7 @@ import { backgroundSpecs, type BackgroundIntent } from './backgroundCasting.ts'
 import {cameoCancelSpecs,type CameoIntent} from './appearances.ts'
 import { screenplayTitleQuoteSnapshot } from './development.ts'
 import { renameScreenplayAction } from '../ui/src/engine/screenplay.ts'
-import {tvCommissionDraftApply,tvCommissionDraftCopy,tvCommissionQuoteSnapshot,tvIntentSpecs,type TvIntent} from './television.ts'
+import {firstSeasonDraftCopy,tvCommissionDraftCopy,tvQuoteApply,tvQuoteSnapshot,tvIntentSpecs,type TvIntent,type TvQuoteAction} from './television.ts'
 import {estateBidDraftApply,estateBidDraftCopy,estateBidQuoteSnapshot,rightsIntentSpecs,rightsOfferDraftApply,rightsOfferDraftCopy,rightsOfferQuoteSnapshot,type RightsIntent} from './rightsDesk.ts'
 import {isPhysicalPlanAction,planActionSpecs,type PlanIntent} from './plans.ts'
 import {applyOfficeAction,officeActionSpecs,type OfficeIntent} from './office.ts'
@@ -116,7 +116,8 @@ import type {
   BridgeQuoteLoanRequest,
   BridgeLoanQuoteSnapshot,
   BridgeScreenplayTitleDraftPayload, BridgeQuoteScreenplayTitleRequest, BridgeScreenplayTitleQuoteSnapshot,
-  BridgeTvCommissionDraftPayload,
+  BridgeQuoteTvPilotRequest,
+  BridgeQuoteFirstTvSeasonRequest,
   BridgeQuoteTvCommissionRequest,
   BridgeTvCommissionQuoteSnapshot,
   BridgeEstateBidDraftPayload, BridgeQuoteEstateBidRequest, BridgeEstateBidQuoteSnapshot,
@@ -210,7 +211,7 @@ type PendingQuote =
   | { family:'absorption'; draft:BridgeAbsorptionDraftPayload; quotedAtWeek:number; quoteAgePolicyVersion:typeof QUOTE_AGE_POLICY_VERSION; stateDigest:string; kind:'absorbStudio'; commitLabel:string }
   | { family: 'loan'; draft: BridgeLoanDraftPayload; stateDigest: string; kind: 'takeLoan'; commitLabel: string }
   | { family: 'screenplayTitle'; draft: BridgeScreenplayTitleDraftPayload; stateDigest: string; kind: 'renameScreenplay'; commitLabel: string }
-  | { family: 'tvCommission'; draft: BridgeTvCommissionDraftPayload; stateDigest: string; kind: 'commissionTvSeason'; commitLabel: string }
+  | { family: 'television'; action: TvQuoteAction; stateDigest: string; kind: TvQuoteAction['kind']; commitLabel: string }
   // ASTRA Sprint 27 (projection 71): the sealed bid, and the title offer with the digest of the disclosed season consequence
   // (null when the plan owes none); the commit refuses when the consequence recomputed now differs (the browser's rule).
   | { family: 'estateBid'; draft: BridgeEstateBidDraftPayload; stateDigest: string; kind: 'submitEstateBid'; commitLabel: string }
@@ -404,7 +405,7 @@ function opaqueIntentId(stateDigest: string, descriptor: unknown): string {
 /** ASTRA Sprint 20 (projection 70): the one-click intents a client must confirm with a second gesture: every cancellation
  * of work or of a booking, and the payment of a cancelled season's obligations. The contract carries the verdict
  * (`confirmation`), so no client can treat them as ordinary memo clicks. */
-const CONFIRMATION_REQUIRED_KINDS: ReadonlySet<AvailableIntent['kind']> = new Set(['cancellationAction', 'cancelFeaturedBooking', 'backgroundCallAction', 'cancelTvSeason', 'settleTvObligations'])
+const CONFIRMATION_REQUIRED_KINDS: ReadonlySet<AvailableIntent['kind']> = new Set(['cancellationAction', 'cancelFeaturedBooking', 'backgroundCallAction', 'cancelTvSeason', 'settleTvObligations', 'acceptTvPilot'])
 /** Engine verbs published under a broader kind that are cancellations all the same (review FIX-1): the plan cancel rides
  * `physicalPlanAction`. `cancelResearch` (under `researchAction`) keeps every verified result and is NOT marked (Sprints 22
  * to 26 decision A keeps it one gesture).
@@ -1835,10 +1836,10 @@ export class BridgeSession {
         projectId: null, castingSessionId: null, productionId: null, confirmation: intentConfirmation(pending.kind) },
         apply: current => renameScreenplayAction(current, pending.draft.conceptId, pending.draft.title) }
     }
-    if (pending.family === 'tvCommission') {
+    if (pending.family === 'television') {
       return { option: { intentId, kind: pending.kind, label: pending.commitLabel, detail: '',
         projectId: null, castingSessionId: null, productionId: null, confirmation: intentConfirmation(pending.kind) },
-        apply: current => tvCommissionDraftApply(current, pending.draft) }
+        apply: current => tvQuoteApply(current, pending.action) }
     }
     if (pending.family === 'estateBid') {
       return { option: { intentId, kind: pending.kind, label: pending.commitLabel, detail: '',
@@ -2031,7 +2032,7 @@ export class BridgeSession {
   quote(request: BridgeQuoteAbsorptionRequest): AcceptedQuoteResponseFor<BridgeAbsorptionQuoteSnapshot> | RejectedResponse
   quote(request: BridgeQuoteLoanRequest): AcceptedQuoteResponseFor<BridgeLoanQuoteSnapshot> | RejectedResponse
   quote(request: BridgeQuoteScreenplayTitleRequest): AcceptedQuoteResponseFor<BridgeScreenplayTitleQuoteSnapshot> | RejectedResponse
-  quote(request: BridgeQuoteTvCommissionRequest): AcceptedQuoteResponseFor<BridgeTvCommissionQuoteSnapshot> | RejectedResponse
+  quote(request: BridgeQuoteTvCommissionRequest | BridgeQuoteTvPilotRequest | BridgeQuoteFirstTvSeasonRequest): AcceptedQuoteResponseFor<BridgeTvCommissionQuoteSnapshot> | RejectedResponse
   quote(request: BridgeQuoteEstateBidRequest): AcceptedQuoteResponseFor<BridgeEstateBidQuoteSnapshot> | RejectedResponse
   quote(request: BridgeQuoteRightsOfferRequest): AcceptedQuoteResponseFor<BridgeRightsOfferQuoteSnapshot> | RejectedResponse
   quote(request: BridgeQuoteCommissionRequest): AcceptedQuoteResponseFor<BridgeCommissionQuoteSnapshot> | RejectedResponse
@@ -2069,15 +2070,17 @@ export class BridgeSession {
         ? { intentId, entry: { family: 'screenplayTitle', draft, stateDigest, kind: 'renameScreenplay', commitLabel: quote.commitLabel } }
         : undefined)
     }
-    if (request.type === 'quoteTvCommission') {
-      // P18 (projection 68): the core preview is the whole answer. A refusal is an accepted quote with `ok:false` and the
-      // core's reason; only a lawful one registers the digest-bound commit, which re-runs the action at commit.
-      const draft = { ...request.draft, roster: { ...request.draft.roster, cast: { ...request.draft.roster.cast } } }
+    if (request.type === 'quoteTvCommission' || request.type === 'quoteTvPilot' || request.type === 'quoteFirstTvSeason') {
+      const action: TvQuoteAction = request.type === 'quoteFirstTvSeason'
+        ? { kind: 'orderFirstTvSeason', ...firstSeasonDraftCopy(request.draft) }
+        : { kind: request.type === 'quoteTvPilot' ? 'pitchTvPilot' : 'commissionTvSeason', commission: tvCommissionDraftCopy(request.draft) }
       const stateDigest = authoritativeDigest(this.state)
-      const intentId = opaqueIntentId(stateDigest, { tvCommissionDraft: tvCommissionDraftCopy(draft) })
-      const quote = tvCommissionQuoteSnapshot(this.state, draft, intentId)
+      const descriptor = action.kind === 'commissionTvSeason' ? { tvCommissionDraft: action.commission }
+        : { type: request.type, sessionId: this.sessionId, revision: this.revision, action }
+      const intentId = opaqueIntentId(stateDigest, descriptor)
+      const quote = tvQuoteSnapshot(this.state, action, intentId)
       return this.mintQuoteResponse(request, started, stateDigest, quote, quote.ok
-        ? { intentId, entry: { family: 'tvCommission', draft, stateDigest, kind: 'commissionTvSeason', commitLabel: quote.commitLabel } }
+        ? { intentId, entry: { family: 'television', action, stateDigest, kind: action.kind, commitLabel: quote.commitLabel } }
         : undefined)
     }
     if (request.type === 'quoteEstateBid') {

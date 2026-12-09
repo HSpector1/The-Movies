@@ -21,8 +21,8 @@ import { assignmentBlockedTalentIds } from './employment.js'
 import { assertNoDoubleBookedResourceSlots } from './occupancy.js'
 import { RIGHTS_COUNTERPARTY_IDS, holderBeforeWrite, resolveTitles, type Licence } from './rights.js'
 import { TUNING } from './tuning.js'
-import { TV_WORK_BLOCKS, TV_WORK_UNITS_TOTAL, tvBlockDefinition, tvEngagedTalentIds, tvTermsFor, tvUnitsThrough } from './tvReaders.js'
-import { TV_COMMISSIONER_ID, TV_LEDGER_KINDS, TV_RULESET_VERSION, TV_WORK_BLOCK_ORDER } from './tvTypes.js'
+import { tvWorkBlocks, tvWorkUnits, tvBlockDefinition, tvEngagedTalentIds, tvTermsFor, tvUnitsThrough } from './tvReaders.js'
+import { TV_COMMISSIONER_ID, TV_LEDGER_KINDS, TV_RULESET_VERSION, TV_PILOT_RULESET, TV_FIRST_SEASON_RULESET, TV_PITCH_WEEKS, TV_WORK_BLOCK_ORDER } from './tvTypes.js'
 import type { TelevisionRoot, TvAgreement, TvAgreementTerms, TvMilestoneKind, TvReceipt, TvSeason } from './tvTypes.js'
 import type { GameState } from './types.js'
 
@@ -64,12 +64,17 @@ export function stripP18Roots(raw: object): Record<string, unknown> {
 export function p18DowngradeRefusal(state: Record<string, unknown>): string | null {
   if (Object.hasOwn(state, 'backgroundCalls') || (state.ledger as { note?: string }[] | undefined)?.some(row => isBackgroundCost(row.note))) return 'cannot discard recorded background calls or day fees'
   const root = state.television as TelevisionRoot | undefined
+  if (root?.version === 2) return 'cannot downgrade or discard a recorded television pilot pitch or order'
   if (root !== undefined) return `cannot downgrade or discard ${root.seasons.length} recorded television season(s)`
   const ledger = state.ledger as readonly { kind: string }[] | undefined
   if (ledger?.some((row) => row.kind === 'landPurchase')) return 'cannot downgrade purchased land and its cash receipt'
   if (ledger?.some((row) => (TV_LEDGER_KINDS as readonly string[]).includes(row.kind))) return 'cannot downgrade or discard a television ledger row'
   const licences = (state.rights as { licences?: Licence[] } | undefined)?.licences ?? []
   if (licences.some((l) => RIGHTS_COUNTERPARTY_IDS.includes(l.granteeId))) return 'cannot downgrade or discard a counterparty television licence'
+  const technology = state.technology as GameState['technology'] | undefined
+  if (technology?.projects.some(project => project.seats.some(seat => Object.hasOwn(seat, 'researchRating')))) {
+    return 'cannot downgrade recorded scientist research ratings to Save50'
+  }
   return null
 }
 
@@ -89,11 +94,13 @@ export function validateP18Roots(raw: Record<string, unknown>, label: string): v
     return
   }
   const root = raw.television as TelevisionRoot
-  if (!sameKeys(root, ROOT_KEYS)) fail(`root must carry exactly ${ROOT_KEYS.join(', ')}`)
-  if (root.version !== 1) fail('root version must be 1')
+  const rootKeys = root?.version === 2 ? [...ROOT_KEYS, 'pilotPitches'] : ROOT_KEYS
+  if (!sameKeys(root, rootKeys)) fail(`root must carry exactly ${rootKeys.join(', ')}`)
+  if (root.version !== 1 && root.version !== 2) fail('root version must be 1 or 2')
+  if (root.version === 2 && (!Array.isArray(root.pilotPitches) || root.pilotPitches.length === 0)) fail('version 2 records at least one pilot pitch')
   if (!whole(root.nextId) || root.nextId < 1) fail('nextId must be a whole number of at least 1')
   for (const key of ['series', 'seasons', 'agreements', 'receipts'] as const) if (!Array.isArray(root[key])) fail(`${key} must be an array`)
-  if (root.series.length === 0) fail('root is present but records nothing (absence is the empty encoding)')
+  if (root.version === 1 && root.series.length === 0) fail('root is present but records nothing (absence is the empty encoding)')
   const h = rest.hollywood
   if (h === null) fail('a television root needs the living industry whose P16 rights it was commissioned under')
   const player = h!.playerStudioId
@@ -105,6 +112,25 @@ export function validateP18Roots(raw: Record<string, unknown>, label: string): v
     ids.add(value as string)
     return value as string
   }
+  const claimedPilots = new Set<string>()
+  for (const pitch of root.pilotPitches ?? []) {
+    if (!sameKeys(pitch, ['pitchId', 'offeredWeek', 'expiresWeekExclusive', 'commission', 'pilotSeasonId'])) fail('pilot pitch fields')
+    id(pitch.pitchId, 'tv-pitch')
+    if (!whole(pitch.offeredWeek) || pitch.offeredWeek < 0 || pitch.offeredWeek > week || pitch.expiresWeekExclusive !== pitch.offeredWeek + TV_PITCH_WEEKS) fail('pilot offer dates')
+    const c = pitch.commission
+    if (!sameKeys(c, ['seriesTitle', 'propertyId', 'adoptionId', 'roster']) || !sameKeys(c.roster, ['writerId', 'directorId', 'craftId', 'cast'])
+      || !sameKeys(c.roster.cast, ['lead', 'antagonist', 'support']) || typeof c.seriesTitle !== 'string' || !c.seriesTitle.trim()
+      || !resolveTitles(rest).properties.some(row => row.propertyId === c.propertyId) || !rest.technology.adoptions.some(row => row.id === c.adoptionId)) fail('pilot proposal needs an exact title, property, sound chain and roster')
+    const people = [c.roster.writerId, c.roster.directorId, c.roster.craftId, c.roster.cast.lead, c.roster.cast.antagonist, c.roster.cast.support]
+    if (new Set(people).size !== 6 || people.some(person => !rest.talent.some(row => row.id === person))) fail('pilot proposal names unknown or duplicate people')
+    if (pitch.pilotSeasonId !== null) {
+      const pilot = root.seasons.find(row => row.seasonId === pitch.pilotSeasonId)
+      if (!pilot || pilot.rulesetVersion !== TV_PILOT_RULESET || pilot.propertyId !== c.propertyId || pilot.adoptionId !== c.adoptionId
+        || canonical(pilot.roster) !== canonical(c.roster) || pilot.commitWeek < pitch.offeredWeek || pilot.commitWeek >= pitch.expiresWeekExclusive
+        || !root.series.some(row => row.seriesId === pilot.seriesId && row.title === c.seriesTitle) || claimedPilots.has(pitch.pilotSeasonId)) fail('accepted pilot must join exactly once to its offered production')
+      claimedPilots.add(pitch.pilotSeasonId)
+    }
+  }
   // series
   for (const s of root.series) {
     if (!sameKeys(s, SERIES_KEYS)) fail(`series must carry exactly ${SERIES_KEYS.join(', ')}`)
@@ -112,7 +138,15 @@ export function validateP18Roots(raw: Record<string, unknown>, label: string): v
     if (typeof s.title !== 'string' || s.title.trim().length === 0) fail(`series ${s.seriesId} needs a title`)
     if (s.producerStudioId !== player) fail(`series ${s.seriesId} producer must be the player studio`)
     if (!whole(s.createdWeek) || s.createdWeek > week) fail(`series ${s.seriesId} createdWeek is not a past week`)
-    if (!Array.isArray(s.seasonIds) || s.seasonIds.length !== 1) fail(`series ${s.seriesId} must name its one season`)
+    if (!Array.isArray(s.seasonIds) || s.seasonIds.length < 1 || s.seasonIds.length > 2
+      || s.seasonIds.some(seasonId => !root.seasons.some(row => row.seasonId === seasonId && row.seriesId === s.seriesId))) fail(`series ${s.seriesId} must name its recorded productions`)
+    if (s.seasonIds.length > 1) {
+      const pilot = root.seasons.find(row => row.seasonId === s.seasonIds[0])!
+      const first = root.seasons.find(row => row.seasonId === s.seasonIds[1])!
+      const pilotGrant = rest.rights.licences.find(row => row.id === pilot.distributionLicenceId)
+      if (pilot.rulesetVersion !== TV_PILOT_RULESET || pilot.status !== 'delivered' || pilot.deliveredWeek! > pilot.dueWeek || first.rulesetVersion !== TV_FIRST_SEASON_RULESET
+        || !pilotGrant || first.commitWeek < pilotGrant.endWeekExclusive) fail('first order must follow the delivered pilot and its distribution licence')
+    }
   }
   // seasons
   const live = root.seasons.filter((s) => s.status === 'live')
@@ -127,19 +161,23 @@ export function validateP18Roots(raw: Record<string, unknown>, label: string): v
     id(s.seasonId, 'tv-season')
     id(s.workId, 'tv-work')
     const series = root.series.find((row) => row.seriesId === s.seriesId)
-    if (series === undefined || series.seasonIds[0] !== s.seasonId || series.propertyId !== s.propertyId) fail(`season ${s.seasonId} names no series that records it`)
+    if (series === undefined || !series.seasonIds.includes(s.seasonId) || series.propertyId !== s.propertyId) fail(`season ${s.seasonId} names no series that records it`)
     // FIX-S13A-1 item 1: the boundary at C + 20 resolves every live season (delivery or the deadline cancellation), so a
     // season still live at or past its final week (a Sprint 12 save left running past C + 20) is refused by name.
     if (s.status === 'live' && whole(s.finalWeek) && week >= s.finalWeek) fail(`season ${s.seasonId} is live at week ${week}, at or past its final boundary ${s.finalWeek}`)
-    if (s.producerStudioId !== player || s.commissionerId !== TV_COMMISSIONER_ID || s.rulesetVersion !== TV_RULESET_VERSION || s.seasonNumber !== 1 || s.episodes !== TUNING.TV_SEASON_EPISODES) {
+    const pilot = s.rulesetVersion === TV_PILOT_RULESET
+    const first = s.rulesetVersion === TV_FIRST_SEASON_RULESET
+    const lawfulFormat = s.rulesetVersion === TV_RULESET_VERSION || (root.version === 2 && (pilot || first))
+    if (!lawfulFormat || (pilot && !claimedPilots.has(s.seasonId)) || (first && series!.seasonIds[1] !== s.seasonId)
+      || s.producerStudioId !== player || s.commissionerId !== TV_COMMISSIONER_ID || s.seasonNumber !== (pilot ? 0 : 1) || s.episodes !== (pilot ? 1 : TUNING.TV_SEASON_EPISODES)) {
       fail(`season ${s.seasonId} parties, ruleset or episode metadata are not the contract's`)
     }
-    if (!whole(s.commitWeek) || s.commitWeek > week || s.commitWeek !== series!.createdWeek) fail(`season ${s.seasonId} commitWeek is not its series' creation week`)
+    if (!whole(s.commitWeek) || s.commitWeek > week || (first ? s.commitWeek < series!.createdWeek : s.commitWeek !== series!.createdWeek)) fail(`season ${s.seasonId} commitWeek is not its series' creation week`)
     // The agreement's terms must be exactly the frozen v1 terms (contract §5; a change is a versioned contract amendment);
     // the season's schedule and licence term then read that exact record.
     const agreement = root.agreements.find((row) => row.agreementId === s.agreementId)
     if (agreement === undefined) fail(`season ${s.seasonId} names no agreement`)
-    const terms = validateTerms(agreement!.terms, s.commitWeek, `agreement ${agreement!.agreementId}`, fail)
+    const terms = validateTerms(agreement!.terms, s.commitWeek, s.rulesetVersion, `agreement ${agreement!.agreementId}`, fail)
     if (s.dueWeek !== terms.dueWeek || s.finalWeek !== terms.finalWeek) fail(`season ${s.seasonId} schedule is not its agreement's frozen due and final weeks`)
     validateGrant(s, rest, terms, fail)
     // people and credits
@@ -215,8 +253,8 @@ const canonical = (value: unknown): string => JSON.stringify(value, (_key, v: un
   v !== null && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) : v)
 
 /** The frozen v1 terms, exactly (contract §5): the producer froze tvTermsFor(C) at acceptance and the record must equal it. */
-function validateTerms(t: TvAgreementTerms, commitWeek: number, label: string, fail: (rule: string) => never): TvAgreementTerms {
-  if (canonical(t) !== canonical(tvTermsFor(commitWeek))) fail(`${label} terms are not the frozen v1 terms for week ${commitWeek}`)
+function validateTerms(t: TvAgreementTerms, commitWeek: number, ruleset: string, label: string, fail: (rule: string) => never): TvAgreementTerms {
+  if (canonical(t) !== canonical(tvTermsFor(commitWeek, ruleset))) fail(`${label} terms are not the frozen v1 terms for week ${commitWeek}`)
   return t
 }
 
@@ -251,9 +289,9 @@ function validateGrant(s: TvSeason, rest: GameState, terms: TvAgreementTerms, fa
 function validateWork(s: TvSeason, rest: GameState, stageId: string, postId: string, fail: (rule: string) => never): void {
   const w = s.work
   if (!sameKeys(w, WORK_KEYS) || !(TV_WORK_BLOCK_ORDER as readonly string[]).includes(w.block)) fail(`season ${s.seasonId} work shape`)
-  const block = tvBlockDefinition(w.block)
-  if (!whole(w.blockCredited) || w.blockCredited < 0 || w.blockCredited > block.units || w.creditedUnits !== tvUnitsThrough(w.block, w.blockCredited)) fail(`season ${s.seasonId} credited units disagree with the block table`)
-  const complete = w.creditedUnits === TV_WORK_UNITS_TOTAL
+  const block = tvBlockDefinition(w.block, s.rulesetVersion)
+  if (!whole(w.blockCredited) || w.blockCredited < 0 || w.blockCredited > block.units || w.creditedUnits !== tvUnitsThrough(w.block, w.blockCredited, s.rulesetVersion)) fail(`season ${s.seasonId} credited units disagree with the block table`)
+  const complete = w.creditedUnits === tvWorkUnits(s.rulesetVersion)
   if (!complete && w.blockCredited === block.units) fail(`season ${s.seasonId} completed block ${w.block} did not move on`)
   if ((w.creditedUnits === 0) !== (w.lastCreditedWeek === null) || (w.lastCreditedWeek !== null && (!whole(w.lastCreditedWeek) || w.lastCreditedWeek > rest.market.tick
     || w.lastCreditedWeek < s.commitWeek + w.creditedUnits))) fail(`season ${s.seasonId} last credited week`)
@@ -269,7 +307,7 @@ function validateWork(s: TvSeason, rest: GameState, stageId: string, postId: str
   }
   const stage = s.reservations.find((r) => r.capability === 'soundstage')
   if (stage !== undefined && (s.setId === null || !rest.sets.some((set) => set.id === s.setId && set.mountedOn === stage.facilityId))) fail(`season ${s.seasonId} holds a stage without the set standing on it`)
-  if (s.setId !== null && TV_WORK_BLOCKS.findIndex((b) => b.block === w.block) < 2) fail(`season ${s.seasonId} bound a set before rehearsal`)
+  if (s.setId !== null && tvWorkBlocks(s.rulesetVersion).findIndex((b) => b.block === w.block) < 2) fail(`season ${s.seasonId} bound a set before rehearsal`)
   if (s.status === 'live' && (stage === undefined) !== (w.stageHeldSinceWeek === null) && !(stage === undefined && w.stageHeldSinceWeek !== null && (w.block === 'post' || complete))) fail(`season ${s.seasonId} stage tenure`)
 }
 
@@ -279,7 +317,7 @@ function validateTerminal(s: TvSeason, rest: GameState, fail: (rule: string) => 
   const last = s.work.lastCreditedWeek
   if (s.status === 'delivered') {
     const d = s.deliveredWeek
-    if (!whole(d) || s.work.creditedUnits !== TV_WORK_UNITS_TOTAL || last === null || d < last || d > s.finalWeek || d > week) {
+    if (!whole(d) || s.work.creditedUnits !== tvWorkUnits(s.rulesetVersion) || last === null || d < last || d > s.finalWeek || d > week) {
       fail(`season ${s.seasonId} delivered week ${String(d)} is not a boundary in [its twelfth unit, C + 20] at or before week ${week}`)
     }
   }
@@ -298,12 +336,12 @@ function validateTerminal(s: TvSeason, rest: GameState, fail: (rule: string) => 
 }
 
 function validateAgreement(a: TvAgreement, s: TvSeason, root: TelevisionRoot, rest: GameState, fail: (rule: string) => never): void {
-  if (a.studioId !== s.producerStudioId || a.commissionerId !== TV_COMMISSIONER_ID || a.rulesetVersion !== TV_RULESET_VERSION) fail(`agreement ${a.agreementId} parties`)
+  if (a.studioId !== s.producerStudioId || a.commissionerId !== TV_COMMISSIONER_ID || a.rulesetVersion !== s.rulesetVersion) fail(`agreement ${a.agreementId} parties`)
   // The terms themselves were proved (structure and arithmetic) with their season; the replay below reads them.
   // Milestones replay from the work: scripts after unit 3, picture lock after unit 9; each pays max(0, E − P).
   // Delivery is earned only by a delivered season, at its delivered week, less the frozen late reduction (contract §5).
-  const reached: TvMilestoneKind[] = [...(s.work.creditedUnits >= tvUnitsThrough('preparation', 0) ? ['scripts' as const] : []),
-    ...(s.work.creditedUnits >= tvUnitsThrough('post', 0) ? ['pictureLock' as const] : []), ...(s.status === 'delivered' ? ['delivery' as const] : [])]
+  const reached: TvMilestoneKind[] = [...(s.work.creditedUnits >= tvUnitsThrough('preparation', 0, s.rulesetVersion) ? ['scripts' as const] : []),
+    ...(s.work.creditedUnits >= tvUnitsThrough('post', 0, s.rulesetVersion) ? ['pictureLock' as const] : []), ...(s.status === 'delivered' ? ['delivery' as const] : [])]
   const lateWeeks = s.status === 'delivered' ? Math.max(0, s.deliveredWeek! - a.terms.dueWeek) : 0
   const reduction = Math.min(a.terms.lateDeductionMax, a.terms.lateDeductionPerWeek * lateWeeks)
   const milestoneEarned = (kind: TvMilestoneKind): number => kind === 'delivery' ? a.terms.milestones.delivery - reduction : a.terms.milestones[kind]
@@ -331,10 +369,10 @@ function validateAgreement(a: TvAgreement, s: TvSeason, root: TelevisionRoot, re
   if (commissioned?.kind !== 'commissioned' || commissioned.week !== s.commitWeek || commissioned.seriesId !== s.seriesId || commissioned.distributionLicenceId !== s.distributionLicenceId) fail(`agreement ${a.agreementId} commission receipt`)
   const units = mine.filter((r): r is Extract<TvReceipt, { kind: 'unitCredited' }> => r.kind === 'unitCredited')
   if (units.length !== s.work.creditedUnits || units.some((r, i) => r.creditedUnits !== i + 1 || r.amount !== a.terms.unitSpend || r.week <= s.commitWeek
-    || (i > 0 && r.week <= units[i - 1]!.week) || r.block !== TV_WORK_BLOCKS.find((b) => tvUnitsThrough(b.block, b.units) >= i + 1)!.block)) {
+    || (i > 0 && r.week <= units[i - 1]!.week) || r.block !== tvWorkBlocks(s.rulesetVersion).find((b) => tvUnitsThrough(b.block, b.units, s.rulesetVersion) >= i + 1)!.block)) {
     fail(`agreement ${a.agreementId} unit receipts do not replay one paid unit per advance in block order`)
   }
-  const completedBlocks = TV_WORK_BLOCKS.filter((b) => s.work.creditedUnits >= tvUnitsThrough(b.block, b.units)).map((b) => b.block)
+  const completedBlocks = tvWorkBlocks(s.rulesetVersion).filter((b) => s.work.creditedUnits >= tvUnitsThrough(b.block, b.units, s.rulesetVersion)).map((b) => b.block)
   const blockReceipts = mine.filter((r) => r.kind === 'blockCompleted').map((r) => (r as Extract<TvReceipt, { kind: 'blockCompleted' }>).block)
   if (blockReceipts.join() !== completedBlocks.join()) fail(`agreement ${a.agreementId} block receipts`)
   const writer = mine.filter((r) => r.kind === 'writerReleased')

@@ -1,0 +1,18 @@
+{
+  "source": "Packaged Mac play of the 2040 screenplay campaign. The named save precedes Fay Castellano\u2019s commission and the working checkpoint follows her rewritten, retitled screenplay. The unmodified gzip bytes come from the working slot before the player returned to Casting.",
+  "producerEngineCommit": "05d6fec03cb43c54337af6be35032ae71c3a72be",
+  "nativePlayerCommit": "ae3254ab7e3a16e0537be2ac428113cc8682b395",
+  "schemaId": "sha256:a4dccad2105a9bc89a8282e15757d52eb3fcf92a6a89d6d848a3138dd4ae594a",
+  "protocolVersion": 4,
+  "projectionVersion": 81,
+  "saveVersion": 51,
+  "savedWeek": 6270,
+  "currentWeek": 6274,
+  "studioId": "studio-fa1c1996-player",
+  "journalEntries": 8,
+  "savedStateDigest": "2be4440820f6db71b55f2ff6b28e061649cf763572b1a9c91bd7d5f87ba9431a",
+  "currentStateDigest": "8a81d68c77b721554ca02378a2e93be3fd7f484c704ce36f8e83879042251952",
+  "librarySha256": "09c293ca0cd77feeb629789fc1784f0aff4d94b59e01e8deaed5c67c0821553e",
+  "checkpointSha256": "d0c0a5e57bcc40a395f04d2dff76f5508a16e7826706f129d981172e8ab7f08e",
+  "compressedSha256": "71192015eb73faf26847b26bb9796d7af78a189a57e82c08cd32d4593d82b415"
+}

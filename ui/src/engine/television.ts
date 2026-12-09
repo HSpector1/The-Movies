@@ -17,6 +17,7 @@ import {
   type TvCommissionPreview,
   type TvSeasonView,
 } from '../../../src/core/index.ts'
+import { tvPilotPreview, firstTvSeasonPreview, tvPilotOffers, tvPilotPickupLabel } from '../../../src/core/tvPilot.ts'
 import type { ActionOutcome } from './adapter.ts'
 import { refusalHumaniser } from './continuation.ts'
 
@@ -65,8 +66,8 @@ export function seasonRefusalVoice(state: GameState): (raw: string) => string {
   }
 }
 
-export function seasonChoices(state: GameState): TvCommissionChoices {
-  return tvCommissionChoices(state)
+export function seasonChoices(state: GameState, format: 'pilot' | 'season' = 'season'): TvCommissionChoices {
+  return tvCommissionChoices(state, format)
 }
 
 export function seasonQuote(state: GameState, request: CommissionTvSeasonRequest): TvCommissionPreview {
@@ -93,3 +94,8 @@ export const settleTvObligationsAction = (state: GameState, agreementId: string,
   run(state, { kind: 'settleTvObligations', agreementId, expectedRemaining, amount })
 
 export { deliveredTvCreditsByPerson, type DeliveredTvCredit } from '../../../src/core/tvReaders.js'
+
+export { tvPilotPreview, firstTvSeasonPreview, tvPilotOffers, tvPilotPickupLabel }
+export type TvPilotAction = Extract<Parameters<typeof applyActions>[1][number], { kind: 'pitchTvPilot' | 'acceptTvPilot' | 'orderFirstTvSeason' }>
+export type HandleTvPilotAction = (action: TvPilotAction) => ActionOutcome | undefined
+export const applyTvPilotAction = (state: GameState, action: TvPilotAction): ActionOutcome => run(state, action)

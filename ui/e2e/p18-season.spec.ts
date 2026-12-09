@@ -13,6 +13,7 @@
 // step that changes the studio is a visible control.
 
 import { test, expect, type Page } from '@playwright/test'
+import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { SEED } from '../../tests/helpers/p18-season-world.ts'
 
@@ -34,7 +35,8 @@ async function fixture(page: Page): Promise<{ bytes: string; week: number }> {
   }, { world: WORLD_MODULE, adapter: '/src/engine/adapter.ts' })
 }
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page }, testInfo) => {
+  if (process.env['STUDIO_TV_PILOT_LOT'] === '1' && testInfo.title.startsWith('Outside pilot')) return
   await page.addInitScript((key) => localStorage.setItem(key, '0'), STUDIO_LOT_OVERVIEW_FLAG)
 })
 
@@ -49,21 +51,23 @@ async function advanceWeek(page: Page) {
   const continuedWeek = String(before + 1)
   await expect(page.getByTestId('advance-week')).toBeEnabled()
   await page.getByTestId('advance-week').click()
-  for (let transition = 0; transition < 4; transition++) {
+  for (let transition = 0; transition < 6; transition++) {
     let destination = 'pending'
     await expect.poll(async () => {
       if (await page.getByTestId('newspaper-reveal').isVisible()) destination = 'newspaper'
       else if (await page.getByTestId('release-list').isVisible()) destination = 'release'
       else if (await page.getByTestId('dash-week').isVisible()
         && (await page.getByTestId('dash-week').textContent()) === continuedWeek) destination = 'dashboard'
+      else if (await page.getByRole('button', {name: 'Open Dashboard', exact: true}).isVisible()) destination = 'lot'
       else destination = 'pending'
       return destination
-    }).not.toBe('pending')
+    }, {timeout: 90_000}).not.toBe('pending')
     if (destination === 'dashboard') return
+    if (destination === 'lot') { await page.getByRole('button', {name: 'Open Dashboard', exact: true}).click(); continue }
     if (destination === 'newspaper') await page.getByTestId('newspaper-continue').click()
     else await page.getByTestId('release-continue').click()
   }
-  throw new Error(`premise: week ${continuedWeek} settles within four screens`)
+  throw new Error(`premise: week ${continuedWeek} settles within six screens`)
 }
 
 test('P18 journey: commission a season, see its first credited unit, deliver and reload its settled agreement', async ({ page }) => {
@@ -132,4 +136,76 @@ test('P18 journey: commission a season, see its first credited unit, deliver and
   await expect(season).toHaveCount(1)
   await expect(status).toHaveText(delivered)
   await expect(season.locator('[data-testid^="season-money-"]')).toHaveText(payment)
+})
+
+async function openTelevisionDashboard(page: Page) {
+  const dashboard = page.getByTestId('dash-week')
+  const open = page.getByRole('button', {name: 'Open Dashboard', exact:true})
+  await expect(dashboard.or(open).first()).toBeVisible({timeout: 90_000})
+  if (!await dashboard.isVisible()) await open.click()
+}
+
+test('Outside pilot: review an offer, deliver the pilot, replace the lead for Season 1 and reopen both works', async ({ page }) => {
+  test.setTimeout(process.env['STUDIO_TV_PILOT_LOT'] === '1' ? 1_800_000 : 600_000)
+  await page.goto('/')
+  await expect(page.getByTestId('new-game')).toBeVisible()
+  const campaignFile = process.env['STUDIO_TV_PILOT_SAVE']
+  const saved = campaignFile ? readFileSync(campaignFile, 'utf8') : null
+  const { bytes, week } = saved ? { bytes: saved, week: Number(JSON.parse(saved).state.market.tick) } : await fixture(page)
+  await page.getByTestId('import-text').fill(bytes)
+  await page.getByTestId('import-save').click()
+  await openTelevisionDashboard(page)
+  await expect(page.getByTestId('dash-week')).toHaveText(String(week))
+  await page.getByRole('button', {name: 'Pitch a pilot', exact: true}).click()
+  await page.getByTestId('season-title').fill('Fourth Street')
+  const originalLead = await page.getByTestId('season-lead').locator('option:checked').innerText()
+  await page.getByRole('button', {name: 'Send pilot pitch'}).click()
+  await page.reload({waitUntil: 'domcontentloaded'})
+  await openTelevisionDashboard(page)
+  const offer = page.getByTestId('pilot-offer')
+  await expect(offer).toContainText(`Accept through week ${week + 3}`)
+  await offer.getByRole('button', {name:'Review pilot offer'}).click()
+  await expect(offer).toContainText(`Lead · ${originalLead}`)
+  await expect(offer).toContainText('fee $150,000')
+  await offer.screenshot({path: test.info().outputPath('d04a-1-outside-offer.png')})
+  await offer.getByRole('button', {name:'Accept pilot order'}).click()
+  const television = page.getByTestId('season-card')
+  const works = television.locator('[data-testid^="season-row-"]').filter({ hasText: 'Fourth Street' })
+  await expect(works).toHaveCount(1)
+  await expect(works.first()).toContainText('Fourth Street · Pilot')
+  const firstOffer = page.getByTestId('first-season-offer')
+  for (let elapsed = 0; elapsed < 12 && !await firstOffer.isVisible(); elapsed++) await advanceWeek(page)
+  await expect(works.first()).toContainText('Delivered at week')
+  await expect(firstOffer).toContainText(`from week ${week + 16}`)
+  while (Number(await page.getByTestId('dash-week').textContent()) < week + 16) await advanceWeek(page)
+  await firstOffer.getByRole('button', {name: 'Review first-season order'}).click()
+  const select = firstOffer.getByTestId('first-season-lead')
+  const cast = await Promise.all(['lead','antagonist','support'].map(role => firstOffer.getByTestId(`first-season-${role}`).inputValue()))
+  const available = await select.locator('option').evaluateAll(nodes => nodes.map(node => {
+    const option = node as HTMLOptionElement
+    return { id: option.value, name: option.text, disabled: option.disabled }
+  }))
+  const replacement = available.find(person => person.id && !person.disabled && !cast.includes(person.id))
+  expect(replacement, 'funded studio has a separately employed actor to recast the lead').toBeDefined()
+  await select.selectOption(replacement!.id)
+  await expect(firstOffer).toContainText(`Pilot credit · ${originalLead}`)
+  await expect(select.locator('option:checked')).toHaveText(replacement!.name)
+  await firstOffer.screenshot({path: test.info().outputPath('d04a-2-first-season-recast.png')})
+  await expect(firstOffer.getByRole('button', {name:'Confirm first-season order'})).toBeEnabled()
+  await firstOffer.getByRole('button', {name:'Confirm first-season order'}).click()
+  await expect(works).toHaveCount(2)
+  const firstSeason = works.filter({hasText:'Fourth Street · Season 1'})
+  for (let elapsed = 0; elapsed < 20 && !(await firstSeason.innerText()).includes('Delivered at week'); elapsed++) await advanceWeek(page)
+  await expect(firstSeason).toContainText('Delivered at week')
+  await page.reload({waitUntil: 'domcontentloaded'})
+  await openTelevisionDashboard(page)
+  await expect(works).toHaveCount(2)
+  await expect(works.filter({hasText:'Fourth Street · Pilot'})).toContainText('Delivered at week')
+  await expect(firstSeason).toContainText('Delivered at week')
+  const pilot = works.filter({hasText:'Fourth Street · Pilot'})
+  await pilot.getByText('Cast and crew credits').click()
+  await firstSeason.getByText('Cast and crew credits').click()
+  await expect(pilot.getByText(`Lead actor · ${originalLead}`, {exact:true})).toBeVisible()
+  await expect(firstSeason.getByText(`Lead actor · ${replacement!.name}`, {exact:true})).toBeVisible()
+  await television.screenshot({path: test.info().outputPath('d04a-3-delivered-after-reload.png')})
 })

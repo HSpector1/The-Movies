@@ -106,7 +106,7 @@ import type { StudioCalendarRoute } from './screens/StudioCalendar.tsx'
 import { StudioDevelopment } from './screens/StudioDevelopment.tsx'
 import { ReleaseResult } from './screens/ReleaseResult.tsx'
 import { cancelCameoBookingAction } from './engine/continuation.ts'
-import { cancelTvSeasonAction, commissionTvSeasonAction, deliveredTvCreditsByPerson, settleTvObligationsAction, type CommissionTvSeasonRequest } from './engine/television.ts'
+import { applyTvPilotAction, cancelTvSeasonAction, commissionTvSeasonAction, deliveredTvCreditsByPerson, settleTvObligationsAction, type CommissionTvSeasonRequest } from './engine/television.ts'
 import { Autopsy } from './screens/Autopsy.tsx'
 import { TalentCreator } from './screens/TalentCreator.tsx'
 import { TalentHub } from './screens/TalentHub.tsx'
@@ -370,7 +370,7 @@ type Screen =
     }
   | { kind: 'calendar'; returnContext: StudioReturnContext }
   | { kind: 'studioDevelopment'; returnContext: StudioReturnContext }
-  | { kind: 'assembly'; returnContext: StudioReturnContext; scriptProjectId?: string }
+  | { kind: 'assembly'; returnContext: StudioReturnContext; scriptProjectId?: string; openPilotPitch?: boolean }
   | {
       kind: 'release'
       preTick: GameState
@@ -4782,6 +4782,8 @@ export function App() {
           }}
           onCommitPictureToRelease={handleCommitPictureToRelease}
           onCancelCameoBooking={handleCancelCameoBooking}
+          onOpenPilotPitch={() => setScreen({kind: 'assembly', returnContext: dashboardDeepReturnContext, openPilotPitch: true})}
+          onPilotAction={action => runSeasonAction(current => applyTvPilotAction(current, action))}
           onCancelTvSeason={handleCancelTvSeason}
           onSettleTvObligations={handleSettleTvObligations}
           {...(screen.focusProductionId ? { focusProductionId: screen.focusProductionId } : {})}
@@ -4918,6 +4920,8 @@ export function App() {
             replaceAuthoritativeState(next)
           }}
           onOpenProfile={openTalentProfile}
+          openPilotPitch={screen.openPilotPitch}
+          onPilotAction={action => runSeasonAction(current => applyTvPilotAction(current, action), goDashboard)}
           onCommissionTvSeason={(request) =>
             handleCommissionTvSeason(request, () => returnToStudioContext(screen.returnContext))}
         />

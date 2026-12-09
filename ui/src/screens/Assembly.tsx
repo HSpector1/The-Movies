@@ -67,7 +67,7 @@ import {
   selectCash,
 } from '../engine/adapter.ts'
 import { SeasonCommissionPanel } from '../components/P18Season.tsx'
-import type { CommissionTvSeasonRequest } from '../engine/television.ts'
+import type { CommissionTvSeasonRequest, HandleTvPilotAction } from '../engine/television.ts'
 import type {
   CreativeCohesion,
   PackageFit,
@@ -284,6 +284,8 @@ export function Assembly({
   onOpenProfile,
   onJourneyChange,
   onCommissionTvSeason,
+  onPilotAction,
+  openPilotPitch = false,
   surface = 'standalone',
 }: {
   state: GameState
@@ -300,6 +302,8 @@ export function Assembly({
   /** Mirror the current uncommitted Package form into the persistent Lot card. */
   onJourneyChange?: ((progress: PackageJourneyProgress) => void) | undefined
   /** P18: commission a limited-series season (core `commissionTvSeason`); the outcome lets the panel show a refusal. */
+  openPilotPitch?: boolean | undefined
+  onPilotAction?: HandleTvPilotAction | undefined
   onCommissionTvSeason?: ((request: CommissionTvSeasonRequest) => ActionOutcome | undefined) | undefined
   // The Lot workspace is a presentation adapter over this same canonical wizard. It removes
   // page-level chrome and owns scroll locally so the still-mounted world never drifts behind it.
@@ -332,7 +336,7 @@ export function Assembly({
   // mounted the whole time, so `draft` (concept/shape/promise/talent picks) survives the round-trip.
   const [creating, setCreating] = useState(false)
   // P18: the "Commission a season" panel opens on request, so the quote is computed only when asked for.
-  const [seasonOpen, setSeasonOpen] = useState(false)
+  const [seasonForm, setSeasonForm] = useState<'season' | 'pilot' | null>(openPilotPitch ? 'pilot' : null)
   const [creatorReturnFocusEpoch, setCreatorReturnFocusEpoch] = useState(0)
   // World-first production formation: the native button click remains the sole action owner.
   // A synchronous ref (rather than render-time disabled state) closes double-click, key-repeat,
@@ -657,10 +661,16 @@ export function Assembly({
   // P18: a season needs no screenplay, so the panel sits outside the package wizard and its managed gate.
   const seasonPanel = onCommissionTvSeason && !isLotWorkspace ? (
     <div className="stack" data-testid="season-entry" style={{ marginBottom: 16 }}>
-      <button type="button" className="ghost" aria-expanded={seasonOpen} onClick={() => setSeasonOpen((open) => !open)} data-testid="season-open">
-        Commission a season
-      </button>
-      {seasonOpen && <SeasonCommissionPanel state={state} onCommission={onCommissionTvSeason} />}
+      <div className="btn-row">
+        <button type="button" className="ghost" aria-expanded={seasonForm === 'season'} onClick={() => setSeasonForm(seasonForm === 'season' ? null : 'season')} data-testid="season-open">
+          Commission a season
+        </button>
+        {onPilotAction && <button type="button" className="ghost" aria-expanded={seasonForm === 'pilot'} onClick={() => setSeasonForm(seasonForm === 'pilot' ? null : 'pilot')}>
+          Pitch a pilot
+        </button>}
+      </div>
+      {seasonForm && <SeasonCommissionPanel key={seasonForm} state={state} format={seasonForm}
+        onCommission={seasonForm === 'season' ? onCommissionTvSeason : commission => onPilotAction?.({ kind: 'pitchTvPilot', commission })} />}
     </div>
   ) : null
 

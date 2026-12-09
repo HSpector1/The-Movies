@@ -4,13 +4,14 @@
 // root without an import cycle through tvSeason.ts. Every reader accepts an absent root: absence is "no season".
 
 import { TUNING } from './tuning.js'
-import { TV_WORK_BLOCK_ORDER } from './tvTypes.js'
+import { TV_WORK_BLOCK_ORDER, TV_PILOT_RULESET } from './tvTypes.js'
 import type { TelevisionRoot, TvAgreement, TvAgreementTerms, TvReceipt, TvReceiptDraft, TvRole, TvSeason, TvWorkBlock } from './tvTypes.js'
 import type { FacilityCapability } from './types.js'
 
 export type DeliveredTvCredit = {
   seasonId: string
   seriesTitle: string
+  workLabel: string
   seasonNumber: number
   role: TvRole
   roleLabel: string
@@ -33,7 +34,7 @@ export function deliveredTvCreditsByPerson(root: TelevisionRoot | undefined): Ma
     if (season.status !== 'delivered' || season.deliveredWeek === undefined || seriesTitle === undefined) continue
     for (const credit of season.credits) {
       const rows = byPerson.get(credit.talentId) ?? []
-      rows.push({ seasonId: season.seasonId, seriesTitle, seasonNumber: season.seasonNumber, role: credit.role,
+      rows.push({ seasonId: season.seasonId, seriesTitle, workLabel: tvWorkLabel(season), seasonNumber: season.seasonNumber, role: credit.role,
         roleLabel: TV_CREDIT_ROLES[credit.role], deliveredWeek: season.deliveredWeek, producerStudioId: season.producerStudioId })
       byPerson.set(credit.talentId, rows)
     }
@@ -57,8 +58,21 @@ export const TV_WORK_BLOCKS: readonly TvWorkBlockDefinition[] = [
 
 export const TV_WORK_UNITS_TOTAL = TV_WORK_BLOCKS.reduce((sum, row) => sum + row.units, 0)
 
-export function tvBlockDefinition(block: TvWorkBlock): TvWorkBlockDefinition {
-  const found = TV_WORK_BLOCKS.find((row) => row.block === block)
+const PILOT_BLOCKS = TV_WORK_BLOCKS.map(block => ({ ...block, units: 1 }))
+export function tvWorkBlocks(ruleset: string): readonly TvWorkBlockDefinition[] {
+  return ruleset === TV_PILOT_RULESET ? PILOT_BLOCKS : TV_WORK_BLOCKS
+}
+
+export function tvWorkUnits(ruleset: string): number {
+  return ruleset === TV_PILOT_RULESET ? PILOT_BLOCKS.length : TV_WORK_UNITS_TOTAL
+}
+
+export function tvWorkLabel(season: TvSeason): string {
+  return season.rulesetVersion === TV_PILOT_RULESET ? 'Pilot' : 'Season ' + String(season.seasonNumber)
+}
+
+export function tvBlockDefinition(block: TvWorkBlock, ruleset = ''): TvWorkBlockDefinition {
+  const found = tvWorkBlocks(ruleset).find((row) => row.block === block)
   if (found === undefined) throw new Error(`tv season: unknown work block ${String(block)}`)
   return found
 }
@@ -69,9 +83,9 @@ export function nextTvBlock(block: TvWorkBlock): TvWorkBlock | null {
 }
 
 /** Units credited by every block before `block`, plus `blockCredited`: the one derivation of `creditedUnits`. */
-export function tvUnitsThrough(block: TvWorkBlock, blockCredited: number): number {
+export function tvUnitsThrough(block: TvWorkBlock, blockCredited: number, ruleset = ''): number {
   let total = 0
-  for (const row of TV_WORK_BLOCKS) {
+  for (const row of tvWorkBlocks(ruleset)) {
     if (row.block === block) return total + blockCredited
     total += row.units
   }
@@ -131,7 +145,15 @@ export function tvSeasonHoldingSet(root: TelevisionRoot | undefined, setId: stri
 }
 
 /** Contract §5, frozen onto the agreement at acceptance. */
-export function tvTermsFor(commitWeek: number): TvAgreementTerms {
+export function tvTermsFor(commitWeek: number, ruleset = ''): TvAgreementTerms {
+  if (ruleset === TV_PILOT_RULESET) {
+    return {
+      firstSeasonCondition: 'deliverByDueWeek',
+      fee: 150_000, advance: 30_000, milestones: { scripts: 30_000, pictureLock: 60_000, delivery: 60_000 },
+      unitSpend: 15_000, dueWeek: commitWeek + 8, finalWeek: commitWeek + 12,
+      lateDeductionPerWeek: 3_000, lateDeductionMax: 12_000, cancellationCharge: 30_000, distributionWeeks: 4,
+    }
+  }
   return {
     fee: TUNING.TV_SEASON_FEE,
     advance: TUNING.TV_SEASON_ADVANCE,

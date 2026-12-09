@@ -69,12 +69,19 @@ describe('P18 save step — no season: absence, version-only migration, lossless
 
   it('down to Save50 and back is the version alone, byte for byte', () => {
     names()
-    const save = saves.makeSave(route.state), before = saves.stableStringify(save)
+    const save = saves.migrateToLive(saves.importSave(genuineV45Raw('week53')))
+    const before = saves.stableStringify(save)
     const down = api.convertV51ToV50!(save)
     expect(down.saveVersion).toBe(50)
     expect(saves.stableStringify({ ...down, saveVersion: 51 })).toBe(before)
     expect(saves.stableStringify(api.convertV50ToV51!(down))).toBe(before)
     expect(saves.stableStringify(save)).toBe(before)
+  })
+
+  it('refuses to discard a scientist rating earned under the current work rules when writing Save50', () => {
+    const save = saves.makeSave(route.state)
+    expect(route.state.technology.projects.some(project => project.seats.some(seat => seat.researchRating !== undefined))).toBe(true)
+    expect(() => api.convertV51ToV50!(save)).toThrow(/cannot downgrade recorded scientist research ratings to Save50/)
   })
 
   it('a genuine week-53 Save45 migrates to Save51 with exactly the state migrateToV50 gives it; no season is inferred', () => {

@@ -469,7 +469,7 @@ export function industryPage(state:GameState,sessionId:string,stateRevision:numb
     for (const credit of television) {
       rows.push({activity: {eventId: `tv-credit:${credit.seasonId}:${person.talentId}:${credit.role}`,
         week: credit.deliveredWeek, dateLabel: campaignDate(credit.deliveredWeek).label, group: 'people',
-        headline: `${credit.seriesTitle} · Television, season ${credit.seasonNumber}`,
+        headline: `${credit.seriesTitle} · Television, ${credit.workLabel.toLowerCase()}`,
         detail: `${credit.roleLabel} · Delivered week ${credit.deliveredWeek}`, studioId: credit.producerStudioId,
         filmId: null, talentId: null}})
     }

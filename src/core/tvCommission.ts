@@ -16,10 +16,10 @@ import { expectedWeeklyOperatingCostAt } from './placement.js'
 import { permissionFor, type Permission } from './rights.js'
 import { adoptionChainOperational } from './technologyAdoption.js'
 import { TUNING } from './tuning.js'
-import { allocateTvId, appendTvReceipt, liveTvSeason, tvDistributionLicenceEnd, tvOutstanding, tvTermsFor } from './tvReaders.js'
+import { allocateTvId, appendTvReceipt, liveTvSeason, tvWorkUnits, tvDistributionLicenceEnd, tvOutstanding, tvTermsFor } from './tvReaders.js'
 
 export { allocateTvId, appendTvReceipt, tvDistributionLicenceEnd, tvTermsFor }
-import { TV_COMMISSIONER_ID, TV_RULESET_VERSION } from './tvTypes.js'
+import { TV_COMMISSIONER_ID, TV_RULESET_VERSION, TV_PILOT_RULESET } from './tvTypes.js'
 import type {
   CommissionTvSeasonRequest, TelevisionRoot, TvAgreement, TvAgreementTerms, TvCredit, TvReservation, TvRole, TvSeason, TvSeries,
 } from './tvTypes.js'
@@ -48,8 +48,9 @@ export type TvAdmissionQuote = {
  * spend are cancellable or pausable without charge, so they are not mandatory (named in NOTES). The season's own
  * resource obligation is the floor; its people are already in payroll, so nothing is counted twice.
  */
-export function tvAdmissionQuote(state: GameState, week: number): TvAdmissionQuote {
-  const weeks = TUNING.TV_ADMISSION_QUOTE_WEEKS
+export function tvAdmissionQuote(state: GameState, week: number, ruleset = ''): TvAdmissionQuote {
+  const terms = tvTermsFor(week, ruleset)
+  const weeks = terms.finalWeek - week
   const player = state.hollywood?.playerStudioId ?? null
   let payroll = 0
   let overhead = 0
@@ -61,8 +62,8 @@ export function tvAdmissionQuote(state: GameState, week: number): TvAdmissionQuo
     facilityOpex += expectedWeeklyOperatingCostAt(state.placement, state.ledger, w)
     if (player !== null) loanInstallments += loanInstallmentDueFor(state, player, w)
   }
-  const floor = TUNING.TV_ADMISSION_CASH_FLOOR
-  const provision = TUNING.TV_ADMISSION_CANCELLATION_PROVISION
+  const floor = tvWorkUnits(ruleset) * terms.unitSpend
+  const provision = terms.cancellationCharge
   const required = floor + payroll + overhead + facilityOpex + loanInstallments + provision
   return { weeks, cash: state.studio.cash, floor, payroll, overhead, facilityOpex, loanInstallments, provision, required, ok: state.studio.cash >= required }
 }
@@ -83,10 +84,11 @@ function rosterId(request: CommissionTvSeasonRequest, role: TvRole): string {
 }
 
 /** The commissioner's licence P16 will mint at acceptance (19A §3). */
-export function tvDistributionGrant(state: GameState, propertyId: string, commitWeek: number): LicenceGrant {
+export function tvDistributionGrant(state: GameState, propertyId: string, commitWeek: number, ruleset = ''): LicenceGrant {
+  const terms = tvTermsFor(commitWeek, ruleset)
   return {
     right: 'R4', subject: { right: 'R1', propertyId }, scope: { use: 'televisionDistribution' }, exclusive: true,
-    startWeek: commitWeek, endWeekExclusive: tvDistributionLicenceEnd(commitWeek),
+    startWeek: commitWeek, endWeekExclusive: terms.finalWeek + terms.distributionWeeks,
     grantorId: state.hollywood!.playerStudioId, granteeId: TV_COMMISSIONER_ID,
   }
 }
@@ -137,7 +139,7 @@ const exactKeys = (value: unknown, keys: readonly string[]): boolean =>
 const nonEmpty = (value: unknown): boolean => typeof value === 'string' && value.length > 0
 
 /** The request is the public payload: exactly its four fields and the six roster ids, refused by name (review should-fix 6). */
-function commissionShapeRefusal(request: unknown): string | null {
+export function commissionShapeRefusal(request: unknown): string | null {
   if (!exactKeys(request, ['adoptionId', 'propertyId', 'roster', 'seriesTitle'])) return 'the commission must carry exactly seriesTitle, propertyId, roster and adoptionId'
   const r = (request as CommissionTvSeasonRequest).roster
   if (!exactKeys(r, ['cast', 'craftId', 'directorId', 'writerId']) || !exactKeys(r.cast, ['antagonist', 'lead', 'support'])) {
@@ -149,11 +151,11 @@ function commissionShapeRefusal(request: unknown): string | null {
 }
 
 /** The fixed-order admission. A string is the refusal; otherwise the facts the commitment needs. */
-export function admitTvCommission(state: GameState, request: CommissionTvSeasonRequest): string | Admitted {
+export function admitTvCommission(state: GameState, request: CommissionTvSeasonRequest, ruleset = ''): string | Admitted {
   const shape = commissionShapeRefusal(request)
   if (shape !== null) return shape
   const C = state.market.tick
-  const final = C + TUNING.TV_FINAL_WEEKS
+  const final = tvTermsFor(C, ruleset).finalWeek
   // the studio
   if (state.hollywood === null) return 'the campaign has no player studio identity in the living industry'
   if (!economyEngaged(state)) return 'the studio economy is not engaged: a season needs an entered operating studio'
@@ -175,8 +177,8 @@ export function admitTvCommission(state: GameState, request: CommissionTvSeasonR
     const held = state.rights.licences.find((l) => l.id === production.licenceId)
     if (held === undefined || held.endWeekExclusive <= final) return `the production licence ${production.licenceId ?? 'unknown'} does not cover permitted delivery at week ${final}`
   }
-  const distribution = licenceGrantRefusal(state, tvDistributionGrant(state, request.propertyId, C), C, { r4ConsumerLive: false, televisionCounterparty: true })
-  if (distribution !== null) return `P16 refuses the commissioner's exclusive television distribution licence over ${request.propertyId} for [${C}, ${tvDistributionLicenceEnd(C)}): ${distribution}`
+  const distribution = licenceGrantRefusal(state, tvDistributionGrant(state, request.propertyId, C, ruleset), C, { r4ConsumerLive: false, televisionCounterparty: true })
+  if (distribution !== null) return `P16 refuses the commissioner's exclusive television distribution licence over ${request.propertyId} for [${C}, ${tvTermsFor(C, ruleset).finalWeek + tvTermsFor(C, ruleset).distributionWeeks}): ${distribution}`
   // the sound chain (contract §3): the player's operational synchronized-dialogue adoption, stage and Post
   const adoption = state.technology.adoptions.find((row) => row.id === request.adoptionId)
   if (adoption === undefined || adoption.studioId !== player || adoption.technologyId !== 'synchronized-sound' || adoption.postFacilityId === null
@@ -216,7 +218,7 @@ export function admitTvCommission(state: GameState, request: CommissionTvSeasonR
   }
   if (reservation === null) return 'no free development-casting slot for the scripts block this week; a season is never queued'
   // affordability (contract §5): cash after P16 consideration (the disclosed zero) and before the advance
-  const quote = tvAdmissionQuote(state, C)
+  const quote = tvAdmissionQuote(state, C, ruleset)
   if (!quote.ok) return `cash ${quote.cash} is below the admission quote ${quote.required} (floor ${quote.floor} + ${quote.weeks} weeks of fixed obligations + provision ${quote.provision}); the advance is not counted`
   return { player, commitWeek: C, productionAuthority: production, reservation, credits }
 }
@@ -231,38 +233,49 @@ export type TvCommissionPreview = {
   distributionLicenceEndWeekExclusive: number
 }
 
-export function tvCommissionPreview(state: GameState, request: CommissionTvSeasonRequest): TvCommissionPreview {
+export function tvCommissionPreview(state: GameState, request: CommissionTvSeasonRequest, ruleset = ''): TvCommissionPreview {
+  const admitted = admitTvCommission(state, request, ruleset)
+  return tvTermsPreview(state, ruleset, typeof admitted === 'string' ? admitted : null)
+}
+
+export function tvTermsPreview(state: GameState, ruleset: string, refusal: string | null): TvCommissionPreview {
   const C = state.market.tick
-  const admitted = admitTvCommission(state, request)
-  return { refusal: typeof admitted === 'string' ? admitted : null, quote: tvAdmissionQuote(state, C), terms: tvTermsFor(C), commitWeek: C,
-    commissionerLicenceConsideration: TUNING.TV_COMMISSIONER_LICENCE_CONSIDERATION, distributionLicenceEndWeekExclusive: tvDistributionLicenceEnd(C) }
+  const terms = tvTermsFor(C, ruleset)
+  return { refusal, quote: tvAdmissionQuote(state, C, ruleset), terms, commitWeek: C,
+    commissionerLicenceConsideration: TUNING.TV_COMMISSIONER_LICENCE_CONSIDERATION, distributionLicenceEndWeekExclusive: terms.finalWeek + terms.distributionWeeks }
 }
 
 /** The one atomic commitment. Throws the admission refusal before any write. */
 export function commissionTvSeason(state: GameState, request: CommissionTvSeasonRequest): GameState {
-  const admitted = admitTvCommission(state, request)
+  return commitTelevisionWork(state, request, TV_RULESET_VERSION)
+}
+
+export function commitTelevisionWork(state: GameState, request: CommissionTvSeasonRequest, ruleset: string, existingSeries?: TvSeries): GameState {
+  const admitted = admitTvCommission(state, request, ruleset)
   if (typeof admitted === 'string') throw new Error(`applyActions: commissionTvSeason rejected — ${admitted}`)
   const C = admitted.commitWeek
-  const terms = tvTermsFor(C)
+  const terms = tvTermsFor(C, ruleset)
   // P16 issues the commissioner's licence first (refusing loudly, by the law admission already asked).
-  const granted = grantCounterpartyLicence(state, tvDistributionGrant(state, request.propertyId, C), C, TUNING.TV_COMMISSIONER_LICENCE_CONSIDERATION)
+  const granted = grantCounterpartyLicence(state, tvDistributionGrant(state, request.propertyId, C, ruleset), C, TUNING.TV_COMMISSIONER_LICENCE_CONSIDERATION)
   let root: TelevisionRoot = state.television ?? { version: 1, nextId: 1, series: [], seasons: [], agreements: [], receipts: [] }
-  const ids: string[] = []
-  for (const prefix of ['tv-series', 'tv-season', 'tv-work', 'tv-agreement']) {
+  function nextId(prefix: string): string {
     const allocated = allocateTvId(root, prefix)
     root = allocated.root
-    ids.push(allocated.id)
+    return allocated.id
   }
-  const [seriesId, seasonId, workId, agreementId] = ids as [string, string, string, string]
+  const seriesId = existingSeries?.seriesId ?? nextId('tv-series')
+  const seasonId = nextId('tv-season')
+  const workId = nextId('tv-work')
+  const agreementId = nextId('tv-agreement')
   const series: TvSeries = { seriesId, title: request.seriesTitle, propertyId: request.propertyId, producerStudioId: admitted.player, createdWeek: C, seasonIds: [seasonId] }
   const season: TvSeason = {
     seasonId, seriesId, workId, agreementId,
     producerStudioId: admitted.player,
     propertyId: request.propertyId,
     commissionerId: TV_COMMISSIONER_ID,
-    seasonNumber: 1,
-    episodes: TUNING.TV_SEASON_EPISODES,
-    rulesetVersion: TV_RULESET_VERSION,
+    seasonNumber: ruleset === TV_PILOT_RULESET ? 0 : 1,
+    episodes: ruleset === TV_PILOT_RULESET ? 1 : TUNING.TV_SEASON_EPISODES,
+    rulesetVersion: ruleset,
     productionAuthority: { via: admitted.productionAuthority.via, licenceId: admitted.productionAuthority.licenceId },
     distributionLicenceId: granted.licence.id,
     // Built from the six ids alone, so no extra payload key reaches the persisted season.
@@ -280,10 +293,10 @@ export function commissionTvSeason(state: GameState, request: CommissionTvSeason
     writerReleasedWeek: null,
   }
   const agreement: TvAgreement = {
-    agreementId, seasonId, studioId: admitted.player, commissionerId: TV_COMMISSIONER_ID, rulesetVersion: TV_RULESET_VERSION, terms,
+    agreementId, seasonId, studioId: admitted.player, commissionerId: TV_COMMISSIONER_ID, rulesetVersion: ruleset, terms,
     earned: 0, received: terms.advance, milestones: [],
   }
-  root = { ...root, series: [...root.series, series], seasons: [...root.seasons, season], agreements: [...root.agreements, agreement] }
+  root = { ...root, series: existingSeries ? root.series.map(row => row.seriesId === existingSeries.seriesId ? { ...row, seasonIds: [...row.seasonIds, seasonId] } : row) : [...root.series, series], seasons: [...root.seasons, season], agreements: [...root.agreements, agreement] }
   root = appendTvReceipt(root, { kind: 'commissioned', week: C, seasonId, agreementId, seriesId, distributionLicenceId: granted.licence.id }).root
   const advance = appendTvReceipt(root, { kind: 'advancePaid', week: C, seasonId, agreementId, amount: terms.advance })
   // The advance is cash received with an unearned obligation (U = A − E), never earned revenue (contract §5).

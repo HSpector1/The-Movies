@@ -3163,6 +3163,9 @@ export type Action =
   | { kind: 'submitEstateBid'; estateId: string; lotId: string; amount: number }
   // P18 (contract §3): the commission. Sprint 13 (contract §7): the producer's pre-delivery cancellation and the
   // explicit settlement of a cancelled agreement's outstanding refund and charge.
+  | { kind: 'pitchTvPilot'; commission: import('./tvTypes.js').CommissionTvSeasonRequest }
+  | { kind: 'acceptTvPilot'; pitchId: string }
+  | { kind: 'orderFirstTvSeason'; pilotSeasonId: string; roster: import('./tvTypes.js').TvRoster }
   | { kind: 'commissionTvSeason'; commission: import('./tvTypes.js').CommissionTvSeasonRequest }
   | { kind: 'cancelTvSeason'; seasonId: string }
   | { kind: 'settleTvObligations'; agreementId: string; expectedRemaining: number; amount: number }

@@ -29,7 +29,7 @@ import { facilityBodyCentre, gridDistance, sceneryLoadInWeeksForDistance } from 
 import { bindableSetsOn, heldSetIds, wearSetAtWrap } from './sets.js'
 import { adoptionChainOperational } from './technologyAdoption.js'
 import { tvDistributionPermission, tvProductionPermission } from './tvCommission.js'
-import { appendTvReceipt, liveTvSeason, nextTvBlock, TV_WORK_UNITS_TOTAL, tvBlockDefinition, tvReservedPeople } from './tvReaders.js'
+import { appendTvReceipt, liveTvSeason, nextTvBlock, tvWorkUnits, tvBlockDefinition, tvReservedPeople } from './tvReaders.js'
 import { cancelTvSeasonIn } from './tvSettlement.js'
 import type { TvWorkBlockDefinition } from './tvReaders.js'
 import type { TelevisionRoot, TvAgreement, TvCancellationCause, TvMilestoneKind, TvReservation, TvSceneryWithheldReason, TvSeason, TvStall } from './tvTypes.js'
@@ -49,7 +49,7 @@ function agreementFor(root: TelevisionRoot, season: TvSeason): TvAgreement {
   return agreement
 }
 
-export const tvWorkComplete = (season: TvSeason): boolean => season.work.creditedUnits >= TV_WORK_UNITS_TOTAL
+export const tvWorkComplete = (season: TvSeason): boolean => season.work.creditedUnits >= tvWorkUnits(season.rulesetVersion)
 
 /**
  * Why the advance from `week` may do no work on this season apart from capacity and cash, or null. Asked live, never
@@ -159,7 +159,7 @@ export function tvSweepRequest(state: GameState, week: number): TvSweepRequest |
   const held = new Set(season.reservations.map(reservationKey))
   const gate = tvWorkGate(state, season, week)
   const failure: TvSweepRequest['failure'] = { stall: null }
-  const block = tvBlockDefinition(season.work.block)
+  const block = tvBlockDefinition(season.work.block, season.rulesetVersion)
   const participant: SweepParticipant = {
     id: season.seasonId,
     kind: 'tvSeason',
@@ -345,7 +345,7 @@ function workTelevisionWeek(state: GameState, facts: { cash: number; sets: reado
   // this week's own actions and charges, so a person or a right lost since the sweep still stops the unit.
   const gate = tvWorkGate(state, season, week)
   if (gate !== null) return stall(gate)
-  const block = tvBlockDefinition(season.work.block)
+  const block = tvBlockDefinition(season.work.block, season.rulesetVersion)
   const missing = block.capabilities.find((capability) => !season.reservations.some((reservation) => reservation.capability === capability))
   if (missing !== undefined) return season.work.stall !== null ? done() : stall({ kind: 'facility-capacity', capability: missing })
   if (season.work.block === 'shooting') {

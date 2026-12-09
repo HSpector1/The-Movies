@@ -329,7 +329,8 @@ export const PROTOCOL_VERSION = 4 as const
 // Projection 78 identifies prospective land surveys and confirmed purchases on the Build board.
 // Projection 79 adds reviewed one-week background work and the active film desk.
 // T03 publishes programmable lighting cues and the public research requirements for every technology.
-export const PROJECTION_VERSION = 81 as const
+// Projection 82 adds outside pilot offers, pilot and first-season quotes, and distinct television credits.
+export const PROJECTION_VERSION = 82 as const
 
 const nonEmptyText = () => text({ minLength: 1 })
 const nonNegativeInteger = () => integer({ minimum: 0 })
@@ -2103,6 +2104,20 @@ const StudioQuoteTvCommissionRequest = object('StudioQuoteTvCommissionRequest', 
   draft: reference('StudioTvCommissionDraftPayload', StudioTvCommissionDraftPayload),
 })
 
+const StudioQuoteTvPilotRequest = object('StudioQuoteTvPilotRequest', {
+  protocolVersion: literal(PROTOCOL_VERSION), schemaId: nonEmptyText(), sessionId: nonEmptyText(),
+  commandId: nonEmptyText(), expectedStateRevision: nonNegativeInteger(), type: literal('quoteTvPilot'),
+  draft: reference('StudioTvCommissionDraftPayload', StudioTvCommissionDraftPayload),
+})
+const StudioFirstTvSeasonDraftPayload = object('StudioFirstTvSeasonDraftPayload', {
+  pilotSeasonId: nonEmptyText(), roster: reference('StudioTvRosterPayload', StudioTvRosterPayload),
+})
+const StudioQuoteFirstTvSeasonRequest = object('StudioQuoteFirstTvSeasonRequest', {
+  protocolVersion: literal(PROTOCOL_VERSION), schemaId: nonEmptyText(), sessionId: nonEmptyText(),
+  commandId: nonEmptyText(), expectedStateRevision: nonNegativeInteger(), type: literal('quoteFirstTvSeason'),
+  draft: reference('StudioFirstTvSeasonDraftPayload', StudioFirstTvSeasonDraftPayload),
+})
+
 // ASTRA Sprint 27 (projection 71): the sealed estate bid and the title offer, each the core's own request closed field by
 // field. A sell offer names the counterparty, the held title and the price (the adopted Rights desk behaviour: the player
 // sells a title it holds; buy and licence offers are not published); an acceptance names the rival's open offer.
@@ -2129,6 +2144,8 @@ const StudioQuoteRightsOfferRequest = object('StudioQuoteRightsOfferRequest', {
 const StudioBridgeQuoteRequest = union('StudioBridgeQuoteRequest', [
   reference('StudioQuoteScreenplayTitleRequest', StudioQuoteScreenplayTitleRequest),
   reference('StudioQuoteTvCommissionRequest', StudioQuoteTvCommissionRequest),
+  reference('StudioQuoteTvPilotRequest', StudioQuoteTvPilotRequest),
+  reference('StudioQuoteFirstTvSeasonRequest', StudioQuoteFirstTvSeasonRequest),
   reference('StudioQuoteEstateBidRequest', StudioQuoteEstateBidRequest),
   reference('StudioQuoteRightsOfferRequest', StudioQuoteRightsOfferRequest),
   reference('StudioQuoteDiligenceRequest',StudioQuoteDiligenceRequest),
@@ -2540,7 +2557,8 @@ const StudioScreenplayTitleQuoteSnapshot = object('StudioScreenplayTitleQuoteSna
 })
 
 const StudioTvCommissionQuoteSnapshot = object('StudioTvCommissionQuoteSnapshot', {
-  intentId: nonEmptyText(), kind: literal('commissionTvSeason'), commitLabel: nonEmptyText(),
+  intentId: nonEmptyText(), kind: enumeration(['commissionTvSeason', 'pitchTvPilot', 'orderFirstTvSeason']), commitLabel: nonEmptyText(),
+  pilotPickupLabel: optional(nonEmptyText()),
   startsNow: bool(), queues: bool(), queueNote: nullable(text()), ok: bool(), refusalReason: nullable(text()),
   commitWeek: nonNegativeInteger(), quote: reference('StudioTvAdmissionQuote', StudioTvAdmissionQuote),
   terms: reference('StudioTvAgreementTerms', StudioTvAgreementTerms), commissionerLicenceConsideration: number(),
@@ -4054,6 +4072,7 @@ const definitions = {
   StudioLoanQuoteSnapshot,
   StudioScreenplayTitleDraftPayload, StudioQuoteScreenplayTitleRequest, StudioScreenplayTitleQuoteSnapshot,
   StudioTvCastPayload, StudioTvRosterPayload, StudioTvCommissionDraftPayload, StudioQuoteTvCommissionRequest,
+  StudioQuoteTvPilotRequest, StudioFirstTvSeasonDraftPayload, StudioQuoteFirstTvSeasonRequest,
   StudioTvAdmissionQuote, StudioTvMilestoneTerms, StudioTvAgreementTerms, StudioTvCommissionQuoteSnapshot,
   StudioEstateBidDraftPayload, StudioQuoteEstateBidRequest, StudioRightsSellOfferDraft, StudioRightsAcceptOfferDraft, StudioRightsOfferDraftPayload, StudioQuoteRightsOfferRequest,
   StudioEstateBidQuoteSnapshot, StudioTitleSaleSeasonBefore, StudioTitleSaleSeasonAfter, StudioTitleSaleSeasonOutcome, StudioTitleSaleAnswer, StudioTitleSaleOutcome,
@@ -4366,6 +4385,9 @@ export type BridgeScreenplayTitleDraftPayload = InferSchema<typeof StudioScreenp
 export type BridgeQuoteScreenplayTitleRequest = InferSchema<typeof StudioQuoteScreenplayTitleRequest>
 export type BridgeScreenplayTitleQuoteSnapshot = InferSchema<typeof StudioScreenplayTitleQuoteSnapshot>
 export type BridgeTvCommissionDraftPayload = InferSchema<typeof StudioTvCommissionDraftPayload>
+export type BridgeFirstTvSeasonDraftPayload = InferSchema<typeof StudioFirstTvSeasonDraftPayload>
+export type BridgeQuoteTvPilotRequest = InferSchema<typeof StudioQuoteTvPilotRequest>
+export type BridgeQuoteFirstTvSeasonRequest = InferSchema<typeof StudioQuoteFirstTvSeasonRequest>
 export type BridgeQuoteTvCommissionRequest = InferSchema<typeof StudioQuoteTvCommissionRequest>
 export type BridgeTvCommissionQuoteSnapshot = InferSchema<typeof StudioTvCommissionQuoteSnapshot>
 export type BridgeEstateBidDraftPayload = InferSchema<typeof StudioEstateBidDraftPayload>

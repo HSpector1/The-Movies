@@ -771,7 +771,7 @@ function buildCareer(input: ProfileInputs): BridgePersonCareerSnapshot {
   }
   const latest = input.television[0]
   const televisionNotice = latest
-    ? `Television: ${latest.seriesTitle}, season ${latest.seasonNumber} · ${latest.roleLabel} · Delivered week ${latest.deliveredWeek}.`
+    ? `Television: ${latest.seriesTitle}, ${latest.workLabel.toLowerCase()} · ${latest.roleLabel} · Delivered week ${latest.deliveredWeek}.`
       + (input.television.length > 1 ? ` Open the Industry record for all ${input.television.length} delivered season credits.` : '')
     : null
   const coverage=[televisionNotice,notice,eventCount>24?`Showing the latest 24 of ${eventCount} recorded career changes. Open the Industry record for the complete filmography.`:null,

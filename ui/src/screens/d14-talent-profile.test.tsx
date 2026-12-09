@@ -202,7 +202,7 @@ describe('D-14 Talent Profile drawer', () => {
     const id = leadId(s)
     const history = talentCareerHistory(s, id)
     render(<TalentProfileDrawer profile={talentProfile(s, id)!} history={history} preV5Credits={0}
-      onClose={() => {}} televisionCredits={[{ seasonId:'tv-season-2', seriesTitle:'The Long Night', seasonNumber:1,
+      onClose={() => {}} televisionCredits={[{ seasonId:'tv-season-2', seriesTitle:'The Long Night', workLabel:'Season 1', seasonNumber:1,
         role:'lead', roleLabel:'Lead actor', deliveredWeek:441, producerStudioId:'studio' }]} />)
     const career = screen.getByTestId('talent-profile-history')
     expect(career.textContent).toContain('The Long Night · Television, season 1')

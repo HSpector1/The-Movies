@@ -1097,6 +1097,7 @@ describe('prior protocol-4 acceptance boundary pins', () => {
       'sha256:a45155cd4a2a01c400289297f0f996559bcb650dee9cdb98dda8a8467dcd9965', // outgoing projection 77
       'sha256:a481d14f3810ffbafcba2bbf509db7340263f3f0fd665a059507a1567d98923d',
       // 875: genuine outgoing projection51, preserved in the pre-bump C.2-RM runtime corpus.
+      'sha256:a4dccad2105a9bc89a8282e15757d52eb3fcf92a6a89d6d848a3138dd4ae594a', // Outgoing screenplay title review, projection 81.
       'sha256:a690e6f9e6f93f3a78f8eed8eaa20a1532a9ebd82812b0bc9414a04fdcb5968f',
       'sha256:a6f374596e956800f9547ad538fdd859c01bda3460aac8b877279c67686c6f4b',
       // Projection71 (ASTRA Sprint 27): outgoing70 (the 6ddeeb00 snapshot's identity, tag p18-sprint26-candidate-20261030), prior beneath current71 (its genuine capture below).
@@ -1912,4 +1913,28 @@ it('recovers the projection-80 Mac lighting campaign with separate working and n
   })
   expect(project!.weeks).toHaveLength(18)
   expect(saved.technology.projects).toContainEqual(project)
+})
+
+it('recovers a projection-81 Mac screenplay without merging its named and working saves', () => {
+  const fixture = new URL('./fixtures/bridge/genuine-projection81-runtime/outgoing81.checkpoint.json.gz', import.meta.url)
+  const source = gunzipSync(readFileSync(fixture)).toString('utf8')
+  const prior: BridgeRuntimeCheckpointV1 = JSON.parse(source)
+  expect(prior.schemaId).toBe('sha256:a4dccad2105a9bc89a8282e15757d52eb3fcf92a6a89d6d848a3138dd4ae594a')
+  expect(prior.journal).toHaveLength(8)
+  expect(prior.currentStateDigest).not.toBe(prior.savedStateDigest)
+  const result = loadBridgeRuntimeCheckpoint(source, undefined, () => 'outside-pilot-screenplay-recovery')
+  expect(result.migratedFromProtocolVersion).toBe(4)
+  expect(result.hydrated.checkpoint).toMatchObject({
+    schemaId: SCHEMA_ID, journal: [], currentSaveJson: prior.currentSaveJson, savedSaveJson: prior.savedSaveJson,
+    currentStateDigest: prior.currentStateDigest, savedStateDigest: prior.savedStateDigest,
+  })
+  const current = BridgeSession.fromRuntimeCheckpoint(result.hydrated).gameState
+  expect(current.market.tick).toBe(6274)
+  expect(current.concepts.find(c => c.id === 'concept-orig-0000')?.title).toBe('After the Last Reel')
+  expect(current.scriptDevelopment.projects).toContainEqual(expect.objectContaining({
+    id: 'script-0030', conceptId: 'concept-orig-0000', writerId: 't-wri-05', rewriteCount: 1, status: 'ready',
+  }))
+  const saved = JSON.parse(result.hydrated.checkpoint.savedSaveJson!).state
+  expect(saved.market.tick).toBe(6270)
+  expect(saved.scriptDevelopment.projects).toHaveLength(30)
 })

@@ -993,7 +993,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 81,
+          "const": 82,
           "type": "integer"
         },
         "stateDigest": {
@@ -1110,7 +1110,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 81,
+          "const": 82,
           "type": "integer"
         },
         "stateDigest": {
@@ -1203,6 +1203,9 @@
             "cancelFeaturedBooking",
             "backgroundCallAction",
             "commissionTvSeason",
+            "pitchTvPilot",
+            "acceptTvPilot",
+            "orderFirstTvSeason",
             "cancelTvSeason",
             "settleTvObligations",
             "makeRightsOffer",
@@ -1341,6 +1344,12 @@
         },
         {
           "$ref": "#/$defs/StudioQuoteTvCommissionRequest"
+        },
+        {
+          "$ref": "#/$defs/StudioQuoteTvPilotRequest"
+        },
+        {
+          "$ref": "#/$defs/StudioQuoteFirstTvSeasonRequest"
         },
         {
           "$ref": "#/$defs/StudioQuoteEstateBidRequest"
@@ -1681,7 +1690,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 81,
+          "const": 82,
           "type": "integer"
         },
         "stateDigest": {
@@ -1760,7 +1769,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 81,
+          "const": 82,
           "type": "integer"
         },
         "stateDigest": {
@@ -2104,7 +2113,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 81,
+          "const": 82,
           "type": "integer"
         },
         "stateDigest": {
@@ -8585,6 +8594,24 @@
       ],
       "type": "object",
       "x-csharp-name": "StudioFirstFilmJourneySnapshot"
+    },
+    "StudioFirstTvSeasonDraftPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "pilotSeasonId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "roster": {
+          "$ref": "#/$defs/StudioTvRosterPayload"
+        }
+      },
+      "required": [
+        "pilotSeasonId",
+        "roster"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioFirstTvSeasonDraftPayload"
     },
     "StudioFootprintSnapshot": {
       "additionalProperties": false,
@@ -18993,6 +19020,50 @@
       "type": "object",
       "x-csharp-name": "StudioQuoteEstateBidRequest"
     },
+    "StudioQuoteFirstTvSeasonRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "commandId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "draft": {
+          "$ref": "#/$defs/StudioFirstTvSeasonDraftPayload"
+        },
+        "expectedStateRevision": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "protocolVersion": {
+          "const": 4,
+          "type": "integer"
+        },
+        "schemaId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sessionId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": {
+          "const": "quoteFirstTvSeason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "draft",
+        "expectedStateRevision",
+        "protocolVersion",
+        "schemaId",
+        "sessionId",
+        "type"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioQuoteFirstTvSeasonRequest"
+    },
     "StudioQuoteLoanRequest": {
       "additionalProperties": false,
       "properties": {
@@ -19347,6 +19418,50 @@
       ],
       "type": "object",
       "x-csharp-name": "StudioQuoteTvCommissionRequest"
+    },
+    "StudioQuoteTvPilotRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "commandId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "draft": {
+          "$ref": "#/$defs/StudioTvCommissionDraftPayload"
+        },
+        "expectedStateRevision": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "protocolVersion": {
+          "const": 4,
+          "type": "integer"
+        },
+        "schemaId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sessionId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": {
+          "const": "quoteTvPilot",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "draft",
+        "expectedStateRevision",
+        "protocolVersion",
+        "schemaId",
+        "sessionId",
+        "type"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioQuoteTvPilotRequest"
     },
     "StudioQuoteWaivePromiseRequest": {
       "additionalProperties": false,
@@ -23120,6 +23235,80 @@
       "type": "object",
       "x-csharp-name": "StudioTelevisionDistribution"
     },
+    "StudioTelevisionFirstSeason": {
+      "additionalProperties": false,
+      "properties": {
+        "decision": {
+          "enum": [
+            "offered",
+            "ordered",
+            "passed"
+          ],
+          "type": "string"
+        },
+        "fromWeek": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "orderedSeasonId": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pilotSeasonId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "propertyId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "refusal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "returningRoster": {
+          "$ref": "#/$defs/StudioTvRosterPayload"
+        },
+        "seriesId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "terms": {
+          "$ref": "#/$defs/StudioTvAgreementTerms"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision",
+        "fromWeek",
+        "orderedSeasonId",
+        "pilotSeasonId",
+        "propertyId",
+        "refusal",
+        "returningRoster",
+        "seriesId",
+        "terms",
+        "title"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioTelevisionFirstSeason"
+    },
     "StudioTelevisionMilestone": {
       "additionalProperties": false,
       "properties": {
@@ -23154,9 +23343,24 @@
         "commissionChoices": {
           "$ref": "#/$defs/StudioTelevisionCommissionChoices"
         },
+        "firstSeasons": {
+          "items": {
+            "$ref": "#/$defs/StudioTelevisionFirstSeason"
+          },
+          "type": "array"
+        },
         "notice": {
           "minLength": 1,
           "type": "string"
+        },
+        "pilotChoices": {
+          "$ref": "#/$defs/StudioTelevisionCommissionChoices"
+        },
+        "pilotOffers": {
+          "items": {
+            "$ref": "#/$defs/StudioTelevisionPilotOffer"
+          },
+          "type": "array"
         },
         "seasons": {
           "items": {
@@ -23182,7 +23386,10 @@
       },
       "required": [
         "commissionChoices",
+        "firstSeasons",
         "notice",
+        "pilotChoices",
+        "pilotOffers",
         "seasons",
         "series",
         "title",
@@ -23190,6 +23397,98 @@
       ],
       "type": "object",
       "x-csharp-name": "StudioTelevisionPage"
+    },
+    "StudioTelevisionPilotOffer": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptIntent": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StudioBridgeIntentOption"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "commission": {
+          "$ref": "#/$defs/StudioTvCommissionDraftPayload"
+        },
+        "expiresWeekExclusive": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "offeredWeek": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pickupLabel": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pilotSeasonId": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pitchId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "refusal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requiredCash": {
+          "type": "number"
+        },
+        "status": {
+          "enum": [
+            "offered",
+            "accepted",
+            "expired"
+          ],
+          "type": "string"
+        },
+        "terms": {
+          "$ref": "#/$defs/StudioTvAgreementTerms"
+        }
+      },
+      "required": [
+        "acceptIntent",
+        "commission",
+        "expiresWeekExclusive",
+        "offeredWeek",
+        "pickupLabel",
+        "pilotSeasonId",
+        "pitchId",
+        "refusal",
+        "requiredCash",
+        "status",
+        "terms"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioTelevisionPilotOffer"
     },
     "StudioTelevisionSeasonRow": {
       "additionalProperties": false,
@@ -23344,6 +23643,10 @@
           "maximum": 2147483647,
           "minimum": 0,
           "type": "integer"
+        },
+        "workLabel": {
+          "minLength": 1,
+          "type": "string"
         }
       },
       "required": [
@@ -23368,7 +23671,8 @@
         "settlePreview",
         "stall",
         "status",
-        "totalUnits"
+        "totalUnits",
+        "workLabel"
       ],
       "type": "object",
       "x-csharp-name": "StudioTelevisionSeasonRow"
@@ -24032,11 +24336,19 @@
           "type": "string"
         },
         "kind": {
-          "const": "commissionTvSeason",
+          "enum": [
+            "commissionTvSeason",
+            "pitchTvPilot",
+            "orderFirstTvSeason"
+          ],
           "type": "string"
         },
         "ok": {
           "type": "boolean"
+        },
+        "pilotPickupLabel": {
+          "minLength": 1,
+          "type": "string"
         },
         "queueNote": {
           "anyOf": [
@@ -24412,7 +24724,7 @@
       "x-csharp-name": "StudioWrapReceiptSnapshot"
     }
   },
-  "$id": "urn:project-studio:bridge:protocol-4:projection-81",
+  "$id": "urn:project-studio:bridge:protocol-4:projection-82",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Canonical wire contract owned by the authoritative TypeScript runtime.",
   "oneOf": [
@@ -24471,7 +24783,7 @@
   "title": "Project Studio TypeScript to Unity Bridge",
   "x-project-studio": {
     "contractId": "project-studio-current-game-unity-bridge",
-    "projectionVersion": 81,
+    "projectionVersion": 82,
     "protocolVersion": 4,
     "routes": {
       "campaignExport": "GET /campaigns/export",

@@ -75,6 +75,29 @@ const command = (session: BridgeSession, commandId: string, intentId: string) =>
 const offered = (session: BridgeSession, kind: string) => session.snapshot().availableIntents.filter((intent) => intent.kind === kind)
 
 describe('P18 Sprint 13 slice B — the season on the Bridge (projection 68)', () => {
+  it('reviews six named pilot seats and cash terms before one acceptance', () => {
+    const commission = request(route)
+    const pitched = applyActions(route.state, [{ kind: 'pitchTvPilot', commission }])
+    const session = new BridgeSession(pitched, 'pilot-offer')
+    const offer = televisionPage(session).pilotOffers[0]!
+    expect(offer).toMatchObject({
+      status: 'offered', commission, pilotSeasonId: null,
+      acceptIntent: { kind: 'acceptTvPilot', confirmation: 'required' },
+    })
+    expect(offer.requiredCash).toBeGreaterThan(0)
+    expect(offer.terms.advance).toBeLessThan(offer.terms.fee)
+    const intent = offer.acceptIntent!.intentId
+    expect(command(session, 'accept-outside-pilot', intent).accepted).toBe(true)
+    const acceptedPage = televisionPage(session)
+    expect(acceptedPage.pilotOffers[0]).toMatchObject({ status: 'accepted', acceptIntent: null })
+    expect(acceptedPage.seasons).toMatchObject([{
+      seasonId: acceptedPage.pilotOffers[0]!.pilotSeasonId, workLabel: 'Pilot', totalUnits: 5,
+      agreement: { fee: offer.terms.fee, received: offer.terms.advance },
+    }])
+    expect(command(session, 'duplicate-outside-pilot', intent).accepted).toBe(false)
+    expect(session.gameState.television!.agreements).toHaveLength(1)
+  })
+
   it('explains a current employee release hold for a commissioned television season', () => {
     const decisions = contractActionDecisions(firstUnit, route.roster.directorId)
     expect(decisions.releaseAvailable).toBe(false)

@@ -79,6 +79,7 @@ import { requestDiligence } from './dueDiligence.js'
 import { closeAbsorption } from './acquisition.js'
 import { submitEstateBid } from './estate.js'
 // ── P18 bounded first season: the commission verb and the season's slot holds ──
+import { acceptTvPilot, orderFirstTvSeason, pitchTvPilot } from './tvPilot.js'
 import { commissionTvSeason } from './tvCommission.js'
 import { cancelTvSeason, settleTvObligations } from './tvSettlement.js'
 import { televisionOccupiedFacilitySlots } from './tvReaders.js'
@@ -3343,6 +3344,15 @@ export function applyActions(state: GameState, actions: Action[]): GameState {
         next = submitEstateBid(next, { estateId: action.estateId, lotId: action.lotId, bidderId: requirePlayerStudioId(next), amount: action.amount }, next.market.tick).state
         break
       // P18 (contract §3): the engine's own commitment; the dispatch adds no rule of its own.
+      case 'pitchTvPilot':
+        next = pitchTvPilot(next, action.commission)
+        break
+      case 'acceptTvPilot':
+        next = acceptTvPilot(next, action.pitchId)
+        break
+      case 'orderFirstTvSeason':
+        next = orderFirstTvSeason(next, action.pilotSeasonId, action.roster)
+        break
       case 'commissionTvSeason':
         next = commissionTvSeason(next, action.commission)
         break

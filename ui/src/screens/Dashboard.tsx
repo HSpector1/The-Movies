@@ -40,7 +40,8 @@ import { AffordabilityScopesCard } from '../components/AffordabilityScopes.tsx'
 import { BackgroundCasting } from '../components/BackgroundCasting.tsx'
 import { ProductionBoard } from '../components/ProductionBoard.tsx'
 import { FeaturedBookingsCard } from '../components/P17Continuation.tsx'
-import { SeasonCard } from '../components/P18Season.tsx'
+import type { HandleTvPilotAction } from '../engine/television.ts'
+import { PilotOrders, SeasonCard } from '../components/P18Season.tsx'
 import { StudioCalendarPreview } from './StudioCalendar.tsx'
 import { StudioDevelopmentPreview } from './StudioDevelopment.tsx'
 
@@ -74,6 +75,8 @@ export function Dashboard({
   onCommitPictureToRelease,
   onCancelCameoBooking,
   onCancelTvSeason,
+  onPilotAction,
+  onOpenPilotPitch,
   onSettleTvObligations,
   focusProductionId,
   focusRunId,
@@ -123,6 +126,8 @@ export function Dashboard({
   /** P17: explicitly cancel one reserved featured appearance; the outcome lets the card show a refusal. */
   onCancelCameoBooking?: (bookingId: string) => ActionOutcome | undefined
   /** P18: cancel a live season (the settlement shows before the confirm) and settle what a cancelled agreement owes. */
+  onOpenPilotPitch?: (() => void) | undefined
+  onPilotAction?: HandleTvPilotAction | undefined
   onCancelTvSeason?: (seasonId: string) => ActionOutcome | undefined
   onSettleTvObligations?: (agreementId: string, expectedRemaining: number, amount: number) => ActionOutcome | undefined
   /** Navigation-only handoffs from the Studio Calendar. */
@@ -683,6 +688,7 @@ export function Dashboard({
 
       <FeaturedBookingsCard state={state} onCancel={onCancelCameoBooking} />
 
+      <PilotOrders state={state} act={onPilotAction} openPitch={onOpenPilotPitch} />
       <SeasonCard state={state} onCancel={onCancelTvSeason} onSettle={onSettleTvObligations} />
 
       <div className="card">

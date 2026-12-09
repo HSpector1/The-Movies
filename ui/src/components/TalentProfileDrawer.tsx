@@ -215,7 +215,7 @@ export function TalentProfileDrawer({
         <div className="career-history" data-testid="talent-profile-history">
           <h3>Career history</h3>
           {televisionCredits.map(credit => <article className="card" key={credit.seasonId + ':' + credit.role}>
-            <strong>{credit.seriesTitle}</strong> · Television, season {credit.seasonNumber}
+            <strong>{credit.seriesTitle}</strong> · Television, {credit.workLabel.toLowerCase()}
             <p>{credit.roleLabel} · Delivered week {credit.deliveredWeek}</p>
           </article>)}
           {backgroundCredits.map(c => <article className="card" key={c.releaseWeek + ':' + c.filmTitle}>

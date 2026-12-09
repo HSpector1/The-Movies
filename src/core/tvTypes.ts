@@ -21,6 +21,18 @@ export const TV_RULESET_VERSION = 'tv-limited-season/v1' as const
 export const TV_COMMISSIONER_ID = 'p18-limited-season-commissioner-v1' as const
 /** Contract §4: the five work blocks, in the only order they may run. */
 export const TV_WORK_BLOCK_ORDER = ['scripts', 'preparation', 'rehearsal', 'shooting', 'post'] as const
+export const TV_PILOT_RULESET = 'tv-outside-pilot/v1' as const
+export const TV_FIRST_SEASON_RULESET = 'tv-outside-first-season/v1' as const
+export const TV_PITCH_WEEKS = 4
+
+export type TvPilotPitch = {
+  pitchId: string
+  offeredWeek: number
+  expiresWeekExclusive: number
+  commission: CommissionTvSeasonRequest
+  pilotSeasonId: string | null
+}
+
 export type TvWorkBlock = (typeof TV_WORK_BLOCK_ORDER)[number]
 
 /** Contract §5: the television money kinds. Receipts are positive; spend, refund and charge are negative outflows. */
@@ -142,6 +154,7 @@ export type TvMilestoneKind = 'scripts' | 'pictureLock' | 'delivery'
 
 /** Contract §5, frozen at acceptance so a later tuning change never rewrites an agreement. */
 export type TvAgreementTerms = {
+  firstSeasonCondition?: 'deliverByDueWeek'
   fee: number
   advance: number
   milestones: Record<TvMilestoneKind, number>
@@ -200,7 +213,8 @@ export type TvReceiptDraft = DistributiveOmit<TvReceipt, 'receiptId'>
 
 /** The lazy P18 root: absent until the first commission, never emptied (no row is ever deleted). */
 export type TelevisionRoot = {
-  version: 1
+  version: 1 | 2
+  pilotPitches?: TvPilotPitch[]
   /** The one P18 allocator: every series, season, work, agreement and receipt id takes `next++`. */
   nextId: number
   series: TvSeries[]
