@@ -110,6 +110,7 @@ const SECTION_KEYS = [
 
 const CARD_KEYS = [
   'projectId',
+  'conceptId',
   'section',
   'title',
   'genre',
@@ -491,6 +492,7 @@ function isGenericCardEnvelope(value: unknown, section: string): value is Record
     !isPlainRecord(value) ||
     !hasExactOwnKeys(value, CARD_KEYS) ||
     !isNonEmptyString(value.projectId) ||
+    !isNonEmptyString(value.conceptId) ||
     !isNonEmptyString(value.title) ||
     value.section !== section ||
     typeof value.genre !== 'string' ||

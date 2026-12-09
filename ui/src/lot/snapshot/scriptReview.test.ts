@@ -412,6 +412,7 @@ describe('current Lot screenplay review context', () => {
         detail: 'Unknown blocker kind', remedy: 'No authority',
       }] },
       (board) => { selectedCard(board).dueWeek = 1 },
+      (board) => { selectedCard(board).conceptId = '' },
       (board) => { selectedCard(board).weeksUntilDecision = 0 },
       (board) => { selectedCard(board).productionId = '' },
       (board) => { selectedCard(board).assessment!.label = 'Actual' as 'Est.' },

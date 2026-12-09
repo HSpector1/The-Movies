@@ -218,9 +218,10 @@ describe('P14 1308-C: the outgoing projection55 runtime checkpoint migrates to c
     // M5.1 adds outgoing71. Compact sorted pairs reproduce the previous digest when that entry is excluded.
     // M7 adds the registered outgoing72 identity; excluding it reproduces the M5.1 pin.
     // Registering outgoing projection 74 retains the previously certified 61 identities.
-    expect(sha(canonicalJson(older.filter(([id]) => id !== 'sha256:401e3978d88fc8722cdd5f087e92ac7072197ba855203e53c5b08d64535c657a')))).toBe('0c4159396aad03e7a159d96585b9fa7eb7b245e8b60815a817ed713a3040ff6f')
-    expect(older).toHaveLength(62)
-    expect(sha(canonicalJson(older))).toBe('9271cbbfbb62c50411f89a3698e8b8ecfb70469b04e9d37af4ecea276c7ade0a')
+    // The published projection-80 registry and its outgoing manifest independently fix these pairs.
+    expect(sha(canonicalJson(older.filter(([id]) => id !== 'sha256:ad07fa0f59b2cab4ea1291798aa3a33555bf475a0cab520edb06476e32eaa46f')))).toBe('a98eb1ba38dc568c04c55216a640b32308e657dbb5c31043991a9196dc043768')
+    expect(older).toHaveLength(68)
+    expect(sha(canonicalJson(older))).toBe('9b2fb1bcab5d1cfddf73cb5587bd49a40e2e68c1d8fcf2214149cef9186be8d8')
 
     const loaded = loadBridgeRuntimeCheckpoint(old.raw, undefined, factory)
     expect(loaded.migratedFromProtocolVersion).toBe(4)

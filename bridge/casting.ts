@@ -319,7 +319,7 @@ export function castingProjection(state: GameState): BridgeCastingSnapshot {
     hiringCandidates: hiringMarketView(state).map(view => hiringCandidateSnapshot(state, view)),
     freelancerMarketRefreshWeek: freelancerMarketRefreshWeek(state),
   }
-  if (mode !== 'managed') {
+  if (mode !== 'managed' && state.scriptDevelopment.mode !== 'managed') {
     return { mode, board: {
       capacityLine: 'Development & Casting sessions are inactive.',
       projects: [], expiryNotices: [], ...market,
@@ -365,7 +365,7 @@ export function castingProjection(state: GameState): BridgeCastingSnapshot {
       ),
     )
   const board: CastingBoardWire = {
-    capacityLine:
+    capacityLine: (mode === 'legacy' ? 'Camera tests are inactive. Ready screenplays can go directly to packaging. ' : '') +
       `${String(capacity.available)} of ${String(capacity.capacity)} Development & Casting ` +
       `${capacity.capacity === 1 ? 'slot' : 'slots'} available.`,
     projects,
@@ -655,7 +655,10 @@ export function castingDraftToEngine(
   if (view === undefined) {
     return { ok: false, error: 'This screenplay is not currently Ready to cast.' }
   }
-  if (draft.kind === 'screenTest') return screenTestConversion(draft, view)
+  if (draft.kind === 'screenTest') {
+    if (state.castingSessions.mode !== 'managed') return { ok: false, error: 'Camera tests are inactive. Choose a package for this screenplay instead.' }
+    return screenTestConversion(draft, view)
+  }
   return greenlightConversion(state, draft, view)
 }
 

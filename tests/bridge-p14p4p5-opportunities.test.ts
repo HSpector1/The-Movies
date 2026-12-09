@@ -548,9 +548,10 @@ describe('P4/P5 closed Bridge material and outgoing runtime authority', () => {
     // M5.1 adds outgoing71. Compact sorted pairs reproduce the previous digest when that entry is excluded.
     // M7 adds the registered outgoing72 identity; excluding it reproduces the M5.1 pin.
     // Registering outgoing projection 74 retains the previously certified 61 identities.
-    expect(sha(canonicalJson(older.filter(([id]) => id !== 'sha256:401e3978d88fc8722cdd5f087e92ac7072197ba855203e53c5b08d64535c657a')))).toBe('d44ccc9e7660d0e13194945446adf181dcde5e09b70f11124c834d7039407994')
-    expect(older).toHaveLength(62)
-    expect(sha(canonicalJson(older))).toBe('d5996705cafd3f07a51d63d7ba3562ec5713822df95e432767eaea7711e10d94')
+    // The published projection-80 registry and its outgoing manifest independently fix these pairs.
+    expect(sha(canonicalJson(older.filter(([id]) => id !== 'sha256:ad07fa0f59b2cab4ea1291798aa3a33555bf475a0cab520edb06476e32eaa46f')))).toBe('f1705f3846c9606b488173b4b42e27d60fd1038363688c9a0f5c6aa8ea356136')
+    expect(older).toHaveLength(68)
+    expect(sha(canonicalJson(older))).toBe('9d86265fc47486584266346cb37ab9f751f1324fd7a8a205e6a7ea7dd0b52712')
     const current = loaded.hydrated.checkpoint
     expect(current).toMatchObject({ schemaId: SCHEMA_ID, sessionId: '1236-prior54', stateRevision: 0, journal: [], journalDigest: sha('[]') })
     expect(current.sessionId).not.toBe(old.value.sessionId)

@@ -22,6 +22,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { BridgeSession, authoritativeDigest } from '../bridge/session.ts'
+import { staffedOriginalDesk, commissionAndAccept } from './helpers/original-horizon.ts'
 import { castingProjection } from '../bridge/casting.ts'
 import { BRIDGE_SCHEMA, PROTOCOL_VERSION, SCHEMA_ID } from '../bridge/protocol.ts'
 import { parseWireValue } from '../bridge/schema/runtime.ts'
@@ -185,6 +186,24 @@ function greenlightDraftFor(state: GameState, projectId: string): BridgeCastingD
     signTermWeeks: null,
   }
 }
+
+it('packages a mature studio’s ready original while camera tests remain inactive', () => {
+  const state = commissionAndAccept(staffedOriginalDesk(), 1, 'original')
+  expect(state.castingSessions.mode).toBe('legacy')
+  const original = state.scriptDevelopment.projects.find(p => p.conceptId === 'concept-orig-0000')!
+  const session = new BridgeSession(state, 'mature-original-greenlight')
+  const casting = castingProjection(state)
+  expect(casting.board?.projects).toContainEqual(expect.objectContaining({
+    projectId: original.id, title: state.concepts.find(c => c.id === original.conceptId)!.title,
+    sessionStatus: 'notStarted', results: null,
+  }))
+  const draft = greenlightDraftFor(state, original.id)
+  const review = requireAccepted(session.quote(castingQuoteEnvelope(session, 'review-package', draft)))
+  expect(review.quote).toMatchObject({ kind: 'greenlightPicture', startsNow: true, queues: false })
+  expect(session.command(commandEnvelope(session, 'greenlight', review.quote.intentId)).accepted).toBe(true)
+  expect(session.gameState.scriptDevelopment.projects.find(p => p.id === original.id)?.status).toBe('inProduction')
+  expect(session.gameState.castingSessions.mode).toBe('legacy')
+})
 
 describe('P04A Casting bridge — quote seam and board', () => {
   it('quotes, mints, and commits a screen test with the EXACT player slate — no fee, no hold, one reservation, dueWeek = week+1', () => {
