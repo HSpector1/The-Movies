@@ -56,11 +56,15 @@ When a picture reaches **Release Ready** on Mac, open its **Production** screen.
 
 Alma Nakamura started with 3 Star Power at age 18. After a background credit, supporting work and a run of leads, *The Forgotten Undertaker* took her to 60.65 at age 26. At 60 the forecast treats a lead as having an established track record. Across three renewals her signed annual salary rose from $149,891 to $843,798. Replay the 31-film career with `npm run proof:background-career`. [Campaign decisions and saved career](../../scripts/prove-background-career.ts)
 
+## Following a television performer
+
+After a season is delivered, open a participant’s talent profile to see the series, season number, job and delivery week. On Mac, **Public Credits & Studio Record** opens their paged history alongside later films. The season credit stays when their employment contract ends. The screen also credits the writer, director and craft lead. [Sylvia Lane’s lead credit in the Mac game](sylvia-television-credit-mac.png)
+
 ## Putting the Research Laboratory to work
 
 Open a placed **Research Laboratory**, compare scientists for the project, assign a seat and choose a budget. Synchronized sound rewards acoustics skill. Lighting control rewards engineering. After research, pay to equip the facility and use the equipment on a new picture. In two matched campaigns, early research brought sound and lighting into operation 126 weeks before commercial purchase. Lighting cut preparation for a ballroom reveal from four units to two. An ordinary interior still took one. [Research and purchase playthroughs in the simulation](../../tests/bridge-technology-acquisition-to-release.test.ts)
 
-Open **Research requirements and commercial release dates** in the Laboratory to compare every technology. From 1955, two employed scientists with electrical instruments and earlier Lighting control knowledge can research **Programmable lighting cues**. If one leaves, the team keeps its verified work. Refill the seat and resume. Once the controller is fitted to a wired stage, the same ballroom reveal takes one setup week. Studios that wait can buy the knowledge in 1960 for $125,000 and pay for stage work and equipment separately.
+Open **Research requirements and commercial release dates** in the Laboratory to compare every technology. From 1955, two employed scientists with electrical instruments and earlier Lighting control knowledge can research **Programmable lighting cues**. If one leaves, the team keeps its verified work. Refill the seat and resume. Once the controller is fitted to a wired stage, the same ballroom reveal takes one setup week. Studios that wait can buy the knowledge in 1960 for $125,000 and pay for stage work and equipment separately. [Requirements in Chrome](laboratory-lighting-requirements.png) · [Hedy and Leslie working in the Mac Laboratory](laboratory-lighting-team-mac.png)
 
 ## Making room for a new facility
 
