@@ -236,6 +236,7 @@ test('cycle-2 owner playtest: custom-actor founding → hiring → two distinct 
   await expect(hireCard.locator('[data-testid^="hiring-card-heading-"]')).toHaveText(HIRE_NAME)
 
   // ── STEP 11 — Sign them, then return to the dashboard. ──────────────────────
+  await hireCard.getByText('Review terms', { exact: true }).click()
   await hireCard.locator('button[data-testid^="hiring-sign-"]').first().click()
   await page.getByTestId('hiring-back').click()
   await expect(page.getByTestId('dash-week')).toBeVisible()

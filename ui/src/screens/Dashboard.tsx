@@ -424,7 +424,7 @@ export function Dashboard({
               disabled={!onOpenHiring}
               data-testid="open-hiring"
             >
-              Hiring Market
+              Free agents
             </button>
             <button
               className="ghost"

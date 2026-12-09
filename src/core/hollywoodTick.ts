@@ -1,3 +1,4 @@
+import { isStudioSupportStaff } from './staffJobs.js'
 import { absorbedPromiseAuthority, operatingPromiseIssuer } from './absorbedObligations.js'
 import { buyerScriptDevelopment, continuedScriptOwner, rivalScriptOwners, rivalCarriedSource, carriedScriptForProduction, linkCarriedScriptToProduction, markCarriedScriptProduced, advanceBuyerScriptWork, acceptRivalContinuedReviews, recordRivalScriptRejection } from './continuedScripts.js'
 import { buyerContinuedProductions, buyerOperationsForAllWork, buyerOperatedProductions, publishOperatedAdvance, recordContinuedWorkSteps, continuedCommittedReleaseIds } from './continuedWork.js'
@@ -162,7 +163,7 @@ function staff(state:GameState,h:HollywoodState,b:RivalBusiness,talent:Talent[],
     if(retained){filled.add(retained.terms.talentId);continue}
     const expired=[...h.employment].reverse().find(e=>e.studioId===b.studioId && next.find(t=>t.id===e.terms.talentId)?.role===role && !filled.has(e.terms.talentId))
     let person=expired&&!unavailable.has(expired.terms.talentId)&&!capped(expired.terms.talentId)?next.find(t=>t.id===expired.terms.talentId):undefined
-    person ??= next.find(t=>t.role===role&&!unavailable.has(t.id)&&!capped(t.id))
+    person ??= next.find(t=>t.role===role&&!isStudioSupportStaff(t)&&!unavailable.has(t.id)&&!capped(t.id))
     let supplied=false
     let exactAge=0
     if(!person) {

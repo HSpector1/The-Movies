@@ -1,3 +1,4 @@
+import { isStudioSupportStaff } from './staffJobs.js'
 // P14C.2a — THE RETIREMENT LIFECYCLE CORE (records 773 D1–D16 and 777).
 //
 // A professional who reaches their profession's window idle, or its hard boundary at
@@ -112,7 +113,9 @@ export function contractEndRefusal(state: Pick<GameState, 'careerLifecycle' | 't
  * a finishing or retired person never. A shorter obligation (P17's one-week guest appearance)
  * passes its own exclusive end week in place of the seat's. */
 export function assignmentRefusal(state: Pick<GameState, 'careerLifecycle' | 'talent'>, personId: string, week: number, requestedProfession?: CreativeRole, obligationEndWeekExclusive?: number): string | null {
-  const current = retirementRecordFor(state, personId)
+  const person = state.talent.find(row => row.id === personId)
+  if (person && isStudioSupportStaff(person)) return 'Lot staff cannot take a production role.'
+  const current = retirementRecordFor(state, personId, person?.role)
   const requested = requestedProfession === undefined ? current : retirementRecordFor(state, personId, requestedProfession)
   const end = obligationEndWeekExclusive ?? week + TUNING.PRODUCTION_TICKS + 1
   for (const record of new Set([current, requested])) {
@@ -324,7 +327,7 @@ export function deriveCohortRequest(
   for (const person of prefix) {
     const row = rowOf.get(person.id)
     if (row === undefined) throw new Error(`careerLifecycle: ${person.id} has no talent provenance row to derive a cohort request from`)
-    if (person.role === 'scientist' || retired.has(person.id)) continue
+    if (person.role === 'scientist' || isStudioSupportStaff(person) || retired.has(person.id)) continue
     active[person.role]++
     if (ageAt(row, week + TUNING.COHORT_REQUEST_WEEKS) < TUNING.COHORT_YOUTH_BELOW_AGE) young[person.role] = true
   }

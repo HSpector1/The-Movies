@@ -92,7 +92,7 @@ export function financeProjection(state: GameState, people: BridgePeopleProjecti
     portfolio: financePortfolio(state, films), history: financeHistory(state),
     guaranteedPayrollRemaining: employees.reduce((sum,e)=>sum+e.guaranteedRemaining,0),
     obligationsBasis:'Contract guarantees describe future payroll under existing terms. They are not an additional charge and are not subtracted from Cash. Signing bonuses already paid are excluded.',
-    operationsBasis:'Ordinary overhead and operational facility costs are recurring. Construction capital and one-time Set repairs are recorded separately. Builder employment costs are not modeled.',
+    operationsBasis:'Ordinary overhead and operational facility costs are recurring. Construction capital and one-time Set repairs are recorded separately. Lot staff wages are included in payroll.',
     attention: attentionRows(overview, employees, state),
   }
 }

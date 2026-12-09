@@ -7,7 +7,7 @@
 // receives the next state via onChange.
 
 import { useEffect, useRef, useState } from 'react'
-import type { GameState, EmploymentCard, CreativeRole } from '../engine/adapter.ts'
+import type { GameState, EmploymentCard } from '../engine/adapter.ts'
 import {
   rosterCards,
   payrollSummary,
@@ -17,16 +17,7 @@ import {
 } from '../engine/adapter.ts'
 import { money, moneyExact, starPower } from '../format.ts'
 import { Metric } from '../components/common.tsx'
-
-type ProfessionFilter = 'all' | CreativeRole
-
-const ROLE_LABEL: Record<CreativeRole, string> = {
-  actor: 'Actor',
-  director: 'Director',
-  writer: 'Writer',
-  craft: 'Craft',
-  scientist: 'Scientist',
-}
+import { StaffComparison, StaffDuties, useStaffDirectory, type JobFilter, type SortKey } from './StaffDirectory.tsx'
 
 const STATUS_LABEL: Record<string, string> = {
   contracted: 'Contracted',
@@ -44,7 +35,11 @@ export function StudioRoster({
   onOpenProfile,
   focusTalentId,
   focusHeadingOnMount,
+  initialJob,
+  onOpenMarket,
 }: {
+  initialJob?: JobFilter | undefined
+  onOpenMarket?: (job: JobFilter) => void
   state: GameState
   onChange: (next: GameState) => void
   onBack: () => void
@@ -54,7 +49,7 @@ export function StudioRoster({
   /** Generic roster destination without claiming an exact person identity. */
   focusHeadingOnMount?: boolean
 }) {
-  const [profession, setProfession] = useState<ProfessionFilter>('all')
+  const directory = useStaffDirectory('roster', initialJob)
   const [renewalsOnly, setRenewalsOnly] = useState(false)
   const [pendingRelease, setPendingRelease] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -67,11 +62,7 @@ export function StudioRoster({
 
   const payroll = payrollSummary(state)
   const all = rosterCards(state)
-  const cards = all.filter((c) => {
-    if (profession !== 'all' && c.profile.role !== profession) return false
-    if (renewalsOnly && !(c.employment.contract?.renewalOpen ?? false)) return false
-    return true
-  })
+  const cards = directory.list(all).filter((card) => !renewalsOnly || card.employment.contract?.renewalOpen)
 
   useEffect(() => {
     const talentId = pendingInitialFocus.current
@@ -110,13 +101,14 @@ export function StudioRoster({
   }
 
   return (
-    <div className="app-shell">
+    <div className="app-shell staff-directory">
       <div className="topbar">
         <div className="brand">
           <span className="mark">PROJECT: STUDIO</span>
           <span className="sub">Studio Roster</span>
         </div>
         <div className="row" style={{ gap: 24 }}>
+          {onOpenMarket && <button className="accent" onClick={() => onOpenMarket(directory.job)}>Browse free agents</button>}
           <button className="ghost" onClick={onBack} data-testid="roster-back">
             Back
           </button>
@@ -160,20 +152,7 @@ export function StudioRoster({
         <div className="spread">
           <h2 ref={headingRef} tabIndex={-1} data-testid="roster-heading">Roster</h2>
           <div className="row" style={{ gap: 16 }}>
-            <label className="row" style={{ gap: 6 }}>
-              <span className="hint">Profession</span>
-              <select
-                value={profession}
-                onChange={(e) => setProfession(e.target.value as ProfessionFilter)}
-                data-testid="roster-filter-profession"
-              >
-                <option value="all">All</option>
-                <option value="actor">Actors</option>
-                <option value="director">Directors</option>
-                <option value="writer">Writers</option>
-                <option value="craft">Craft</option>
-              </select>
-            </label>
+            {directory.controls}
             <label className="row" style={{ gap: 6 }}>
               <input
                 type="checkbox"
@@ -197,11 +176,12 @@ export function StudioRoster({
             No employees match the current filter.
           </div>
         ) : (
-          <div className="grid grid-2" data-testid="roster-list">
+          <div className="staff-list" data-testid="roster-list">
             {cards.map((card) => (
               <RosterCard
                 key={card.profile.id}
                 card={card}
+                sort={directory.sort}
                 state={state}
                 pendingRelease={pendingRelease === card.profile.id}
                 onAskRelease={() => setPendingRelease(card.profile.id)}
@@ -226,6 +206,7 @@ export function StudioRoster({
 // termination cost, and renew/release actions.
 function RosterCard({
   card,
+  sort,
   state,
   pendingRelease,
   onAskRelease,
@@ -236,6 +217,7 @@ function RosterCard({
   cardRef,
 }: {
   card: EmploymentCard
+  sort: SortKey
   state: GameState
   pendingRelease: boolean
   onAskRelease: () => void
@@ -254,153 +236,148 @@ function RosterCard({
   // SAME `contractOffer` the renew action itself calls — so the salary, the bonus, the whole
   // guaranteed obligation and its runway consequence are the real ones, not a placeholder set
   // of term lengths with an unknown price (which is what this screen used to offer).
-  const renewOffers = renewOfferTruths(state, id)
+  const [termsOpen, setTermsOpen] = useState(false)
+  const renewOffers = termsOpen && contract?.renewalOpen ? renewOfferTruths(state, id) : []
 
   return (
     <div
-      className="panel stack"
+      className="staff-row"
       data-testid={`roster-card-${id}`}
       ref={cardRef}
       tabIndex={-1}
     >
-      {onOpenProfile && (
-        <button
-          type="button"
-          className="linkish"
-          data-testid={`roster-open-profile-${id}`}
-          onClick={() => onOpenProfile(id)}
-        >
-          View profile
-        </button>
-      )}
-      <div className="spread">
-        <strong>{profile.name}</strong>
-        <span className="sub">{ROLE_LABEL[profile.role]}</span>
-      </div>
-
-      <div className="row" style={{ gap: 16 }}>
-        {profile.disciplines.map((d) => (
-          <Metric
-            key={d.discipline}
-            label={d.isPrimary ? `${d.label} ★` : d.label}
-            small
-            testid={`roster-ovr-${id}-${d.discipline}`}
-          >
-            {d.ovr}
-          </Metric>
-        ))}
-      </div>
-
-      <div className="spread">
-        <span className="hint">Star power: {starPower(profile.fame)}</span>
-        <span className="hint">Work ethic: {profile.workEthicLabel}</span>
-      </div>
-      {primary && (
-        <span className="hint">
-          <span className="tag estimate" style={{ marginRight: 6 }}>
-            Est
-          </span>
-          {primary.label} potential {primary.potentialTier} · OVR {primary.potentialLow}–
-          {primary.potentialHigh}
-        </span>
-      )}
-
-      <div className="sep" />
-
-      <div className="spread">
-        <span className="hint">Status</span>
-        <span className="mono">{STATUS_LABEL[employment.status] ?? employment.status}</span>
-      </div>
-      {!profile.available && profile.engagedIn && (
-        <p className="hint" data-testid={`roster-assignment-${id}`}>
-          {profile.assignmentKind === 'script'
-            ? `${profile.engagedIn} — unavailable until the screenplay reaches review.`
-            : profile.assignmentKind === 'research'
-              ? `${profile.engagedIn} — pause or cancel research to free this Scientist.`
-              : `Working on ${profile.engagedIn} — busy until it releases.`}
-        </p>
-      )}
-
-      {contract === null ? (
-        <p className="hint">No active contract.</p>
-      ) : (
-        <>
-          <div className="row" style={{ gap: 24 }}>
-            <Metric label="Annual salary" small testid={`roster-salary-${id}`}>
-              {money(contract.annualSalary)}
-            </Metric>
-            <Metric label="Contract ends" small testid={`roster-ends-${id}`}>
-              week {contract.endWeekExclusive} · {(contract.remainingWeeks / 52).toFixed(1)} yr left
-            </Metric>
-            <Metric label="Termination cost" small testid={`roster-termcost-${id}`}>
-              {money(contract.terminationCost)}
-            </Metric>
+      <StaffComparison sort={sort} card={card} kind="roster" name={<strong>{profile.name}</strong>} action={
+        onOpenProfile && <button type="button" className="linkish" data-testid={`roster-open-profile-${id}`} onClick={() => onOpenProfile(id)}>View profile</button>
+      } />
+      <details className="staff-detail" onToggle={(event) => setTermsOpen(event.currentTarget.open)}>
+        <summary data-testid={`roster-manage-${id}`}>Manage contract</summary>
+        <div className="stack">
+          <StaffDuties card={card} />
+          <div className="row" style={{ gap: 16 }}>
+            {profile.disciplines.map((d) => (
+              <Metric
+                key={d.discipline}
+                label={d.isPrimary ? `${d.label} ★` : d.label}
+                small
+                testid={`roster-ovr-${id}-${d.discipline}`}
+              >
+                {d.ovr}
+              </Metric>
+            ))}
           </div>
 
-          {contract.renewalOpen && (
-            <div className="stack" data-testid={`roster-renew-${id}`}>
-              <span className="hint">Renewal window open</span>
-              {renewOffers.map((t) => {
-                const wk = (r: { infinite: boolean; weeks: number | null }) =>
-                  r.infinite ? '—' : `${r.weeks} wk`
-                return (
-                  <div className="stack" key={t.termWeeks} style={{ gap: 2 }}>
-                    <button
-                      className="accent"
-                      onClick={() => onRenew(id, t.termWeeks)}
-                      data-testid={`roster-renew-${id}-${t.termWeeks}`}
-                    >
-                      Renew {t.termWeeks / 52} yr · {money(t.annualSalary)}/yr ·{' '}
-                      {money(t.obligation.signingBonus)} bonus
-                    </button>
-                    <span className="hint" data-testid={`offer-obligation-${id}-${t.termWeeks}`}>
-                      Commits <strong>{moneyExact(t.obligation.total)}</strong> over {t.termWeeks}{' '}
-                      weeks &mdash; {moneyExact(t.obligation.guaranteedComp)} guaranteed salary (
-                      {money(t.obligation.weeklySalary)}/wk) plus{' '}
-                      {moneyExact(t.obligation.signingBonus)} paid now.
-                    </span>
-                    <span className="hint" data-testid={`offer-runway-${id}-${t.termWeeks}`}>
-                      Runway {wk(t.runway.before)} &rarr; {wk(t.runway.after)}
-                      {t.bonusAffordable ? '' : ' · the renewal bonus alone exceeds current cash'}
-                    </span>
-                  </div>
-                )
-              })}
-            </div>
+          <div className="spread">
+            <span className="hint">Star power: {starPower(profile.fame)}</span>
+            <span className="hint">Work ethic: {profile.workEthicLabel}</span>
+          </div>
+          {primary && (
+            <span className="hint">
+              <span className="tag estimate" style={{ marginRight: 6 }}>
+                Est
+              </span>
+              {primary.label} potential {primary.potentialTier} · OVR {primary.potentialLow}–
+              {primary.potentialHigh}
+            </span>
           )}
-        </>
-      )}
 
-      <div className="btn-row">
-        {pendingRelease ? (
-          <>
-            <button
-              className="primary"
-              onClick={onConfirmRelease}
-              data-testid={`roster-confirm-release-${id}`}
-            >
-              Confirm release · costs {money(contract?.terminationCost ?? 0)}
-            </button>
-            <button className="ghost" onClick={onCancelRelease} data-testid={`roster-cancel-release-${id}`}>
-              Cancel
-            </button>
-          </>
-        ) : (
-          <button
-            className="ghost"
-            onClick={onAskRelease}
-            disabled={profile.assignmentKind === 'script'}
-            title={
-              profile.assignmentKind === 'script'
-                ? 'This contract cannot be released until the screenplay reaches review.'
-                : undefined
-            }
-            data-testid={`roster-release-${id}`}
-          >
-            Release
-          </button>
-        )}
-      </div>
+          <div className="sep" />
+
+          <div className="spread">
+            <span className="hint">Status</span>
+            <span className="mono">{STATUS_LABEL[employment.status] ?? employment.status}</span>
+          </div>
+          {!profile.available && profile.engagedIn && (
+            <p className="hint" data-testid={`roster-assignment-${id}`}>
+              {profile.assignmentKind === 'script'
+                ? `${profile.engagedIn} — unavailable until the screenplay reaches review.`
+                : profile.assignmentKind === 'research'
+                  ? `${profile.engagedIn} — pause or cancel research to free this Scientist.`
+                  : `Working on ${profile.engagedIn} — busy until it releases.`}
+            </p>
+          )}
+
+          {contract === null ? (
+            <p className="hint">No active contract.</p>
+          ) : (
+            <>
+              <div className="row" style={{ gap: 24 }}>
+                <Metric label="Annual salary" small testid={`roster-salary-${id}`}>
+                  {money(contract.annualSalary)}
+                </Metric>
+                <Metric label="Contract ends" small testid={`roster-ends-${id}`}>
+                  week {contract.endWeekExclusive} · {(contract.remainingWeeks / 52).toFixed(1)} yr left
+                </Metric>
+                <Metric label="Termination cost" small testid={`roster-termcost-${id}`}>
+                  {money(contract.terminationCost)}
+                </Metric>
+              </div>
+
+              {contract.renewalOpen && (
+                <div className="stack" data-testid={`roster-renew-${id}`}>
+                  <span className="hint">Renewal window open</span>
+                  {renewOffers.map((t) => {
+                    const wk = (r: { infinite: boolean; weeks: number | null }) =>
+                      r.infinite ? '—' : `${r.weeks} wk`
+                    return (
+                      <div className="stack" key={t.termWeeks} style={{ gap: 2 }}>
+                        <button
+                          className="accent"
+                          onClick={() => onRenew(id, t.termWeeks)}
+                          data-testid={`roster-renew-${id}-${t.termWeeks}`}
+                        >
+                          Renew {t.termWeeks / 52} yr · {money(t.annualSalary)}/yr ·{' '}
+                          {money(t.obligation.signingBonus)} bonus
+                        </button>
+                        <span className="hint" data-testid={`offer-obligation-${id}-${t.termWeeks}`}>
+                          Commits <strong>{moneyExact(t.obligation.total)}</strong> over {t.termWeeks}{' '}
+                          weeks &mdash; {moneyExact(t.obligation.guaranteedComp)} guaranteed salary (
+                          {money(t.obligation.weeklySalary)}/wk) plus{' '}
+                          {moneyExact(t.obligation.signingBonus)} paid now.
+                        </span>
+                        <span className="hint" data-testid={`offer-runway-${id}-${t.termWeeks}`}>
+                          Runway {wk(t.runway.before)} &rarr; {wk(t.runway.after)}
+                          {t.bonusAffordable ? '' : ' · the renewal bonus alone exceeds current cash'}
+                        </span>
+                      </div>
+                    )
+                  })}
+                </div>
+              )}
+            </>
+          )}
+
+          <div className="btn-row">
+            {pendingRelease ? (
+              <>
+                <button
+                  className="primary"
+                  onClick={onConfirmRelease}
+                  data-testid={`roster-confirm-release-${id}`}
+                >
+                  Confirm release · costs {money(contract?.terminationCost ?? 0)}
+                </button>
+                <button className="ghost" onClick={onCancelRelease} data-testid={`roster-cancel-release-${id}`}>
+                  Cancel
+                </button>
+              </>
+            ) : (
+              <button
+                className="ghost"
+                onClick={onAskRelease}
+                disabled={profile.assignmentKind === 'script'}
+                title={
+                  profile.assignmentKind === 'script'
+                    ? 'This contract cannot be released until the screenplay reaches review.'
+                    : undefined
+                }
+                data-testid={`roster-release-${id}`}
+              >
+                Release
+              </button>
+            )}
+          </div>
+        </div>
+      </details>
     </div>
   )
 }

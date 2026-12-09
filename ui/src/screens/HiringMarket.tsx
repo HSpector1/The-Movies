@@ -6,8 +6,8 @@
 // an expensive star against an affordable specialist. Every value comes from the adapter —
 // no salary/fee/OVR is computed here.
 
-import { useEffect, useRef, useState } from 'react'
-import type { GameState, EmploymentCard, ContractOffer, CreativeRole } from '../engine/adapter.ts'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import type { GameState, EmploymentCard, ContractOffer } from '../engine/adapter.ts'
 import {
   hiringMarketCards,
   freelancerMarketCards,
@@ -15,80 +15,21 @@ import {
   signContractAction,
   signOfferTruth,
   selectCash,
+  offerObligation,
+  staffJobTitle,
+  GENRE_ORDER,
 } from '../engine/adapter.ts'
 import { money, moneyExact, starPower, ageYears } from '../format.ts'
+import { genreLabel } from '../content.ts'
+import { CrossoverCreator } from './CrossoverCreator.tsx'
 import { Metric } from '../components/common.tsx'
+import { StaffComparison, StaffDuties, referenceOffer, scoutingValue, useStaffDirectory, type JobFilter, type ScoutingColumn, type SortKey } from './StaffDirectory.tsx'
 
-// D-11.19: sortable by OVR, salary, Star Power, Potential, Work Ethic, contract
-// value, and specialty. All keys read values the adapter returns (nothing computed).
-type SortKey = 'ovr' | 'salary' | 'starPower' | 'potential' | 'workEthic' | 'contractValue' | 'specialty'
-const SORT_LABELS: Record<SortKey, string> = {
-  ovr: 'Primary OVR (high→low)',
-  salary: '2-year salary (low→high)',
-  starPower: 'Star Power (high→low)',
-  potential: 'Potential (high→low)',
-  workEthic: 'Work Ethic (high→low)',
-  contractValue: 'Contract value (high→low)',
-  specialty: 'Specialty peak (high→low)',
-}
-
-const ROLE_LABEL: Record<CreativeRole, string> = {
-  actor: 'Actor',
-  director: 'Director',
-  writer: 'Writer',
-  craft: 'Craft',
-  scientist: 'Scientist',
-}
-
-// Primary-discipline OVR for a card (0 if somehow absent) — used for the sort key only.
-function primaryOvr(card: EmploymentCard): number {
-  return card.profile.disciplines.find((d) => d.isPrimary)?.ovr ?? 0
-}
-
-// The annual salary of the ~2-year offer (or the first offer). Sort key only.
-function twoYearAnnual(card: EmploymentCard): number {
-  const offers = card.employment.offerOptions
-  if (offers.length === 0) return 0
-  const twoYear = offers.find((o) => o.termWeeks === 104)
-  return (twoYear ?? offers[0]!).annualSalary
-}
-
-// Total 2-year contract value = annual × 2 + signing bonus. Sort key only.
-function twoYearValue(card: EmploymentCard): number {
-  const offers = card.employment.offerOptions
-  if (offers.length === 0) return 0
-  const o = offers.find((x) => x.termWeeks === 104) ?? offers[0]!
-  return o.annualSalary * 2 + o.signingBonus
-}
-
-// Visible Potential estimate (primary discipline band high) and the specialty peak
-// (the person's single strongest discipline OVR). Sort keys only; adapter values.
-function potentialHigh(card: EmploymentCard): number {
-  return card.profile.disciplines.find((d) => d.isPrimary)?.potentialHigh ?? 0
-}
-function specialtyPeak(card: EmploymentCard): number {
-  return Math.max(0, ...card.profile.disciplines.map((d) => d.ovr))
-}
-
-// Descending sort score for a key ('salary' negated so it reads low→high).
-function sortScore(card: EmploymentCard, key: SortKey): number {
-  switch (key) {
-    case 'ovr':
-      return primaryOvr(card)
-    case 'salary':
-      return -twoYearAnnual(card)
-    case 'starPower':
-      return card.profile.fame
-    case 'potential':
-      return potentialHigh(card)
-    case 'workEthic':
-      return card.profile.workEthic
-    case 'contractValue':
-      return twoYearValue(card)
-    case 'specialty':
-      return specialtyPeak(card)
-  }
-}
+const baseColumns: ReadonlyArray<[SortKey, string]> = [
+  ['name', 'Name'], ['job', 'Job title'], ['age', 'Age'], ['ovr', 'Rating'],
+  ['looks', 'Looks'], ['potential', 'Est. potential'], ['workEthic', 'Work ethic'], ['starPower', 'Star power'],
+  ['salary', 'Weekly ask'], ['bonus', 'Signing bonus'],
+]
 
 export function HiringMarket({
   state,
@@ -96,7 +37,11 @@ export function HiringMarket({
   onCreate,
   onBack,
   focusTalentId,
+  initialJob,
+  onOpenRoster,
 }: {
+  initialJob?: JobFilter | undefined
+  onOpenRoster?: (job: JobFilter) => void
   state: GameState
   onChange: (next: GameState) => void
   onCreate: () => void // D-11.A: open the Talent Creator to add a Custom Talent (free agent)
@@ -104,19 +49,38 @@ export function HiringMarket({
   /** World-first Gate handoff: focus one exact current eligible contract card, once. */
   focusTalentId?: string
 }) {
-  const [sortKey, setSortKey] = useState<SortKey>('ovr')
+  const market = useMemo(() => hiringMarketCards(state).filter((card) => card.employment.offerOptions.length > 0), [state])
+  const skills = useMemo(() => {
+    const available = new Map<string, string>()
+    for (const card of market) for (const skill of card.profile.scouting.attributes) available.set(skill.key, skill.label)
+    return [...available].map(([key, label]) => ({ key, label })).sort((a, b) => a.label.localeCompare(b.label))
+  }, [market])
+  const genres = GENRE_ORDER.map((genre) => ({ key: genre, label: genreLabel(genre) }))
+  const scoutGroups: ReadonlyArray<[string, readonly ScoutingColumn[]]> = [['Genre aptitude', genres], ['Role skills', skills]]
+  const [scoutColumns, setScoutColumns] = useState<readonly [ScoutingColumn, ScoutingColumn]>([
+    { key: 'comedy', label: 'Comedy' }, { key: 'drama', label: 'Drama' },
+  ])
+  const columns: ReadonlyArray<[SortKey, string]> = [
+    ...baseColumns.slice(0, 4), ['firstScout', scoutColumns[0].label], ['secondScout', scoutColumns[1].label],
+    ...baseColumns.slice(4),
+  ]
+  const directory = useStaffDirectory('market', initialJob, scoutColumns)
+  const [showCrossover, setShowCrossover] = useState(false)
+  const crossoverButton = useRef<HTMLButtonElement>(null)
+  const createdPerson = useRef<string | null>(null)
+  const [receipt, setReceipt] = useState('')
   const [error, setError] = useState<string | null>(null)
   const contractHeadingRef = useRef<HTMLHeadingElement | null>(null)
   const cardHeadingRefs = useRef(new Map<string, HTMLHeadingElement>())
   const pendingInitialFocus = useRef(focusTalentId ?? null)
-  const focusedEntryTalentId = useRef<string | null>(null)
-  const pendingAcceptedRemoval = useRef<string | null>(null)
+  const pendingSign = useRef<{ id: string; receipt: string } | null>(null)
 
   const cash = selectCash(state)
-  const contractCards = [...hiringMarketCards(state)].sort(
-    (a, b) => sortScore(b, sortKey) - sortScore(a, sortKey),
-  )
-  const freelancerCards = freelancerMarketCards(state)
+  const freelancers = useMemo(() => freelancerMarketCards(state), [state])
+  const contractCards = directory.list(market)
+  const freelancerCards = directory.list(freelancers, 'freelance')
+  const extraColumn = directory.sort === 'contractValue' ? 'Term value' :
+    directory.sort === 'specialty' ? 'Peak rating' : undefined
 
   // The Gate carries identity only. Resolve that identity independently from the current
   // canonical Hiring read model, then consume the initial focus request exactly once. The
@@ -137,37 +101,38 @@ export function HiringMarket({
 
     if (exactHeading !== null) {
       exactHeading.focus({ preventScroll: true })
-      focusedEntryTalentId.current = talentId
+      exactHeading.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })
     } else {
       contractHeadingRef.current?.focus({ preventScroll: true })
-      focusedEntryTalentId.current = null
     }
     pendingInitialFocus.current = null
   }, [contractCards, state])
 
-  // A successful sign first replaces authoritative state. Only after that fresh render has
-  // actually removed the Gate-focused card do we move focus to the stable market heading. No
-  // successor card inherits focus, and an unchanged parent leaves this pending rather than
-  // pretending the accepted successor rendered.
+  // Announce a signing once the accepted state actually contains the contract.
   useEffect(() => {
-    const talentId = pendingAcceptedRemoval.current
-    if (
-      talentId === null ||
-      contractCards.some((card) => card.profile.id === talentId)
-    ) return
-
-    pendingAcceptedRemoval.current = null
-    focusedEntryTalentId.current = null
+    const pending = pendingSign.current
+    if (!pending || !state.contracts.some((contract) => contract.talentId === pending.id)) return
+    pendingSign.current = null
+    setReceipt(pending.receipt)
     contractHeadingRef.current?.focus({ preventScroll: true })
-  }, [contractCards])
+  }, [state])
+
+  useEffect(() => {
+    if (createdPerson.current === null) return
+    const row = cardHeadingRefs.current.get(createdPerson.current)
+    if (!row) return
+    createdPerson.current = null
+    row.focus()
+  }, [market])
 
   function sign(talentId: string, termWeeks: number) {
+    setReceipt('')
     const out = signContractAction(state, talentId, termWeeks)
     if (out.ok) {
       setError(null)
-      if (focusedEntryTalentId.current === talentId) {
-        pendingAcceptedRemoval.current = talentId
-      }
+      const name = contractCards.find((card) => card.profile.id === talentId)?.profile.name
+      pendingSign.current = { id: talentId, receipt: `${name ?? 'Free agent'} signed for ${termWeeks / 52} ${termWeeks === 52 ? 'year' : 'years'}.` }
+
       onChange(out.next)
     } else {
       setError(out.error)
@@ -175,7 +140,7 @@ export function HiringMarket({
   }
 
   return (
-    <div className="app-shell">
+    <div className="app-shell staff-directory staff-market">
       <div className="topbar">
         <div className="brand">
           <span className="mark">PROJECT: STUDIO</span>
@@ -185,6 +150,9 @@ export function HiringMarket({
           <Metric label="Cash" testid="hiring-cash">
             <span className={cash < 0 ? 'money neg' : 'money pos'}>{money(cash)}</span>
           </Metric>
+          {onOpenRoster && <button className="accent" onClick={() => onOpenRoster(directory.job)}>Studio roster</button>}
+          <button type="button" className="ghost" ref={crossoverButton} aria-expanded={showCrossover}
+            onClick={() => setShowCrossover(!showCrossover)}>Create crossover star</button>
           <button className="ghost" onClick={onCreate} data-testid="hiring-create-talent">
             Create Custom Talent
           </button>
@@ -193,6 +161,18 @@ export function HiringMarket({
           </button>
         </div>
       </div>
+
+      {showCrossover && <CrossoverCreator state={state} onBack={() => {
+        setShowCrossover(false)
+        crossoverButton.current?.focus()
+      }} onCreated={(next, id, name) => {
+        createdPerson.current = id
+        directory.resetFilters()
+        setShowCrossover(false)
+        setError(null)
+        setReceipt(`${name} joined the free-agent pool.`)
+        onChange(next)
+      }} />}
 
       {error !== null && (
         <div className="errbox" role="alert" data-testid="error-box">
@@ -203,71 +183,97 @@ export function HiringMarket({
       <div className="card stack">
         <div className="spread">
           <h2 ref={contractHeadingRef} tabIndex={-1} data-testid="hiring-contract-heading">
-            Contract market
+            Free agents <span className="staff-count" data-testid="hiring-count">
+              {directory.job === 'all' && !directory.maxAge ? market.length : `${contractCards.length} of ${market.length}`}
+            </span>
           </h2>
-          <label className="row" style={{ gap: 6 }}>
-            <span className="hint">Sort by</span>
-            <select
-              value={sortKey}
-              onChange={(e) => setSortKey(e.target.value as SortKey)}
-              data-testid="hiring-sort"
-            >
-              {(Object.keys(SORT_LABELS) as SortKey[]).map((k) => (
-                <option key={k} value={k}>
-                  {SORT_LABELS[k]}
-                </option>
-              ))}
-            </select>
-          </label>
+          {directory.controls}
+        </div>
+        <div className="staff-controls scouting-controls">
+          {scoutColumns.map((column, index) => (
+            <label key={index}>{index === 0 ? 'Compare' : 'With'}
+              <select aria-label={index === 0 ? 'First scouting column' : 'Second scouting column'} value={column.key}
+                onChange={(event) => {
+                  const selected = [...genres, ...skills].find((option) => option.key === event.target.value)!
+                  setScoutColumns(index === 0 ? [selected, scoutColumns[1]] : [scoutColumns[0], selected])
+                }}>
+                {scoutGroups.map(([group, entries]) => (
+                  <optgroup key={group} label={group}>
+                    {entries.map((option) => <option key={option.key} value={option.key}
+                      disabled={scoutColumns[1 - index]?.key === option.key}>{option.label}</option>)}
+                  </optgroup>
+                ))}
+              </select>
+            </label>
+          ))}
+          <span className="hint">Genre and skill ratings 1–99 · — outside this job</span>
         </div>
         <p className="hint">
-          Contracts are ongoing weekly payroll. Compare an expensive star against an affordable
-          specialist before you commit.
+          Weekly ask and signing bonus are for a one-year contract. Review terms to choose a different length.
         </p>
+        <div role="status" className="staff-receipt">{receipt}</div>
 
         {contractCards.length === 0 ? (
           <div className="empty" data-testid="hiring-empty">
-            No free agents on the market right now.
+            No free agents match these filters.
           </div>
         ) : (
-          <div className="grid grid-2" data-testid="hiring-list">
-            {contractCards.map((card) => (
-              <HiringCard
-                key={card.profile.id}
-                card={card}
-                state={state}
-                onSign={sign}
-                headingRef={(heading) => {
-                  if (heading === null) cardHeadingRefs.current.delete(card.profile.id)
-                  else cardHeadingRefs.current.set(card.profile.id, heading)
-                }}
-              />
-            ))}
+          <div className="staff-table-scroll" tabIndex={0} role="region" aria-label="Free-agent comparison">
+            <table className="staff-table" aria-label="Free agents" data-testid="hiring-list">
+              <thead>
+                <tr>
+                  {columns.map(([key, label]) => (
+                    <th key={key} scope="col" aria-sort={directory.sort === key ? (directory.ascending ? 'ascending' : 'descending') : 'none'}>
+                      <button type="button" onClick={() => directory.orderBy(key)}>
+                        {label}{directory.sort === key && <span aria-hidden="true">{directory.ascending ? ' ↑' : ' ↓'}</span>}
+                      </button>
+                    </th>
+                  ))}
+                  {extraColumn && <th scope="col" aria-sort={directory.ascending ? 'ascending' : 'descending'}>
+                    <button type="button" onClick={() => directory.orderBy(directory.sort)}>{extraColumn}</button>
+                  </th>}
+                  <th scope="col">Contract</th>
+                </tr>
+              </thead>
+              {contractCards.map((card) => (
+                <HiringCard
+                  key={card.profile.id}
+                  card={card}
+                  sort={directory.sort}
+                  scoutColumns={scoutColumns}
+                  state={state}
+                  onSign={sign}
+                  headingRef={(heading) => {
+                    if (heading === null) cardHeadingRefs.current.delete(card.profile.id)
+                    else cardHeadingRefs.current.set(card.profile.id, heading)
+                  }}
+                />
+              ))}
+            </table>
           </div>
         )}
       </div>
 
       <div style={{ height: 16 }} />
 
-      <div className="card stack">
-        <h2>Freelancer market (one film · premium)</h2>
+      <details className="card staff-freelancers">
+        <summary>One-film freelancers ({freelancerCards.length})</summary>
         <p className="hint">
-          Freelancers are hired per-film during assembly, not signed here. The fee shown is a
-          one-film premium cost — a contract is ongoing payroll instead.
+          Choose a freelancer during film assembly to pay the listed one-film fee.
         </p>
 
         {freelancerCards.length === 0 ? (
           <div className="empty" data-testid="freelancer-empty">
-            No freelancers available right now.
+            No freelancers match these filters.
           </div>
         ) : (
-          <div className="grid grid-2" data-testid="freelancer-list">
+          <div className="staff-list" data-testid="freelancer-list">
             {freelancerCards.map((card) => (
-              <FreelancerCard key={card.profile.id} card={card} />
+              <FreelancerCard key={card.profile.id} card={card} sort={directory.sort} />
             ))}
           </div>
         )}
-      </div>
+      </details>
     </div>
   )
 }
@@ -275,11 +281,15 @@ export function HiringMarket({
 // One signable contract card: identity + primary read + potential + sign offers.
 function HiringCard({
   card,
+  sort,
+  scoutColumns,
   state,
   onSign,
   headingRef,
 }: {
   card: EmploymentCard
+  sort: SortKey
+  scoutColumns: readonly ScoutingColumn[]
   state: GameState
   onSign: (talentId: string, termWeeks: number) => void
   headingRef: (heading: HTMLHeadingElement | null) => void
@@ -287,57 +297,62 @@ function HiringCard({
   const { profile, employment } = card
   const primary = profile.disciplines.find((d) => d.isPrimary)
   const id = profile.id
+  const [reviewOpen, setReviewOpen] = useState(false)
+
+  const offer = referenceOffer(card)
+  const obligation = offer && offerObligation(offer)
+  const showExtra = sort === 'contractValue' || sort === 'specialty'
 
   return (
-    <div className="panel stack" data-testid={`hiring-card-${id}`}>
-      <div className="spread">
-        <h3
-          ref={headingRef}
-          tabIndex={-1}
-          data-testid={`hiring-card-heading-${id}`}
-          style={{ fontSize: 'inherit', margin: 0 }}
-        >
-          {profile.name}
-        </h3>
-        <span className="sub">{ROLE_LABEL[profile.role]}</span>
-      </div>
+    <tbody className="staff-row" data-testid={`hiring-card-${id}`}>
+      <tr>
+        <th scope="row"><h3 ref={headingRef} tabIndex={-1} data-testid={`hiring-card-heading-${id}`}>{profile.name}</h3>
+          <small className="staff-pinned-role">{staffJobTitle(profile)}</small>
+          {profile.scouting.originLabel && <small className="staff-origin">{profile.scouting.originLabel}</small>}</th>
+        <td>{staffJobTitle(profile)}</td>
+        <td data-stat="age">{ageYears(profile.age)}</td>
+        <td data-stat="rating" title={primary?.label}>{primary?.ovr ?? '—'}</td>
+        {scoutColumns.map((col) => <td key={col.key} data-stat={col.key}>{scoutingValue(card, col.key) ?? '—'}</td>)}
+        <td data-stat="looks">{profile.scouting.beauty ?? '—'}</td>
+        <td data-stat="potential">{primary ? `${primary.potentialLow}–${primary.potentialHigh}` : '—'}</td>
+        <td data-stat="workEthic" title={profile.workEthicLabel}>{profile.workEthic}</td>
+        <td>{starPower(profile.fame)}</td>
+        <td>{obligation ? moneyExact(obligation.weeklySalary) : '—'}</td>
+        <td>{offer ? moneyExact(offer.signingBonus) : '—'}</td>
+        {showExtra && <td>{sort === 'specialty' ? Math.max(...profile.disciplines.map((d) => d.ovr)) :
+          obligation ? moneyExact(obligation.total) : '—'}</td>}
+        <td><button type="button" className="linkish" aria-expanded={reviewOpen}
+          data-testid={`review-terms-${id}`} onClick={() => setReviewOpen(!reviewOpen)}>
+          Review terms
+        </button></td>
+      </tr>
+      {reviewOpen && <tr className="staff-terms-row"><td colSpan={baseColumns.length + scoutColumns.length + 1 + Number(showExtra)}>
+        <div className="stack">
+          <StaffDuties card={card} />
+          <div className="spread">
+            <span className="hint">Star power: {starPower(profile.fame)}</span>
+            {primary && (
+              <span className="hint">
+                <span className="tag estimate" style={{ marginRight: 6 }}>
+                  Est
+                </span>
+                {primary.potentialTier} · OVR {primary.potentialLow}–{primary.potentialHigh}
+              </span>
+            )}
+          </div>
 
-      <div className="row" style={{ gap: 24 }}>
-        {primary && (
-          <Metric label={`${primary.label} OVR`} small>
-            {primary.ovr} · {primary.tier}
-          </Metric>
-        )}
-        <Metric label="Star power" small>
-          {starPower(profile.fame)}
-        </Metric>
-        <Metric label="Age" small>
-          {ageYears(profile.age)}
-        </Metric>
-      </div>
-
-      <div className="spread">
-        <span className="hint">Work ethic: {profile.workEthicLabel}</span>
-        {primary && (
-          <span className="hint">
-            <span className="tag estimate" style={{ marginRight: 6 }}>
-              Est
-            </span>
-            {primary.potentialTier} · OVR {primary.potentialLow}–{primary.potentialHigh}
-          </span>
-        )}
-      </div>
-
-      {employment.offerOptions.length === 0 ? (
-        <p className="hint">No offers available.</p>
-      ) : (
-        <div className="stack" data-testid={`hiring-offers-${id}`}>
-          {employment.offerOptions.map((offer) => (
-            <OfferRow key={offer.termWeeks} id={id} offer={offer} state={state} onSign={onSign} />
-          ))}
+          {employment.offerOptions.length === 0 ? (
+            <p className="hint">No offers available.</p>
+          ) : (
+            <div className="stack" data-testid={`hiring-offers-${id}`}>
+              {employment.offerOptions.map((offer) => (
+                <OfferRow key={offer.termWeeks} id={id} offer={offer} state={state} onSign={onSign} />
+              ))}
+            </div>
+          )}
         </div>
-      )}
-    </div>
+      </td></tr>}
+    </tbody>
   )
 }
 
@@ -387,33 +402,10 @@ function OfferRow({
 
 // One informational freelancer card: identity + primary read + the one-film fee. No
 // sign button — freelancers are chosen in film assembly.
-function FreelancerCard({ card }: { card: EmploymentCard }) {
-  const { profile, employment } = card
-  const primary = profile.disciplines.find((d) => d.isPrimary)
-  const id = profile.id
-
+function FreelancerCard({ card, sort }: { card: EmploymentCard; sort: SortKey }) {
   return (
-    <div className="panel stack" data-testid={`freelancer-card-${id}`}>
-      <div className="spread">
-        <strong>{profile.name}</strong>
-        <span className="sub">{ROLE_LABEL[profile.role]}</span>
-      </div>
-
-      <div className="row" style={{ gap: 24 }}>
-        {primary && (
-          <Metric label={`${primary.label} OVR`} small>
-            {primary.ovr} · {primary.tier}
-          </Metric>
-        )}
-        <Metric label="Star power" small>
-          {starPower(profile.fame)}
-        </Metric>
-        <Metric label="One-film fee" small testid={`freelancer-fee-${id}`}>
-          {employment.freelancerFee === null ? '—' : money(employment.freelancerFee)}
-        </Metric>
-      </div>
-
-      <p className="hint">Hired per-film during assembly, not signed here.</p>
+    <div className="staff-row" data-testid={`freelancer-card-${card.profile.id}`}>
+      <StaffComparison sort={sort} kind="freelance" card={card} name={<strong>{card.profile.name}</strong>} />
     </div>
   )
 }

@@ -110,6 +110,7 @@ import { TalentHub } from './screens/TalentHub.tsx'
 import { RightsDesk } from './screens/RightsDesk.tsx'
 import { Saves } from './screens/Saves.tsx'
 import { FoundingScreen } from './screens/FoundingScreen.tsx'
+import type { JobFilter } from './screens/StaffDirectory.tsx'
 import { StudioRoster } from './screens/StudioRoster.tsx'
 import { HiringMarket } from './screens/HiringMarket.tsx'
 import { FilmRecord } from './screens/FilmRecord.tsx'
@@ -346,11 +347,12 @@ type Screen =
     }
   | {
       kind: 'roster'
+      initialJob?: JobFilter
       returnContext: StudioReturnContext
       focusTalentId?: string
       focusHeadingOnMount?: boolean
     }
-  | { kind: 'hiring'; returnContext: StudioReturnContext; focusTalentId?: string }
+  | { kind: 'hiring'; returnContext: StudioReturnContext; focusTalentId?: string; initialJob?: JobFilter }
   | { kind: 'writersRoom'; returnContext: StudioReturnContext; focusProjectId?: string }
   | {
       kind: 'castingRoom'
@@ -4770,6 +4772,8 @@ export function App() {
 
       {screen.kind === 'roster' && (
         <StudioRoster
+          initialJob={screen.initialJob}
+          onOpenMarket={(initialJob) => setScreen({ kind: 'hiring', initialJob, returnContext: withoutTransientWorldReturnIntent(screen.returnContext) })}
           state={state}
           onChange={replaceAuthoritativeState}
           onBack={() => returnToStudioContext(screen.returnContext)}
@@ -4781,6 +4785,8 @@ export function App() {
 
       {screen.kind === 'hiring' && (
         <HiringMarket
+          initialJob={screen.initialJob}
+          onOpenRoster={(initialJob) => setScreen({ kind: 'roster', initialJob, returnContext: withoutTransientWorldReturnIntent(screen.returnContext) })}
           state={state}
           onChange={replaceAuthoritativeState}
           onCreate={() =>

@@ -1,3 +1,5 @@
+import { openTalentIntake } from './talentIntake.js'
+import { maintainStudioSets, openLotStaffPool } from './lotStaff.js'
 import { advanceBuyerScriptWork, buyerScriptDevelopment, carriedScriptForProduction, carriedConceptForProduction, carriedProductionAuthority, markCarriedScriptProduced, prepareQueuedCarriedValidation } from './continuedScripts.js'
 import { prepareContinuedReleases } from './hollywoodTick.js'
 import { buyerOperationsForAllWork, buyerOperatedProductions, buyerContinuedProductions, publishOperatedAdvance, recordContinuedWorkSteps, continuedCommittedReleaseIds } from './continuedWork.js'
@@ -549,7 +551,7 @@ export function tick(state: GameState, options?: TickOptions): GameState {
   //
   // A first build records a permanent `setBuilt` row; a repair records nothing,
   // because the set was built once and the studio's history is not editable.
-  const setCompletion = completeDueSets(admitted.sets, currentTick + 1, events)
+  const setCompletion = completeDueSets(maintainStudioSets(admitted), currentTick + 1, events)
   let sets = setCompletion.sets
 
   // ── 2. RELEASE ─────────────────────────────────────────────────────────────
@@ -1292,6 +1294,7 @@ export function tick(state: GameState, options?: TickOptions): GameState {
     // assessments. The batch takes the tick's first P15 numbers, before the ranking record.
     ...(marketBatch === null ? {} : appendMarketBatch(admitted, marketBatch)),
   }
+  finalized = openTalentIntake(openLotStaffPool(finalized))
   for(const production of releasing)finalized=markCarriedScriptProduced(finalized,production.id,currentTick)
   for(const identity of finalized.hollywood?.identities ?? []) {
     if(identity.role==='rival' && identity.enteredWeek===null && identity.eligibleWeek<=finalized.market.tick) {

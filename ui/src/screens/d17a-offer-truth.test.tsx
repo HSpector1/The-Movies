@@ -56,6 +56,7 @@ describe('D-17A/T5 — signing states the whole obligation and its runway conseq
     const card = offerableCard(state)
     expect(card.employment.offerOptions.length).toBe(TUNING.CONTRACT_TERM_OPTIONS.length)
     renderHiring(state)
+    fireEvent.click(screen.getByTestId(`review-terms-${card.profile.id}`))
 
     for (const offer of card.employment.offerOptions) {
       const truth = signOfferTruth(state, offer)
@@ -79,6 +80,7 @@ describe('D-17A/T5 — signing states the whole obligation and its runway conseq
     const offer = card.employment.offerOptions[card.employment.offerOptions.length - 1]!
     const truth = signOfferTruth(state, offer)
     renderHiring(state)
+    fireEvent.click(screen.getByTestId(`review-terms-${card.profile.id}`))
 
     const line = screen.getByTestId(`offer-runway-${card.profile.id}-${offer.termWeeks}`)
     expect(truth.runway.before.infinite).toBe(false)
@@ -120,7 +122,7 @@ describe('D-17A/T5 — signing states the whole obligation and its runway conseq
 })
 
 describe('D-17A/T5 — renewal states the same truth, priced as a replacement', () => {
-  it('renders a real price per term (it previously offered term lengths with no price)', () => {
+  it('renders a real price per term (it previously offered term lengths with no price)', async () => {
     const state = atRenewalWindow(newFoundedGame('d17a-renew-1'))
     const id = state.contracts[0]!.talentId
     const truths = renewOfferTruths(state, id)
@@ -129,6 +131,8 @@ describe('D-17A/T5 — renewal states the same truth, priced as a replacement', 
     render(<StudioRoster state={state} onChange={noop} onBack={noop} />)
     expect(rosterCards(state).find((c) => c.profile.id === id)!.employment.contract!.renewalOpen).toBe(true)
 
+    fireEvent.click(screen.getByTestId(`roster-manage-${id}`))
+    await screen.findByTestId(`roster-renew-${id}-${truths[0]!.termWeeks}`)
     for (const t of truths) {
       const btn = screen.getByTestId(`roster-renew-${id}-${t.termWeeks}`)
       expect(btn.textContent).toContain(money(t.annualSalary))

@@ -1,3 +1,6 @@
+import { CROSSOVER_BACKGROUNDS } from './crossoverTalent.js'
+import { openTalentIntake } from './talentIntake.js'
+import { openLotStaffPool } from './lotStaff.js'
 import { continuedScriptOwner, buyerScriptDevelopment, buyerScriptConcepts, acceptContinuedScript, rewriteContinuedScript, linkCarriedScriptToProduction, returnCarriedScriptToReady, carriedScriptForProduction, carriedProductionAuthority, type QueuedCarriedValidation } from './continuedScripts.js'
 import { continuedReleaseOwner, cancelContinuedProduction, buyerOperatedProductions, buyerOperationsForAllWork, withBuyerOperations, publishBuyerOperationsAction } from './continuedWork.js'
 import { buildFilmParticipants } from './filmParticipants.js'
@@ -292,12 +295,12 @@ export function predictProductionId(state: GameState): string {
 // time, zero-padded to 4 digits. Because createTalent only ever appends, this
 // count is monotonic and yields a unique, deterministic, replay-stable id
 // (`authored-0000`, `authored-0001`, …) with no GameState counter and no entropy.
-function authoredTalentId(existing: readonly Talent[]): string {
+function authoredTalentId(existing: readonly Talent[], prefix = 'authored'): string {
   let authoredCount = 0
   for (const t of existing) if (t.authored) authoredCount++
   const taken = new Set(existing.map(t => t.id))
-  let id = `authored-${String(authoredCount).padStart(4, '0')}`
-  while (taken.has(id)) id = `authored-${String(++authoredCount).padStart(4, '0')}`
+  let id = `${prefix}-${String(authoredCount).padStart(4, '0')}`
+  while (taken.has(id)) id = `${prefix}-${String(++authoredCount).padStart(4, '0')}`
   return id
 }
 
@@ -1085,7 +1088,11 @@ function applyCreateCustomTalent(state: GameState, action: Action & { kind: 'cre
       }
     }
   }
-  const id = authoredTalentId(state.talent)
+  const background = a.crossoverBackground
+  if (background !== undefined && (a.role !== 'actor' || !CROSSOVER_BACKGROUNDS.includes(background))) {
+    throw new Error('A crossover performer needs an acting role and a recognized background.')
+  }
+  const id = authoredTalentId(state.talent, background === undefined ? 'authored' : `authored-crossover-${background}`)
   const talent = constructCustomTalent(a, id, state.seed)
   return withCreatedTalent(state, talent)
 }
@@ -1328,7 +1335,7 @@ function applyFoundStudio(state: GameState, _action: Action & { kind: 'foundStud
         week,
       )
     : state.studioHistory
-  return { ...state, founding: null, studioHistory }
+  return openTalentIntake(openLotStaffPool({ ...state, founding: null, studioHistory }))
 }
 
 // ── Production Operations V1 actions ────────────────────────────────────────

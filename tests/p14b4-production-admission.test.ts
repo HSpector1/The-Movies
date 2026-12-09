@@ -1,3 +1,4 @@
+import { greenlightPayload, industryManagedStudio } from './helpers/p16-fixtures.js'
 // Parent-installed exact124 draft plus this provenance line; execution evidence is recorded separately.
 // INERT independent draft for tests/p14b4-production-admission.test.ts.
 // Authority: adopted118 +121; real-action bootstrap and remaining limits in124 brief.
@@ -171,6 +172,19 @@ describe('P14B4 shared admission — real credit versus engaged work', () => {
 })
 
 describe('P14B4 shared admission — disciplines, orders and generic records', () => {
+  it('keeps signed lot staff out of film seats and screenplay assignments', () => {
+    const state = industryManagedStudio(SEED, {})
+    const concept = state.concepts[0]!
+    const cleaner = state.talent.find(person => person.id === 'lot-cleaner-01')!
+    const signed = applyActions(state, [{ kind: 'signContract', talentId: cleaner.id, termWeeks: 52 }])
+    const selected = greenlightPayload(state, concept)
+    expect(() => resolveGreenlightStaffing(signed.talent, { ...selected, craftIds: [cleaner.id] }))
+      .toThrow('cannot assign lot staff')
+    expect(() => applyActions(signed, [{
+      kind: 'commissionScript', project: commissionPayload(concept, cleaner.id),
+    }])).toThrow('cannot assign lot staff')
+  })
+
   it('preserves full and genuinely narrow caller fields without a primary-role gate', () => {
     const scenario = buildScenario(SEED)
     const selected = choice(scenario)

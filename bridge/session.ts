@@ -42,7 +42,7 @@ import type {
   FoundingApplicantRow,
   GameState,
 } from '../ui/src/engine/adapter.ts'
-import { applyActions, importSave, LIVE_SAVE_VERSION, migrateToLive } from '../src/core/index.js'
+import { applyActions, crossoverTalentInput, importSave, LIVE_SAVE_VERSION, migrateToLive } from '../src/core/index.js'
 import { studioRemedies } from '../src/core/corporateConditionLive.js'
 import { isOperatingStudio } from '../src/core/studioClosure.js'
 import { studioWeeklyFixedCost } from '../src/core/powerRankingArchive.js'
@@ -167,7 +167,7 @@ function importSaveJsonCurrent(json: string): ImportOutcome {
 
 type IntentApplication = {
   option: AvailableIntent
-  apply: (state: GameState) => ActionOutcome
+  apply: (state: GameState, crossover?: SubmitIntentCommand['payload']['crossover']) => ActionOutcome
 }
 
 export type SnapshotMetrics = BridgeSnapshotEnvelope['metrics']
@@ -1301,10 +1301,26 @@ function resolveLoanIntents(state: GameState): IntentApplication[] {
   return [{ option: option(authoritativeDigest(state), fields, action), apply: (current) => caught(() => ({ ok: true, next: applyActions(current, [action]) })) }]
 }
 
+function crossoverCreationIntent(state: GameState): IntentApplication[] {
+  if (state.founding !== null) return []
+  const fields: IntentFields = {
+    kind: 'createCrossoverTalent', label: 'Add crossover performer', detail: 'Add a named performer to Free Agents.',
+    projectId: null, castingSessionId: null, productionId: null,
+  }
+  return [{
+    option: option(authoritativeDigest(state), fields, { kind: fields.kind }),
+    apply(current, draft) {
+      if (!draft) return { ok: false, error: 'Enter the performer’s name, background, age and starting star power.' }
+      const talent = crossoverTalentInput(draft.name, draft.age, draft.background, draft.fame)
+      return { ok: true, next: applyActions(current, [{ kind: 'createCustomTalent', talent }]) }
+    },
+  }]
+}
+
 function resolveAvailableIntents(state: GameState): IntentApplication[] {
   // P15B Wave 4 (closure/v1; 1362-O §5.2): a closed player studio is read-only history and offers nothing.
   if (state.hollywood !== null && !isOperatingStudio(state, state.hollywood.playerStudioId)) return []
-  return [...resolveStudioIntents(state), ...resolveLoanIntents(state), ...resolveLaboratoryIntents(state), ...resolvePlanIntents(state), ...resolveOfficeIntents(state), ...resolveProductionSetupIntents(state), ...resolveCameoIntents(state), ...resolveTelevisionIntents(state), ...resolveRightsIntents(state)]
+  return [...resolveStudioIntents(state), ...resolveLoanIntents(state), ...resolveLaboratoryIntents(state), ...resolvePlanIntents(state), ...resolveOfficeIntents(state), ...resolveProductionSetupIntents(state), ...resolveCameoIntents(state), ...resolveTelevisionIntents(state), ...resolveRightsIntents(state), ...crossoverCreationIntent(state)]
 }
 
 export function availableIntents(state: GameState): AvailableIntent[] {
@@ -1725,7 +1741,9 @@ export class BridgeSession {
       return rejected
     }
     const before = this.state
-    const outcome = caught(() => resolved.apply(before))
+    const outcome = command.payload.crossover && resolved.option.kind !== 'createCrossoverTalent'
+      ? { ok: false as const, error: 'This studio action does not accept a performer draft.' }
+      : caught(() => resolved.apply(before, command.payload.crossover))
     if (!outcome.ok) {
       const rejected = this.reject(command.commandId, 'ENGINE_REJECTED', outcome.error, started)
       this.remember('command', command, rejected, preparation)

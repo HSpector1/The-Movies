@@ -11,9 +11,13 @@ import { StudioRoster } from './StudioRoster.tsx'
 import { HiringMarket } from './HiringMarket.tsx'
 import {
   newGame,
+  crossoverTalentInput,
+  createCustomTalent,
   foundingApplicantCards,
   rosterCards,
   hiringMarketCards,
+  staffJobTitle,
+  offerObligation,
 } from '../engine/adapter.ts'
 import type { GameState, CreativeRole } from '../engine/adapter.ts'
 import { newFoundedGame } from '../test/founding.ts'
@@ -116,6 +120,135 @@ describe('HiringMarket — sign a free agent; freelancers shown separately', () 
     expect(screen.getByTestId('freelancer-list')).toBeInTheDocument()
   })
 
+  it('compares one-year asks for the selected job in either pay order', () => {
+    const state = newFoundedGame('staff-asks')
+    render(<HiringMarket state={state} onChange={() => {}} onCreate={() => {}} onBack={() => {}} />)
+    const table = screen.getByRole('table', { name: 'Free agents' })
+    const allCards = hiringMarketCards(state).filter((card) => card.employment.offerOptions.length > 0)
+    expect(within(table).getAllByRole('rowheader').map((cell) => within(cell).getByRole('heading').textContent).sort())
+      .toEqual(allCards.map((card) => card.profile.name).sort())
+    expect(screen.getByTestId('hiring-count')).toHaveTextContent(String(allCards.length))
+    fireEvent.change(screen.getByLabelText('Job title'), { target: { value: 'Builder' } })
+    const weeklyAskHeader = within(table).getByRole('columnheader', { name: 'Weekly ask' })
+    fireEvent.click(within(weeklyAskHeader).getByRole('button'))
+    expect(weeklyAskHeader).toHaveAttribute('aria-sort', 'ascending')
+    const builders = hiringMarketCards(state).filter((card) => staffJobTitle(card.profile) === 'Builder')
+    const quoted = builders.map((card) => {
+      const offer = card.employment.offerOptions.find((option) => option.termWeeks === 52)!
+      return { ...offerObligation(offer), card }
+    }).sort((a, b) => a.weeklySalary - b.weeklySalary || a.card.profile.name.localeCompare(b.card.profile.name))
+    expect(quoted.length).toBeGreaterThan(1)
+    const visibleNames = () => within(screen.getByTestId('hiring-list')).getAllByRole('heading').map((h) => h.textContent)
+    expect(visibleNames()).toEqual(quoted.map((q) => q.card.profile.name))
+    for (const item of quoted) {
+      const row = screen.getByTestId(`hiring-card-${item.card.profile.id}`)
+      expect(row).toHaveTextContent(item.weeklySalary.toLocaleString('en-US'))
+      expect(within(row).getByRole('cell', { name: '$' + item.signingBonus.toLocaleString('en-US') })).toBeVisible()
+    }
+    fireEvent.click(within(weeklyAskHeader).getByRole('button'))
+    expect(weeklyAskHeader).toHaveAttribute('aria-sort', 'descending')
+    expect(visibleNames()).toEqual(quoted.sort((a,b) => b.weeklySalary - a.weeklySalary || a.card.profile.name.localeCompare(b.card.profile.name)).map((q) => q.card.profile.name))
+  })
+
+  it('compares 18-year-old actors by scouted genres, role skills, Looks, estimated potential and work ethic', () => {
+    const state = newFoundedGame('staff-directory')
+    render(<HiringMarket state={state} onChange={() => {}} onCreate={() => {}} onBack={() => {}} />)
+    fireEvent.change(screen.getByLabelText('Job title'), { target: { value: 'Actor' } })
+    fireEvent.change(screen.getByLabelText('Max age'), { target: { value: '18' } })
+    const pool = hiringMarketCards(state).filter((card) => card.profile.role === 'actor' && Math.floor(card.profile.age) === 18)
+    const table = screen.getByRole('table', { name: 'Free agents' })
+    const names = () => within(table).getAllByRole('heading').map((heading) => heading.textContent)
+    function checkOrder(header: string, read: (card: typeof pool[number]) => number) {
+      fireEvent.click(within(table).getByRole('button', { name: header }))
+      expect(names()).toEqual([...pool].sort((a,b) => read(b) - read(a) ||
+        a.profile.name.localeCompare(b.profile.name)).map((card) => card.profile.name))
+    }
+    for (const genre of ['comedy', 'drama'] as const) {
+      const label = genre === 'comedy' ? 'Comedy' : 'Drama'
+      const read = (card: typeof pool[number]) => card.profile.scouting.genres.find((rating) => rating.genre === genre)!.rating
+      checkOrder(label, read)
+      const comedy = pool.find((c) => c.profile.id.endsWith('-comedy'))!
+      const drama = pool.find((c) => c.profile.id.endsWith('-drama'))!
+      expect(genre === 'comedy' ? read(comedy) - read(drama) : read(drama) - read(comedy)).toBeGreaterThan(0)
+      for (const card of pool) {
+        expect(screen.getByTestId('hiring-card-' + card.profile.id).querySelector(`[data-stat="${genre}"]`)?.textContent).toBe(String(read(card)))
+      }
+    }
+    checkOrder('Looks', (card) => card.profile.scouting.beauty!)
+    checkOrder('Work ethic', (card) => card.profile.workEthic)
+    checkOrder('Est. potential', (card) => card.profile.disciplines.find((d) => d.isPrimary)!.potentialHigh)
+    expect(within(table).getAllByText('Background performer').length).toBeGreaterThanOrEqual(2)
+    const skill = pool[0]!.profile.scouting.attributes[0]!
+    fireEvent.change(screen.getByLabelText('First scouting column'), { target: { value: skill.key } })
+    checkOrder(skill.label, (card) => card.profile.scouting.attributes.find((attribute) => attribute.key === skill.key)!.rating)
+  })
+
+  it('uses each job’s own scouted skills when comparing writers and directors by genre', () => {
+    const state = newFoundedGame('writing-and-directing')
+    const market = hiringMarketCards(state)
+    render(<HiringMarket state={state} onChange={() => {}} onCreate={() => {}} onBack={() => {}} />)
+    for (const title of ['Writer', 'Director']) {
+      fireEvent.change(screen.getByLabelText('Job title'), { target: { value: title } })
+      const candidates = market.filter((card) => staffJobTitle(card.profile) === title)
+      expect(candidates.length).toBeGreaterThan(1)
+      const skill = candidates[0]!.profile.scouting.attributes[0]!
+      fireEvent.change(screen.getByLabelText('First scouting column'), { target: { value: skill.key } })
+      fireEvent.change(screen.getByLabelText('Second scouting column'), { target: { value: 'horror' } })
+      for (const { profile } of candidates) {
+        const row = screen.getByTestId('hiring-card-' + profile.id)
+        const read = (key: string) => row.querySelector(`[data-stat="${key}"]`)?.textContent
+        expect(read(skill.key)).toBe(String(profile.scouting.attributes.find((item) => item.key === skill.key)!.rating))
+        expect(read('horror')).toBe(String(profile.scouting.genres.find((item) => item.genre === 'horror')!.rating))
+        expect(read('looks')).toBe('—')
+      }
+    }
+  })
+
+  it('keeps Looks independent for two actors with identical skills and hides it for off-camera jobs', () => {
+    let state = newFoundedGame('looks-compare')
+    for (const name of ['Taylor May', 'Casey Ray']) {
+      const result = createCustomTalent(state, crossoverTalentInput(name, 21, 'stage', 5))
+      if (!result.ok) throw new Error(result.error)
+      state = result.next
+    }
+    render(<HiringMarket state={state} onChange={() => {}} onCreate={() => {}} onBack={() => {}} />)
+    const row = (name: string) => screen.getByRole('heading', { name }).closest('tr')!
+    const stat = (name: string, key: string) => row(name).querySelector(`[data-stat="${key}"]`)?.textContent
+    expect(stat('Taylor May', 'rating')).toEqual(stat('Casey Ray', 'rating'))
+    expect(stat('Taylor May', 'looks')).not.toEqual(stat('Casey Ray', 'looks'))
+    fireEvent.change(screen.getByLabelText('Job title'), { target: { value: 'Builder' } })
+    for (const key of ['looks', 'drama', 'comedy']) {
+      const cells = screen.getByTestId('hiring-list').querySelectorAll(`[data-stat="${key}"]`)
+      expect([...cells].map((cell) => cell.textContent)).toEqual(['—', '—'])
+    }
+    fireEvent.change(screen.getByLabelText('First scouting column'), { target: { value: 'setMaintenance' } })
+    expect(screen.getByTestId('hiring-list').querySelector('[data-stat="setMaintenance"]')?.textContent).toMatch(/^\d+$/)
+  })
+
+  it('adds a named crossover actor to the market, focuses the row, and signs them at the chosen term', () => {
+    render(<HiringHarness seed="crossover-hiring" />)
+    fireEvent.change(screen.getByLabelText('Job title'), { target: { value: 'Builder' } })
+    fireEvent.change(screen.getByLabelText('Max age'), { target: { value: '18' } })
+    const cash = screen.getByTestId('hiring-cash').textContent
+    fireEvent.click(screen.getByRole('button', { name: 'Create crossover star' }))
+    const form = within(screen.getByRole('form', { name: 'Create crossover star' }))
+    fireEvent.change(form.getByLabelText('Name'), { target: { value: 'Jim Brown' } })
+    expect(form.getByLabelText('Background')).toHaveValue('football')
+    fireEvent.change(form.getByLabelText('Age'), { target: { value: '29' } })
+    fireEvent.change(form.getByLabelText('Star power'), { target: { value: '70' } })
+    fireEvent.click(form.getByRole('button', { name: 'Add to free agents' }))
+    const actor = screen.getByRole('heading', { name: 'Jim Brown' })
+    expect(actor).toHaveFocus()
+    expect(screen.getByTestId('hiring-cash')).toHaveTextContent(cash!)
+    const row = actor.closest('tbody')!
+    expect(row).toHaveTextContent('Professional football')
+    expect(row.querySelector('[data-stat="age"]')).toHaveTextContent('29')
+    fireEvent.click(within(row).getByRole('button', { name: 'Review terms' }))
+    fireEvent.click(within(row).getByRole('button', { name: /^Sign 1 yr/ }))
+    expect(screen.getByRole('status')).toHaveTextContent('Jim Brown signed for 1 year')
+    expect(actor).not.toBeInTheDocument()
+  })
+
   it('signing a free agent adds them to the studio (contract created)', () => {
     const seed = 'ui-hiring-2'
     render(<HiringHarness seed={seed} />)
@@ -124,6 +257,8 @@ describe('HiringMarket — sign a free agent; freelancers shown separately', () 
     const id = market[0]!.profile.id
     const card = screen.getByTestId(`hiring-card-${id}`)
     // Click the 2-year sign offer within this card.
+    expect(within(card).queryByTestId(`hiring-sign-${id}-104`)).toBeNull()
+    fireEvent.click(within(card).getByRole('button', { name: 'Review terms' }))
     const signBtn = within(card).getByTestId(`hiring-sign-${id}-104`)
     fireEvent.click(signBtn)
     // The card leaves the contract market once signed (re-rendered without it).

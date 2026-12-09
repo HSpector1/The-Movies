@@ -30,7 +30,7 @@ import { BridgeSession } from '../bridge/session.ts'
 import { castingProjection } from '../bridge/casting.ts'
 import { PROTOCOL_VERSION, SCHEMA_ID } from '../bridge/protocol.ts'
 import type { BridgeCastingDraftPayload } from '../bridge/schema/bridge-schema.ts'
-import { importSave, migrateToV18, type GameState } from '../src/core/index.ts'
+import { freelancerMarketIds, hiringMarketIds, importSave, migrateToV18, type GameState } from '../src/core/index.ts'
 import {liftV18Control} from '../src/harness/roster-wall/historical-control.ts'
 
 const OWNER_SAVE_JSON = readFileSync(
@@ -42,7 +42,7 @@ const PROJECT_ID = 'script-0003'
 
 // The Owner's live market, in hiringMarketIds order (free agents first, then
 // the epoch sample). Pinned exactly: candidate ORDER is part of the wire law.
-const MARKET_IDS = [
+const FORMER_MARKET_SAMPLE = [
   't-act-25', // Vera Cortland — the star the Owner cannot yet afford (bonus 180,203 > cash)
   't-act-14',
   't-dir-00',
@@ -159,14 +159,17 @@ describe('P05A.3 — the two-actor deadlock is a NAMED blocker, never a silent R
 
 describe('P05A.3 — the hiring market is alive on the wire (§11/§13)', () => {
   it('publishes the exact candidates in hiringMarketIds order with full offer economics', () => {
-    const board = castingProjection(ownerState()).board!
-    expect(board.hiringCandidates.map((candidate) => candidate.talentId)).toEqual(MARKET_IDS)
-
+    const state = ownerState()
+    const board = castingProjection(state).board!
+    const ids = board.hiringCandidates.map(candidate => candidate.talentId)
+    expect(ids).toEqual(hiringMarketIds(state))
+    expect(ids).toEqual(expect.arrayContaining(FORMER_MARKET_SAMPLE))
+    expect(ids.length).toBeGreaterThan(FORMER_MARKET_SAMPLE.length)
+    const freelancers = new Set(freelancerMarketIds(state))
     for (const candidate of board.hiringCandidates) {
-      expect(candidate.kind).toBe('hiring-market')
-      expect(candidate.availabilityLabel).toBe(
-        'In the hiring market — requires a contract before casting',
-      )
+      expect(candidate.kind).toBe('free-agent')
+      expect(candidate.availabilityLabel).toBe(freelancers.has(candidate.talentId)
+        ? 'Available for a contract or one film' : 'Available for a studio contract')
       // Every candidate carries the full published term menu, cheapest-first.
       expect(candidate.offers.map((offer) => offer.termWeeks)).toEqual([52, 104, 156, 208])
       for (const offer of candidate.offers) {
@@ -184,6 +187,21 @@ describe('P05A.3 — the hiring market is alive on the wire (§11/§13)', () => 
     expect(oneYear.weeklySalary).toBe(GLORIA_1YR.weekly)
     expect(oneYear.guaranteedComp).toBe(GLORIA_1YR.guaranteed)
     expect(oneYear.signingBonus).toBe(GLORIA_1YR.bonus)
+  })
+
+  it('quotes and signs a candidate who was absent from the former eight-person listing', () => {
+    const state = ownerState()
+    const board = castingProjection(state).board!
+    const person = board.hiringCandidates.find(row => !FORMER_MARKET_SAMPLE.includes(row.talentId)
+      && row.offers.some(offer => offer.termWeeks === 52 && offer.affordable))!
+    expect(person).toBeDefined()
+    const session = new BridgeSession(state, 'full-free-agent-market')
+    const offer = session.quote(quoteEnvelope(session, 'new-offer', signDraft(person.talentId, 52)))
+    if (!offer.accepted) throw new Error(offer.message)
+    const result = session.command(commandEnvelope(session, 'new-hire', offer.quote.intentId))
+    expect(result.accepted).toBe(true)
+    expect(session.gameState.contracts.some(row => row.talentId === person.talentId)).toBe(true)
+    expect(hiringMarketIds(session.gameState)).not.toContain(person.talentId)
   })
 
   it('publishes the freelancer-market rotation week (week 8 → next rotation at week 13)', () => {

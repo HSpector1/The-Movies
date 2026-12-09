@@ -20,6 +20,6 @@ export function financialConsequence(before: GameState, after: GameState, later?
     laterOperatingCost: future?.weeklyOperatingCost ?? null, laterNetWeeklyCashflow: future?.netWeeklyCashflow ?? null,
     laterRunway: future?.runwayLabel ?? null,
     laterBasis: later === undefined ? null : `${later.label} Conditional comparison at today's pace, holding other costs, receipts and post-purchase cash fixed. This is not a forecast of cash on that future date.`,
-    exclusions: 'Guarantees are future payroll, not a second debit. Excludes future decisions, unreleased-film revenue and unmodeled Builder employment costs.',
+    exclusions: 'Guarantees are future payroll, not a second debit. Excludes future decisions and unreleased-film revenue.',
   }
 }

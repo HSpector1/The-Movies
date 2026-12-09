@@ -459,7 +459,6 @@ export const TUNING = {
   // Freelancers (D-11.10). fee = round(salaryCurve × premium); a one-time project cost.
   FREELANCER_FEE_PREMIUM: 1.5, // freelancer one-film fee vs base per-production salary
   HIRING_FREELANCER_MARKET_SIZE: 6, // rotating freelancer listing size
-  HIRING_MARKET_SIZE: 8, // rotating hiring-market (contract) listing size
 
   // Market rotation (D-11.14). Both markets rotate on this cadence, epoch-derived.
   HIRING_MARKET_ROTATION_WEEKS: 13,

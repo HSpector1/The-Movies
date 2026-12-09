@@ -1,3 +1,4 @@
+import { isStudioSupportStaff } from './staffJobs.js'
 // ── P14A.1 — One Contested Expiry Core ───────────────────────────────────────
 //
 // THE CONTESTED TALENT MARKET. A PURE module (like employment/talentSummary): no
@@ -296,7 +297,9 @@ export function playerOfferOptions(
   talentId: string,
   week: number = state.market.tick,
 ): ContractOffer[] {
-  return TUNING.CONTRACT_TERM_OPTIONS.map((t) => playerOffer(state, talentId, t, week))
+  return TUNING.CONTRACT_TERM_OPTIONS
+    .filter(term => contractEndRefusal(state, talentId, week + term) === null)
+    .map(term => playerOffer(state, talentId, term, week))
 }
 
 export type ProposalDraft = {
@@ -746,8 +749,10 @@ export function rivalProposalTrigger(
   descriptor: MarketCaseDescriptor,
   week: number,
 ): boolean {
+  const subject = state.talent.find((t) => t.id === descriptor.talentId)
+  if (subject && isStudioSupportStaff(subject)) return false
   if (descriptor.subjectStudioId === business.studioId) return true // (a)
-  const role = state.talent.find((t) => t.id === descriptor.talentId)?.role
+  const role = subject?.role
   if (role === undefined) return false
   const own = hollywood.activeEmploymentOrdinals
     .map((i) => hollywood.employment[i]!)
@@ -1262,7 +1267,9 @@ function survivesFreeze(
   // The seat budget binds a RIVAL only. The player's roster law is P10's and has no
   // RIVAL_TEAM_ROLES-shaped cap anywhere; nothing here invents one for it.
   if (proposal.issuerStudioId !== hollywood.playerStudioId) {
-    const role = state.talent.find((t) => t.id === proposal.talentId)?.role
+    const subject = state.talent.find((t) => t.id === proposal.talentId)
+    if (subject && isStudioSupportStaff(subject)) return 'noSeatForRole'
+    const role = subject?.role
     if (role !== undefined && seatsHeldAfter(state, hollywood, proposal.issuerStudioId, role, week)
       >= RIVAL_TEAM_ROLES.filter((r) => r === role).length) return 'noSeatForRole'
   }

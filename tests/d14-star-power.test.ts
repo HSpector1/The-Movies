@@ -40,10 +40,10 @@ function contractedByRole(s: GameState) {
   return { actors, writer: c.find((t) => t.role === 'writer')!, director: c.find((t) => t.role === 'director')!, craft: c.find((t) => t.role === 'craft')! }
 }
 
-function releaseOneFilm(s0: GameState, leadId: string): { s: GameState; pid: string } {
+function releaseOneFilm(s0: GameState, leadId: string, supportId?: string): { s: GameState; pid: string } {
   const s1 = s0
   const { actors, writer, director, craft } = contractedByRole(s1)
-  const others = actors.filter((a) => a.id !== leadId)
+  const others = actors.filter((a) => a.id !== leadId && a.id !== supportId)
   const concept = s1.concepts[0]!
   let s = applyActions(s1, [
     {
@@ -58,7 +58,7 @@ function releaseOneFilm(s0: GameState, leadId: string): { s: GameState; pid: str
         },
         writerId: writer.id,
         directorId: director.id,
-        cast: { lead: leadId, antagonist: others[0]!.id, support: others[1]!.id } as Record<CastSlot, string>,
+        cast: { lead: leadId, antagonist: others[0]!.id, support: supportId ?? others[1]!.id } as Record<CastSlot, string>,
         craftIds: [craft.id],
         budget: { negative: 5_000_000, marketing: 1_000_000 },
       },
@@ -87,6 +87,20 @@ const fameOf = (s: GameState, id: string) => s.talent.find((t) => t.id === id)!.
 
 describe('D-14 Star Power resolver (pure, deterministic)', () => {
   const win = { fameBefore: 10, realizedTotal: 13_000_000, audienceScore: 66, expectedTotal: 12_000_000 }
+
+  it('an unknown can reach established star power through successful releases', () => {
+    let fame = 4
+    for (let credit = 0; credit < 24; credit++) {
+      const win = computeStarPowerDelta({ fameBefore: fame, role: credit < 3 ? 'support' : 'lead',
+        realizedTotal: 30_000_000, audienceScore: 78, expectedTotal: 20_000_000 })
+      fame += win.delta
+    }
+    expect(fame).toBeGreaterThanOrEqual(70)
+    const miss = computeStarPowerDelta({ fameBefore: fame, role: 'lead',
+      realizedTotal: 18_000_000, audienceScore: 30, expectedTotal: 24_000_000 })
+    expect(miss.reasonCodes).toContain('establishedStarSaturation')
+    expect(miss.delta).toBeLessThan(0)
+  })
 
   it('5. Lead receives MORE opportunity than Support under identical outcomes', () => {
     const lead = computeStarPowerDelta({ ...win, role: 'lead' }).delta
@@ -144,6 +158,23 @@ describe('D-14 Star Power resolver (pure, deterministic)', () => {
 })
 
 describe('D-14 Star Power lifecycle (real engine)', () => {
+  it('a hired 18-year-old background performer earns a supporting credit and can progress to a lead', () => {
+    const id = 'intake-0-comedy'
+    const studio = foundEngaged('d14-future')
+    const signed = applyActions(studio, [{ kind: 'signContract', talentId: id, termWeeks: 104 }])
+    const lead = contractedByRole(studio).actors[0]!
+    const start = fameOf(signed, id)
+    const first = releaseOneFilm(signed, lead.id, id)
+    const support = first.s.careerEvents.find(e => e.filmId === first.pid && e.talentId === id)!
+    expect(support).toMatchObject({ role: 'support', starPowerBefore: start })
+    expect(support.starPowerAfter).toBeGreaterThan(start)
+    const next = releaseOneFilm(first.s, id)
+    const promoted = next.s.careerEvents.find(e => e.filmId === next.pid && e.talentId === id)!
+    expect(promoted).toMatchObject({ role: 'lead', starPowerBefore: support.starPowerAfter })
+    expect(promoted.starPowerAfter).toBeGreaterThan(support.starPowerAfter)
+    expect(next.s.talent.find(p => p.id === id)!.workHistory.acting).toBe(2)
+  })
+
   it('1 + 12. fame changes only at release, and the career event matches the transition', () => {
     const s0 = foundEngaged('d14-life')
     const { actors } = contractedByRole(s0)

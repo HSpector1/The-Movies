@@ -1,3 +1,4 @@
+import { isStudioSupportStaff } from './staffJobs.js'
 import { scheduleProfessionReconciliation } from './professionHistory.js'
 import { productionCompanyTalentIds } from './productionPeople.js'
 import { boundedStableSort } from './boundedStableSort.js'
@@ -250,7 +251,7 @@ export function enterRival(state: GameState, studioId: string, origin: 'fresh' |
   const credits = RIVAL_TEAM_ROLES.map((role,index) => {
     // P14C.2a (773 D7 / trap 1): the entry contract below is 208 weeks, so nobody it
     // would bind past an effective week — announced, finishing or retired — is picked.
-    let person: Talent | undefined = authored ? undefined : talent.find(t => t.role === role && !reserved.has(t.id)
+    let person: Talent | undefined = authored ? undefined : talent.find(t => t.role === role && !isStudioSupportStaff(t) && !reserved.has(t.id)
       && contractEndRefusal(state,t.id,week+208) === null)
     if (!person) {
       const id = uniqueIdentity(`person-${studioId}-${index}`,peopleTaken)

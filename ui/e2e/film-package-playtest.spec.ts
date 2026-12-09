@@ -237,6 +237,7 @@ test('film-package legibility: mismatch→improve→lock/autopsy (A) then specia
   await expect(crewMarketCard).toHaveCount(1) // the created crew is signable as a free agent
   await expect(crewMarketCard.locator('[data-testid^="hiring-card-heading-"]'))
     .toHaveText(CREW_NAME)
+  await crewMarketCard.getByText('Review terms', { exact: true }).click()
   await crewMarketCard.locator('button[data-testid^="hiring-sign-"]').first().click()
   await page.getByTestId('hiring-back').click()
   await expect(page.getByTestId('dash-week')).toBeVisible()

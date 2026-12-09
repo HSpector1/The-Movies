@@ -231,6 +231,7 @@ test('Engine-accepted signing returns to a neutral Gate without successor substi
   const card = page.getByTestId(`hiring-card-${candidate.talentId}`)
   await expect(card).toBeVisible()
 
+  await card.getByText('Review terms', { exact: true }).click()
   const runways = card.locator('[data-testid^="offer-runway-"]')
   let affordableSign: Locator | null = null
   for (let index = 0; index < await runways.count(); index += 1) {

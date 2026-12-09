@@ -1049,6 +1049,7 @@ describe('prior protocol-4 acceptance boundary pins', () => {
       // Relationship slice B: outgoing56, 349b2d3e… (OUTGOING_56 above).
       OUTGOING_56,
       'sha256:3ce933d743ecbcdd15f4eec9c6d243599957393ce3e8aab90875303923a14441', // M5.1 outgoing projection 71, captured at 18c3e8cf
+      'sha256:401e3978d88fc8722cdd5f087e92ac7072197ba855203e53c5b08d64535c657a', // outgoing projection 74
       'sha256:510f08e4a551827a30e0f3d93bbe09fa5ddadbd39366b4dcfa93530500c7979c',
       // Sprint 11 (review S1): the P16 build's current64, prior beneath current65 (its genuine capture below).
       'sha256:57f12ee28d21aa47c7514afa1c058105a10f10a9e76d400d664e97c23dc90272',
@@ -1727,4 +1728,30 @@ describe('M8 projection 74', () => {
     expect(restored.runtimeJournalSize).toBe(0)
     expect(restored.exportRuntimeCheckpoint().currentStateDigest).toBe(original.currentStateDigest)
   })
+})
+
+it('recovers a genuine projection-74 campaign with distinct saved and working weeks', () => {
+  // Produced by the 88f51b55d M8 runtime using its public Save and Advance Week commands.
+  const fixture = readFileSync(new URL('./fixtures/bridge/genuine-projection74-runtime/outgoing74.checkpoint.json.gz', import.meta.url))
+  expect(createHash('sha256').update(fixture).digest('hex')).toBe('074c33c7ab8e1fa19a995a9f646ae33085705cf0be1a1b40c411480774a458d8')
+  const raw = gunzipSync(fixture).toString('utf8')
+  const original = JSON.parse(raw) as BridgeRuntimeCheckpointV1
+  expect(original.journal).toHaveLength(2)
+  const recovered = loadBridgeRuntimeCheckpoint(raw, undefined, () => 'roster-recovery')
+  expect(recovered.migratedFromProtocolVersion).toBe(4)
+  expect(recovered.hydrated.checkpoint).toMatchObject({
+    sessionId: 'roster-recovery', schemaId: SCHEMA_ID, journal: [], currentSaveJson: original.currentSaveJson,
+    savedSaveJson: original.savedSaveJson, currentStateDigest: original.currentStateDigest, savedStateDigest: original.savedStateDigest,
+  })
+  expect(recovered.hydrated.currentSave.state.market.tick).toBe(12)
+  expect(recovered.hydrated.savedSave!.state.market.tick).toBe(11)
+  const reopened = BridgeSession.fromRuntimeCheckpoint(recovered.hydrated)
+  const projected = reopened.snapshot()
+  expect(projected.snapshot.talent.talent.profiles.find(row => row.profession === 'actor')!.scouting.attributes).toHaveLength(6)
+  const advance = projected.availableIntents.find(intent => intent.kind === 'advanceWeek')!
+  const receipt = reopened.command({ type: 'submitIntent', schemaId: SCHEMA_ID, protocolVersion: PROTOCOL_VERSION,
+    sessionId: reopened.sessionId, commandId: 'discover-current-class', expectedStateRevision: reopened.stateRevision,
+    payload: { intentId: advance.intentId } })
+  expect(receipt.accepted).toBe(true)
+  expect(reopened.gameState.talent.filter(person => person.id.startsWith('intake-0-'))).toHaveLength(5)
 })

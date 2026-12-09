@@ -1,0 +1,43 @@
+# Studio roster and free agents
+
+A studio head deciding between two hires needs to see who does the job, how well they do it, and what it will cost to put them on payroll. That comparison should fit on one screen and work with ordinary clicks or a keyboard.
+
+## Design references
+
+| Game | Pattern to bring to the studio |
+| --- | --- |
+| Madden NFL 27 | Keep roster management and free agency close together. Show ratings while the player decides whom to sign. [Franchise overview](https://www.ea.com/games/madden-nfl/madden-nfl-27/news/madden-27-franchise-mode) |
+| NHL 27 | Choose a candidate, inspect the terms, then submit the offer. Explain an affordability refusal where the decision takes place. [Connected Franchise guide](https://help.ea.com/en/articles/nhl/connected-franchise-mode-trades/) |
+| NBA 2K27 | Give contract commitments their own review step. [MyNBA overview](https://newsroom-uk.2k.com/news/nbar-2k27-mynba-answers-the-community-with-a-back-to-basics-franchise-overhaul-and-modern-cba-rules) |
+| Out of the Park Baseball | Filter available personnel by occupation and see the asking price for that job. [Personnel contracts](https://manuals.ootpdevelopments.com/index.php?man=ootp24&page=personnel_contracts) |
+| Football Manager | Use role-specific attributes to compare staff. [FM26 staff guide](https://www.footballmanager.com/the-dugout/delegating-success-football-manager-26) |
+
+## Implementation plan
+
+1. Put the entire eligible free-agent pool on one sortable screen. Keep the one-film freelancer rotation separate. Bring the studio roster and contract market together. Show one comparable row per person with name, job, age, scouted rating and pay. Keep a person's identity stable when changing the order.
+2. Use a common contract term to compare asking prices. Let the player inspect a specific term, signing bonus and recurring pay before committing. Show signed terms on the roster. Keep one-film freelancer fees distinct from ongoing payroll.
+3. Introduce cleaners and builders as named, seeded applicants. Route their hiring, renewal, release and wages through existing employment rules. Give each an ongoing set-care assignment and reserve film seats for the creative team.
+4. Exercise the player journey on the M8 engine and its paired Unity client. Verify that browsing is free, a successful signature debits the quoted amount once, hired staff move to the roster, a week's payroll reflects their wages, and save/reload retains the hire.
+5. Guarantee an intake each year independently of population vacancies. Give newcomers stable identities and varying abilities. Let players sign and cast them through the same career and payroll systems as other actors.
+6. Put age, job rating, estimated potential, work ethic, star power and contract costs on the comparison board. Let the player compare perceived ability in the same two genres for every candidate. Use a separate Looks rating for on-camera casting. The original StarMaker treated looks as part of a star’s image. [The Movies manual](https://cdn.steamstatic.com/steam/apps/7900/manuals/manual_english.pdf#page=18)
+7. Add a crossover creation form for a player-named performer. Apply the chosen professional background to their starting skills, let the player choose starting fame, and put them in the market to negotiate an ordinary contract.
+
+## Playtest question
+
+Starting from your studio, can you find the cheapest available person for a particular job, understand the commitment, sign them and find them on your roster without dragging anyone across the lot? Can you distinguish two 18-year-old actors with similar overall ratings by their comedy and drama ability?
+
+## Using the directory
+
+In the native player, click **Free agents** on the Employees rail to open the full market directly. In the browser, click **Staff** on the lot and **Browse free agents**. Filter by job and compare the one-year weekly ask. Review a person's offers to see the other terms. Signing pays the bonus immediately and puts the person on weekly payroll.
+
+A newly founded studio gets two cleaners and two builders in its labor market. An older founded campaign adds those candidates on its next weekly advance. Cleaners maintain idle, shootable standing sets. Builders restore idle standing sets that are too damaged to shoot. Ratings affect the amount of upkeep each employee completes. Staff begin receiving wages under the ordinary contract and payroll rules.
+
+The recurring class includes two 18-year-old background performers and young writers and directors. Established performers from professional wrestling, football, music or the stage also enter the market periodically. A player can introduce a named performer at any time after founding through the crossover form. The entered age and star power are campaign choices. Signing puts that person on payroll. Casting them in successful supporting or lead roles grows their filmography, skills and audience recognition.
+
+Comic timing and emotional range describe individual acting skills. The Comedy and Drama ratings weight the scouted skills using the production model for each genre. A new actor can be talented at comedy before they have any comedy credits. Looks is a scouting attribute for actors. The role rating, genre scores, wages and audience recognition use their existing independent rules.
+
+![Two 18-year-old free agents compared by weekly ask, drama, comedy, looks, potential and work ethic](staff-prospect-comparison.png)
+
+In this campaign Alma Vasquez is the stronger drama prospect (67), while Gloria Merrick leads in comedy (69). Both are 18. Gloria asks $90 less per week and has a higher estimated ceiling. Alma has the higher current job rating and work ethic.
+
+The engine and browser feature branch starts from `m8-native-alpha`. Use its matching `feature/staff-roster` branch in the Unity client for the native interface. [Unity client](https://github.com/HSpector1/project-studio-unity-visual-spike/tree/feature/staff-roster)

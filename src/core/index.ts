@@ -7,6 +7,7 @@
 // broadcast) is intentionally absent — those phases add their exports here.
 
 // §2 / §7 / §8 / §10 types
+export { STAFF_JOB_TITLES, staffJobTitle, isStudioSupportStaff } from './staffJobs.js'
 export type {
   Genre,
   SegmentId,
@@ -1859,3 +1860,8 @@ export type { ContinuationType, LineageEdge, LineageEdgeType, PropertyMeter, Fra
   FranchiseProperty, FranchiseRoot, SubProperty, SubPropertyKind, P17StepRoots, GameStateP17, GameStateV50 } from './types.js'
 // ASTRA Sprint 22 (review finding 1): the browser's release-commit review must see continued (absorbed) pictures too.
 export { buyerOperatedProductions } from './continuedWork.js'
+
+export { scoutingReport } from './scouting.js'
+export type { StaffScoutingReport } from './scouting.js'
+
+export { CROSSOVER_BACKGROUNDS, crossoverTalentInput, type CrossoverBackground } from './crossoverTalent.js'

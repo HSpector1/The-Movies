@@ -88,11 +88,7 @@ describe('D-11.A — Full Custom creator mode', () => {
   function fullCustomCreate(name: string) {
     fireEvent.click(screen.getByTestId('creator-mode-full'))
     fireEvent.change(screen.getByTestId('talent-name'), { target: { value: name } })
-    for (let i = 0; i < 8 && !screen.queryByTestId('create-talent'); i++) {
-      const next = screen.queryByTestId('custom-next')
-      if (!next || (next as HTMLButtonElement).disabled) break
-      fireEvent.click(next)
-    }
+    fireEvent.click(within(screen.getByTestId('custom-stages')).getByRole('button', { name: 'Review' }))
   }
 
   it('offers both modes; Balanced is default, Full Custom is selectable', () => {

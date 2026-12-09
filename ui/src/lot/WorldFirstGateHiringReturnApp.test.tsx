@@ -364,6 +364,7 @@ describe('World-First Studio Gate talent handoff — App owner boundary', () => 
 
     fireEvent.click(screen.getByTestId('gate-app-open-hiring-exact'))
     await screen.findByTestId(`hiring-card-heading-${candidate.profile.id}`)
+    fireEvent.click(screen.getByTestId(`review-terms-${candidate.profile.id}`))
     fireEvent.click(
       screen.getByTestId(`hiring-sign-${candidate.profile.id}-${offer.termWeeks}`),
     )

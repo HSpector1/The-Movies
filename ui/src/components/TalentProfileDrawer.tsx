@@ -7,7 +7,7 @@
 // control that opened it — preserving the player's prior workflow context.
 
 import { useEffect, useRef } from 'react'
-import type { TalentProfile } from '../engine/adapter.ts'
+import { staffJobTitle, type TalentProfile } from '../engine/adapter.ts'
 import type { CareerImpactRow } from '../engine/careerImpact.ts'
 import { CareerImpactCard } from './CareerImpact.tsx'
 import { money } from '../format.ts'
@@ -114,7 +114,7 @@ export function TalentProfileDrawer({
               {profile.name}
             </strong>
             <div className="hint" data-testid="talent-profile-identity">
-              {profile.role.charAt(0).toUpperCase() + profile.role.slice(1)} · {primary?.label ?? ''}
+              {staffJobTitle(profile)} · {primary?.label ?? ''}
             </div>
           </div>
           <button type="button" className="ghost" data-testid="talent-profile-close" onClick={onClose}>

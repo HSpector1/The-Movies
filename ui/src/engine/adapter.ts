@@ -1,4 +1,4 @@
-import { buyerScriptConcepts } from '../../../src/core/index.ts'
+import { buyerScriptConcepts, isStudioSupportStaff } from '../../../src/core/index.ts'
 // ── Engine adapter — the ONE boundary crossing ───────────────────────────────
 // This is the ONLY module in the UI that imports the simulation core, and it does
 // so ONLY through the public surface `src/core/index.ts`. No UI component imports
@@ -91,6 +91,7 @@ import {
   // D-9 read-only talent summaries (the ONLY talent-ability surface the UI shows;
   // NEVER recompute from raw actual skills — always call these public functions).
   roleOVR,
+  scoutingReport,
   roleTier,
   projectFit,
   expectedPerformance,
@@ -1560,7 +1561,7 @@ export function toPlayerVisible(
 export function talentByRole(state: GameState, role: CreativeRole): PlayerVisibleTalent[] {
   const engaged = engagedTalentIds(state)
   return state.talent
-    .filter((t) => t.role === role)
+    .filter((t) => t.role === role && !isStudioSupportStaff(t))
     .map((t) => toPlayerVisible(t, engaged))
 }
 
@@ -1655,7 +1656,7 @@ export function assemblyAvailability(state: GameState): AssemblyAvailability {
     let n = 0
     for (const c of state.contracts) {
       const t = state.talent.find((x) => x.id === c.talentId)
-      if (t && t.role === role && !busy.has(t.id) && isContracted(state, t.id)) n++
+      if (t && t.role === role && !isStudioSupportStaff(t) && !busy.has(t.id) && isContracted(state, t.id)) n++
     }
     for (const t of state.talent) if (t.role === role && market.has(t.id) && !busy.has(t.id)) n++
     return n
@@ -2618,6 +2619,7 @@ export { foundingRunwayPreview, projectedWeeklyOverhead }
 // while a founding draft is open, so a per-offer runway pair would be a pair of identical
 // numbers; `founding-runway` (the aggregate projection) stays the runway surface.
 export { offerObligation }
+export { crossoverTalentInput, type CrossoverBackground, staffJobTitle, isStudioSupportStaff, STAFF_JOB_TITLES } from '../../../src/core/index.ts'
 
 // ── D-12 Sim to Next Event (contract §18) ──────────────────────────────────────
 // Advance week-by-week through the REAL engine (never editing the week number), stopping
@@ -4149,6 +4151,7 @@ export function employmentInfo(state: GameState, talentId: string): EmploymentIn
   const t = findTalent(state, talentId)
   const signable =
     status === 'freeAgent' ||
+    (status === 'availableFreelancer' && hiringMarketIds(state).includes(talentId)) ||
     (state.founding !== null && state.founding.applicantIds.includes(talentId) && c === undefined)
   const offerOptions = signable ? playerOfferOptions(state, talentId) : []
   const fee = status === 'availableFreelancer' && t ? freelancerFee(state, t) : null
@@ -4224,7 +4227,7 @@ export function foundingApplicantCards(state: GameState): EmploymentCard[] {
   if (f === null) return []
   return f.applicantIds.map((id) => employmentCard(state, id))
 }
-// The rotating hiring (contract) market — free agents + fresh signable talent.
+// All free agents eligible to sign a studio contract.
 export function hiringMarketCards(state: GameState): EmploymentCard[] {
   return hiringMarketIds(state).map((id) => employmentCard(state, id))
 }
@@ -4253,6 +4256,11 @@ export function gateHiringEligibleCards(state: GameState): EmploymentCard[] | nu
   const eligible: EmploymentCard[] = []
   const eligibleIds = new Set<string>()
   for (const card of market) {
+    const id = card.profile.id
+    const identities = state.talent.filter((talent) => talent.id === id)
+    // Duplicating an industry identity can also alter the one-film rotation. Check
+    // the backing identity before that rotation is allowed to omit a market row.
+    if (identities.length !== 1) return null
     const employment = card.employment
     if (
       employment.status !== 'freeAgent' ||
@@ -4264,14 +4272,11 @@ export function gateHiringEligibleCards(state: GameState): EmploymentCard[] | nu
     if (!Array.isArray(employment.offerOptions)) return null
     if (employment.offerOptions.length === 0) continue
 
-    const id = card.profile.id
-    const identities = state.talent.filter((talent) => talent.id === id)
     const marketMatches = market.filter((candidate) => candidate.profile.id === id)
     if (
       id.trim().length === 0 ||
       card.profile.name.trim().length === 0 ||
       !GATE_HIRING_ROLES.has(card.profile.role) ||
-      identities.length !== 1 ||
       marketMatches.length !== 1 ||
       eligibleIds.has(id)
     ) {
@@ -4606,7 +4611,7 @@ export function studioPool(state: GameState, role: CreativeRole): PlayerVisibleT
   if (!economyEngaged(state)) return talentByRole(state, role)
   const engaged = engagedTalentIds(state)
   return rosterTalent(state)
-    .filter((t) => t.role === role)
+    .filter((t) => t.role === role && !isStudioSupportStaff(t))
     .map((t) => toPlayerVisible(t, engaged))
 }
 export function freelancerPool(state: GameState, role: CreativeRole): FreelancerCandidate[] {
@@ -4614,7 +4619,7 @@ export function freelancerPool(state: GameState, role: CreativeRole): Freelancer
   const engaged = engagedTalentIds(state)
   return freelancerMarketIds(state)
     .map((id) => findTalent(state, id)!)
-    .filter((t) => t.role === role)
+    .filter((t) => t.role === role && !isStudioSupportStaff(t))
     .map((t) => ({ talent: toPlayerVisible(t, engaged), fee: freelancerFee(state, t) }))
 }
 // The per-assignment cost of a chosen talent: 0 if contracted (payroll), else the
@@ -4694,6 +4699,7 @@ export type TalentProfile = {
   disciplines: DisciplineSummary[] // all four, primary first-flagged
   // perceived genre experience per (discipline, genre) — the primary discipline's
   // row is the most relevant; all four are provided for the profile view.
+  scouting: ReturnType<typeof scoutingReport>
   genreExperience: Record<Discipline, GenreExperienceCell[]>
   // RULING B (2026-07-26): CAPABILITY vs credited CAREER IDENTITY. A discipline with a
   // usable OVR (≥ CAPABILITY_OVR_MIN) but NO credits (workHistory === 0) is "Capable but
@@ -4755,6 +4761,7 @@ export function toTalentProfile(
     workEthic: t.workEthic,
     workEthicLabel: workEthicLabel(t.workEthic),
     disciplines: (t.role === 'scientist' ? PERSON_DISCIPLINE_ORDER : DISCIPLINE_ORDER).map((d) => disciplineSummary(t, d, seed, primary)),
+    scouting: scoutingReport(t, seed),
     genreExperience: genreExp,
     careerIdentity: careerIdentity(t), // RULING B: capability vs credited identity
   }
@@ -5087,7 +5094,7 @@ export function fitComparison(
 // The ids of the talent pool whose PRIMARY role matches a discipline (the natural
 // candidates), plus a helper to get EVERY talent id (for cross-role consideration).
 export function primaryPoolIds(state: GameState, discipline: Discipline): string[] {
-  return state.talent.filter((t) => ROLE_TO_DISCIPLINE[t.role] === discipline).map((t) => t.id)
+  return state.talent.filter((t) => !isStudioSupportStaff(t) && ROLE_TO_DISCIPLINE[t.role] === discipline).map((t) => t.id)
 }
 export function allTalentIds(state: GameState): string[] {
   return state.talent.map((t) => t.id)

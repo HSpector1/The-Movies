@@ -961,7 +961,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 74,
+          "const": 75,
           "type": "integer"
         },
         "stateDigest": {
@@ -1078,7 +1078,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 74,
+          "const": 75,
           "type": "integer"
         },
         "stateDigest": {
@@ -1175,7 +1175,8 @@
             "acceptRightsOffer",
             "rejectRightsOffer",
             "withdrawRightsOffer",
-            "submitEstateBid"
+            "submitEstateBid",
+            "createCrossoverTalent"
           ],
           "type": "string"
         },
@@ -1220,6 +1221,9 @@
     "StudioBridgeIntentPayload": {
       "additionalProperties": false,
       "properties": {
+        "crossover": {
+          "$ref": "#/$defs/StudioCrossoverDraft"
+        },
         "intentId": {
           "minLength": 1,
           "type": "string"
@@ -1639,7 +1643,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 74,
+          "const": 75,
           "type": "integer"
         },
         "stateDigest": {
@@ -1718,7 +1722,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 74,
+          "const": 75,
           "type": "integer"
         },
         "stateDigest": {
@@ -2062,7 +2066,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 74,
+          "const": 75,
           "type": "integer"
         },
         "stateDigest": {
@@ -4850,6 +4854,42 @@
       ],
       "type": "object",
       "x-csharp-name": "StudioContractQuoteSnapshot"
+    },
+    "StudioCrossoverDraft": {
+      "additionalProperties": false,
+      "properties": {
+        "age": {
+          "maximum": 70,
+          "minimum": 18,
+          "type": "integer"
+        },
+        "background": {
+          "enum": [
+            "wrestling",
+            "football",
+            "music",
+            "stage"
+          ],
+          "type": "string"
+        },
+        "fame": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "age",
+        "background",
+        "fame",
+        "name"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioCrossoverDraft"
     },
     "StudioDevelopmentAttentionSnapshot": {
       "additionalProperties": false,
@@ -15179,6 +15219,9 @@
           },
           "type": "array"
         },
+        "scouting": {
+          "$ref": "#/$defs/StudioStaffScoutingSnapshot"
+        },
         "specialties": {
           "items": {
             "$ref": "#/$defs/StudioPersonSpecialtySnapshot"
@@ -15252,6 +15295,7 @@
         "professionCareer",
         "professionLabel",
         "promises",
+        "scouting",
         "specialties",
         "specialtyLine",
         "starPower",
@@ -20979,6 +21023,58 @@
       "type": "object",
       "x-csharp-name": "StudioScheduleShootingTakeCommand"
     },
+    "StudioScoutedAttribute": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "label": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "rating": {
+          "maximum": 99,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "rating"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioScoutedAttribute"
+    },
+    "StudioScoutedGenre": {
+      "additionalProperties": false,
+      "properties": {
+        "genre": {
+          "enum": [
+            "comedy",
+            "drama",
+            "crime",
+            "romance",
+            "horror",
+            "adventure"
+          ],
+          "type": "string"
+        },
+        "rating": {
+          "maximum": 99,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "genre",
+        "rating"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioScoutedGenre"
+    },
     "StudioScriptAcceptCardSnapshot": {
       "additionalProperties": false,
       "properties": {
@@ -21681,6 +21777,54 @@
       ],
       "type": "object",
       "x-csharp-name": "StudioSetupRecipeAction"
+    },
+    "StudioStaffScoutingSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "attributes": {
+          "items": {
+            "$ref": "#/$defs/StudioScoutedAttribute"
+          },
+          "type": "array"
+        },
+        "beauty": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "genres": {
+          "items": {
+            "$ref": "#/$defs/StudioScoutedGenre"
+          },
+          "type": "array"
+        },
+        "originLabel": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "attributes",
+        "beauty",
+        "genres",
+        "originLabel"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioStaffScoutingSnapshot"
     },
     "StudioStageLogisticsCueSnapshot": {
       "additionalProperties": false,
@@ -23846,7 +23990,7 @@
       "x-csharp-name": "StudioWrapReceiptSnapshot"
     }
   },
-  "$id": "urn:project-studio:bridge:protocol-4:projection-74",
+  "$id": "urn:project-studio:bridge:protocol-4:projection-75",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Canonical wire contract owned by the authoritative TypeScript runtime.",
   "oneOf": [
@@ -23905,7 +24049,7 @@
   "title": "Project Studio TypeScript to Unity Bridge",
   "x-project-studio": {
     "contractId": "project-studio-current-game-unity-bridge",
-    "projectionVersion": 74,
+    "projectionVersion": 75,
     "protocolVersion": 4,
     "routes": {
       "campaignExport": "GET /campaigns/export",

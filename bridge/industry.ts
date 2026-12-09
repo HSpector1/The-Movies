@@ -1,3 +1,4 @@
+import { staffJobTitle } from '../src/core/staffJobs.ts'
 import { buyerScriptConcepts } from '../src/core/continuedScripts.ts'
 import {paidReportsPage} from './paidReports.ts'
 import {franchisesPage} from './franchises.ts'
@@ -89,7 +90,7 @@ function indexFor(state:GameState):Index {
   // P14A.3: the PUBLIC world-route case facts join the row — the open-case status line and
   // the reference that opens that exact case, both null unless a case is open, and neither
   // carrying a figure of any kind. The presence set is reused, never rebuilt per person.
-  for(const t of state.talent){const owner=employer.get(t.id)??null;const route=personWorldRoute(state,t.id,onLot.has(t.id));const lifecycle=personLifecycle(state,t),career=personCareer(state,t);const person:Person={careerStatus:career.status,careerLine:career.line,professionRetiredWeek:career.professionRetirements.at(-1)?.retiredWeek??null,industryRetiredWeek:career.industryRetiredWeek,lastProfessionChangeWeek:career.lastChange?.week??null,lifecycleStatus:lifecycle.status,lifecycleLine:lifecycle.line,retiredWeek:lifecycle.retiredWeek,talentId:t.id,name:t.name,roleLabel:t.role==='craft'?'Crew':t.role[0]!.toUpperCase()+t.role.slice(1),employerStudioId:owner,employerName:owner?names.get(owner)??null:null,
+  for(const t of state.talent){const owner=employer.get(t.id)??null;const route=personWorldRoute(state,t.id,onLot.has(t.id));const lifecycle=personLifecycle(state,t),career=personCareer(state,t);const person:Person={careerStatus:career.status,careerLine:career.line,professionRetiredWeek:career.professionRetirements.at(-1)?.retiredWeek??null,industryRetiredWeek:career.industryRetiredWeek,lastProfessionChangeWeek:career.lastChange?.week??null,lifecycleStatus:lifecycle.status,lifecycleLine:lifecycle.line,retiredWeek:lifecycle.retiredWeek,talentId:t.id,name:t.name,roleLabel:staffJobTitle(t),employerStudioId:owner,employerName:owner?names.get(owner)??null:null,
     employmentLabel:owner?`Studio: ${names.get(owner)}`:'No exclusive studio contract',creditCount:filmsByPerson.get(t.id)?.length??0,onPlayerLot:onLot.has(t.id),
     caseStatusLine:route.statusLine,caseRef:route.caseRef,
     notice:'Credits establish work on a film. They do not establish historical employment. Current employer is read from the present contract.'};people.set(t.id,person);if(owner)append(roster,owner,person)}

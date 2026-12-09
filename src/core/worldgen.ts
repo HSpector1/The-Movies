@@ -48,6 +48,7 @@
 // concepts. Zero-padded to 2 digits (max block is 28 actors → indices 00..27).
 // Ids are unique by construction; names/titles may collide harmlessly (id is key).
 
+import { supportJob } from './staffJobs.js'
 import { initialTechnology } from './technology.js'
 import { withResearchFoundation } from './researchPeople.js'
 import { clamp } from './math.js'
@@ -165,6 +166,13 @@ export function salaryCurve(talent: Talent): number {
   const primaryDiscipline = ROLE_TO_DISCIPLINE[talent.role]
   const primaryOVR = roleOVR(talent, primaryDiscipline)
   const s = primaryOVR / 100
+  const trade = supportJob(talent)
+  if (trade) {
+    // Anchor a lot trade's annual wage to craft ability. offerForTalent applies the same
+    // term, age and scarcity factors as other staff when it converts this basis to annual pay.
+    const base = trade === 'Cleaner' ? 30_000 : 45_000
+    return (base + 30_000 * s) / TUNING.CONTRACT_ANNUAL_MULT
+  }
   const f = talent.fame / 100
   return TUNING.SALARY_BASE + TUNING.SALARY_SKILL_COEF * s * s + TUNING.SALARY_FAME_COEF * f * f
 }

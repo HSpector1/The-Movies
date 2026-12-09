@@ -74,18 +74,19 @@ describe('World-First Gate → focused Hiring', () => {
     expect(document.activeElement).toBe(screen.getByTestId('hiring-contract-heading'))
   })
 
-  it('falls back for the known Hiring/freelancer overlap row with no contract offers', () => {
+  it('falls back for the dual-eligible freelancer, who may sign via the market but cannot be a Gate visitor', () => {
     const state = newFoundedGame('gate-hiring-overlap-0')
     const overlap = hiringMarketCards(state).find(
       (card) =>
         card.employment.status === 'availableFreelancer' &&
-        card.employment.offerOptions.length === 0,
+        card.employment.offerOptions.length > 0,
     )
     if (overlap === undefined) throw new Error('Frozen overlap fixture no longer exposes its row')
 
     render(<HiringHarness initialState={state} focusTalentId={overlap.profile.id} />)
 
     expect(screen.getByTestId(`hiring-card-${overlap.profile.id}`)).toBeInTheDocument()
+    expect(screen.getByTestId(`freelancer-card-${overlap.profile.id}`)).toBeInTheDocument()
     expect(document.activeElement).toBe(screen.getByTestId('hiring-contract-heading'))
   })
 
@@ -125,6 +126,7 @@ describe('World-First Gate → focused Hiring', () => {
       screen.getByTestId(`hiring-card-heading-${candidate.profile.id}`),
     )
 
+    fireEvent.click(screen.getByTestId(`review-terms-${candidate.profile.id}`))
     fireEvent.click(screen.getByTestId(`hiring-sign-${candidate.profile.id}-${offer.termWeeks}`))
 
     expect(screen.queryByTestId(`hiring-card-${candidate.profile.id}`)).not.toBeInTheDocument()
@@ -154,6 +156,7 @@ describe('World-First Gate → focused Hiring', () => {
         focusTalentId={candidate.profile.id}
       />,
     )
+    fireEvent.click(screen.getByTestId(`review-terms-${candidate.profile.id}`))
     const sign = screen.getByTestId(`hiring-sign-${candidate.profile.id}-${offer.termWeeks}`)
     sign.focus()
     fireEvent.click(sign)

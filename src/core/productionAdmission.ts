@@ -1,3 +1,4 @@
+import { isStudioSupportStaff } from './staffJobs.js'
 import { screenplayFactsMatch } from './scriptDevelopment.js'
 import type {
   CastingSession,
@@ -87,6 +88,9 @@ export function requireTalent<T extends AssignmentPerson>(
 }
 
 function requireRole(person: AssignmentPerson, role: CreativeRole, label: string): void {
+  if (isStudioSupportStaff(person)) {
+    throw new Error(`applyActions: ${label} cannot assign lot staff "${person.id}" to a film role`)
+  }
   const discipline = ROLE_DISCIPLINE[role]
   if (person.skills[discipline] === undefined) {
     throw new Error(

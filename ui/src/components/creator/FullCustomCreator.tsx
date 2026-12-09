@@ -505,13 +505,16 @@ export function FullCustomCreator({
         {/* Stage indicator. */}
         <div className="steps" data-testid="custom-stages">
           {STAGE_ORDER.map((s) => (
-            <span
+            <button type="button"
               key={s}
+              disabled={s !== 'identity' && !draft.name.trim()}
+              aria-current={s === stage ? 'step' : undefined}
+              onClick={() => go(s)}
               className={`step${s === stage ? ' active' : ''}${STAGE_ORDER.indexOf(s) < stageIdx ? ' done' : ''}`}
               data-testid={`custom-stage-${s}`}
             >
               {STAGE_LABELS[s]}
-            </span>
+            </button>
           ))}
         </div>
 

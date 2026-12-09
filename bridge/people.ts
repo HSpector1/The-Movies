@@ -23,6 +23,7 @@
 //     morale/relationship/training invention (REQ-019/040);
 //   * returned data is freshly built per call (no reference into GameState).
 
+import { staffJobTitle } from '../src/core/staffJobs.ts'
 import {
   capableButUnprovenLabels,
   careerIdentityLabel,
@@ -210,6 +211,7 @@ export type BridgePersonProfileSnapshot = {
   genreExperience: BridgePersonSpecialtySnapshot[]
   specialties: BridgePersonSpecialtySnapshot[]
   specialtyLine: string
+  scouting: TalentProfile['scouting']
   workEthic: number
   workEthicLabel: string
   workEthicEffect: string
@@ -313,13 +315,6 @@ export const POTENTIAL_NOTICE =
 export const OVR_DEFINITION =
   'Perceived craft summary for one discipline — not Movie Quality, not role fit, not potential, not fame.'
 
-const PROFESSION_LABEL: Record<CreativeRole, string> = {
-  actor: 'Actor',
-  director: 'Director',
-  writer: 'Writer',
-  craft: 'Craft',
-  scientist: 'Scientist',
-}
 const DISCIPLINE_LABEL: Record<Discipline, string> = {
   acting: 'Acting',
   writing: 'Writing',
@@ -515,7 +510,7 @@ function buildProfile(
     name: talent.name,
     nameShared: input.nameShared,
     profession: talent.role,
-    professionLabel: PROFESSION_LABEL[talent.role],
+    professionLabel: staffJobTitle(talent),
     primaryDiscipline: primary,
     age: talent.age,
     authored: talent.authored,
@@ -536,6 +531,7 @@ function buildProfile(
     ),
     specialties,
     specialtyLine,
+    scouting: profile.scouting,
     workEthic: talent.workEthic,
     workEthicLabel: profile.workEthicLabel,
     workEthicEffect: WORK_ETHIC_EFFECT,

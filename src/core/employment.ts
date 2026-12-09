@@ -1,3 +1,4 @@
+import { isStudioSupportStaff } from './staffJobs.js'
 import { buyerScriptDevelopment, buyerScriptConcepts } from './continuedScripts.js'
 import { productionCompanyTalentIds } from './productionPeople.js'
 import { reservedCameoTalentIds } from './cameo.js'
@@ -403,10 +404,10 @@ export function assignmentProjectCost(state: GameState, talentId: string): numbe
 // The "signable universe": talent neither contracted nor engaged in a production.
 // P14C.2a (773 D11): nor finishing their commitments, nor retired from the profession.
 // An ANNOUNCED person stays in it; the term cap then decides what may bind them.
-function signableUniverse(state: GameState): Talent[] {
+function signableUniverse(state: GameState, week = state.market.tick): Talent[] {
   const busy = busyTalentIds(state)
   const withdrawn = withdrawnPersonIds(state)
-  return state.talent.filter((t) => !busy.has(t.id) && !withdrawn.has(t.id) && !isContracted(state, t.id) && rivalEmployment(state,t.id,state.market.tick) === null)
+  return state.talent.filter((t) => !busy.has(t.id) && !withdrawn.has(t.id) && !isContracted(state, t.id, week) && rivalEmployment(state, t.id, week) === null)
 }
 
 // Deterministic without-replacement sample of `n` ids from `pool`, drawing from
@@ -434,47 +435,20 @@ function marketEpoch(week: number): number {
 export function freelancerMarketIds(state: GameState, week: number = state.market.tick): string[] {
   if (state.founding !== null) return []
   const epoch = marketEpoch(week)
-  const pool = signableUniverse(state).filter(t => t.role !== 'scientist')
+  const pool = signableUniverse(state).filter(t => t.role !== 'scientist' && !isStudioSupportStaff(t))
   const s = stream(state.seed, 'hiring', `freelancers-${epoch}`)
   return sampleIds(pool, TUNING.HIRING_FREELANCER_MARKET_SIZE, s)
 }
 
-// The rotating hiring (contract) market: free agents (always signable) FIRST, then
-// a deterministic fresh subset of the signable universe, deduped and capped.
+/** Every available person can receive a studio contract. Former employees retain their
+ * stored listing order. The founding recruitment budget uses its own applicant list. */
 export function hiringMarketIds(state: GameState, week: number = state.market.tick): string[] {
-  const out: string[] = []
-  const seen = new Set<string>()
-  // P14C.2a (773 trap 2): `freeAgents` is read FIRST and outside `signableUniverse`,
-  // and a person whose contract expired into retirement sits in it. Filter here too.
-  const withdrawn = withdrawnPersonIds(state)
-  // free agents first (former employees), in stored order
-  for (const id of state.freeAgents) {
-    if (!seen.has(id) && !withdrawn.has(id) && !isContracted(state, id) && rivalEmployment(state,id,week) === null) {
-      seen.add(id)
-      out.push(id)
-    }
-  }
-  const epoch = marketEpoch(week)
-  const universe = signableUniverse(state)
-  // The Core Scientist is visible without displacing the accepted film hiring
-  // rotation. Employment still passes through this one canonical market gate.
-  const pool = universe.filter((t) => t.role !== 'scientist' && !seen.has(t.id))
-  const s = stream(state.seed, 'hiring', `market-${epoch}`)
-  for (const id of sampleIds(pool, TUNING.HIRING_MARKET_SIZE, s)) {
-    if (!seen.has(id)) {
-      seen.add(id)
-      out.push(id)
-    }
-  }
-  for (const person of universe) {
-    if (person.role === 'scientist' && !seen.has(person.id)) out.push(person.id)
-  }
-  // P14C.2a (777 §7 amendment A1): this listing is the player's signability gate, so a
-  // person no catalogue term may lawfully bind (an announced person with fewer than
-  // `CONTRACT_MIN_WEEKS` left before the effective week) is POST-FILTERED out. The
-  // sampling above is untouched, so everyone else's rotation stays byte-identical and
-  // the listing may hold fewer than `HIRING_MARKET_SIZE` rows.
-  return out.filter((id) => contractEndRefusal(state, id, week + TUNING.CONTRACT_MIN_WEEKS) === null)
+  if (state.founding !== null || (state.hollywood && terminalWeekOf(state).has(state.hollywood.playerStudioId))) return []
+  const endWeek = week + TUNING.CONTRACT_MIN_WEEKS
+  const eligible = new Set(signableUniverse(state, week)
+    .filter(person => contractEndRefusal(state, person.id, endWeek) === null)
+    .map(person => person.id))
+  return [...new Set([...state.freeAgents.filter(id => eligible.has(id)), ...eligible])]
 }
 
 // ── employment status (D-11.1) — first-match priority, derived ────────────────

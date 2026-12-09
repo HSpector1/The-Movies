@@ -14,6 +14,7 @@ import { describe, it, expect, afterEach } from 'vitest'
 import { render, screen, within, cleanup, fireEvent } from '@testing-library/react'
 import { generateWorld } from '../../../src/core/index.ts'
 import type { Talent as CoreTalent } from '../../../src/core/index.ts'
+import { newFoundedGame } from '../test/founding.ts'
 import { TalentHub } from './TalentHub.tsx'
 import {
   newGame,
@@ -22,6 +23,7 @@ import {
   fitComparison,
   crossRoleAssessment,
   primaryPoolIds,
+  staffJobTitle,
   roleOVR,
   DISCIPLINES,
 } from '../engine/adapter.ts'
@@ -319,4 +321,16 @@ describe('talent hub: rendering', () => {
     fireEvent.change(screen.getByTestId('hub-fit-discipline'), { target: { value: 'directing' } })
     expect(screen.getByTestId('hub-crossrole-note').textContent ?? '').toMatch(/Unproven|track record/)
   })
+})
+
+
+it('identifies lot trades separately from film crew in the Hub and its fit comparison', () => {
+  const state = newFoundedGame('hub-lot-trades')
+  const builder = talentHubRoster(state).find((person) => staffJobTitle(person) === 'Builder')!
+  expect(primaryPoolIds(state, 'craft')).not.toContain(builder.id)
+  render(<TalentHub state={state} onBack={() => {}} />)
+  const row = screen.getByTestId(`hub-talent-${builder.id}`)
+  expect(row).toHaveTextContent('Builder')
+  fireEvent.click(row)
+  expect(screen.queryByTestId('hub-fit-concept')).toBeNull()
 })

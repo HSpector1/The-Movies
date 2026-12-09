@@ -215,9 +215,9 @@ function marketQuery(sessionId: string, targetId: string | null, page = 0, histo
 
 describe('group 1: PROJECTION_VERSION 46 / schema / view market / converted law', () => {
   it('PROJECTION_VERSION is 46; the schema $id and x-project-studio.projectionVersion move with it', () => {
-    expect(PROJECTION_VERSION).toBe(74)
-    expect(BRIDGE_SCHEMA.$id).toBe(`urn:project-studio:bridge:protocol-${String(PROTOCOL_VERSION)}:projection-74`)
-    expect(BRIDGE_SCHEMA['x-project-studio'].projectionVersion).toBe(74)
+    expect(PROJECTION_VERSION).toBe(75)
+    expect(BRIDGE_SCHEMA.$id).toBe(`urn:project-studio:bridge:protocol-${String(PROTOCOL_VERSION)}:projection-75`)
+    expect(BRIDGE_SCHEMA['x-project-studio'].projectionVersion).toBe(75)
   })
 
   it('a view:"market" industry request validates against the wire schema, and marketPage answers it', () => {
@@ -286,7 +286,8 @@ describe('group 2: buckets — one bucket per case, fixed order, paged closed', 
     expect(page0.cases.closed.rows.length).toBe(Math.min(24, MARKET_CLOSED_PAGE_SIZE))
     expect(page0.cases.renewalWindow).toEqual([])
     expect(page0.cases.settling).toEqual([])
-    expect(page0.cases.freeAgents).toEqual([]) // no released/expired subject re-enters the market same-week in this fixture
+    expect(new Set(page0.cases.freeAgents.map(row => row.talentId))).toEqual(new Set(hiringMarketIds(state)))
+    for (const row of page0.cases.freeAgents) expect(activeContract(state, row.talentId)).toBeUndefined()
 
     if (24 > MARKET_CLOSED_PAGE_SIZE) {
       const page1 = marketPage(state, { view: 'market', targetId: null, page: 1 })
@@ -301,24 +302,8 @@ describe('group 2: buckets — one bucket per case, fixed order, paged closed', 
   })
 
   it('free agents: role in the fixed discipline order, then ask descending (equal-ask secondary key not exercised — see header premise)', () => {
-    // The plan scopes this bucket to people in `state.freeAgents` whose
-    // `marketEligibility` reads free-agent-signable at the read week — a
-    // generated week-0 world starts with `state.freeAgents = []` (header
-    // premise), so this fixture POPULATES the pool the way the engine itself
-    // does: sign two actors and one writer, then early-release all three
-    // (D-11.9), which the engine appends to `state.freeAgents` on release.
-    // 'p14a2-bridge-buckets-free-agents' (the original seed) has zero writers
-    // in the week-0 hiring market on this worldgen — probed empirically
-    // (disposable vite-node script against p13aGeneratedStudio/hiringMarketIds,
-    // no invented data) that '-v2' clears the bar (5 actors, 2 writers).
-    // hiringMarketIds re-samples the rotating market FRESH against the live
-    // signable universe (D-11.14): signing one person shrinks that universe and
-    // can shift the deterministic draw for the rest. So each pick below is made
-    // from a FRESH read of hiringMarketIds against the state as it stands right
-    // before that person's own signContract — never a list pre-computed once
-    // against the original world and then batch-applied, which on THIS seed
-    // was tried first and demonstrated throwing D-11.14 on the second signing
-    // (the shrunk universe re-samples a different set; see evidence 10b).
+    // Release three employees into the wider market and compare their order with the
+    // newly available people who have never held a contract.
     let state = p13aGeneratedStudio('p14a2-bridge-buckets-free-agents-v2')
     const actorIds: string[] = []
     for (let i = 0; i < 2; i++) {
@@ -353,12 +338,13 @@ describe('group 2: buckets — one bucket per case, fixed order, paged closed', 
     // NOT YET EXISTING: marketPage — this test's RED cause.
     const page = marketPage(state, { view: 'market', targetId: null })
     const rows = page.cases.freeAgents as Array<{ talentId: string; annualSalary: number; signable: boolean }>
-    // The pool holds exactly the three people this fixture released: role in
-    // the fixed discipline order (acting before writing), then ask descending
-    // within one role.
-    expect(rows.map((r) => r.talentId)).toEqual([higher, lower, writerId])
+    expect(new Set(rows.map(row => row.talentId))).toEqual(new Set(hiringMarketIds(state)))
+    expect(rows.filter(row => [higher, lower, writerId].includes(row.talentId)).map(row => row.talentId))
+      .toEqual([higher, lower, writerId])
     expect(PERSON_DISCIPLINE_ORDER.indexOf(ROLE_TO_DISCIPLINE.actor)).toBeLessThan(PERSON_DISCIPLINE_ORDER.indexOf(ROLE_TO_DISCIPLINE.writer))
-    expect(rows.every((r) => r.signable === true)).toBe(true)
+    for (const row of rows) {
+      expect(row.signable).toBe(playerOffer(state, row.talentId, 52).signingBonus <= state.studio.cash)
+    }
     // The ask is re-derived at the read week through playerOffer, and the row
     // carries the EXISTING 'signContract' hiring path — no new intent kind.
     const conversion = castingDraftToEngine(state, { kind: 'signActor', signTalentId: higher, signTermWeeks: 52 } as never)

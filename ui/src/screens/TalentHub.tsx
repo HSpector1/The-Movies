@@ -37,6 +37,8 @@ import {
   careerIdentityLabel,
   capableButUnprovenLabels,
   primaryPoolIds,
+  isStudioSupportStaff,
+  staffJobTitle,
   DISCIPLINES,
   DISCIPLINE_LABEL,
   CAST_SLOTS,
@@ -151,7 +153,7 @@ function RosterCard({ t, onOpen }: { t: TalentProfile; onOpen: (id: string) => v
             </span>
           )}
         </span>
-        <span className="badge">{DISCIPLINE_LABEL[t.primaryDiscipline]}</span>
+        <span className="badge">{isStudioSupportStaff(t) ? staffJobTitle(t) : DISCIPLINE_LABEL[t.primaryDiscipline]}</span>
       </div>
 
       {/* RULING B: credited career identity vs capable-but-unproven (roster summary). */}
@@ -406,7 +408,7 @@ function ProfileView({
       <GenreExperiencePanel profile={profile} />
 
       {/* Project Fit comparison + cross-role consideration. */}
-      <FitComparisonPanel state={state} profile={profile} />
+      {!isStudioSupportStaff(profile) && <FitComparisonPanel state={state} profile={profile} />}
     </div>
   )
 }

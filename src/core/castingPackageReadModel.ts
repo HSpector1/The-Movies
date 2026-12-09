@@ -1,3 +1,4 @@
+import { isStudioSupportStaff, staffJobTitle, supportJob } from './staffJobs.js'
 import { buyerScriptConcepts } from './continuedScripts.js'
 // ── Casting Package V1 — the role-first package-assembly projection ─────────
 // Pure projection over GameState for a Ready screenplay's package assembly: one
@@ -518,7 +519,7 @@ function buildPool(
   // out-of-market idle talent (F4 — the hiring market's job) remain omitted.
   const busy = busyTalentIds(state)
   const eligibleIds = state.talent
-    .filter((t) => t.role === requiredRole)
+    .filter((t) => t.role === requiredRole && !isStudioSupportStaff(t))
     .filter((t) => {
       if (t.id === writerId) return false
       if (busy.has(t.id)) return true
@@ -608,32 +609,30 @@ function contractOfferView(offer: ContractOffer): ContractOfferView {
   }
 }
 
-/**
- * Every currently signable person — free agents first (always signable),
- * then the rotating hiring-market sample — with the exact D-11.6 contract
- * economics per published term. Deterministic order: the employment module's
- * own ordering (free agents, then the epoch sample), never re-sorted.
- */
+/** Published offers for the entire eligible contract market, at the current week's prices. */
 export function hiringMarketView(state: GameState): HiringCandidateView[] {
-  const freeAgents = new Set(state.freeAgents)
+  const freelancers = new Set(freelancerMarketIds(state))
   return hiringMarketIds(state).map((talentId) => {
     const talent = requireTalent(state, talentId)
     const discipline = ROLE_TO_DISCIPLINE[talent.role]
     // P17 Shape A (cameo contract §4 "disclose it to the new employer"): a freelancer's reserved guest weeks.
+    const job = supportJob(talent)
     const reserved = reservedGuestWeeks(state.cameos, talentId)
     const reservedNote = reserved.length === 0 ? '' : ` — reserved for a guest appearance in week ${reserved.join(', ')} (the booking survives a new contract)`
     return {
       talentId,
       name: talent.name,
-      professionLabel: PROFESSION_LABEL[talent.role],
+      professionLabel: staffJobTitle(talent),
       role: talent.role,
       ovr: roleOVR(talent, discipline),
       starPower: talent.fame,
       genreExperienceLabel: `Work history: ${workHistoryCount(talent, discipline)} picture(s)`,
-      kind: freeAgents.has(talentId) ? 'free-agent' : 'hiring-market',
-      availabilityLabel: (freeAgents.has(talentId)
-        ? 'Free agent — immediately signable'
-        : 'In the hiring market — requires a contract before casting') + reservedNote,
+      kind: 'free-agent',
+      availabilityLabel: job === 'Cleaner'
+        ? 'Available to maintain idle shooting sets'
+        : job === 'Builder'
+          ? 'Available to restore damaged idle sets'
+          : (freelancers.has(talentId) ? 'Available for a contract or one film' : 'Available for a studio contract') + reservedNote,
       offers: playerOfferOptions(state, talentId).map(contractOfferView),
     }
   })

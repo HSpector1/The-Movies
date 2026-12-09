@@ -14,6 +14,7 @@ import {
   type InferSchema,
   type JsonSchema,
 } from './dsl.ts'
+import { CROSSOVER_BACKGROUNDS } from '../../src/core/crossoverTalent.js'
 import {StudioBridgeIntentOption} from './intent-schema.ts'
 export {AVAILABLE_INTENT_KINDS} from './intent-schema.ts'
 import {industryDefinitions,StudioIndustryProjection,StudioRightSubject,StudioRightsInstrument,StudioRightsSubjectLicence,StudioTelevisionCancellation,StudioTelevisionSettlement} from './industry-schema.ts'
@@ -323,7 +324,7 @@ export const PROTOCOL_VERSION = 4 as const
 // Projection72 (M5.1): the player television page carries the property, roster and sound-chain choices from tvCommissionChoices.
 // Projection 73 adds native campaign print import and export. The portable file remains the engine save.
 // M8 exposes the player-owned release autopsy retained in Save51.
-export const PROJECTION_VERSION = 74 as const
+export const PROJECTION_VERSION = 75 as const
 
 const nonEmptyText = () => text({ minLength: 1 })
 const nonNegativeInteger = () => integer({ minimum: 0 })
@@ -1624,10 +1625,8 @@ const StudioContractOfferSnapshot = object('StudioContractOfferSnapshot', {
 })
 
 /**
- * P05A.3 §8/§11 — one signable person from the authoritative hiring market
- * (free agents first, then the rotating epoch sample). A hiring candidate is
- * NOT castable until a contract is accepted — the `kind` says which side of
- * that line they stand on.
+ * An eligible contract candidate. One-film availability is separately published by
+ * the freelancer market. Older snapshots may still carry the hiring-market kind.
  */
 const StudioHiringCandidateSnapshot = object('StudioHiringCandidateSnapshot', {
   talentId: nonEmptyText(),
@@ -3186,7 +3185,19 @@ const StudioPersonAlumni = object('StudioPersonAlumni', {
   lastEmployer: nullable(reference('StudioAlumniEmployer', StudioAlumniEmployer)),
   filmographyRef: reference('StudioAlumniFilmographyRef', StudioAlumniFilmographyRef), employmentRef: reference('StudioAlumniEmploymentRef', StudioAlumniEmploymentRef),
 })
+const StudioScoutedAttribute = object('StudioScoutedAttribute', {
+  key: nonEmptyText(), label: nonEmptyText(), rating: integer({ minimum: 1, maximum: 99 }),
+})
+const StudioScoutedGenre = object('StudioScoutedGenre', {
+  genre: genreEnum(), rating: integer({ minimum: 1, maximum: 99 }),
+})
+const StudioStaffScoutingSnapshot = object('StudioStaffScoutingSnapshot', {
+  originLabel: nullable(nonEmptyText()), beauty: nullable(integer({ minimum: 0, maximum: 100 })),
+  attributes: array(reference('StudioScoutedAttribute', StudioScoutedAttribute)),
+  genres: array(reference('StudioScoutedGenre', StudioScoutedGenre)),
+})
 const StudioPersonProfileSnapshot = object('StudioPersonProfileSnapshot', {
+  scouting: reference('StudioStaffScoutingSnapshot', StudioStaffScoutingSnapshot),
   lifecycle: reference('StudioPersonLifecycle', StudioPersonLifecycle),
   professionCareer: reference('StudioPersonCareer', StudioPersonCareer),
   alumni: nullable(reference('StudioPersonAlumni', StudioPersonAlumni)),
@@ -3725,8 +3736,16 @@ const StudioBridgeMetrics = object('StudioBridgeMetrics', {
   serializationMs: number({ minimum: 0 }),
 })
 
+const StudioCrossoverDraft = object('StudioCrossoverDraft', {
+  name: nonEmptyText(),
+  age: integer({ minimum: 18, maximum: 70 }),
+  fame: integer({ minimum: 0, maximum: 100 }),
+  background: enumeration(CROSSOVER_BACKGROUNDS),
+})
+
 const StudioBridgeIntentPayload = object('StudioBridgeIntentPayload', {
   intentId: nonEmptyText(),
+  crossover: optional(reference('StudioCrossoverDraft', StudioCrossoverDraft)),
 })
 
 const StudioBridgeIntentRequest = object('StudioBridgeIntentRequest', {
@@ -4094,6 +4113,9 @@ const definitions = {
   StudioAlumniEmployer,
   StudioAlumniFilmographyRef,
   StudioAlumniEmploymentRef,
+  StudioScoutedAttribute,
+  StudioScoutedGenre,
+  StudioStaffScoutingSnapshot,
   StudioPersonProfileSnapshot,
   StudioRosterOvrSnapshot,
   StudioRosterRowSnapshot,
@@ -4129,6 +4151,7 @@ const definitions = {
   StudioBridgeIntentOption,
   StudioSavedSlotSnapshot,
   StudioBridgeMetrics,
+  StudioCrossoverDraft,
   StudioBridgeIntentPayload,
   StudioBridgeIntentRequest,
   StudioBridgeControlRequest,

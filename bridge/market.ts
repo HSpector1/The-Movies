@@ -1,9 +1,10 @@
+import { staffJobTitle } from '../src/core/staffJobs.ts'
 // P14A.2 — the Talent Market WORKSPACE read model (projection 43).
 //
 // READ MODELS over the landed A.1 law (`e575fc1`/`562cdf2`) and nothing else: no engine
 // law, no new intent kind, Save V28 unchanged, nothing persisted. Every fact below is
 // DERIVED at the read week from the engine's own public entries — `caseForTalent`,
-// `caseDisclosure` (through `marketCaseProjection`), `marketEligibility`, `playerOffer`
+// `caseDisclosure` (through `marketCaseProjection`), `hiringMarketIds`, `playerOffer`
 // and the P12 employment rows — and every private figure stays behind A.1's disclosure:
 // a competing proposal's tier, salary and bonus read the engine's literal `UNKNOWN`
 // marker because the comparison reuses A.1's own proposal rows rather than minting a
@@ -12,11 +13,11 @@
 // The workspace adds no fact the Profile could not already state; it gathers them.
 import { campaignDate } from '../src/core/calendar.js'
 import {
-  caseForTalent, latestCaseIsExtension, marketEligibility, playerOffer, type MarketCaseView,
+  caseForTalent, latestCaseIsExtension, playerOffer, type MarketCaseView,
 } from '../src/core/talentMarket.js'
 import { PERSON_DISCIPLINE_ORDER, ROLE_TO_DISCIPLINE, TUNING } from '../src/core/tuning.js'
 import type { GameState, TalentMarketCase } from '../src/core/types.js'
-import { castingDraftToEngine } from './casting.ts'
+import { canAfford, hiringMarketIds } from '../src/core/employment.js'
 import { marketAttentionRows, marketCaseProjection, peopleProjection } from './people.ts'
 import { promiseAttentionRows, promiseRowsForPerson } from './trust.ts'
 import { extensionTerminalReceipt, retirementExtensionFields } from './retirement-extension.ts'
@@ -88,7 +89,7 @@ function caseEntries(state: GameState, week: number): CaseEntry[] {
 const studioNames = (state: GameState): Map<string, string> =>
   new Map((state.hollywood?.identities ?? []).map((s) => [s.studioId, s.name]))
 
-const roleLabel = (role: string): string => (role === 'craft' ? 'Crew' : role[0]!.toUpperCase() + role.slice(1))
+
 
 function caseRow(state: GameState, entry: CaseEntry, viewerStudioId: string, names: Map<string, string>): BridgeMarketCaseRow {
   const talent = state.talent.find((t) => t.id === entry.view.talentId)
@@ -97,7 +98,7 @@ function caseRow(state: GameState, entry: CaseEntry, viewerStudioId: string, nam
     talentId: entry.view.talentId,
     ...retirementExtensionFields(state, entry.view.talentId, viewerStudioId),
     name: talent?.name ?? entry.view.talentId,
-    roleLabel: roleLabel(talent?.role ?? 'craft'),
+    roleLabel: talent ? staffJobTitle(talent) : 'Crew',
     subjectStudioId: entry.view.subjectStudioId,
     subjectStudioName: names.get(entry.view.subjectStudioId) ?? entry.view.subjectStudioId,
     status: entry.view.status,
@@ -118,34 +119,28 @@ function lastEmploymentOrdinal(state: GameState, talentId: string): number {
 }
 
 function freeAgentRows(state: GameState, week: number): BridgeMarketFreeAgentRow[] {
-  // §2.1.2/R26: the signable free pool the engine itself keeps — people a previous
-  // employment released or let expire — narrowed to those the eligibility table still
-  // reads as free agents at the READ week (a person re-signed since is no longer one).
-  const rows = state.freeAgents
-    .map((talentId) => ({ talentId, talent: state.talent.find((t) => t.id === talentId) }))
-    .filter((row) => row.talent !== undefined && marketEligibility(state, row.talentId, week).status === 'free_agent')
-    .map(({ talentId, talent }) => {
-      const ask = playerOffer(state, talentId, ASK_TERM_WEEKS, week)
-      // The EXISTING hiring path, not a new action: the same conversion the casting
-      // seam already mints for any free agent. A refusal is published, never hidden.
-      const conversion = castingDraftToEngine(state, { kind: 'signActor', signTalentId: talentId, signTermWeeks: ASK_TERM_WEEKS } as never)
-      return {
-        row: {
-          talentId,
-          name: talent!.name,
-          roleLabel: roleLabel(talent!.role),
-          termWeeks: ask.termWeeks,
-          annualSalary: ask.annualSalary,
-          signingBonus: ask.signingBonus,
-          intentKind: 'signContract' as const,
-          signable: conversion.ok,
-          refusal: conversion.ok ? null : conversion.error,
-        },
-        discipline: PERSON_DISCIPLINE_ORDER.indexOf(ROLE_TO_DISCIPLINE[talent!.role]),
-        employment: lastEmploymentOrdinal(state, talentId),
-        roster: state.talent.findIndex((t) => t.id === talentId),
-      }
-    })
+  const people = new Map(state.talent.map((person, ordinal) => [person.id, { person, ordinal }]))
+  const rows = hiringMarketIds(state, week).map(talentId => {
+    const { person: talent, ordinal } = people.get(talentId)!
+    const ask = playerOffer(state, talentId, ASK_TERM_WEEKS, week)
+    const affordability = canAfford(state, ask.signingBonus)
+    return {
+      row: {
+        talentId,
+        name: talent.name,
+        roleLabel: staffJobTitle(talent),
+        termWeeks: ask.termWeeks,
+        annualSalary: ask.annualSalary,
+        signingBonus: ask.signingBonus,
+        intentKind: 'signContract' as const,
+        signable: affordability.ok,
+        refusal: affordability.ok ? null : affordability.reason,
+      },
+      discipline: PERSON_DISCIPLINE_ORDER.indexOf(ROLE_TO_DISCIPLINE[talent.role]),
+      employment: lastEmploymentOrdinal(state, talentId),
+      roster: ordinal,
+    }
+  })
   // Role in the fixed discipline order, then the ask at the read week descending, then
   // the most recent P12 employment ordinal (most recently employed first, −1 last), then
   // the person's ordinal in the append-only `state.talent` roster — an immutable in-state
@@ -224,7 +219,7 @@ function selectedDetail(
       talentId,
       role: talent.role,
       standingLine: profile === undefined
-        ? `${roleLabel(talent.role)} · no published profile in this campaign`
+        ? `${staffJobTitle(talent)} · no published profile in this campaign`
         : `${profile.careerIdentityLabel} · ${profile.employment.statusLabel}`,
       preferences: block.preferences,
       profileRef: profile === undefined ? null : profile.talentId,

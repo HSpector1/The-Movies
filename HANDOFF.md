@@ -1,5 +1,16 @@
 # HANDOFF
 
+## Staff roster and scouting — 2026-12-09
+
+Last writer: Codex. The Owner requested a click-first roster, a full free-agent comparison, a continuing supply of prospects, and crossover performers who can be signed and cast.
+
+- The engine and browser branch is `feature/staff-roster`, based on published M8 engine `88f51b55d`. Its Unity partner is `HSpector1/project-studio-unity-visual-spike:feature/staff-roster` based on `c1600b1c`. Historical orders below belong to other branches. The design, controls and actual scouting screenshot are in [Staff roster and free agents](docs/design/STAFF-ROSTER.md).
+- The entire eligible pool shares one board. It includes real signed/renewable actors, directors, writers, crew, scientists, cleaners and builders. The board compares job, age, OVR, two selectable scouting columns, Looks for actors, potential, work ethic, fame, salary and signing bonus. Cleaners and builders maintain and restore idle sets.
+- Founding and each 52-week intake introduce unknown performers, writers and directors. Established sports and stage/music talent enters periodically. Player-named crossover stars join ordinary free agency. Actual supporting and lead credits use the existing development and fame rules. Save51 persists identity and skills; Bridge protocol 4 now uses projection 75 with recovery of outgoing 74.
+- Browser verification passed 58 focused UI tests, TypeScript, production build and two production Chrome signing/save-reload journeys. The fresh campaign also compared two 18-year-olds and created a named crossover athlete. Sources, UI tests, campaign-origin compatibility and Bridge codegen ran in the feature worktrees. Three existing Scientist world-generation digest assertions also fail identically on the unchanged M8 predecessor.
+- Local workspace is ~/Studio-Roster. Browser evidence is in engine/out/staff-directory-scouting-fresh and engine/out/staff-directory-scouting. The Mac launcher uses a separate player profile. In a founded older game, advance one week to generate this year's prospects and support applicants. The prior alpha and saves remain available.
+- At the engine checkpoint the new client compiled and its Mac build succeeded. The scouting and creator tests passed. Eleven prior-version quote fixtures needed regeneration against a clean copy of this engine commit. Complete that verification and the native presentation checkpoint in the matching client. See that client's HANDOFF.md for the paired result.
+
 ## Claude: current resume — 2026-10-27, 13:35 CDT
 
 Last writer: Claude Fable 5.1 coordinator. Sprint 9 gates have run on gameplay 63a63abe with the foreign session paused; nine new test pins were repaired under review. The P16 technical checkpoint is not yet published: browser transactions are pending. Program continues.

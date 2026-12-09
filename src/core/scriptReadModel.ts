@@ -1,3 +1,4 @@
+import { isStudioSupportStaff } from './staffJobs.js'
 import { closedWeekOf } from './operatingState.js'
 import { buyerScriptDevelopment, buyerScriptConcepts, continuedScriptOwner, carriedRewriteHistorySupported } from './continuedScripts.js'
 import { buyerOperatedProductions, buyerOperationsForAllWork, continuedCommittedReleaseIds } from './continuedWork.js'
@@ -673,7 +674,7 @@ function commissionAvailability(
   const writers = state.talent
     .filter(
       (writer) =>
-        writer.skills.writing !== undefined && activeContract(state, writer.id) !== undefined,
+        !isStudioSupportStaff(writer) && writer.skills.writing !== undefined && activeContract(state, writer.id) !== undefined,
     )
     .map((writer): CommissionWriterView => {
       const availability = writerAvailability(state, writer.id)
@@ -804,7 +805,7 @@ function packageAvailability(
   ]
   const availableByRole = new Map<CreativeRole, number>()
   for (const talent of state.talent) {
-    if (talent.id === project.writerId || busy.has(talent.id)) continue
+    if (isStudioSupportStaff(talent) || talent.id === project.writerId || busy.has(talent.id)) continue
     if (activeContract(state, talent.id) === undefined && !freelancerMarket.has(talent.id)) continue
     availableByRole.set(talent.role, (availableByRole.get(talent.role) ?? 0) + 1)
   }

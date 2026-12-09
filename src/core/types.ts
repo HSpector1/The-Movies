@@ -3170,6 +3170,7 @@ export type AuthoredTalentInput = {
 // produce a powerful/unbalanced person. OVR is always DERIVED from these skills (never
 // an input); Fit is never stored (it is film/assignment-dependent). See D-11.A (A3).
 export type CustomTalentInput = {
+  crossoverBackground?: import('./crossoverTalent.js').CrossoverBackground
   name: string
   role: CreativeRole // primary profession
   age: number // 18..70

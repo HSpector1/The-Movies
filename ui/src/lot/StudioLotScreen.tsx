@@ -8541,14 +8541,33 @@ export function StudioLotScreen({
             )}
           </div>
           <button
+            type="button"
             className="ghost"
+            aria-label="Studio roster and free agents"
+            title="Manage your studio roster and hire free agents"
+            disabled={worldInputSuspended}
+            onPointerDown={containWorldInput}
+            onMouseDown={containWorldInput}
+            onTouchStart={containWorldInput}
+            onClick={() => {
+              if (!worldInputSuspendedRef.current) onNavigateRef.current({ kind: 'roster' })
+            }}
+            data-testid="lot-open-roster"
+          >
+            Staff
+          </button>
+          <button
+            className="ghost lot-topbar-compactable"
+            aria-label="Open Dashboard"
+            title="Open Dashboard"
             disabled={worldInputSuspended}
             onClick={() => {
               if (!worldInputSuspendedRef.current) onExit()
             }}
             data-testid="lot-return-dashboard"
           >
-            Open Dashboard
+            <span className="lot-topbar-mark" aria-hidden="true">▦</span>
+            <span className="lot-topbar-label">Open Dashboard</span>
           </button>
           {/*
             THE WAY TO THE VAULT. The saves route has existed since D1 and nothing on the
