@@ -174,6 +174,13 @@ const FROZEN = {
     repeatTake: 'studio-aca408ec-r01:film:6', repeatTakeWeek: 222 },
 } as const
 
+// In the current campaign economy the same rival's first repeat is film 12 in week 229.
+// Three of film 11's participants return. A second independent rival also starts that week.
+// Keep the original V30 capture and historical week-222 witness above intact.
+const LIVE_RIVAL_REPEAT = {
+  week: 229, filmId: 'studio-aca408ec-r01:film:12', concurrentFilm: 'studio-aca408ec-r02:film:14',
+} as const
+
 function fixture(name: CorpusName) {
   const file = `genuine-v30-${name}.json.gz`
   assert.ok(existsSync(corpus(file)), 'T0 NOT COMPLETE: genuine V30 artifact missing: ' + file)
@@ -461,7 +468,7 @@ function rivalWorld(): RivalWorlds {
     let state = lifted('rival-current-p1-and-p2')
     const takesBefore = state.firstTakes.length
     const out: Partial<RivalWorlds> = {}
-    for (let guard = 0; state.market.tick < FROZEN.rival.repeatTakeWeek; guard++) {
+    for (let guard = 0; state.market.tick < LIVE_RIVAL_REPEAT.week; guard++) {
       if (guard > 40) throw new Error('UNEXECUTED premise: the rival chain did not reach the repeat take')
       const before = state
       state = tick(state)
@@ -475,11 +482,11 @@ function rivalWorld(): RivalWorlds {
       } else if (week === FROZEN.rival.firstReleaseWeek) {
         expect(newFilms.map((f) => f.filmId)).toEqual([FROZEN.rival.firstTake])
         out.beforeRelease = before; out.atRelease = state
-      } else if (week === FROZEN.rival.repeatTakeWeek) {
-        expect(newTakes.map((t) => t.productionId)).toEqual([FROZEN.rival.repeatTake])
+      } else if (week === LIVE_RIVAL_REPEAT.week) {
+        expect(newTakes.map((t) => t.productionId)).toEqual([LIVE_RIVAL_REPEAT.filmId, LIVE_RIVAL_REPEAT.concurrentFilm])
         out.beforeRepeat = before; out.atRepeat = state
       } else {
-        expect(newTakes).toEqual([]) // no other take between 196 and 222 on this chain (measured)
+        expect(newTakes).toEqual([]) // no other take before the measured repeat on this chain (measured)
       }
     }
     for (const key of ['atFirstTake', 'beforeFirstTake', 'atRelease', 'beforeRelease', 'atRepeat', 'beforeRepeat'] as const) {
@@ -750,7 +757,7 @@ describe('family 2 — CANONICAL KEY and REPETITION on the rival chain (scope (2
   it('the same pair on a second production is ONE edge with sharedProductions 2 and a repeatedCollaboration driver of the capped accelerator; a < b regardless of seat order', () => {
     const { beforeRepeat, atRepeat } = rivalWorld()
     const week = atRepeat.market.tick
-    const repeat = atRepeat.firstTakes.find((t) => t.productionId === FROZEN.rival.repeatTake)!
+    const repeat = atRepeat.firstTakes.find((t) => t.productionId === LIVE_RIVAL_REPEAT.filmId)!
     const first = atRepeat.firstTakes.find((t) => t.productionId === FROZEN.rival.firstTake)!
     const repeated = seatPairs(repeat).filter((p) => seatPairs(first).some((q) => canon(q.x, q.y).join('|') === canon(p.x, p.y).join('|')))
     assert.ok(repeated.length > 0, 'chain premise: the repeat take shares no pair with the first take (moved chain, not a pass)')

@@ -1,49 +1,341 @@
-# Project Studio owner rollout
+# Project Studio owner rollout and implementation tracker
 
-**December 9, 2026.** The working game pairs the engine and browser on `feature/staff-roster` with the Unity client’s branch of the same name. A founded studio can now compare and sign employees across all jobs without dragging. The next playable milestones should help an owner discover new talent as the years pass and use the Research Laboratory to make a better picture. The longer program connects those pictures to careers, a changing lot, competing studios, and a film library worth managing. [Staff directory and example](STAFF-ROSTER.md) · [Unity client](https://github.com/HSpector1/project-studio-unity-visual-spike/tree/feature/staff-roster)
+**December 9, 2026.** Start a studio, discover people, make pictures with them, and see what happens to their careers, the lot and the films over decades. This tracker covers the working game and the full expansion program the owner requested, including previously parked features. The immediate delivery is a no-drag roster and free-agent market, continuous prospect supply and a usable Research Laboratory. The first six milestones below connect that work to an ordinary long-running campaign. [Staff directory and design sources](STAFF-ROSTER.md) · [Original success blueprint](../../PROJECT-STUDIO-SUCCESS-BLUEPRINT.md) · [Parity plan](../../THE-MOVIES-PARITY-MASTER-PLAN.md)
 
-## What survives from earlier plans
+## How to resume and update
 
-The August blueprint defines fifteen player experiences. Its parity plan groups them into nine campaigns. Later packages implemented parts of several campaigns out of order. The table reflects the most specific implementation or player evidence I could locate. **Native route** means a recorded player journey on the cited candidate. **Engine** means the authoritative rules exist. **Planned** means there is a design or owner decision and the complete player route still needs proof. Earlier acceptance applies to the particular package and build named in its receipt. [Success blueprint](../../PROJECT-STUDIO-SUCCESS-BLUEPRINT.md) · [Parity campaigns](../../THE-MOVIES-PARITY-MASTER-PLAN.md) · [Package dependency map](../operations/PROJECT-STUDIO-FUTURE-PACKAGE-DEPENDENCY-MAP.md)
+| Status | What the next agent can rely on |
+|---|---|
+| **Verified** | The cited test, run or dated player receipt demonstrates the specific outcome. A browser test, a native EditMode test and a supervised packaged-player run are different kinds of evidence. |
+| **Partial** | The row names an existing implementation or journey and a specific missing demonstration or mechanic. |
+| **Open** | The row describes work to deliver. Proposed mechanics and examples below are implementation choices for that work. |
+| **Decision** | The feature belongs in the program. The row identifies a material rules choice that still affects implementation. Other rows can proceed independently. |
+| **Owner KEEP** | An explicit owner verdict exists for the named candidate and scope. |
 
-| Feature family | Demonstrated baseline | Remaining player outcome |
+Keep IDs stable. When beginning a row, add the assignee, branch and date to its status. When finishing it, replace the status beside that ID, link the implementation and an executed test or dated playthrough, and state which client and save were used. Record any remaining restriction in the same row. Keep owner feedback and release promotion separately from engineering proof. For a feature on both clients, run its action from its normal entry point on each, confirm the same person, property or project by ID, and reload a named campaign. Check an earlier save whenever the feature changes stored facts. [Repository handoff](../../HANDOFF.md) · [Package dependencies](../operations/PROJECT-STUDIO-FUTURE-PACKAGE-DEPENDENCY-MAP.md)
+
+**Publication record.** The December engineering, browser and native work is on the paired `feature/staff-roster` branches. Engine [9197cb9](https://github.com/HSpector1/The-Movies/commit/9197cb9abd55a5880fa58e76e7374b06ff250ead) and the [3497eb70 native companion](https://github.com/HSpector1/project-studio-unity-visual-spike/commit/3497eb705d6d36a090b1ff17e087c4641c24edf9) passed their first joint gate. The packaged Mac showed the correct five-person class and matching actor biography. Historical M8 has a supervised playthrough and a separate blank owner questionnaire. Append the paired release SHAs, player build, named save, measured limits, owner verdict and promotion destination here when each is recorded. [December directory](STAFF-ROSTER.md) · [M8 playthrough][m8play] · [M8 owner sheet][m8owner]
+
+## December playable outcomes
+
+| ID | Status | What works and how to check it |
 |---|---|---|
-| Living lot, construction and studio operations | The lot is the main screen. Applicants, work sites, placing facilities, sets, operating costs, production occupancy and repairs have implementation records. Founding and finding staff or pictures on the lot have native routes. | Make two concurrent pictures, staff and facility conflicts legible. Test moving a building, queuing an expansion, preparing a set and returning to the affected picture. Track earned land, landscaping, paths, utilities and prestige separately. [Lot expansion](../../LOT-CONTENT-EXPANSION-LOG.md) · [Deferred property and facility requirements](../operations/P08-P10-DEFERRED-NOT-DROPPED-REGISTER.md) |
-| Writers, screenplays, casting and filmmaking | Native M8 follows a writer’s commission, draft review, casting, budget, greenlight, production decisions, release, theatrical receipts and autopsy. Earlier P06/P07 received an owner KEEP. | Make a second and tenth film without exhausting ideas or requiring constant person handling. Show how writer, genre, casting, stage access, marketing and release timing affected each result. Renewable original concepts and continued properties are separate supply questions. [M8 playthrough][m8play] · [P06/P07 verdict](../campaigns/P07-OWNER-ACCEPTANCE-RECEIPT.md) · [Concept-supply ruling](../OWNER-RULINGS-HOLLYWOOD-HORIZON.md) |
-| Quality, publicity, financial survival and scale | Critical reception, audience reception, ticket gross, banked earnings and profit are separate. Finance has budgets, commitment reviews, obligations, a ledger and forecasts. M4 demonstrated a loan, paid diligence and an acquisition. | Repeat a low-budget success, an expensive flop and a recovery across several projects. Explain cash, outstanding debt, upcoming payroll and the change in reputation at each decision. [Finance acceptance](../campaigns/P11-OWNER-ACCEPTANCE-RECEIPT.md) · [Economy rulings](../D-16-OWNER-RULINGS.md) · [M4 finance][m4] |
-| Employees, young talent and recruiting | Native and browser directories compare job, age, job rating, star power, Looks for actors, potential, work ethic, genre ability, pay and signing bonus. The annual intake, occasional crossover, manual crossover form, replacement cohorts and contract expiry feed the pool. One-film freelancing has its own rotating offers. | Tell the owner who arrived since the previous review and link each arrival to that exact person. Explain specialist skills for craft and support jobs as clearly as acting strengths. Follow one prospect from entry to a real credit, renewal or release. [Staff directory](STAFF-ROSTER.md) · [Annual intake](../../src/core/talentIntake.ts) · [Lifecycle cohorts](../../src/core/careerLifecycle.ts) |
-| Careers, relationships and the lot’s social history | Engine systems cover contracts and early termination, promises, age, profession changes, retirement, alumni and relationships shaped by events. People profiles, rosters and history have earlier owner playtests. | Put a promise, collaboration, damaged relationship or retirement decision in the player’s path when it changes casting, pay or availability. Verify the effect and later history for the same person. Workload, training, amenities and recovery need individual playable evidence. [People playtest](../operations/P08-P10-COMBINED-OWNER-PLAYTEST.md) · [Career and romance rulings][rulings] · [Relationships](../../src/core/relationships.ts) |
-| Eras, scientists, equipment and genre depth | Research can change what a film can use. The catalogue currently contains synchronized sound and lighting control. The sound route covers hiring a scientist, funding or waiting, adoption, installation, a production consequence and a rival. | Show which equipment a studio can research or buy this week, the people and buildings required, cost, date and the exact stage or film that benefits. Broader technology eras and changes in genre taste need new authored content. [Research playtest](../evidence/P13A-OWNER-PLAYTEST-ROUTE.md) · [Live catalogue](../../src/core/technologyCatalogue.ts) |
-| History, advancement, awards and recognition | Standing changes, film records and studio history exist. Studios can be compared by Power Ranking. Awards are expressly marked unrecorded in the legacy calculation. | Give the player an inspectable career ladder with explicit unlock conditions. Before adding an awards ceremony, define the field, categories, eligibility, votes or tie rules, credit and downstream effects. Archive honors on film, person and studio. [Awards and progression register](../operations/P08-P10-DEFERRED-NOT-DROPPED-REGISTER.md) · [Legacy evidence domains](../../src/core/campaignLegacy.ts) |
-| Rivals, shared audience, business failure and legacy | P12/P15 cover competing studios, employment, shared audiences, market pressure, rankings, distress, recovery, closure and a history-based legacy. M3 demonstrated buying from an actual closed studio’s estate. | Play a competing release week, recover from one cash crisis and observe a studio closure. Cross the 2040 boundary, open the dossier, continue with ordinary failure risk and verify the official legacy stays frozen. Later rulings specify quarterly Power Ranking and allow consolidation without automatic replacement rivals. [Rival studios](CODEX-RIVAL-STUDIOS-HOLLYWOOD-ECOSYSTEM-PACKAGE-12.md) · [Later owner decisions][september] · [M3 estate][m3] |
-| Library, rights and corporate ownership | P16 and M2–M4 have routes for rights offers, permission/refusal, licences, estate bidding, paid diligence and absorbing a studio. M8 showed why an in-run film could not be sold. | Carry a finished film’s title, licence, money, rights and obligations from one owner to the next. Expose when the owner can act next and which liabilities come with a purchase. Treat equity stakes, subsidiary management, co-production, territories, reissues and home media as separate expansion questions. [Rights desk](../../src/core/rightsDesk.ts) · [M2 rights][m2] · [M4 acquisition][m4] |
-| Franchises, returning talent and featured appearances | P17 implements direct sequels, prequels, remakes, reboots and spin-offs. M6 demonstrated preparing a sequel and booking and cancelling a featured guest. The owner chose lasting recognition, healthy-franchise reboot eligibility and dormant returns within direct sequels. | Carry a returning cast, rights basis, market fatigue, recognition and fee through greenlight, release and library history. Audit which continuation paths a player can actually start in each client. [P17 decisions](../engineering/playability-launch-review/P17-RECOVERED-SPECIFICATION-STATE.md) · [M6 sequel and guest][m6] |
-| Television and distribution | M5/M5.1 demonstrated commissioning a limited season with studio rights, qualified staff and eligible equipment, producing a unit, cancellation, repayment and reopening a named campaign. | Lead an eligible studio from its own property to a paid, completed season and explain liabilities if it cancels. Document conditions that keep the option unavailable. Renewed seasons, streaming, territories and distribution networks need their own product decisions. [M5 television][m5] · [M5.1 equipment and choices][m51] |
-| Simulation theater, sound, navigation, accessibility and saves | The project has a professional presentation campaign, native lot rails and inspectors, weekly controls and news, two-step material commitments and named saves. M7 transferred Save51 between Unity and Chrome in both directions. M8 documents the candidate’s large-save performance and file transfer limits. | Keep browsing and comparing available without dragging. Verify readable controls, keyboard/mouse, controller and reduced motion where applicable. Save and reload in both clients after a staff hire, a production change and a rights sale. Measure a large mature campaign on the target hardware. [Presentation charter](../../PROFESSIONAL-FLOOR-V1-CHARTER.md) · [M7 transfers][m7] · [M8 measurements][m8] |
-| Sandbox, authoring and later expansion | Ordinary post-2040 continuation is an owner decision. The blueprint separately proposes a configurable sandbox and an advanced movie maker. A physical film set and a result screen are already playable. | Scope authored scenes, cameras, performances, costumes, sound, editing, export and sharing with an example of a movie the player should be able to make. Define sandbox start conditions and progression rules separately. [Blueprint pillars 14–15](../../PROJECT-STUDIO-SUCCESS-BLUEPRINT.md) · [Post-2040 decision][september] |
+| H01 | Verified · core, browser and native control tests | Open Company or Free Agents. Compare every eligible contract candidate by job, age, ability and contract terms. Select the exact person and term, sign and reload the hire. One-picture freelancers retain their separate rotation. [Market and contract tests](../../tests/bridge-staff-roster.test.ts) · [Chrome startup and returning-campaign hiring](../../ui/e2e/staff-directory.spec.ts) · [Native directory tests][native-roster] |
+| H02 | Verified · core and both interfaces | Two 18-year-old actors can have similar overall ratings and star power yet different strengths in comedy and drama. Compare the other genres, perceived job skills, Looks for performers, estimated potential and work ethic. Filter by Star Power threshold and sort by it independently. Writers and directors use their own discipline skills. [Scouting authority](../../src/core/scouting.ts) · [Browser comparisons and filter](../../ui/src/screens/d11-screens.test.tsx) · [Native filter controls][native-controls] · [Native tests][native-roster] |
+| H03 | Verified · core, browser and native control tests | Annual intake brings young actors, writers and directors, including into a mature campaign. New campaigns and older campaigns can receive fictional crossover performers, with backgrounds drawn from wrestling, football, music or stage. Arrival reports use recorded weeks and exact identities. The market and profile show a repeatable prospect biography. [Multi-year and biography tests](../../tests/talent-intake.test.ts) · [Weekly report](../../ui/src/screens/WeeklySummary.tsx) · [Exact browser cohort test](../../ui/src/screens/d11-screens.test.tsx) · [Native arrival and biography test][native-roster] |
+| H04 | Verified · engine and both creator interfaces | Create a named crossover performer, choose background and entering Star Power, find that person in the market and sign the offer. The creator supports personal recreations of an athlete or entertainer entering film. Generated entrants have original identities. Bulk rosters, likeness authoring and sharing are separate work under E02. [Bridge creator and persistence](../../tests/bridge-crossover-talent.test.ts) · [Browser form journey](../../ui/e2e/staff-directory.spec.ts) · [Native creator test][native-roster] |
+| H05 | Verified · simulation | An unknown supporting performer earns career credit and can gain fame from successful releases. Release outcomes matter. Continue through lead casting and renewal in an owner-played career under P01. [Release and career tests](../../tests/d14-star-power.test.ts) · [Career implementation](../../src/core/development.ts) |
+| H06 | Verified · contract, payroll and set upkeep tests | Cleaners and builders have their own identities, hiring terms, payroll and idle-set duties. Cleaners maintain shootable sets and builders restore damaged standing sets. Construction staffing, separate from set work, is L05. [Support employment tests](../../tests/staff-roster.test.ts) · [Work assignments](../../src/core/lotStaff.ts) |
+| H07 | Verified · player and rival simulation, save compatibility | New laboratory projects credit each scientist’s relevant skills and work ethic. Acoustics weighs more for sound, engineering for lighting. Recruitment and seat choices show scouted fit, while budgets, multi-lab cooperation and payroll still apply. Old projects retain their existing rate and receipts. [Rated team and save tests](../../tests/bridge-laboratory-rated-team.test.ts) · [Rival staffing](../../tests/p13b-rival-scientist-staffing.test.ts) · [Two-lab bridge pathway](../../tests/bridge-p13b-s2-labs.test.ts) |
+| H08 | Verified · browser workflow and Chrome | Open a placed Research Laboratory, compare and assign scientists, begin work, confirm a budget and advance. Reopen the campaign and check the terms. Browser and native use the same published laboratory actions. Use T01 to prove the complete early-research versus commercial-purchase routes on a comparable pair of studios. [Browser workflow](../../ui/src/screens/Laboratory.test.tsx) · [Chrome persistence journey](../../ui/e2e/laboratory.spec.ts) · [Shared actions and read model](../../bridge/laboratory.ts) |
+| H09 | Verified · historical engine campaign | A 120-year-old studio can employ a writer and commission a 31st original after exhausting the premise catalogue. The same original reproduces after reload. Prove a released original from that source on both clients under F01. [Mature-campaign regression](../../tests/original-screenplay-horizon.test.ts) · [Original supply ruling](../OWNER-RULINGS-HOLLYWOOD-HORIZON.md) |
+| H10 | Open · owner acceptance | Play the updated build, compare two prospects, hire one, use an employee, fund or pause a lab and reopen the same save. Record the actual rows the owner compared, what got in the way, and the owner’s decision. [Staffing playtest question](STAFF-ROSTER.md#playtest-question) |
 
-## Earlier owner requests to carry forward
+### Next gameplay release · My Studio employee comparison
 
-The September P08–P10 closeout explicitly requested at-a-glance employee comparison, direct selectors, Star Power filtering and sorting, named checkpoints and a campaign library, visible advancing year and week, opening employees’ career provenance, real builders and editable roads. December added the comparison table, job/genre selectors and Star Power sorting. M7/M8 recorded named saves and cross-client transfer. Check filtering by a Star Power threshold separately from column sorting. Verify the starting population’s real historical credits, the date after a year passes and each direct selector on the ordinary player route. A builder who restores an idle standing set has a different job from crews with capacity assigned to new construction. Road editing, construction staffing and any additional worker capacity need their own playable example. [Owner closeout register](../operations/P08-P10-DEFERRED-NOT-DROPPED-REGISTER.md) · [Owner acceptance](../campaigns/P08-P10-OWNER-ACCEPTANCE-RECEIPT.md) · [Support responsibilities](../../src/core/lotStaff.ts)
+Start this release as soon as the W1 staffing and lab engineering gates pass. The owner prioritized evaluating existing employees and releasing one directly. Use the same published job, scouting and compensation semantics on browser and Unity. A release on the operating roster spends actual studio funds and changes employment.
 
-The early economy, film and lot campaigns established the buildable studio, weekly ledger and first-film loop. August’s nine parity campaigns are a design sequence. September’s P06–P15 records add accepted interaction, release, history, property, people and finance packages alongside formal directions for technology, talent and the wider industry. October’s P16–P18 work added rights, franchises and television. November’s M1a recorded the first native baseline and M1b qualified a native campaign. M2–M8 then progressively verified those business workflows and Save51 portability in the player. The December staffing branch descends from M8. For browser-only experiments, use a separate branch receipt before describing the feature as present on the packaged Mac player. [First-film handoff](../../FIRST-MOVIE-JOURNEY-HANDOFF.md) · [P13–P15 owner decisions][rulings] · [Native milestone records][packages] · [December build and screen](STAFF-ROSTER.md)
+| ID | Status | Acceptance |
+|---|---|---|
+| H11 | In progress · browser and Mac, December 9 | In **My Studio**, compare contracted actors, writers, directors, crew, support and scientists in the familiar hiring table. Sort and filter by relevant job metrics, age, Star Power, scouted skills, potential and work ethic. Select by person ID through duplicate names and list reorder, using direct controls throughout. |
+| H12 | In progress · December 9, H11 | Show each person’s actual recorded development over a disclosed interval. Name the metric and endpoints and distinguish an observed gain, a decline, a measured zero and unavailable evidence. Exercise a recent hire, an established employee and an imported older save. Protect hidden scouting inputs and retain the evidence after reload. |
+| H13 | In progress · December 9, H11 | Show comparable pay with its unit, actual contract term/end or remaining weeks and associated obligations. Sort two same-job employees by pay and verify the numbers against the contract and payroll. |
+| H14 | In progress · December 9, H11–H13 | Select the intended employee and click Release. Show the actual cost and effect before confirmation, support cancellation and display an authoritative reason on refusal. Confirm once, check employment, cash, payroll and market membership, then save, reload and verify it on each client. |
 
-## Delivery order
+## Execution order
 
-1. **Weekly studio decisions and recruiting.** Start with a newly founded studio, a returning save and a mature studio. Surface the available jobs and a digest when eligible talent arrives. Let the player filter to a young cohort, sort by two genres, compare real terms, sign one person, and see the payroll and remaining pool update. Keep a newcomer’s identity stable when names match. Show why a college-age actor and an established crossover differ. Completion evidence is one uninterrupted hiring journey on each client and a reload of the hired worker in the same campaign. [Directory design](STAFF-ROSTER.md)
-2. **Make the Research Laboratory a repeatable decision.** Start from the lot, find the next useful technology and inspect the earliest possible start and commercial dates. Compare early investment with waiting. Use named scientists, funded seats and installed equipment. Preserve research work across pausing, show the price advantage earned by the inventor and explain installation cancellation costs. Compare one lab with two cooperating labs and with labs split across projects. Finish by showing a stage and a specific production that can use the result, alongside a production already filming with its technology locked. Both current catalogue entries have empty technology-prerequisite lists. An actual knowledge chain needs an authored dependent technology. [Owner’s research decisions][rulings] · [Catalogue](../../src/core/technologyCatalogue.ts) · [Production lock](../../src/core/technologyProduction.ts)
-3. **Connect people and facilities to the second picture.** From the free-agent comparison, hire a specialist, assign a script or role, share a facility, and resolve a genuine schedule conflict. Carry earlier promises, career, genre and relationship evidence into the next hiring decision. Run two overlapping pictures through release. Acceptance requires a player to identify the constraint before paying and to trace its effect on the finished film and named worker. [Casting closure](../CASTING-SESSIONS-V1-CLOSURE.md) · [Production closure](../PRODUCTION-OPERATIONS-V1-CLOSURE.md) · [People register](../operations/P08-P10-DEFERRED-NOT-DROPPED-REGISTER.md)
-4. **Make the tenth film and a mature lot worth managing.** Test original idea supply over multiple decades, additional sets/stages, publicity, changing audience demand, rival releases, salary pressure and higher fixed costs. Establish the highest available office, facility and technology before expanding the catalogue. For land, landscaping, amenities and honors, publish the exact cost or requirement and prove one earned change in an ordinary campaign. Documentary evidence should follow the same studio from before the decision through its cash, history and visible lot afterwards. [Parity campaigns](../../THE-MOVIES-PARITY-MASTER-PLAN.md) · [Time horizon and renewable concepts](../OWNER-RULINGS-HOLLYWOOD-HORIZON.md)
-5. **Surface mature business decisions in one campaign.** Use the qualified M2–M6 routes as regression cases for a playable library. Move one property from release through rights review to its next film or season. For each transaction show the term, cash, ownership and next obligation. Verify one refused offer, one acquisition and one difficult cancellation. Quarter-end rivalry and end-of-studio history should explain the results of these decisions. [Native package results][packages] · [Authoritative financial rules](../../src/core/rightsFinance.ts) · [Campaign legacy](../../src/core/campaignLegacy.ts)
-6. **Play the long campaign, then commission the next expansion.** Cross a retirement and a research rollout. Reopen a film and a person record across that boundary. Save, quit, reload and transfer the campaign. At 2040 inspect the frozen dossier and continue playing. Record the game build, starting save, actions, outcomes and the owner’s verdict. Give each proposed additional era, sandbox or authoring feature its own playable example and costs before scheduling it. [Finale decisions][september] · [M7 portability][m7] · [M8 owner playtest][m8owner]
+These are dependency waves for the current program. They provide implementable next steps without renumbering the older campaigns.
 
-## Decisions and boundaries to keep visible
+| Wave | Deliver first | Gate to proceed |
+|---|---|---|
+| W1 · staffing and research | H01–H10, P01, T01, F01. Start with a fresh founding, a returning save and a mature estate. | Complete one no-drag hire, one ordinary original commission and one science-to-film decision. Preserve identities and funds on reload. |
+| W1 follow-up · My Studio | H11–H14 are the immediate next gameplay release after W1 gates. | Compare two real employees, inspect one recorded development interval and one unavailable interval, then release the selected person at the confirmed cost on each client. |
+| W2 · repeat production, lot and success | F02–F05, L01–L07, A01–A03. Add each facility, rank or award rule after its producer can publish an actual cost, dependency or credit. | Two films overlap on a visible bottleneck. The player can explain one outcome, earn a named unlock and reopen its evidence. |
+| W3 · people and a changing industry | P02–P14, T02–T08, A04–A07 and I01–I04. Build people, genre and technology systems in independently playable slices. | Cross a birthday, retirement, technology rollout and seasonal award. Show how at least one changes an ordinary hiring or greenlight decision. |
+| W4 · long-lived studio and property | I05–I11, D01–D07, T09–T10. Reuse the M2–M6 qualified routes, then add territory, window and ownership contracts. | Trace rights, liabilities and money for one picture across a release, a later use and an ownership change. |
+| W5 · creation and later eras | E01–E07, F06–F07, P15–P17 and I12. Stage work in slices such as a single stunt, household, creator film or digital release. | A player can create and reload the first complete example of each new feature, then continue the studio campaign. |
+| W6 · continuity and release | Q01–Q06 across all prior waves. Repeat when a launch, save model or distribution target changes. | Record two-client portability, an ordinary playthrough, performance, owner verdict and release identity separately. |
 
-- **Research scope.** The owner also called for increasingly precise public forecasts, leapfrog purchases with gap-aware conversion, persistent building/conversion/research queues and separate accounting for inventor benefits. Test these against their own published actions before calling an era complete. Supplier commercialization with a possible upfront payment and time-limited royalties is desired. Pricing, terms and exclusivity still need design. Patents are a separate proposal. [Research rulings and catalogue amendments][rulings]
-- **People, physical lots and progression.** Present promises, workload effects and relationship history where the player chooses a job or role. Romance eligibility is independent of gender. Paid or mandatory agents, rival buyouts, loan-outs and in-term poaching need individual market and contract rules. Real-life or user-authored stars need a defined import or creation experience beyond the current named crossover form. Addiction/rehab, mortality, households and family lineage remain separately scoped. Player-authored roads, utilities, earned parcels and renovation likewise need authority for cost, availability and persistence. [Talent rulings][rulings] · [Deferred and rejected requirements](../operations/P08-P10-DEFERRED-NOT-DROPPED-REGISTER.md) · [Original parity sequence](../../THE-MOVIES-PARITY-MASTER-PLAN.md)
-- **Industry expansion.** Existing absorption, property licences, featured guests and limited-series television supersede older descriptions that parked those entire families. They establish specific transactions. Physical rival lots, advanced subsidiaries or joint ownership, distribution territories, home media, streaming, stunts and injuries remain distinct proposals. Quarterly rankings, the opportunity for the player studio to fail, the frozen 2040 dossier and ordinary post-2040 simulation already have owner rulings. [Original directions][rulings] · [Superseding decisions][september] · [M3–M6 results][packages]
-- **Publication.** December’s staffing work is on a feature branch. November’s recorded M8 native journey is evidence for that particular alpha candidate. The M8 owner feedback sheet is a blank questionnaire. An owner verdict, promotion to a distribution branch and a general release each require their own record. [Staff branch](STAFF-ROSTER.md) · [M8 results and build identity][m8]
+## Implementation backlog
 
+Each row names a player outcome, the dependencies that matter to it and the evidence that closes it. Existing packages in the sources below remain the starting point for extending each feature.
+
+### P · People, careers and labor
+
+| ID | Status | Implementation and acceptance |
+|---|---|---|
+| P01 | Partial · H02–H05 | Follow one unknown actor from entry or a background opportunity to credited supporting and leading roles, star power, a changed contract ask and a saved career history. Define a genuine extra/background engagement and its promotion path. Compare a breakout with a weak release using the same starting performer. A formal Star title or threshold needs its own rule. |
+| P02 | Partial · H01, H06 | Define paid capacity and availability by role for crew, background extras and support with multiple pictures. Show a shortage, resolve it, see the set or film advance and verify the payroll charge once. |
+| P03 | Open · P02 | Add focused training assignments with facility capacity, duration and cost. Show expected development, competing film availability, actual improvement and the new scout estimate. |
+| P04 | Open · P02 | Model workload, morale, stress, burnout, recovery and useful amenities such as the canteen or trailers. Compare overwork with a realistic break, including which weeks and assignments change. |
+| P05 | Partial · H01 | Surface competing free-agent/renewal offers, objective promises and feasibility at signing. Show fulfillment, failure, waiver and externally voided outcomes, a trust consequence, the early termination price and protection against cheap immediate re-signing. Exercise player and rival decisions. |
+| P06 | Partial · P05 | Show work-derived friendship, conflict, current chemistry and romance across genders. Trace shared work or competition to a present casting or job decision, its effect and the later history. Check how improved closeness changes a previously hostile pair. |
+| P07 | Open · P06 | Add social events as relationship drivers and press/scandal consequences with an event, an affected person and an inspectable outcome. Test conflicting historical evidence and privacy of unrevealed facts. |
+| P08 | Partial · H03 | Date opening employees’ career provenance and separate experienced professionals from newcomers. Check plausible prior experience, inspect recorded credits where they exist, and preserve existing campaigns. Carry age and appearance through birthdays, profession changes, retirement notice, a contract extension or refusal, alumni credit and a retained profile. |
+| P09 | Open · P08 | Extend profession transitions beyond Actor → Director and Actor → Writer and offer alumni advisory work. Prove an eligible change, an ineligible one, a paid advisory assignment and stable prior credits. |
+| P10 | Decision · P05 | Design optional agents/representation, compensation, delegation and disclosure. Run the same negotiation directly and through an agent and show what the player paid and received. |
+| P11 | Decision · P05 | Define player/rival opt-outs, rival buyouts, in-term approaches, tampering consequences and temporary loan-outs. Prove each accepted and refused deal, who holds the contract, each payment and the worker’s return or exit. |
+| P12 | Decision · P04 | Build addiction and rehab as a bounded career/workload feature. Choose disclosure, available support, absence, recovery and ongoing consequences. Play a full return and review the person's career record. |
+| P13 | Decision · P08 | Define mortality, triggers, disclosure, memorials and the treatment of contracts, debts, credits and active productions. Test a living retiree separately from death, and reload a campaign after each transition. |
+| P14 | Decision · P06, P08, P13 | Introduce marriage, children, households, lineage, inheritance and domestic needs in that order where dependencies apply. Give each its own persisted event and player test. Trace a parent’s identity through a second generation and a legitimate transfer through an estate. |
+| P15 | Decision · P08 | Choose whether and how cosmetic surgery or apparent-age changes affect casting and press. Preserve chronological age and prior credits. Show the profile before and after treatment and the effect on later availability. |
+| P16 | Open · P01, F02 | Build stunt assignments and specialist performers. Before shooting, compare risk, schedule, cost, rehearsal and the alternative shot. Credit the performer and show the filmed production choice at release. |
+| P17 | Open · P16, P04 | Add injury, treatment, absence, replacement and return to work. Make a minor and a production-stopping injury visible in schedule, contract, finance and history. |
+
+The people directions and historical limits come from the P08–P10 people register and the P14 mobility, promises, relationships and lifecycle amendments. The modern owner examples of crossover stars inform H04 and E02. [People register][register] · [P14 rulings, particularly §§3.4 and 5][rulings] · [Contemporary relationship rules](../../src/core/relationships.ts) · [September updates][september]
+
+#### Individual decisions inside the later people packages
+
+These rows inherit their parent’s dependencies. Keep separate statuses when a feature such as marriage ships before inheritance. [P14 later-feature list, §3.4.3][rulings]
+
+| ID | Status | First record to prove |
+|---|---|---|
+| P07a · social events | Open | Named attendees and a dated relationship driver. |
+| P07b · press and scandal | Decision | A disclosed event changes a concrete reputation, availability or work decision. |
+| P09a · additional professions | Decision | A lawful eligibility change preserves all prior credits. |
+| P09b · alumni adviser | Open | Retired professional takes a defined engagement and earns its fee. |
+| P11a · opt-out | Decision | An option window and a lawful election with clear pay and dates. |
+| P11b · negotiated buyout | Decision | The old and new employer settle a disclosed price and one active contract. |
+| P11c · in-term approach and tampering | Decision | A permitted contact and a prohibited contact have distinct, visible outcomes. |
+| P11d · loan-out | Decision | A temporary worker returns to the original employer on the recorded date. |
+| P14a · marriage | Decision | Persist a consensual relationship event with stable person IDs. |
+| P14b · children | Decision | Birth/adoption or another chosen entry law produces a new identity and age provenance. |
+| P14c · households | Decision | Membership changes survive a move or separation and a save/reload. |
+| P14d · lineage | Open after P14b | Trace named relatives across generations through their own records. |
+| P14e · inheritance | Decision after P13 and P14d | An eligible heir legally receives a specified asset, with historical title preserved. |
+| P14f · domestic needs | Decision after P14c | One household obligation changes an actual work decision and can be resolved. |
+
+### F · Making films
+
+| ID | Status | Implementation and acceptance |
+|---|---|---|
+| F01 | Partial · H09 | Commission, review, revise, title and accept an original from the ordinary desk after catalogue exhaustion. Release it and commission the next from the same studio. Show the writer and the resulting property's independent history on both clients. |
+| F02 | Partial · H01, P02 | Run two pictures through casting, budget, greenlight, shooting and release with a shared actor, set or soundstage. Discover the conflict before commitment, reschedule it, then verify both shoots and their physical lot activity. |
+| F03 | Partial · F02 | Surface the effect of writing, acting, scene/genre fit, stage, production interventions, marketing and release timing in the film autopsy. Play a critically strong commercial flop and an inexpensive audience hit. Keep critic response, audience response, gross, net profit and standing independently inspectable. |
+| F04 | Partial · F03 | Let the player plan marketing, premiere and theatrical timing with a visible cost and audience hypothesis. Run a comparable alternate release and follow opening, weekly gross, banked receipts and the final ledger on one film. |
+| F05 | Open · F02, L01 | Make a second and tenth picture practical. Check the production queue, direct selectors and return navigation when two teams share a lot. On each platform, advance ordinary weeks without manual placement of workers and explain the next decision. |
+| F06 | Open · F03, T06 | Prototype a future genre or hybrid with authored story choices, audience expectations, genre-specific production skills and market history. Document a sample project and a control with different appeal. |
+| F07 | Open · F03, E03 | Connect authored scenes, including stunt or effects work, to the actual film and production credits. Demonstrate a completed film, its premiere and the authored artifact reopened later. |
+
+[First-film journey](../../FIRST-MOVIE-JOURNEY-HANDOFF.md) · [Production closure](../PRODUCTION-OPERATIONS-V1-CLOSURE.md) · [Earlier release package verdict](../campaigns/P07-OWNER-ACCEPTANCE-RECEIPT.md) · [M8 playthrough][m8play]
+
+### L · Buildable lot, capacity and property
+
+| ID | Status | Implementation and acceptance |
+|---|---|---|
+| L01 | Partial · F02 | Exercise placement, move, demolition, set construction/repair, obstruction, real capacity and operating cost. Build an additional stage, identify two competing users and decide which uses it next. Verify availability after reload. |
+| L02 | Open · L01, A02 | Publish acquisition terms for adjacent parcels, zoning and rank or cash gates. Reject an unaffordable parcel, buy an eligible one, build on the added ground and preserve land identity after reload. |
+| L03 | Open · L01, L02 | Implement player-built paths and roads with costs, frontage, connectivity, navigation and an editable saved network. Re-route an entrance and show staff access before and after reopening the lot. |
+| L04 | Open · L01 | Support rotation, renovation, in-place upgrade and replacement with quoted downtime, charges and retained facility identity where appropriate. Test occupied and vacant cases and any in-flight production commitments. |
+| L05 | Partial · H06 | Assign contracted builders through a capacity-aware construction queue. Show time and payroll for an unstaffed versus staffed job, queued priorities, the finished building and the same worker’s next job. |
+| L06 | Open · L02–L04 | Add utility supply, demand, capacity, costs and service failures, then landscaping, ornaments and observable lot prestige. Test an undersupplied building and an affordable remedy. Place and remove a decoration and show its defined prestige effect. |
+| L07 | Partial · Q04 | Audit residual physical authoring problems including hoarding, small props, canopies, cylinders, stage visuals and selection. Show affected scenes on target hardware, verify picking and record each defect’s disposition. |
+
+[Lot package](../../LOT-CONTENT-EXPANSION-LOG.md) · [Property and people register][register] · [Facility charter](../engineering/CODEX-P09-PROVISIONAL-IMPLEMENTATION-CHARTER.md)
+
+### T · Research, adoption and cinema history
+
+| ID | Status | Implementation and acceptance |
+|---|---|---|
+| T01 | Partial · H07–H08 | From a staff hire, compare research with waiting for commercial availability, adopt technology, install it and release an eligible film. Trace the equipment on the stage, the inventor advantage, and how a picture already filming retains its setup. Demonstrate sound and lighting, including an unaffected production. |
+| T02 | Partial · T01 | Publish each technology’s distant forecast window, public announcement date, exact commercial date and eventual standard. Prove that a rival can out-invest the player under the same rules and later purchase the same commercial technology. |
+| T03 | Partial · T01 | Author a third technology that has a genuine knowledge, researcher and facility prerequisite. The two current entries have empty prerequisite lists. Show why money alone cannot begin the project, then meet its requirement and complete the work. |
+| T04 | Partial · H07, T03 | Exercise persistent queues for buildings, conversion and research with dependencies, shared labs, split projects and scarce staff. Reorder or cancel a project, continue another, then resume with verified work retained. Show committed spend, wages, restoration and refundable amounts. |
+| T05 | Partial · T03–T04 | Add an equipment generation that can leapfrog an older one. Quote older versus nearly compatible buildings, different conversion labor/duration, an inventor discount and a commercial buyer price. Show each price basis in the ledger. |
+| T06 | Open · T02–T03 | Extend authored eras beyond the two existing technologies. Sequence color, widescreen, blockbuster economics, home video, digital/VFX, streaming and future cinema with concrete capability, audience or cost changes. Ship one historical transition at a time and show the same studio's decisions on either side. |
+| T07 | Open · F03, T06 | Add bounded, inspectable changes in audience taste and genre supply. Show a genre whose appeal rises or falls, what the studio could know at commission, and why a profitable counter-programming choice is possible. |
+| T08 | Decision · T03 | Model hiring scarce specialists or renting scarce equipment. Quote an assignment versus purchase, show availability and the expiration that restores capacity. |
+| T09 | Decision · T01, I06 | Add supplier commercialization of a studio invention. Set eligibility, supplier conduct, upfront price, royalty rate, expiry and optional exclusivity. Sign a deal, have another studio adopt it, trace sale proceeds and royalties to each ledger, then show the term end. |
+| T10 | Decision · T09 | Design patent ownership, possible technology licensing outside supplier deals and rights transfer. File, transfer or license one invention and resolve a conflicting claim without shifting the shared commercial rollout date. |
+
+[Owner technology decisions and catalogue amendments, §§2.4–2.6][rulings] · [Current technology catalogue](../../src/core/technologyCatalogue.ts) · [Lock at filming](../../src/core/technologyProduction.ts) · [Existing research route](../evidence/P13A-OWNER-PLAYTEST-ROUTE.md)
+
+### A · Recognition and studio progression
+
+| ID | Status | Implementation and acceptance |
+|---|---|---|
+| A01 | Partial · F03 | Trace long-lived Standing and dated changes to the pictures or events that caused them. Explain how a studio with similar standing can have a different quarterly Power Ranking. |
+| A02 | Open · A01, L01 | Add versioned, visible Studio Rank checklists with exact event requirements and unlock producers. Complete one goal, unlock a real facility/parcel or capability, reload, and show how the next goal differs. |
+| A03 | Decision · F03, I01 | Define periodic awards, competing field, eligibility, categories, cadence, judging/ties, credit and exact consequences. Publish rules before nominations and use eligible player and rival works. Check field scarcity and a tie. |
+| A04 | Open · A03 | Persist nominees, winners and category results. Inspect an example winner and its drivers, then replay the ceremony with an identical result. |
+| A05 | Open · A04 | Build an explicit, skippable and reduced-motion ceremony. Watch it in one copy of a campaign and skip it in another. Verify identical stored honors and subsequent play. |
+| A06 | Open · A04 | Connect historical honors to the named film, person and studio, with immutable results and total tallies. Compare two seasons and verify an ownership change leaves the historical credit intact. |
+| A07 | Open · A03, T06 | Add era-dependent categories only when eligible disciplines and productions exist. Demonstrate a category’s first eligible season and an earlier season in which it cannot be awarded. |
+
+[Original awards/progression requirements][register] · [Legacy domains, including award coverage](../../src/core/campaignLegacy.ts)
+
+### I · Hollywood, the studio and its finances
+
+| ID | Status | Implementation and acceptance |
+|---|---|---|
+| I01 | Partial · F04 | Stage player and rival releases that compete for the same audience. Verify the frozen release-week batch, self-exclusion, genre/release pressure, decay and symmetric rules against a quieter week. |
+| I02 | Partial · I01 | Show quarterly studio Power Rankings with field, prior rank, movement and reasons. Implement a separate talent ranking only after defining cohort and criteria. Compare a steady veteran with a breakout newcomer over two periods. |
+| I03 | Partial · I01 | Verify a studio’s distress, warning, interest-bearing loan, genuine recovery chance, dormancy or closure and a recoverable final record. Play a player and a rival case. Preserve authored later arrivals and possible industry consolidation. |
+| I04 | Partial · F03, L01, P04 | Remeasure a mature studio's capex, payroll, finance commitments, debt, profit, and failure/recovery over 208 weeks. Compare a low-budget success and an expensive flop. Use the prototype founding budget or first-office figures only if a measured solvency route supports them. |
+| I05 | Partial · I03, D01 | Resolve estate bidding, asset ownership and known liabilities. Record an outbid player, a winning bid and the buyer's stored campaign. Existing M3 verifies a winning acquisition of a named estate property. |
+| I06 | Partial · I03, I05 | Reuse existing credit, valuation, paid diligence and absorption. Show an explicit refusal, a valid acquisition, purchased assets, surviving obligations and post-close money on both clients. M4 is the paid-diligence/absorption native witness. |
+| I07 | Decision · I06 | Extend a full merger separately from absorption. Define successor identities, archives, people, debts, physical assets and conflicting commitments. Run an agreed merger and reconcile both balance sheets. |
+| I08 | Decision · I06–I07 | Support ownership stakes, voting/control, subsidiaries and joint ownership. Demonstrate a minority purchase and a controllable subsidiary with independently traceable control, funds and history. |
+| I09 | Decision · I08, D01 | Enable co-productions. Bind each partner’s rights share, production resources, credits, risk and recoupment. Follow the payout and the treatment of a partner that closes before release. |
+| I10 | Open · L01, I01 | Build physical rival lots from their recorded facilities and staffing. Visit a rival before and after a completed expansion and compare visible capacity with that studio’s lawful production decisions. |
+| I11 | Partial · I01–I06, A06 | At 2040 hold a ceremony and open an interactive dossier of nonexclusive legacy archetypes backed by history. Continue ordinary operations and failure risk after 2040. Verify the official snapshot stays fixed while the later studio history grows. |
+| I12 | Decision · T06, I11 | Generate future eras, new genre opportunities and later content beyond 2040. Save at 2039, verify the recorded finale, then show a new post-finale opportunity with its own costs, event and credits. |
+
+[Hollywood and finance rulings](../OWNER-RULINGS-HOLLYWOOD-HORIZON.md) · [P15 market, corporate and legacy directions][rulings] · [Quarterly ranking, bankruptcy, consolidation, 2040 and endless continuation][september] · [Finance package owner receipt](../campaigns/P11-OWNER-ACCEPTANCE-RECEIPT.md)
+
+#### Later industry and research deliverables
+
+These use the same dependency and acceptance rows as their parents. Each later technology, channel and corporate form can move independently. [Cinema eras in the blueprint](../../PROJECT-STUDIO-SUCCESS-BLUEPRINT.md#pillar-8--live-through-cinema-history) · [Corporate and supplier directions][rulings]
+
+| ID | Status | First playable distinction |
+|---|---|---|
+| T06a · color | Open | Choose a color-capable production and compare its cost, equipment and result with monochrome. |
+| T06b · widescreen | Open | Select a supported format and trace a concrete stage or exhibition requirement. |
+| T06c · blockbuster era | Open | Show the economic difference between a wide launch and a smaller release. |
+| T06d · home video | Open | License an eligible title under D06 after its first run. |
+| T06e · digital and VFX | Open | Adopt digital or effects capability and verify the resulting workflow on a film. |
+| T06f · streaming era | Open | Use the D07 distribution route when its public rollout reaches the studio. |
+| T06g · future technology and genres | Decision | Deliver a new authorable genre and an independently researched or purchasable capability under F06/I12. |
+| T09a · supplier transfer | Decision | Record upfront consideration, permitted use and any exclusivity. |
+| T09b · royalties | Decision | Reconcile eligible supplier sales, periodic earnings and the final term close. |
+| I08a · minority or joint ownership | Decision | Show the stake register, voting rights and payments through a change of control. |
+| I08b · operating a subsidiary | Decision | Run its staff, financing and library under the agreed control rules. |
+| I11a · 2040 ceremony and dossier | Partial | Display the independently recorded studio history and preserve its frozen boundary. |
+| I11b · ordinary post-2040 continuation | Partial | Advance after the ceremony under ordinary risks and verify the snapshot is untouched. |
+
+### D · Film library, franchises and distribution
+
+| ID | Status | Implementation and acceptance |
+|---|---|---|
+| D01 | Partial · F04 | Track a released property's rights, licence terms, exclusivity, ownership, payment and next lawful transaction. Quote and confirm a licence, try a conflicting offer, then check cash, provenance and post-release sale eligibility on both clients. |
+| D02 | Partial · D01 | Run all five continuation types through pitch, rights, package, greenlight, release and linked history. Keep direct sequels, prequels, remakes, reboots and spin-offs distinct. Exercise dormant returns, lasting recognition, a healthy-franchise reboot, audience fatigue, returning performers and guest booking/cancellation. |
+| D03 | Partial · D01, P02 | Commission a limited television season from a studio property using eligible staff and equipment. Complete and settle a season in ordinary play, then compare early cancellation, refunds, debt and recorded results. M5/M5.1 prove first unit, cancellation, liability and equipment selection. |
+| D04 | Decision · D03 | Extend television with renewals, later seasons, scheduling and syndication. Trigger a renewal or nonrenewal and show staffing, rights, scheduling, revenue and library history over successive seasons. |
+| D05 | Open · D01 | Add distribution territories and release windows. Combine two nonoverlapping regional contracts, refuse a conflicting exclusive right, then settle each release against its territory and term. |
+| D06 | Open · D01, D05, T06 | Add theatrical reissues, physical home media and later rentals or re-releases. Show how eligibility, pressing or launch costs, demand and receipts differ between windows. Preserve a release and an older film’s later earnings in the library. |
+| D07 | Decision · D05–D06, T06 | Add streaming licensing/distribution with term, territory and exclusivity. Compare a streaming deal to keeping a theatrical or physical-media window. Follow payment, expiry, reassignment and mature-library value. |
+
+[Rights desk](../../src/core/rightsDesk.ts) · [Rights transactions and money](../../src/core/rightsFinance.ts) · [P17 continuation scope](../engineering/playability-launch-review/P17-RECOVERED-SPECIFICATION-STATE.md) · [Earlier parking, §5][rulings] · [M2–M6 native evidence][packages]
+
+### E · Creator, sandbox and authored films
+
+| ID | Status | Implementation and acceptance |
+|---|---|---|
+| E01 | Decision · Q01, A02 | Create a selectable low-pressure sandbox with explicit start year, starting resources, unlock inheritance, failure behavior and eligibility for records. Save a campaign and sandbox under distinct names and prove neither overwrites or awards the other's progress. |
+| E02 | Partial · H04, Q01 | Extend individual crossover creation into a person/roster creator and import/export workflow for player-created real or fictional performers. Choose editable appearance, background, skills, fame, age, validation and duplicate handling. Create a sports-to-film example inspired by the owner’s examples of Dwayne Johnson, Jim Brown, Hulk Hogan and Steve Austin. Import, cast, credit, transfer and reopen that person. Record content provenance if supplying likenesses or names in a distributed roster. |
+| E03 | Decision · F01, E01 | Define a playable movie-maker scope. Choose title and genre, author shots/scenes and roles, and arrange a beginning, middle and ending. Save a short film with at least two scenes and reopen its editable timeline. |
+| E04 | Open · E03, L01 | Give scenes controllable sets, dressing, props, costumes, performers, lighting, weather, backdrops and tone. Render two versions of one shot and preserve the intended scene settings. |
+| E05 | Open · E03–E04 | Add camera placement, framing and moves, performance direction and editing. Reorder, split and remove scenes, then preview continuity in the intended order. |
+| E06 | Open · E05 | Add dialogue, speech or recorded voice, lip-sync where supported, subtitles, music and sound effects. Preview a scene with sound and captions, scrub, save and replay it. |
+| E07 | Decision · E05–E06, Q04 | Define export formats, sharing/import and versioned project portability. Export a viewable short, reopen the editable project on another supported installation and verify media, captions and credits. |
+
+[Blueprint pillars 14–15](../../PROJECT-STUDIO-SUCCESS-BLUEPRINT.md#pillar-14--creative-authorship) · [Parity campaigns 8–9](../../THE-MOVIES-PARITY-MASTER-PLAN.md#7-recommended-complete-campaign-sequence-revalidated-v11-order) · [Crossover creation tests](../../tests/bridge-crossover-talent.test.ts)
+
+### Q · Usability, persistence and acceptance
+
+| ID | Status | Implementation and acceptance |
+|---|---|---|
+| Q01 | Partial · M7 | Maintain named within-campaign Save As checkpoints, a separately named campaign library, dates, deliberate selection and cross-campaign isolation. Transfer the same campaign between Chrome and Unity in both directions after each major schema addition. Compare identity, money, date and continuation. |
+| Q02 | Partial · H01, F01 | Prefer direct lists and dropdowns to cycling long options. Check navigation from weekly news to the exact person, lab, picture or contract. Restore drafts and scroll position, handle identical names and offer a keyboard or controller path through all commitments. |
+| Q03 | Partial · H03, I11 | Show the progressing current year and week from the canonical 1920/52-week calendar in each working view. Advance through a calendar year and verify the changed date on people, forecasts, releases and named saves. |
+| Q04 | Partial · M8 | Measure entry, large-save Save As/load, weekly advance and the native/browser interaction flow on target hardware. Verify settings, audio, focus, legibility, reduced motion and an uninterrupted first-film route in a packaged player. Record the remaining performance or platform limits with the measured values. |
+| Q05 | Open · H10, W1–W5 | At each playable increment capture a fresh and returning campaign, exact build IDs, eligibility, intentional refusal, accepted action and reloaded effect. Obtain a separate owner verdict on the experience and record any new requests as stable rows. |
+| Q06 | Partial · P08–P10 closeout | Recheck prior AUD-004 committed cancellation, AUD-006/007 malformed import, AUD-009 quote recency, AUD-010 proof imports and AUD-008 recurring costs. Attach a current reproducer or the fixing commit and regression for each. Maintain e5/stage/selection evidence under L07. |
+
+[Named campaigns and transfers][m7] · [M8 measured limits and build identity][m8] · [Presentation floor](../../PROFESSIONAL-FLOOR-V1-CHARTER.md) · [P08–P10 acceptance and residuals][register]
+
+## Historical coverage index
+
+### All fifteen success pillars
+
+These are the fifteen player experiences in the blueprint. The working rows above preserve their distinct outcomes. The success ladder at the end of the blueprint also names an ecosystem, an IP library and an empire as later rungs. Those rungs map to I01–I03, D01–D07 and I05–I10. The parity campaign numbers in the next table use the parity document’s own titles. [Blueprint pillar table and ladder](../../PROJECT-STUDIO-SUCCESS-BLUEPRINT.md#the-fifteen-success-pillars)
+
+| Pillar | Current status | Tracking IDs |
+|---|---|---|
+| 01 · The lot is the game | Partial · buildable lot and M8 founding route | L01–L07, F02, Q02 |
+| 02 · The studio lives without the player | Partial · weekly operations and staffing | F02, F05, L05 |
+| 03 · Writers create movies | Partial · native commissioning and H09 original supply | F01, F06, H09 |
+| 04 · Screenplays become physical productions | Partial · M8 first film, multi-film integration open | F02, F05, P02 |
+| 05 · Quality is not success | Partial · multiple reception and financial measures | F03–F04, I01, I04 |
+| 06 · People become legends | Partial · recruitment, credited development and alumni | H02–H05, P01, P08–P09, A06 |
+| 07 · The lot has a social history | Partial · recorded relationship events | P04–P07, P12–P14 |
+| 08 · Live through cinema history | Partial · two researchable technologies, limited TV | T01–T10, D03–D07, I12 |
+| 09 · Progression feels like a career | Open · explicit ladder and earned land | A01–A02, L02 |
+| 10 · Awards create history | Decision · field, judgment and cadence | A03–A07 |
+| 11 · Hollywood exists outside the gate | Partial · competing studios, markets and estates | I01–I05, I10 |
+| 12 · Movies become history and assets | Partial · M2, M3, M5, M6 | D01–D07, I11 |
+| 13 · Build a studio empire | Partial · M4 acquisition | I05–I10 |
+| 14 · Creative authorship | Partial · originals and casting, full movie maker open | F01, F07, E02–E07 |
+| 15 · Sandbox and player freedom | Decision · configurable mode. Ordinary post-2040 continuation separately ruled | E01, I11–I12 |
+
+### Nine parity campaigns and the native milestones
+
+| Parity campaign | Status and next proof |
+|---|---|
+| C1 · Lot content expansion | Owner KEEP on the named historical campaign. Carry forward L01–L07 for later property features. |
+| C2 · Sets, stages and throughput, including founding | Partial. M8 founded a studio and made one film. F02, F04 and F05 cover competing productions, premiere, visible work and time controls. |
+| C3 · Progression, prestige, awards and land | Partial standing and history. L02, L06 and A01–A07 track the rank, parcels and ceremony. |
+| C4 · Genre depth, research and historical time | Partial two-entry catalogue. T01–T10 and F06 cover capability and evolving audience/genre decisions. |
+| C5 · Star life and relationships | Partial. P01–P09 track fame, collaboration, stress, amenities and careers. |
+| C6 · Economy closure | Partial. I03–I04 test survival once land, staffing, research and other recurrent costs mature. |
+| C7 · Addiction and rehabilitation | Decision on interventions and consequences. P12 owns the playable slice. |
+| C8 · Sandbox | Decision on starting freedoms, inheritance and records. E01 owns it. |
+| C9 · Machinima and advanced movie maker | Decision on creator contract. E03–E07 divide authoring, output and sharing. |
+
+The professional floor was a separately accepted bridge between C1 and C2. Its audio, motion and interface settings are inherited under Q04. [Nine-campaign sequence](../../THE-MOVIES-PARITY-MASTER-PLAN.md) · [Professional floor charter](../../PROFESSIONAL-FLOOR-V1-CHARTER.md)
+
+| Native milestone | Recorded outcome | Follow-through |
+|---|---|---|
+| M2 · Rights | Verified · native rights desk, licensing decisions, offers and refusals. [M2 receipt][m2] | D01 covers the complete life of a player-owned property. |
+| M3 · Estates | Verified · native player bought *Portrait of a Meridian* for $9,528, then reloaded with a matching state digest. [M3 receipt][m3] | I05 adds an outbid player and a second client. |
+| M4 · Finance | Verified · native loan, paid diligence and acquisition of Night Orchard Productions, with independently matched reload. [M4 receipt][m4] | I03 and I06–I09 cover survival, advanced ownership and co-production. |
+| M5 · Television | Verified · limited-season commission, first unit, cancellation and separate liability settlement. [M5 receipt][m5] | D03–D04 cover season completion and renewal. |
+| M5.1 · Television choices | Verified · original week-428 studio used Soundstage 7 with Post Building, chose its property and six participants, then reloaded. [M5.1 receipt][m51] | D03 checks a completed-season route under real facility constraints. |
+| M6 · Continuation | Verified · native direct sequel greenlight and featured appearance booking/cancellation with saved outcomes. [M6 receipt][m6] | D02 covers the other continuation types and post-release effects. |
+| M7 · Portability | Verified · full Save51 transferred through the normal game controls in both directions, with matching continuation. [M7 receipt][m7] | Q01 repeats the test for new facts and mature saves. |
+| M8 · First native alpha | Verified · founded, released *The Vanished Migration*, followed receipts, checked rights, saved, quit, relaunched and continued. [Results][m8] · [Playthrough][m8play] | H10 and Q04–Q05 track the December player and owner verdict. |
+
+### Disposition of all P08–P10 deferred rows
+
+Use the source register’s IDs when updating earlier records. The standing prohibitions and the conditional tuning example below have different dispositions from the features the owner asked to implement. The September owner KEEP covers the candidate and scope named in its receipt. [Full register][register] · [September owner receipt](../campaigns/P08-P10-OWNER-ACCEPTANCE-RECEIPT.md)
+
+| Original requirement | Current disposition |
+|---|---|
+| P08-REQ-003 · universal studio score | Standing design constraint. Preserve separate reputation, financial, achievement and award measures under A01. |
+| P08-REQ-022 · periodic immutable recognition | A03–A04. |
+| P08-REQ-023 · award field, eligibility, categories, cadence and ties | A03. |
+| P08-REQ-024 · persistent nominations and winners | A04. |
+| P08-REQ-025 · skippable ceremony, reduced motion and identical outcomes | A05. |
+| P08-REQ-026 · career honor tallies and linked archives | A06. |
+| P08-REQ-027 · public criteria, drivers and consequences | A03–A04. |
+| P08-REQ-028 · generic award buffs | Standing design constraint. Recognition and any actual downstream effects require the specific causal facts in A03. |
+| P08-REQ-029 · era-sensitive categories | A07. |
+| P08-REQ-030 · separate versioned studio rank | A02. |
+| P08-REQ-031 · exact published event-driven requirements and unlocks | A02. |
+| P09-REQ-005 · prototype founding finance envelope | Conditional tuning example under I04. The original figures of $20M start, $1.5M office, 14 build weeks, $5.5K weekly and +2 capacity require a full solvency run before adoption. |
+| P09-REQ-032 · generic facility decay chores | Standing design constraint. Preserve actual set repair in H06 and L01. |
+| P09-REQ-034 · player-built roads/paths | L03. |
+| P09-REQ-035 · land purchase and zoning | L02. |
+| P09-REQ-036 · rotation, renovation and replacement | L04. |
+| P09-REQ-037 · authoritative utilities | L06. |
+| P09-REQ-038 · landscaping, ornaments and prestige | L06. |
+| P09-REQ-039 · real builders, construction staffing and speed | H06 verifies personnel and set repairs. L05 owns construction work and capacity. |
+| P10-REQ-016 · new Star title/threshold | P01 tracks a later status rule. H02 supplies the independently meaningful, visible commercial Star Power measure. |
+| P10-REQ-023 · protected hidden attributes | Standing design constraint. Use scouted estimates on the public interfaces. Preserve hidden actual skills, exact ceilings and RNG in engine authority. |
+| P10-REQ-032 · ordinary crew, extras and support capacity | H06, P01–P02 and L05. |
+| P10-REQ-033 · training and development | P03. |
+| P10-REQ-034 · derived relationships and chemistry | P06–P07. |
+| P10-REQ-035 · morale, stress, burnout and wellbeing | P04 and P12. |
+| P10-REQ-036 · aging, retirement and alumni | P08–P09. |
+| P10-REQ-037 · mortality | P13. |
+| P10-REQ-038 · new supply, agents, rival employment and poaching | H03, P05 and P10–P11. |
+| P10-REQ-039 · studio and talent power rankings | I02. |
+
+**Owner closeout additions.** Direct employee comparison is H01–H02, dropdowns across longer lists are Q02, Star Power threshold filtering and sorting are H02, named Save As and the separately named campaign library are Q01, visible progressing date is Q03, and opening career provenance is P08. Real builders are H06/L05 and authored roads are L03. The final audit and visual authoring residuals remain individually named under Q06/L07. [Closeout addendum][register]
+
+[register]: ../operations/P08-P10-DEFERRED-NOT-DROPPED-REGISTER.md
+[native-roster]: https://github.com/HSpector1/project-studio-unity-visual-spike/blob/feature/staff-roster/Assets/Studio/Tests/EditMode/StudioRosterOwnerUxWorkspaceTests.cs
+[native-controls]: https://github.com/HSpector1/project-studio-unity-visual-spike/blob/feature/staff-roster/Assets/Studio/Runtime/Presentation/UI/StudioTalentMarketControls.cs
 [rulings]: ../engineering/p14-preparation-8ef5246a/CODEX-P13-P15-OWNER-RULINGS.md
 [september]: ../engineering/playability-launch-review/evidence/p14b4-20260919/1342-O-owner-rulings-p14-p18.md
 [packages]: https://github.com/HSpector1/The-Movies/tree/b98c942ecf40a04c149569f145fd8a6a28b4705c/docs/engineering/audits/2026-10-22-codebase-review/astra-sprints-22-26/new-host-20261127
