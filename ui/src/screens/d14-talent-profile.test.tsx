@@ -197,6 +197,20 @@ describe('D-14 Talent Profile drawer', () => {
     }
   })
 
+  it('shows the named television season, credited role and delivery week next to film work', () => {
+    const { s } = releaseOneFilm(foundEngaged('tp-tv-credit'))
+    const id = leadId(s)
+    const history = talentCareerHistory(s, id)
+    render(<TalentProfileDrawer profile={talentProfile(s, id)!} history={history} preV5Credits={0}
+      onClose={() => {}} televisionCredits={[{ seasonId:'tv-season-2', seriesTitle:'The Long Night', seasonNumber:1,
+        role:'lead', roleLabel:'Lead actor', deliveredWeek:441, producerStudioId:'studio' }]} />)
+    const career = screen.getByTestId('talent-profile-history')
+    expect(career.textContent).toContain('The Long Night · Television, season 1')
+    expect(career.textContent).toContain('Lead actor · Delivered week 441')
+    expect(career.textContent).toContain(history[0]!.filmTitle)
+    expect(screen.queryByTestId('talent-profile-history-empty')).toBeNull()
+  })
+
   it('shows the honest pre-V5 notice only when there are unrecorded credits', () => {
     const { s } = releaseOneFilm(foundEngaged('tp-notice'))
     const id = leadId(s)

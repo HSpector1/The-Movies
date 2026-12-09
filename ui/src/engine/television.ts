@@ -91,3 +91,5 @@ export const cancelTvSeasonAction = (state: GameState, seasonId: string): Action
 /** Pays what the settle preview offers now (the whole balance, or the available cash), guarded by the balance shown. */
 export const settleTvObligationsAction = (state: GameState, agreementId: string, expectedRemaining: number, amount: number): ActionOutcome =>
   run(state, { kind: 'settleTvObligations', agreementId, expectedRemaining, amount })
+
+export { deliveredTvCreditsByPerson, type DeliveredTvCredit } from '../../../src/core/tvReaders.js'

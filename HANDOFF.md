@@ -24,7 +24,9 @@ The 79 browser suite passed 2,781 tests with five skips. Mac passed 22 Build/app
 
 ## In progress
 
-Projection 80 candidate adds programmable lighting cues. The engine proves the two-scientist research and commercial routes, a changed ballroom setup and an actual release. The genuine 79 campaign passes two-slot recovery. The bridge, browser and core typechecks and generated contract pass. At this checkpoint use the clean engine commit for native fixture regeneration in `t03-wire-unity`. The installed Mac release remains projection 79 until native review, rebuilt-player verification and publication. Local work/evidence is under `~/Studio-Roster/checks`.
+Projection 80 uses canonical fixture source `67355555`. The engine proves both routes to programmable lighting, a one-week ballroom setup, a released film, and genuine projection-79 dual-slot recovery. All 474 selected native EditMode checks and the Laboratory PlayMode passed, and the Mac application built successfully. The browser unit suite passed 2,782 with five skips. Of 568 technology cases, 567 passed and one remains marked todo. Packaged-player and live-browser checks are in progress using disposable profiles under `~/Studio-Roster/checks/t03-player` and `t03-browser`.
+
+D04c now retains a delivered season's credit on all six people's records. Browser profiles, the Mac People notice and paged Industry person history read the original signed participants. Film earnings and Star Power continue to use their existing rules. Review `tests/bridge-tv-career-credits.test.ts` for one season, the lead's subsequent film and contract release. The Mac playtest will use the D03 delivered save.
 
 ## Next work
 

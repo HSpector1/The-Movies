@@ -106,7 +106,7 @@ import type { StudioCalendarRoute } from './screens/StudioCalendar.tsx'
 import { StudioDevelopment } from './screens/StudioDevelopment.tsx'
 import { ReleaseResult } from './screens/ReleaseResult.tsx'
 import { cancelCameoBookingAction } from './engine/continuation.ts'
-import { cancelTvSeasonAction, commissionTvSeasonAction, settleTvObligationsAction, type CommissionTvSeasonRequest } from './engine/television.ts'
+import { cancelTvSeasonAction, commissionTvSeasonAction, deliveredTvCreditsByPerson, settleTvObligationsAction, type CommissionTvSeasonRequest } from './engine/television.ts'
 import { Autopsy } from './screens/Autopsy.tsx'
 import { TalentCreator } from './screens/TalentCreator.tsx'
 import { TalentHub } from './screens/TalentHub.tsx'
@@ -4682,6 +4682,7 @@ export function App() {
           profile={openProfile}
           history={talentCareerHistory(state, openProfile.id)}
           preV5Credits={preV5CreditCount(state, openProfile.id)}
+          televisionCredits={deliveredTvCreditsByPerson(state.television).get(openProfile.id) ?? []}
           backgroundCredits={state.backgroundCalls?.filter(c => c.talentId === openProfile.id).flatMap(c => c.credit ? [c.credit] : []) ?? []}
           onClose={closeTalentProfile}
         />

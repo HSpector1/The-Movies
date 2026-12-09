@@ -5,8 +5,44 @@
 
 import { TUNING } from './tuning.js'
 import { TV_WORK_BLOCK_ORDER } from './tvTypes.js'
-import type { TelevisionRoot, TvAgreement, TvAgreementTerms, TvReceipt, TvReceiptDraft, TvSeason, TvWorkBlock } from './tvTypes.js'
+import type { TelevisionRoot, TvAgreement, TvAgreementTerms, TvReceipt, TvReceiptDraft, TvRole, TvSeason, TvWorkBlock } from './tvTypes.js'
 import type { FacilityCapability } from './types.js'
+
+export type DeliveredTvCredit = {
+  seasonId: string
+  seriesTitle: string
+  seasonNumber: number
+  role: TvRole
+  roleLabel: string
+  deliveredWeek: number
+  producerStudioId: string
+}
+
+const TV_CREDIT_ROLES: Record<TvRole, string> = {
+  writer: 'Writer', director: 'Director', lead: 'Lead actor', antagonist: 'Antagonist',
+  support: 'Supporting actor', craft: 'Craft lead',
+}
+
+/** Delivered masters keep their signed credits after contracts, reservations and distribution expire. */
+export function deliveredTvCreditsByPerson(root: TelevisionRoot | undefined): Map<string, DeliveredTvCredit[]> {
+  const byPerson = new Map<string, DeliveredTvCredit[]>()
+  if (!root) return byPerson
+  const titles = new Map(root.series.map(series => [series.seriesId, series.title]))
+  for (const season of root.seasons) {
+    const seriesTitle = titles.get(season.seriesId)
+    if (season.status !== 'delivered' || season.deliveredWeek === undefined || seriesTitle === undefined) continue
+    for (const credit of season.credits) {
+      const rows = byPerson.get(credit.talentId) ?? []
+      rows.push({ seasonId: season.seasonId, seriesTitle, seasonNumber: season.seasonNumber, role: credit.role,
+        roleLabel: TV_CREDIT_ROLES[credit.role], deliveredWeek: season.deliveredWeek, producerStudioId: season.producerStudioId })
+      byPerson.set(credit.talentId, rows)
+    }
+  }
+  for (const rows of byPerson.values()) {
+    rows.sort((a, b) => b.deliveredWeek - a.deliveredWeek || a.seasonId.localeCompare(b.seasonId))
+  }
+  return byPerson
+}
 
 export type TvWorkBlockDefinition = { block: TvWorkBlock; units: number; capabilities: readonly FacilityCapability[] }
 

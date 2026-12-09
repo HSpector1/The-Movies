@@ -23,6 +23,7 @@
 //     morale/relationship/training invention (REQ-019/040);
 //   * returned data is freshly built per call (no reference into GameState).
 
+import { deliveredTvCreditsByPerson, type DeliveredTvCredit } from '../src/core/tvReaders.js'
 import { employeeDevelopment, EMPLOYEE_DEVELOPMENT_WEEKS } from '../src/core/employeeDevelopment.js'
 import type { BridgeEmployeeDevelopmentSnapshot } from './schema/bridge-schema.ts'
 import { staffJobTitle } from '../src/core/staffJobs.ts'
@@ -429,6 +430,7 @@ export function peopleProjection(state: GameState): BridgePeopleProjection {
   const nameCounts = new Map<string, number>()
   for (const t of state.talent) nameCounts.set(t.name, (nameCounts.get(t.name) ?? 0) + 1)
 
+  const televisionCredits = deliveredTvCreditsByPerson(state.television)
   const profiles: BridgePersonProfileSnapshot[] = []
   const lastEmployers = latestEmployers(state)
   for (const talent of [...state.talent].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))) {
@@ -444,6 +446,7 @@ export function peopleProjection(state: GameState): BridgePeopleProjection {
         facilityNameById,
         resultIds,
         titleOf,
+        television: televisionCredits.get(talent.id) ?? [],
         background: backgroundByPerson.get(talent.id) ?? [],
         credits: creditsById.get(talent.id) ?? 0,
         authoredCredits: authoredCreditsById.get(talent.id) ?? 0,
@@ -459,6 +462,7 @@ export function peopleProjection(state: GameState): BridgePeopleProjection {
 }
 
 type ProfileInputs = {
+  television: DeliveredTvCredit[]
   background: BridgePersonCareerRowSnapshot[]
   week: number
   busy: boolean
@@ -765,7 +769,12 @@ function buildCareer(input: ProfileInputs): BridgePersonCareerSnapshot {
     provenance = 'recorded'
     notice = null
   }
-  const coverage=[notice,eventCount>24?`Showing the latest 24 of ${eventCount} recorded career changes. Open the Industry record for the complete filmography.`:null,
+  const latest = input.television[0]
+  const televisionNotice = latest
+    ? `Television: ${latest.seriesTitle}, season ${latest.seasonNumber} · ${latest.roleLabel} · Delivered week ${latest.deliveredWeek}.`
+      + (input.television.length > 1 ? ` Open the Industry record for all ${input.television.length} delivered season credits.` : '')
+    : null
+  const coverage=[televisionNotice,notice,eventCount>24?`Showing the latest 24 of ${eventCount} recorded career changes. Open the Industry record for the complete filmography.`:null,
     input.authoredCredits>0?`${input.authoredCredits} separately labelled authored starting credits are in the Industry record; they did not replay career growth in this campaign.`:null].filter(Boolean).join(' ')
   return { rows, creditsWithoutEvents, uncapturedFilms: input.uncapturedFilms, provenance, provenanceNotice: coverage||null }
 }

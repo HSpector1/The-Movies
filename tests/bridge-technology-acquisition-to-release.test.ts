@@ -278,9 +278,9 @@ it('requires earlier knowledge and two employed Scientists with working instrume
   const laboratory = state.placement.facilities.find(site => site.blueprintId === 'research-laboratory')!
   const researchers = researchCandidates(state).slice(0, 2)
   const seat = (index: number) => ({
-    kind: 'assignResearchScientist' as const, technologyId: controller,
+    kind: 'assignResearchScientist', technologyId: controller,
     laboratoryFacilityId: laboratory.facilityId, scientistId: researchers[index]!.id, useScientistRatings: true,
-  })
+  } as const)
   for (const scientist of researchers) {
     state = applyActions(state, [{ kind: 'recruitScientist', laboratoryFacilityId: laboratory.facilityId, scientistId: scientist.id }])
   }
@@ -313,7 +313,7 @@ it('requires earlier knowledge and two employed Scientists with working instrume
   wrongDate.technology.access.find(a => a.studioId === own && a.technologyId === 'lighting-control-01')!.acquiredWeek = project(state).startedWeek! + 1
   expect(() => reload(wrongDate)).toThrow(/without the required knowledge/)
 
-  const adopt = { kind: 'adoptTechnology' as const, technologyId: controller, stageFacilityId: stage }
+  const adopt = { kind: 'adoptTechnology', technologyId: controller, stageFacilityId: stage } as const
   expect(() => applyActions(state, [adopt])).toThrow(/exact stage/)
   const baseline = installOnStage(state, 'lighting-control-01', stage)
   const priorQuote = deriveSetupProvenance(baseline.state, ballroom, stage, baseline.operationalWeek)
