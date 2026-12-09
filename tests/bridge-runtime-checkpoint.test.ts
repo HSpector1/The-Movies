@@ -1099,6 +1099,7 @@ describe('prior protocol-4 acceptance boundary pins', () => {
       'sha256:a6f374596e956800f9547ad538fdd859c01bda3460aac8b877279c67686c6f4b',
       // Projection71 (ASTRA Sprint 27): outgoing70 (the 6ddeeb00 snapshot's identity, tag p18-sprint26-candidate-20261030), prior beneath current71 (its genuine capture below).
       'sha256:aaafd0bdf597d3538acc5cb77568dd38de43dd50c7f052767ee40bb8e16ea448',
+      'sha256:b28cae3a53668d679f92fd65d10ada24224675c9126d6c2b40516010ce337557', // outgoing projection 76
       'sha256:b779faa92227bd1f2e623ad04d0899c87e7ddc60ce43f9ae9c39a7626c20a83d',
       // Projection69 (playtest-response slice): outgoing68 (the b3c179b0 snapshot's identity), prior beneath current69 (its genuine capture below).
       'sha256:b91efc9c632b2503a0f5ca0f33a243164e97775b2c13f566746ba004d7835851',
@@ -1778,4 +1779,26 @@ it('reprojects a signed actor from a genuine projection-75 player campaign with 
   expect(person?.scouting).toMatchObject({ arrivalWeek: 0, biography: expect.any(String) })
   expect(person!.scouting.biography!.trim().length).toBeGreaterThan(0)
   expect(snapshot.casting.casting.board!.hiringCandidates.every(candidate => candidate.talentId !== id)).toBe(true)
+})
+
+it('preserves both slots and all 15 employee development rows from the genuine projection-76 opening campaign', () => {
+  const bytes = readFileSync(new URL('./fixtures/bridge/genuine-projection76-runtime/outgoing76.checkpoint.json.gz', import.meta.url))
+  expect(createHash('sha256').update(bytes).digest('hex')).toBe('2918b95a74a069725df73face5380ac2ce25769aefe3233b1eedf55e100d3437')
+  const raw = gunzipSync(bytes).toString('utf8')
+  expect(createHash('sha256').update(raw).digest('hex')).toBe('ae21c0e57071163279914dc7b91efde3b6c5112accb599b43e1452bec967492b')
+  const prior = JSON.parse(raw) as BridgeRuntimeCheckpointV1
+  expect(prior.schemaId).toBe('sha256:b28cae3a53668d679f92fd65d10ada24224675c9126d6c2b40516010ce337557')
+  expect(prior.savedSaveJson).not.toBeNull()
+  const recovered = loadBridgeRuntimeCheckpoint(raw, undefined, () => 'employee-development-recovery')
+  expect(recovered.migratedFromProtocolVersion).toBe(4)
+  expect(recovered.hydrated.checkpoint).toMatchObject({
+    schemaId: SCHEMA_ID, journal: [], currentSaveJson: prior.currentSaveJson, savedSaveJson: prior.savedSaveJson,
+    currentStateDigest: prior.currentStateDigest, savedStateDigest: prior.savedStateDigest,
+  })
+  const session = BridgeSession.fromRuntimeCheckpoint(recovered.hydrated)
+  const development = session.snapshot().snapshot.talent.talent.roster.development
+  expect(development).toMatchObject({ fromWeek: 0, throughWeek: 0 })
+  expect(development.rows).toHaveLength(15)
+  expect(development.rows.map(row => row.talentId).sort()).toEqual(session.gameState.contracts.map(contract => contract.talentId).sort())
+  expect(development.rows.every(row => row.credits === 0 && row.recorded === 0 && row.change === 0 && !row.incomplete)).toBe(true)
 })

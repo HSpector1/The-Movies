@@ -23,6 +23,8 @@
 //     morale/relationship/training invention (REQ-019/040);
 //   * returned data is freshly built per call (no reference into GameState).
 
+import { employeeDevelopment, EMPLOYEE_DEVELOPMENT_WEEKS } from '../src/core/employeeDevelopment.js'
+import type { BridgeEmployeeDevelopmentSnapshot } from './schema/bridge-schema.ts'
 import { staffJobTitle } from '../src/core/staffJobs.ts'
 import {
   capableButUnprovenLabels,
@@ -279,6 +281,7 @@ export type BridgeRosterRowSnapshot = {
 export type BridgeRosterOvrSnapshot = { discipline: Discipline; label: string; ovr: number }
 
 export type BridgeRosterSnapshot = {
+  development: BridgeEmployeeDevelopmentSnapshot
   rows: BridgeRosterRowSnapshot[]
   counts: {
     employed: number
@@ -436,7 +439,7 @@ export function peopleProjection(state: GameState): BridgePeopleProjection {
       }),
     )
   }
-  const roster = buildRoster(profiles)
+  const roster = buildRoster(state, profiles)
   const attention = buildAttention(profiles, week)
   return { profiles, roster, attention }
 }
@@ -800,7 +803,7 @@ function decideAttention(
   return { tier: null, reason: null, cohort: null }
 }
 
-function buildRoster(profiles: BridgePersonProfileSnapshot[]): BridgeRosterSnapshot {
+function buildRoster(state: GameState, profiles: BridgePersonProfileSnapshot[]): BridgeRosterSnapshot {
   const rows: BridgeRosterRowSnapshot[] = profiles.filter(p => p.lifecycle.status !== 'retired').map((p) => {
     const primary = p.disciplines.find((d) => d.isPrimary)!
     const population: BridgeRosterRowSnapshot['population'] =
@@ -836,7 +839,15 @@ function buildRoster(profiles: BridgePersonProfileSnapshot[]): BridgeRosterSnaps
       worldStatusLine: p.worldRoute.statusLine,
     }
   })
+  const employeeIds = new Set(rows.filter(row => row.population === 'employed').map(row => row.talentId))
+  const employees = state.talent.filter(person => employeeIds.has(person.id))
+  const reports = employeeDevelopment(state, employees)
+  const throughWeek = state.market.tick
   return {
+    development: {
+      fromWeek: Math.max(0, throughWeek - EMPLOYEE_DEVELOPMENT_WEEKS + 1), throughWeek,
+      rows: [...employeeIds].map(talentId => ({ talentId, ...reports.get(talentId)! })),
+    },
     rows,
     counts: {
       employed: rows.filter((r) => r.population === 'employed').length,

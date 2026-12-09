@@ -325,7 +325,8 @@ export const PROTOCOL_VERSION = 4 as const
 // Projection 73 adds native campaign print import and export. The portable file remains the engine save.
 // M8 exposes the player-owned release autopsy retained in Save51.
 // Projection 76 adds the public scouting biography and the first eligible arrival week.
-export const PROJECTION_VERSION = 76 as const
+// Projection 77 publishes complete 52-week development comparisons for current employees.
+export const PROJECTION_VERSION = 77 as const
 
 const nonEmptyText = () => text({ minLength: 1 })
 const nonNegativeInteger = () => integer({ minimum: 0 })
@@ -3279,7 +3280,16 @@ const StudioRosterCountsSnapshot = object('StudioRosterCountsSnapshot', {
   known: nonNegativeInteger(),
   withAttention: nonNegativeInteger(),
 })
+const StudioEmployeeDevelopmentRow = object('StudioEmployeeDevelopmentRow', {
+  talentId: nonEmptyText(), credits: nonNegativeInteger(), recorded: nonNegativeInteger(),
+  change: number(), incomplete: bool(), operational: bool(),
+})
+const StudioEmployeeDevelopmentSnapshot = object('StudioEmployeeDevelopmentSnapshot', {
+  fromWeek: nonNegativeInteger(), throughWeek: nonNegativeInteger(),
+  rows: array(reference('StudioEmployeeDevelopmentRow', StudioEmployeeDevelopmentRow)),
+})
 const StudioRosterSnapshot = object('StudioRosterSnapshot', {
+  development: reference('StudioEmployeeDevelopmentSnapshot', StudioEmployeeDevelopmentSnapshot),
   rows: array(reference('StudioRosterRowSnapshot', StudioRosterRowSnapshot)),
   counts: reference('StudioRosterCountsSnapshot', StudioRosterCountsSnapshot),
 })
@@ -4122,6 +4132,8 @@ const definitions = {
   StudioRosterOvrSnapshot,
   StudioRosterRowSnapshot,
   StudioRosterCountsSnapshot,
+  StudioEmployeeDevelopmentRow,
+  StudioEmployeeDevelopmentSnapshot,
   StudioRosterSnapshot,
   StudioPeopleAttentionCohortSnapshot,
   StudioPeopleAttentionSnapshot,
@@ -4334,3 +4346,5 @@ export type BridgeAbsorptionDraftPayload = InferSchema<typeof StudioAbsorptionDr
 export type BridgeQuoteAbsorptionRequest = InferSchema<typeof StudioQuoteAbsorptionRequest>
 
 export type BridgeAbsorptionQuoteSnapshot = InferSchema<typeof StudioAbsorptionQuoteSnapshot>
+
+export type BridgeEmployeeDevelopmentSnapshot = InferSchema<typeof StudioEmployeeDevelopmentSnapshot>

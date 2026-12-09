@@ -1,6 +1,12 @@
 # Project Studio handoff
 
-Updated December 9, 2026. The owner wants every planned expansion delivered in playable increments, with the tested engine and browser game published to public main. Their immediate priority is comparing existing employees against peers and releasing them when recorded development and contract terms justify it.
+Updated December 9, 2026. The owner wants every planned expansion delivered in playable increments, with the tested engine and browser game published to public main. Their immediate priority is comparing existing employees against peers and purchasing neighboring land for new studio facilities.
+
+## Employee development wire checkpoint
+
+Projection 77 publishes the shared 52-week report under `talent.talent.roster.development`. Each current employee has recorded and total credits, observed OVR change and coverage. Browser and bridge import `src/core/employeeDevelopment.ts` from this release. Save51 and protocol 4 continue, and the genuine outgoing projection-76 Mac opening campaign recovers both slots and all 15 contracts.
+
+The bridge typecheck, paired generated contract and union verifiers, 62 schema/generator/version tests and four focused recovery/comparison checks passed. Next restore the paired Unity proof fixtures against the integrated, reviewed engine SHA. Native packaging and interactive qualification belong to the coordinator.
 
 ## Where to start
 
@@ -12,7 +18,7 @@ Engine and browser use this repository. The Mac UI is in [the Unity companion](h
 
 Engine 9197cb9 introduced exact prospect arrivals and actor biographies, Star Power filtering, rated scientific research and ordinary browser Laboratory management. Native 3497eb70 passed 262 EditMode checks, one PlayMode check and the Mac build. The packaged player displayed five new prospects from a pool of 54 and opened the same actor biography from the directory and profile. Chrome tested fresh and returning campaigns and a laboratory budget after reload. In a genuine 2040 campaign a writer produced a 31st distinct original after the title pool was exhausted.
 
-My Studio (H11–H14) now uses a single employee comparison table in Chrome. Fresh and migrated week-30 campaigns both tested cancel, confirm, cash, payroll, free agency and reload. Mac control tests passed 263/263 on b2812347. Builder construction staffing is now integrated. One contracted Builder can accelerate one funded building. Early withdrawal keeps earned weeks. The browser passed a production two-width save/reload journey and 82 focused tests. The native companion is 5538e462, with 45/45 focused control tests. Integrate projection 77 next, qualify the packaged player and record the paired commits. The historical rival collaboration test now follows the current same-studio repeat at week 229 and still verifies the original migration corpus, six relationship pairs and release effects (53/53). The two genuine P16 capture locations used for regression tests are recorded in the October archive.
+My Studio (H11–H14) now uses a single employee comparison table in Chrome. Fresh and migrated week-30 campaigns both tested cancel, confirm, cash, payroll, free agency and reload. Mac control tests passed 263/263 on b2812347. Builder construction staffing is now integrated. One contracted Builder can accelerate one funded building. Early withdrawal keeps earned weeks. The browser passed a production two-width save/reload journey and 82 focused tests. The native companion is 5538e462, with 45/45 focused control tests. Projection 77 is integrated. Refresh the paired Mac fixtures, qualify the packaged player, then record the paired commits. The historical rival collaboration test now follows the current same-studio repeat at week 229 and still verifies the original migration corpus, six relationship pairs and release effects (53/53). The two genuine P16 capture locations used for regression tests are recorded in the October archive.
 
 ## Current expansion work
 

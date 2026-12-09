@@ -1,0 +1,15 @@
+{
+  "engineCommit": "9197cb9abd55a5880fa58e76e7374b06ff250ead",
+  "source": "Working checkpoint from the supervised macOS release player after opening the named Studio opening — 1920 campaign and inspecting the arrivals.",
+  "schemaId": "sha256:b28cae3a53668d679f92fd65d10ada24224675c9126d6c2b40516010ce337557",
+  "projectionVersion": 76,
+  "protocolVersion": 4,
+  "saveVersion": 51,
+  "stateRevision": 0,
+  "workingWeek": 0,
+  "contractCount": 15,
+  "journalEntries": 0,
+  "savedSlotPresent": true,
+  "checkpointSha256": "ae21c0e57071163279914dc7b91efde3b6c5112accb599b43e1452bec967492b",
+  "compressedSha256": "2918b95a74a069725df73face5380ac2ce25769aefe3233b1eedf55e100d3437"
+}

@@ -15,6 +15,7 @@ import { tick } from '../src/core/tick.js'
 import type { GameState } from '../src/core/types.js'
 import { closuresOf } from './helpers/p17-cameo-route.js'
 import { BRIDGE_SCHEMA, PROTOCOL_VERSION, SCHEMA_ID, validateIndustry, validateQuote } from '../bridge/protocol.ts'
+import { contractActionDecisions } from '../bridge/contract.ts'
 import { BridgeSession } from '../bridge/session.ts'
 import type { IndustryQuery } from '../bridge/schema/industry-schema.ts'
 import { parseWireValue } from '../bridge/schema/runtime.ts'
@@ -74,6 +75,12 @@ const command = (session: BridgeSession, commandId: string, intentId: string) =>
 const offered = (session: BridgeSession, kind: string) => session.snapshot().availableIntents.filter((intent) => intent.kind === kind)
 
 describe('P18 Sprint 13 slice B — the season on the Bridge (projection 68)', () => {
+  it('explains a current employee release hold for a commissioned television season', () => {
+    const decisions = contractActionDecisions(firstUnit, route.roster.directorId)
+    expect(decisions.releaseAvailable).toBe(false)
+    expect(decisions.releaseReason).toContain('television season')
+  })
+
   it('publishes the core commission catalog on the player television page, including idle people and the chain status', () => {
     const session = new BridgeSession(route.state, 'm51-catalog')
     const { commissionChoices: choices, seasons } = televisionPage(session)
