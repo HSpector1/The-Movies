@@ -853,6 +853,37 @@
       "type": "object",
       "x-csharp-name": "StudioAssignShootingDirectorCommand"
     },
+    "StudioBackgroundFilm": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/$defs/StudioBridgeIntentOption"
+          },
+          "type": "array"
+        },
+        "productionId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "detail",
+        "options",
+        "productionId",
+        "title"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioBackgroundFilm"
+    },
     "StudioBlockerHolderSnapshot": {
       "additionalProperties": false,
       "properties": {
@@ -961,7 +992,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 78,
+          "const": 79,
           "type": "integer"
         },
         "stateDigest": {
@@ -1078,7 +1109,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 78,
+          "const": 79,
           "type": "integer"
         },
         "stateDigest": {
@@ -1168,6 +1199,7 @@
             "requestDueDiligence",
             "absorbStudio",
             "cancelFeaturedBooking",
+            "backgroundCallAction",
             "commissionTvSeason",
             "cancelTvSeason",
             "settleTvObligations",
@@ -1644,7 +1676,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 78,
+          "const": 79,
           "type": "integer"
         },
         "stateDigest": {
@@ -1723,7 +1755,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 78,
+          "const": 79,
           "type": "integer"
         },
         "stateDigest": {
@@ -2067,7 +2099,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 78,
+          "const": 79,
           "type": "integer"
         },
         "stateDigest": {
@@ -6178,6 +6210,12 @@
     "StudioFeaturedAppearancesPage": {
       "additionalProperties": false,
       "properties": {
+        "backgroundFilms": {
+          "items": {
+            "$ref": "#/$defs/StudioBackgroundFilm"
+          },
+          "type": "array"
+        },
         "bookings": {
           "items": {
             "$ref": "#/$defs/StudioFeaturedBookingRow"
@@ -24182,7 +24220,7 @@
       "x-csharp-name": "StudioWrapReceiptSnapshot"
     }
   },
-  "$id": "urn:project-studio:bridge:protocol-4:projection-78",
+  "$id": "urn:project-studio:bridge:protocol-4:projection-79",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Canonical wire contract owned by the authoritative TypeScript runtime.",
   "oneOf": [
@@ -24241,7 +24279,7 @@
   "title": "Project Studio TypeScript to Unity Bridge",
   "x-project-studio": {
     "contractId": "project-studio-current-game-unity-bridge",
-    "projectionVersion": 78,
+    "projectionVersion": 79,
     "protocolVersion": 4,
     "routes": {
       "campaignExport": "GET /campaigns/export",

@@ -77,6 +77,7 @@ import { snapshotBuildContextFor } from './snapshot-build-context.ts'
 import {industryPage} from './industry.ts'
 import {isCancellationAction} from './cancellation.ts'
 import {laboratoryActionSpecs,type LaboratoryIntent} from './laboratory.ts'
+import { backgroundSpecs, type BackgroundIntent } from './backgroundCasting.ts'
 import {cameoCancelSpecs,type CameoIntent} from './appearances.ts'
 import {tvCommissionDraftApply,tvCommissionDraftCopy,tvCommissionQuoteSnapshot,tvIntentSpecs,type TvIntent} from './television.ts'
 import {estateBidDraftApply,estateBidDraftCopy,estateBidQuoteSnapshot,rightsIntentSpecs,rightsOfferDraftApply,rightsOfferDraftCopy,rightsOfferQuoteSnapshot,type RightsIntent} from './rightsDesk.ts'
@@ -399,7 +400,7 @@ function opaqueIntentId(stateDigest: string, descriptor: unknown): string {
 /** ASTRA Sprint 20 (projection 70): the one-click intents a client must confirm with a second gesture: every cancellation
  * of work or of a booking, and the payment of a cancelled season's obligations. The contract carries the verdict
  * (`confirmation`), so no client can treat them as ordinary memo clicks. */
-const CONFIRMATION_REQUIRED_KINDS: ReadonlySet<AvailableIntent['kind']> = new Set(['cancellationAction', 'cancelFeaturedBooking', 'cancelTvSeason', 'settleTvObligations'])
+const CONFIRMATION_REQUIRED_KINDS: ReadonlySet<AvailableIntent['kind']> = new Set(['cancellationAction', 'cancelFeaturedBooking', 'backgroundCallAction', 'cancelTvSeason', 'settleTvObligations'])
 /** Engine verbs published under a broader kind that are cancellations all the same (review FIX-1): the plan cancel rides
  * `physicalPlanAction`. `cancelResearch` (under `researchAction`) keeps every verified result and is NOT marked (Sprints 22
  * to 26 decision A keeps it one gesture).
@@ -1203,6 +1204,16 @@ function resolveLaboratoryIntents(state: GameState): Array<IntentApplication & L
 }
 
 /** P17 Shape A (projection 66): one cancel verb per unperformed featured booking of the player's own. */
+function resolveBackgroundIntents(state: GameState): Array<IntentApplication & BackgroundIntent> {
+  const specs = backgroundSpecs(state)
+  if (!specs.length) return []
+  const digest = authoritativeDigest(state)
+  return specs.map(spec => ({
+    spec,
+    option:option(digest,{kind:'backgroundCallAction',label:spec.label,detail:spec.detail,productionId:spec.productionId,projectId:null,castingSessionId:null},spec.action),
+    apply:current=>caught(()=>({ok:true,next:applyActions(current,[spec.action])})),
+  }))
+}
 function resolveCameoIntents(state: GameState): Array<IntentApplication & CameoIntent> {
   const stateDigest = authoritativeDigest(state)
   return cameoCancelSpecs(state).map(spec => ({
@@ -1341,7 +1352,7 @@ export function landOfferProjection(state: GameState) { return resolveLand(state
 function resolveAvailableIntents(state: GameState): IntentApplication[] {
   // P15B Wave 4 (closure/v1; 1362-O §5.2): a closed player studio is read-only history and offers nothing.
   if (state.hollywood !== null && !isOperatingStudio(state, state.hollywood.playerStudioId)) return []
-  return [...resolveStudioIntents(state), ...resolveLand(state).intents, ...resolveLoanIntents(state), ...resolveLaboratoryIntents(state), ...resolvePlanIntents(state), ...resolveOfficeIntents(state), ...resolveProductionSetupIntents(state), ...resolveCameoIntents(state), ...resolveTelevisionIntents(state), ...resolveRightsIntents(state), ...crossoverCreationIntent(state)]
+  return [...resolveStudioIntents(state), ...resolveLand(state).intents, ...resolveLoanIntents(state), ...resolveLaboratoryIntents(state), ...resolvePlanIntents(state), ...resolveOfficeIntents(state), ...resolveProductionSetupIntents(state), ...resolveCameoIntents(state), ...resolveBackgroundIntents(state), ...resolveTelevisionIntents(state), ...resolveRightsIntents(state), ...crossoverCreationIntent(state)]
 }
 
 export function availableIntents(state: GameState): AvailableIntent[] {
@@ -1574,7 +1585,7 @@ export class BridgeSession {
   industry(request:IndustryQuery) {
     if(request.sessionId!==this.sessionId)return this.protocolReject(request.requestId,'SESSION_MISMATCH','The active campaign changed. Refresh Industry.')
     if(request.expectedStateRevision!==this.stateRevision)return this.protocolReject(request.requestId,'STALE_REVISION','The studio advanced. Refresh this Industry page before continuing.')
-    try{return industryPage(this.state,this.sessionId,this.stateRevision,request,request.view==='laboratory'?resolveLaboratoryIntents(this.state):[],request.view==='plans'?resolvePlanIntents(this.state):[],request.view==='office'?resolveOfficeIntents(this.state):[],request.view==='featuredAppearances'?resolveCameoIntents(this.state):[],request.view==='television'?resolveTelevisionIntents(this.state):[],request.view==='rights'?resolveRightsIntents(this.state):[])}
+    try{return industryPage(this.state,this.sessionId,this.stateRevision,request,request.view==='laboratory'?resolveLaboratoryIntents(this.state):[],request.view==='plans'?resolvePlanIntents(this.state):[],request.view==='office'?resolveOfficeIntents(this.state):[],request.view==='featuredAppearances'?resolveCameoIntents(this.state):[],request.view==='television'?resolveTelevisionIntents(this.state):[],request.view==='rights'?resolveRightsIntents(this.state):[],request.view==='featuredAppearances'?resolveBackgroundIntents(this.state):[])}
     catch(error){return this.protocolReject(request.requestId,'INVALID_CONTROL',(error as Error).message)}
   }
 

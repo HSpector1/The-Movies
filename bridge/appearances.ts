@@ -1,6 +1,7 @@
 /** P17 Shape A (projection 66): featured appearances on the Bridge. Every fee, basis, refusal and booking fact is the
  * core's own (cameoQuote and the `cameos` root); the cancel verb is the core `cancelCameoBooking` action. Nothing here
  * books: a booking rides the greenlight package (bridge/casting.ts), which the core books atomically at greenlight. */
+import { backgroundFilmRows, type BackgroundIntent } from './backgroundCasting.ts'
 import { featuredCapacity } from '../src/core/cameo.js'
 import { cameoQuote, nominalShootingWeeks, type CameoQuote } from '../src/core/cameoBooking.js'
 import { TUNING } from '../src/core/tuning.js'
@@ -37,11 +38,16 @@ export function cameoCancelSpecs(state: GameState): CameoCancelSpec[] {
 }
 
 export function featuredAppearancesPage(
-  state: GameState, targetId: string | null, page: number, pageSize: number, intents: readonly CameoIntent[],
+  state: GameState, targetId: string | null, page: number, pageSize: number, intents: readonly CameoIntent[], backgroundIntents: readonly BackgroundIntent[] = [],
 ): { featuredAppearances: FeaturedAppearancesPage; totalRows: number; pageCount: number } {
-  if (targetId !== null) throw new Error('The featured-appearance list requires a null targetId.')
   if (state.hollywood === null) throw new Error('Featured appearances require an established player studio.')
   const week = state.market.tick
+  if (targetId !== null) {
+    const film = backgroundFilmRows(state, backgroundIntents).find(f => f.productionId === targetId)
+    if (!film || page !== 0) throw new Error('The background-casting target must be an active studio film on its first page.')
+    return {totalRows:1, pageCount:1, featuredAppearances:{title:'Background casting',notice:'Current shooting calls for ' + film.title,
+      greenlightWeek:week, capacity:featuredCapacity(week), nominalShootingWeeks:[], guests:[], bookings:[], backgroundFilms:[film]}}
+  }
   const shooting = nominalShootingWeeks(week)
   const workWeeks = Array.from({ length: TUNING.PRODUCTION_TICKS }, (_, index) => week + 1 + index)
   const pageCount = Math.ceil(state.talent.length / pageSize)
@@ -73,6 +79,7 @@ export function featuredAppearancesPage(
   }))
   const capacity = featuredCapacity(week)
   return { totalRows: state.talent.length, pageCount, featuredAppearances: {
+    ...(page===0 && state.studio.activeProductions.length ? {backgroundFilms:backgroundFilmRows(state,backgroundIntents)} : {}),
     title: 'Featured appearances',
     notice: `Each fee, basis and refusal is the engine's quote for a greenlight this week. A picture books at most ${capacity} guest(s), `
       + 'carried on its greenlight package; a guest works one week only and an unperformed booking refunds all but its retained charge.',

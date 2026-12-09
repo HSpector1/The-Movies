@@ -1826,3 +1826,18 @@ it('retains both save slots and the current Builder booking while surveying the 
   expect(property.landOffers.every(row => !row.owned)).toBe(true)
   expect(property.ownedLandRects).toHaveLength(1)
 })
+
+it('recovers the genuine projection-78 East Yard save and the subsequent South Backlot purchase independently', () => {
+  const bytes = readFileSync(new URL('./fixtures/bridge/genuine-projection78-runtime/outgoing78.checkpoint.json.gz',import.meta.url))
+  expect(createHash('sha256').update(bytes).digest('hex')).toBe('daf9db5befd779b5e4de63a153a6277ffa3f6c613ae5c06b9c47c6d73bf86250')
+  const raw = gunzipSync(bytes).toString('utf8')
+  const prior = JSON.parse(raw)
+  expect(prior).toMatchObject({schemaId:'sha256:eb78fa162f65f5b4d953a2b7c7f22d150a0b11a6416c70b46df6cd9f2badb384'})
+  expect(prior.journal).toHaveLength(3)
+  const recovered = loadBridgeRuntimeCheckpoint(raw,undefined,()=>'background79-parcel-compatibility')
+  expect(recovered.hydrated.checkpoint).toMatchObject({schemaId:SCHEMA_ID,journal:[],currentSaveJson:prior.currentSaveJson,savedSaveJson:prior.savedSaveJson})
+  const live = BridgeSession.fromRuntimeCheckpoint(recovered.hydrated)
+  expect(live.gameState.ledger.filter(r=>r.kind==='landPurchase').map(r=>r.amount)).toEqual([-240000,-300000])
+  expect(JSON.parse(prior.savedSaveJson).state.ledger.filter((r:{kind:string})=>r.kind==='landPurchase')).toHaveLength(1)
+  expect(live.gameState.backgroundCalls).toBeUndefined()
+})

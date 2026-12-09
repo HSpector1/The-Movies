@@ -418,7 +418,7 @@ const wireEnum = (): string[] => {
 describe('P14B.5 frozen side — the OUTGOING wire identities (R-VERSION class, re-expressed by 700-T2 after P14B.8 landed projection 50 / Save V32 unchanged)', () => {
   it('live projection52/Save37 and literal current hash retain all40 independent prior identities (875)', () => {
     expect(PROTOCOL_VERSION).toBe(4)
-    expect(PROJECTION_VERSION).toBe(78)
+    expect(PROJECTION_VERSION).toBe(79)
     expect(OUTGOING_PROJECTION).toBe(47)
     // 1309-X3 ruling 5: SCHEMA_ID tracks the LIVE (projection56) schema now,
     // not projection53's identity (OUTGOING_53) -- states the received value.
@@ -439,8 +439,8 @@ describe('P14B.5 frozen side — the OUTGOING wire identities (R-VERSION class, 
     // generator regenerated it on the slice commit aa4c335f; outgoing69 is prior (its genuine capture, bridge-runtime-checkpoint.test.ts).
     // Current71 (ASTRA Sprint 27): the Rights desk and the estates on the wire; the checked-in manifest's schemaId after the
     // generator regenerated it on the slice tree; outgoing70 is prior (its genuine capture, bridge-runtime-checkpoint.test.ts).
-    // Projection 78 identity from the generated land acquisition contract manifest.
-    expect(SCHEMA_ID).toBe('sha256:eb78fa162f65f5b4d953a2b7c7f22d150a0b11a6416c70b46df6cd9f2badb384')
+    // Projection 79 identity from the generated background casting contract manifest.
+    expect(SCHEMA_ID).toBe('sha256:394025be78356301d389a242a3646df372ab3dd45bb1bab29c5106d25c7b37b4')
     expect(SCHEMA_ID).not.toBe(OUTGOING_72)
     expect(SCHEMA_ID).not.toBe(OUTGOING_74)
     expect(SCHEMA_ID).not.toBe(OUTGOING_75)

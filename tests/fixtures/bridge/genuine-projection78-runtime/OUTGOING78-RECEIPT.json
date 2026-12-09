@@ -1,0 +1,41 @@
+{
+  "engineCommit": "8dfa90a81a94620fda7e5b3ec20ab0d449c496e6",
+  "source": "Recovered the genuine outgoing77 release campaign with clean projection 78. Purchased East Yard, saved the campaign, then purchased South Backlot through BridgeSession.",
+  "sourcePath": "tests/fixtures/bridge/genuine-projection77-runtime/outgoing77.checkpoint.json.gz",
+  "sourceSha256": "9bed226824bbd3d94d93e5df262f6a69169f7b1ad992687366bf689ca558edc7",
+  "schemaId": "sha256:eb78fa162f65f5b4d953a2b7c7f22d150a0b11a6416c70b46df6cd9f2badb384",
+  "projectionVersion": 78,
+  "protocolVersion": 4,
+  "saveVersion": 51,
+  "workingWeek": 9,
+  "stateRevision": 2,
+  "contractCount": 15,
+  "journalEntries": 3,
+  "startingCash": 12703692.550135477,
+  "currentCash": 12163692.550135477,
+  "savedCash": 12463692.550135477,
+  "savedParcelPurchases": [
+    {
+      "amount": -240000,
+      "kind": "landPurchase",
+      "note": "Purchased East Yard [land-east-yard]",
+      "week": 9
+    }
+  ],
+  "currentParcelPurchases": [
+    {
+      "amount": -240000,
+      "kind": "landPurchase",
+      "note": "Purchased East Yard [land-east-yard]",
+      "week": 9
+    },
+    {
+      "amount": -300000,
+      "kind": "landPurchase",
+      "note": "Purchased South Backlot [land-south-backlot]",
+      "week": 9
+    }
+  ],
+  "checkpointSha256": "fe4a5162432c13df06575f4689bc2d5eb1e0ceaf173c75364080c6801acc5d4f",
+  "compressedSha256": "daf9db5befd779b5e4de63a153a6277ffa3f6c613ae5c06b9c47c6d73bf86250"
+}

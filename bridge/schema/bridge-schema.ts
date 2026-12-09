@@ -327,7 +327,8 @@ export const PROTOCOL_VERSION = 4 as const
 // Projection 76 adds the public scouting biography and the first eligible arrival week.
 // Projection 77 publishes complete 52-week development comparisons for current employees.
 // Projection 78 identifies prospective land surveys and confirmed purchases on the Build board.
-export const PROJECTION_VERSION = 78 as const
+// Projection 79 adds reviewed one-week background work and the active film desk.
+export const PROJECTION_VERSION = 79 as const
 
 const nonEmptyText = () => text({ minLength: 1 })
 const nonNegativeInteger = () => integer({ minimum: 0 })

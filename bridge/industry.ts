@@ -2,6 +2,7 @@ import { staffJobTitle } from '../src/core/staffJobs.ts'
 import { buyerScriptConcepts } from '../src/core/continuedScripts.ts'
 import {paidReportsPage} from './paidReports.ts'
 import {franchisesPage} from './franchises.ts'
+import type {BackgroundIntent} from './backgroundCasting.ts'
 import {featuredAppearancesPage,type CameoIntent} from './appearances.ts'
 import {televisionPage,type TvIntent} from './television.ts'
 import {estatesPage,rightsPage,type RightsIntent} from './rightsDesk.ts'
@@ -302,7 +303,7 @@ function rankingPage(state:GameState,index:Index,record:PowerRankingRecord):Powe
 }
 
 /** Query results own their output objects; the immutable per-state index never escapes. */
-export function industryPage(state:GameState,sessionId:string,stateRevision:number,q:IndustryQuery,laboratoryIntents:readonly LaboratoryIntent[]=[],planIntents:readonly PlanIntent[]=[],officeIntents:readonly OfficeIntent[]=[],cameoIntents:readonly CameoIntent[]=[],tvIntents:readonly TvIntent[]=[],rightsIntents:readonly RightsIntent[]=[]):IndustryPage {
+export function industryPage(state:GameState,sessionId:string,stateRevision:number,q:IndustryQuery,laboratoryIntents:readonly LaboratoryIntent[]=[],planIntents:readonly PlanIntent[]=[],officeIntents:readonly OfficeIntent[]=[],cameoIntents:readonly CameoIntent[]=[],tvIntents:readonly TvIntent[]=[],rightsIntents:readonly RightsIntent[]=[],backgroundIntents:readonly BackgroundIntent[]=[]):IndustryPage {
   if(!Number.isInteger(q.page)||q.page<0||!Number.isInteger(q.pageSize)||q.pageSize<1||q.pageSize>50) {
     throw new Error('Industry pages require a non-negative integer page and a pageSize from 1 to 50.')
   }
@@ -322,7 +323,7 @@ export function industryPage(state:GameState,sessionId:string,stateRevision:numb
     result.television=read.television;result.totalRows=read.totalRows;result.pageCount=read.pageCount
     result.title=read.television.title;result.notice=read.television.notice
   } else if(q.view==='featuredAppearances') {
-    const read=featuredAppearancesPage(state,q.targetId,q.page,q.pageSize,cameoIntents)
+    const read=featuredAppearancesPage(state,q.targetId,q.page,q.pageSize,cameoIntents,backgroundIntents)
     result.featuredAppearances=read.featuredAppearances;result.totalRows=read.totalRows;result.pageCount=read.pageCount
     result.title=read.featuredAppearances.title;result.notice=read.featuredAppearances.notice
   } else if(q.view==='franchises') {
