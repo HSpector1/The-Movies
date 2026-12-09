@@ -1,3 +1,5 @@
+import { LandMarket } from './LandMarket.tsx'
+import type { BuyStudioLand } from '../engine/land.ts'
 // ── StudioLotScreen — React host for the Studio Lot overview (Gate D1) ─────────
 //
 // The host owns the boundary between the authoritative engine and the Phaser lot:
@@ -649,6 +651,7 @@ type Props = {
    * legality, price and refund are the Engine's, re-derived inside the action.
    */
   onMoveFacility?: (move: FacilityMoveRequest) => ActionOutcome
+  onBuyStudioLand?: BuyStudioLand
   onConstructionStaff?: CommitConstructionStaff
   onDemolishFacility?: (demolition: FacilityDemolitionRequest) => ActionOutcome
   /** Navigate to the exact current Annex occupant's existing deep owner after revalidation. */
@@ -1019,6 +1022,7 @@ export function StudioLotScreen({
   onMoveFacility,
   onDemolishFacility,
   onConstructionStaff,
+  onBuyStudioLand,
   onOpenAnnexWorkDetails,
   onOpenStage7ProductionDetails,
   onOpenGateCandidateProfile,
@@ -4285,12 +4289,16 @@ export function StudioLotScreen({
     recordSelection,
   ])
 
-  // ── Create the Phaser view exactly once, lazily. Destroy on unmount. ─────────
+  // The street edges, scenery and camera limits are baked together at scene creation.
+  // A land purchase changes that physical footprint and requires a fresh bake.
+  const propertyWidth = state.property?.bounds.width
+  const propertyDepth = state.property?.bounds.depth
   useEffect(() => {
     let cancelled = false
     let view: StudioLotViewClass | null = null
     const parent = mountRef.current
     if (!parent) return
+    setCanvasReady(false)
 
     import('./StudioLotView.ts')
       .then(({ StudioLotView }) => {
@@ -4538,10 +4546,8 @@ export function StudioLotScreen({
       viewRef.current = null
       rendererStateRef.current = null
     }
-    // Intentionally run once: the view is created a single time and fed new snapshots
-    // by the effect below. state/callbacks are read via refs / fresh selector calls.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [propertyWidth, propertyDepth])
 
   // A cadence gesture belongs to the exact GameState rendered at its start. Any
   // external authoritative replacement invalidates that token before a delayed
@@ -9706,6 +9712,8 @@ export function StudioLotScreen({
               )
             })}
           </ul>
+          {tycoon && onBuyStudioLand && state.property && <LandMarket state={state} buy={onBuyStudioLand} suspended={worldInputSuspended}
+            inspect={id => { if (enterParcelInspectorContext(id)) viewRef.current?.focusWorldParcel?.(id) }} />}
           {companionParcels.length > 0 && (
             <>
               <h3 className="lot-companion-subtitle" id="lot-companion-ground">

@@ -2,6 +2,7 @@ import { validateConstructionBuilderEmployment } from './constructionBuilders.js
 import { absorbedPromiseAuthority } from './absorbedObligations.js'
 import { P17_ROOT_KEYS, p17DowngradeRefusal, stripP17Roots, validateP17Roots } from './continuationSave.js'
 import { P18_ROOT_KEYS, p18DowngradeRefusal, stripP18Roots, validateP18Roots } from './tvSave.js'
+import { validateLandPurchases } from './landMarket.js'
 import { TV_LEDGER_KINDS } from './tvTypes.js'
 import { carriedProductionAuthority, type CarriedProductionAuthority } from './continuedScripts.js'
 import { buyerScriptDevelopment } from './continuedScripts.js'
@@ -2331,7 +2332,7 @@ function v8LedgerEntry(
             ? V11_LEDGER_KINDS
             : LEDGER_KINDS),
       ...(rightsAwarePolicy(policy) ? [...P16_LEDGER_KINDS,'absorbedRunRevenue'] : []),
-      ...(policy === "tv-p18" ? TV_LEDGER_KINDS : [])],
+      ...(policy === "tv-p18" ? [...TV_LEDGER_KINDS, "landPurchase"] : [])],
     `${label}.kind`,
   );
   v8Number(entry.amount, `${label}.amount`);
@@ -2347,6 +2348,7 @@ function v8LedgerEntry(
     }
     if (entry.kind === "claimPayment") v8String(entry.talentId, `${label}.talentId`, true);
   }
+  if (entry.kind === "landPurchase" && ["talentId", "productionId", "constructionProjectId"].some(key => Object.hasOwn(entry, key))) v8Error(label, "land purchase cannot identify a person, production or construction project");
   if (rightsAwarePolicy(policy) && entry.kind === 'absorbedRunRevenue') {
     if ((entry.amount as number) <= 0) v8Error(`${label}.amount`, 'must be positive earned run revenue');
     for(const key of ['talentId','productionId','constructionProjectId']) if(Object.hasOwn(entry,key)) v8Error(`${label}.${key}`,'is forbidden for absorption run revenue');
@@ -4567,7 +4569,7 @@ function v13Rect(value: unknown, label: string): void {
 // on-property containment, structure overlap, and the provides-links law are
 // DOMAIN law and belong to assertStudioPlacementInvariants, which runs over the
 // whole state below.
-function checkPropertyShape(value: unknown): PropertyState {
+function checkPropertyShape(value: unknown, purchasedLand: boolean): PropertyState {
   const property = v12Record(value, "state.property");
   v12ExactKeys(
     property,
@@ -4604,9 +4606,7 @@ function checkPropertyShape(value: unknown): PropertyState {
       v13Error(`${label}.terrain`, 'must be "buildable" or "blocked"');
     }
     v13Rect(parcel.rect, `${label}.rect`);
-    // There is no land market: every parcel of the property is owned from week
-    // zero, and `notOwned` means "not part of the property" (see lot.ts).
-    if (parcel.ownedFromStart !== true) {
+    if (parcel.ownedFromStart !== true && !(purchasedLand && parcel.ownedFromStart === false)) {
       v13Error(`${label}.ownedFromStart`, "must be true");
     }
   }
@@ -4702,7 +4702,8 @@ function validateSaveV13WithPolicy(
     );
   }
 
-  checkPropertyShape(rawProperty);
+  checkPropertyShape(rawProperty, policy === "tv-p18");
+  if (policy === "tv-p18") validateLandPurchases(state as unknown as GameState);
   try {
     assertStudioPlacementInvariants(state as unknown as GameState, { retirementWriting, carriedProduction, professionAtWeek: professionContext === undefined ? undefined : (personId: string, week: number) => professionContext.professionAtWeek(personId, week) });
   } catch (error) {
@@ -7240,6 +7241,7 @@ const LEDGER_KIND_PROVES_ENGAGEMENT = {
   overhead: true,
   publicity: true,
   constructionCapex: true,
+  landPurchase: true,
   // V12: a placed facility can only exist in a founded, engaged, managed studio,
   // so its weekly operating charge is decisive engagement evidence.
   facilityOpex: true,

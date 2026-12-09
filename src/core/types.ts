@@ -412,6 +412,7 @@ export type LedgerKindV13 = LedgerKindV12 | 'facilityDemolitionRefund'
 export type P16LedgerKind = 'rightsConsideration' | 'dueDiligenceFee' | 'acquisitionOutlay'
 export type LedgerKind =
   | LedgerKindV13
+  | 'landPurchase'
   | 'constructionRefund'
   | 'setCapex'
   | 'setMaintenance'
@@ -545,7 +546,7 @@ export type LedgerEntry =
   // its `note` names the rights transaction id, which the rights root reconciles.
   | {
       week: number
-      kind: P16LedgerKind | 'absorbedRunRevenue'
+      kind: P16LedgerKind | 'absorbedRunRevenue' | 'landPurchase'
       amount: number
       talentId?: never
       productionId?: never
@@ -1042,9 +1043,8 @@ export type LotParcel = {
   label: string
   terrain: ParcelTerrain
   rect: LotRect
-  // There is no land market this milestone: the studio owns its whole lot from
-  // week zero, so this is uniformly true and `notOwned` means "not the property".
-  ownedFromStart: true
+  /** Purchased parcels require a matching survey and cash receipt. */
+  ownedFromStart: boolean
 }
 
 // ── C1-M2 blueprint requirements — the declarative unlock schema ─────────────
@@ -3080,6 +3080,7 @@ export type Action =
   // ── Placement Core V12 ──
   | { kind: 'assignConstructionBuilder'; placementId: number; talentId: string }
   | { kind: 'unassignConstructionBuilder'; placementId: number }
+  | { kind: 'purchaseLandParcel'; parcelId: string; expectedPrice: number }
   | { kind: 'placeFacility'; placement: PlacementRequest }
   // C1-M3a. Both take a placementId, never coordinates and never a facilityId:
   // a placement is the only thing either verb may touch, so founding property

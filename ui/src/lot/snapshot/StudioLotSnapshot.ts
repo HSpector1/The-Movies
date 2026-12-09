@@ -1111,6 +1111,8 @@ export type LotPropertyProjection = {
    * the adapter always emits it.
    */
   roads?: { x0: number; y0: number; x1: number; y1: number }[]
+  /** Inclusive original perimeter and acquired areas. A missing value denotes the original rectangle. */
+  ownedLandRects?: { x0: number; y0: number; x1: number; y1: number }[]
 }
 
 /** The id prefix every non-legacy placed facility is addressed by. */

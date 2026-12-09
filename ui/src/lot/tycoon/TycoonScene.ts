@@ -815,7 +815,7 @@ export class TycoonScene extends Phaser.Scene {
     paint(PARKING, 'tw-t-apron')
     paint(PLAZA, 'tw-t-plaza')
     paint(PATHS, 'tw-t-path')
-    paint(ROADS, 'tw-t-road', 'tw-t-road-line')
+    paint(this.snapshot.property?.roads ?? ROADS, 'tw-t-road', 'tw-t-road-line')
     paint(APRONS, 'tw-t-apron')
     this.scorchGround(grid)
     return grid
@@ -858,6 +858,12 @@ export class TycoonScene extends Phaser.Scene {
     }
   }
 
+  private ownsGroundCell(gx: number, gy: number): boolean {
+    const rects = this.snapshot.property?.ownedLandRects
+    if (!rects) return gx >= 0 && gy >= 0 && gx < this.lotW && gy < this.lotD
+    return rects.some(r => gx >= r.x0 && gx <= r.x1 && gy >= r.y0 && gy <= r.y1)
+  }
+
   private buildGround(): void {
     const kinds = this.rasterizeGround()
     const corners = [
@@ -897,6 +903,7 @@ export class TycoonScene extends Phaser.Scene {
     rt.beginDraw()
     for (let gy = 0; gy < this.lotD; gy++) {
       for (let gx = 0; gx < this.lotW; gx++) {
+        if (!this.ownsGroundCell(gx, gy)) continue
         const s = this.world(gx + 0.5, gy + 0.5)
         rt.batchDraw(kinds[gy][gx], s.x - minX - hw, s.y - minY)
       }
@@ -1414,6 +1421,22 @@ export class TycoonScene extends Phaser.Scene {
       g.moveTo(a.x, a.y - height)
       g.lineTo(b.x, b.y - height)
       g.strokePath()
+    }
+    // An expanded property has an irregular perimeter. Draw only exposed
+    // edges; the shared seam between purchased ground and its road stays open.
+    if (this.snapshot.property?.ownedLandRects) {
+      const edge = (gx: number, gy: number, x1: number, y1: number) =>
+        band(at(gx, gy), at(x1, y1), 10, C.hedgeDark, C.hedge)
+      for (let gy = 0; gy < this.lotD; gy++) {
+        for (let gx = 0; gx < this.lotW; gx++) {
+          if (!this.ownsGroundCell(gx, gy)) continue
+          if (!this.ownsGroundCell(gx - 1, gy)) edge(gx, gy, gx, gy + 1)
+          if (!this.ownsGroundCell(gx + 1, gy)) edge(gx + 1, gy, gx + 1, gy + 1)
+          if (!this.ownsGroundCell(gx, gy - 1)) edge(gx, gy, gx + 1, gy)
+          if (!this.ownsGroundCell(gx, gy + 1)) edge(gx, gy + 1, gx + 1, gy + 1)
+        }
+      }
+      return
     }
     // The two back walls, lit and shaded by the same upper-left key light as everything.
     band(at(0, 0), at(this.lotW, 0), 30, C.creamShade, C.terracotta)

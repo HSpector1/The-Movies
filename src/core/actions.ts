@@ -83,6 +83,7 @@ import { cancelTvSeason, settleTvObligations } from './tvSettlement.js'
 import { televisionOccupiedFacilitySlots } from './tvReaders.js'
 import { breakPromisesOnCancel, breakPromisesOnGreenlight, breakPromisesOnTermination, waivePromise } from './promises.js'
 import { applyTakeLoan, releaseRefusal } from './corporateConditionLive.js'
+import { purchaseLandParcel } from './landMarket.js'
 import { assertOperatingPlayer } from './studioClosure.js'
 import { recordCancelledAfterFirstTake, recordCastingCompetition } from './relationships.js'
 import { caseOpenForTalent, playerOffer } from './talentMarket.js'
@@ -3256,6 +3257,9 @@ export function applyActions(state: GameState, actions: Action[]): GameState {
         break
       case 'unassignConstructionBuilder':
         next = unassignConstructionBuilder(next, action.placementId)
+        break
+      case 'purchaseLandParcel':
+        next = purchaseLandParcel(next, action.parcelId, action.expectedPrice)
         break
       case 'placeFacility':
         next = applyPlaceFacility(next, action, writingContext)

@@ -1,0 +1,18 @@
+.lot-land-market { margin: .8rem 0; color: inherit; }
+.lot-land-market summary { cursor: pointer; font-weight: 700; padding: .65rem .75rem; border: 1px solid currentColor; border-radius: .3rem; }
+.lot-land-body { padding: .6rem; }
+.lot-land-body p { font-size: .88rem; line-height: 1.4; margin: .55rem 0; }
+.lot-land-body ul { list-style: none; padding: 0; margin: .4rem 0; }
+.lot-land-body li { display: grid; gap: .25rem; padding: .55rem 0; border-block-end: 1px solid #82775b; }
+.lot-land-body li span { font-size: .85rem; }
+.lot-land-body li button { justify-self: start; }
+.lot-land-map { position: relative; background: #2b3430; border: 1px solid #82775b; max-width: 36rem; }
+.lot-land-map > * { position: absolute; box-sizing: border-box; }
+.land-map-buildable, .land-map-owned { background: #799474; }
+.land-map-blocked { background: #647369; }
+.land-map-road { background: #ccb99b; }
+.lot-land-map button { min-width: 0; min-height: 0; margin: 0; padding: 0; color: #fff; font-weight: 700; border-radius: 0; }
+.lot-land-map .land-map-offer { border: 2px dashed #e2be76; background: #3e4037; }
+.lot-land-map .land-map-owned { border: 1px solid #f0dcbb; background: #4a694e; }
+.lot-land-review { padding: .6rem; border: 1px solid #b39664; }
+.lot-land-review button { margin: .3rem .3rem .3rem 0; }

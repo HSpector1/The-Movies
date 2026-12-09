@@ -37,6 +37,8 @@ import {
   groundDryness,
   type Rect,
 } from '../tycoon/world.ts'
+import type { LotPropertyProjection } from '../snapshot/StudioLotSnapshot.ts'
+import { containsGround, perimeterSegments } from './propertyPerimeter.ts'
 import { WARM } from '../tycoon/palette.ts'
 import type { WorldBuilding } from '../tycoon/buildings.ts'
 import { TILE_M } from './iso3d.ts'
@@ -57,7 +59,10 @@ export type GroundBuild = {
  * The painted ground: one big textured plane (zero per-frame cost — the 3D twin of
  * the 2D world's single baked RenderTexture), plus a horizon plane beyond it.
  */
-export function buildGround(lotW: number, lotD: number, buildings: readonly WorldBuilding[]): GroundBuild {
+export function buildGround(lotW: number, lotD: number, buildings: readonly WorldBuilding[],
+  property?: LotPropertyProjection): GroundBuild {
+  const roads = property?.roads ?? ROADS
+  const owned = property?.ownedLandRects
   const spanW = lotW + MARGIN * 2
   const spanD = lotD + MARGIN * 2
   const px = 3072
@@ -85,6 +90,7 @@ export function buildGround(lotW: number, lotD: number, buildings: readonly Worl
   // the property's own lawn, tile by tile, with the 2D world's dryness character
   for (let gy = 0; gy < lotD; gy++) {
     for (let gx = 0; gx < lotW; gx++) {
+      if (owned && !containsGround(owned, gx, gy)) continue
       const dry = groundDryness(gx, gy)
       const base = dry > 0.58 ? WARM.lawnDry : gridNoise(gx, gy) > 0.5 ? WARM.lawn : WARM.lawnAlt
       tile(gx, gy, 1, 1, cssHex(base))
@@ -104,13 +110,13 @@ export function buildGround(lotW: number, lotD: number, buildings: readonly Worl
   paintRects(PATHS, WARM.path, WARM.pathEdge)
   paintRects(PARKING, WARM.apron, WARM.apronEdge)
   paintRects(APRONS, WARM.apron, WARM.apronEdge)
-  paintRects(ROADS, WARM.road, WARM.roadEdge)
+  paintRects(roads, WARM.road, WARM.roadEdge)
 
   // road wear + centre lines, following the network rather than re-authoring it
   ctx.setLineDash([sx * 0.55, sx * 0.5])
   ctx.lineWidth = Math.max(2, sx * 0.07)
   ctx.strokeStyle = cssHex(WARM.roadLine, 0.85)
-  for (const r of ROADS) {
+  for (const r of roads) {
     ctx.beginPath()
     const cx = (r.x0 + r.x1 + 1) / 2 + MARGIN
     const cy = (r.y0 + r.y1 + 1) / 2 + MARGIN
@@ -168,7 +174,17 @@ export function buildGround(lotW: number, lotD: number, buildings: readonly Worl
   street(false)
 
   // boulevard connector: the gate road continues onto the public street
-  tile(9, lotD, 2, 2.2, cssHex(WARM.road))
+  const gate = buildings.find(b => b.placeId === 'studio-gate')
+  const originalSouth = (owned?.[0]?.y1 ?? lotD - 1) + 1
+  const gateRoad = gate && roads.find(r => r.y1 === originalSouth - 1 && r.x0 < gate.gx + gate.fw && r.x1 >= gate.gx)
+  if (gateRoad) {
+    for (let y = originalSouth; y < lotD; y++) {
+      for (let x = gateRoad.x0; x <= gateRoad.x1; x++) {
+        if (owned && !containsGround(owned, x, y)) tile(x, y, 1, 1, cssHex(WARM.road))
+      }
+    }
+    tile(gateRoad.x0, lotD, gateRoad.x1 - gateRoad.x0 + 1, 2.2, cssHex(WARM.road))
+  }
 
   // grove floor rows, west and north wedges
   for (let gy = -MARGIN + 2; gy <= lotD + 6; gy += 1.5) tile(-9.8, gy - 0.2, 8.4, 0.4, cssHex(WARM.groveRow, 0.5))
@@ -291,6 +307,7 @@ export function buildPerimeterWall(
   lotD: number,
   m: MaterialLedger,
   gate: WorldBuilding | undefined,
+  owned?: readonly Rect[],
 ): Group {
   const g = new Group()
   const H = 2.3
@@ -317,21 +334,9 @@ export function buildPerimeterWall(
       g.add(pier)
     }
   }
-  const west = 0
-  const north = 0
-  const east = lotW * TILE_M
-  const south = lotD * TILE_M
-  seg(west, north, east, north)
-  seg(west, north, west, south)
-  seg(east, north, east, south)
-  // the south run breaks at the gate (fail-neutral: no gate record, no break)
-  if (gate !== undefined && gate.gy + gate.fd >= lotD - 2) {
-    const gx0 = (gate.gx - 0.4) * TILE_M
-    const gx1 = (gate.gx + gate.fw + 0.4) * TILE_M
-    seg(west, south, gx0, south)
-    seg(gx1, south, east, south)
-  } else {
-    seg(west, south, east, south)
+  const rects = owned ?? [{ x0: 0, y0: 0, x1: lotW - 1, y1: lotD - 1 }]
+  for (const [x0, y0, x1, y1] of perimeterSegments(lotW, lotD, rects, gate)) {
+    seg(x0 * TILE_M, y0 * TILE_M, x1 * TILE_M, y1 * TILE_M)
   }
   return g
 }

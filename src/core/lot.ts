@@ -68,10 +68,8 @@ export const LOT_ROADS: readonly LotRect[] = [
 ]
 
 /**
- * The INITIAL coarse parcel map. Ten parcels, all owned from the first week (the
- * studio owns its own lot; there is no land market this milestone, so
- * `ownedFromStart` is uniformly true and `notOwned` can only ever mean "not part
- * of the property").
+ * The original studio starts with ten parcels. Land purchases append surveyed parcels
+ * to the saved property, keeping every founding address and road in place.
  *
  * Eight are buildable ground; two are owned-but-protected (`blocked`) so the
  * `terrainUnbuildable` rule has real subjects: the central courtyard is the

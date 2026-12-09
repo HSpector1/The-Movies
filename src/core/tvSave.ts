@@ -64,6 +64,7 @@ export function p18DowngradeRefusal(state: Record<string, unknown>): string | nu
   const root = state.television as TelevisionRoot | undefined
   if (root !== undefined) return `cannot downgrade or discard ${root.seasons.length} recorded television season(s)`
   const ledger = state.ledger as readonly { kind: string }[] | undefined
+  if (ledger?.some((row) => row.kind === 'landPurchase')) return 'cannot downgrade purchased land and its cash receipt'
   if (ledger?.some((row) => (TV_LEDGER_KINDS as readonly string[]).includes(row.kind))) return 'cannot downgrade or discard a television ledger row'
   const licences = (state.rights as { licences?: Licence[] } | undefined)?.licences ?? []
   if (licences.some((l) => RIGHTS_COUNTERPARTY_IDS.includes(l.granteeId))) return 'cannot downgrade or discard a counterparty television licence'

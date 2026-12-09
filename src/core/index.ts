@@ -1866,5 +1866,6 @@ export type { StaffScoutingReport } from './scouting.js'
 
 export { CROSSOVER_BACKGROUNDS, crossoverTalentInput, type CrossoverBackground } from './crossoverTalent.js'
 
+export { landOffers, ownedLandRects, type LandOffer } from './landMarket.js'
 export { isConstructionBuilderSite, constructionBuilderOffers, constructionBuilderWithdrawalWeek, activeConstructionBuilder, type ConstructionBuilderOffer } from './constructionBuilders.js'
 export type { ConstructionBuilderBooking } from './types.js'

@@ -1,3 +1,4 @@
+import { ownedLandRects } from '../../../src/core/landMarket.ts'
 import { buyerScriptConcepts, isStudioSupportStaff } from '../../../src/core/index.ts'
 // ── Engine adapter — the ONE boundary crossing ───────────────────────────────
 // This is the ONLY module in the UI that imports the simulation core, and it does
@@ -7132,6 +7133,7 @@ function lotPropertyProjection(
     buildings,
     // P09 §16: exact founding history rides with the property; never inferred here.
     regime: state.foundingRegime,
+    ...(state.ledger?.some(row => row.kind === 'landPurchase') ? { ownedLandRects: ownedLandRects(state) } : {}),
     roads: property.roads.map((road) => ({ x0: road.x0, y0: road.y0, x1: road.x1, y1: road.y1 })),
   }
 }

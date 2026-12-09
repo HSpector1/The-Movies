@@ -361,10 +361,10 @@ export class ThreeLotScene {
           b.status,
           b.placedFacilityId === null ? null : placementProgress.get(b.placedFacilityId) ?? null,
         ])
-    const signature = JSON.stringify([this.lotW, this.lotD, ...buildingRecords])
+    const terrain = [this.lotW, this.lotD, snapshot.property?.ownedLandRects, snapshot.property?.roads]
+    const signature = JSON.stringify([...terrain, ...buildingRecords])
     const environmentSignature = JSON.stringify([
-      this.lotW,
-      this.lotD,
+      ...terrain,
       ...buildingRecords.map((record) => record.slice(0, -1)),
     ])
     if (signature !== this.structuralSignature) {
@@ -387,10 +387,10 @@ export class ThreeLotScene {
     const { buildGround, buildPerimeterWall, buildSurround } = await import('./environment3d.ts')
     if (this.destroyed || generation !== this.staticGeneration) return
     const physicalBuildings = this.buildings.filter((building) => this.hasPhysicalBody(building))
-    const nextGround = buildGround(this.lotW, this.lotD, physicalBuildings)
+    const nextGround = buildGround(this.lotW, this.lotD, physicalBuildings, this.snapshot.property)
     const nextSurround = buildSurround(this.lotW, this.lotD, this.materials)
     const gate = physicalBuildings.find((b) => b.placeId === 'studio-gate')
-    const nextWall = buildPerimeterWall(this.lotW, this.lotD, this.materials, gate)
+    const nextWall = buildPerimeterWall(this.lotW, this.lotD, this.materials, gate, this.snapshot.property?.ownedLandRects)
     const nextWallGeometries = this.batchStaticMeshes(nextWall)
     if (this.destroyed || generation !== this.staticGeneration) {
       nextGround.dispose()

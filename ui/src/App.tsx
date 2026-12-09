@@ -1,3 +1,4 @@
+import { buyStudioLand } from './engine/land.ts'
 // ── App root ─────────────────────────────────────────────────────────────────
 // One authoritative GameState in React state at the root. Draft (ungreenlit)
 // selections live inside the Assembly screen; once greenlit the engine state is
@@ -5206,6 +5207,13 @@ export function App() {
             onPlaceFacility={handlePlaceFacility}
                   onMoveFacility={handleMoveFacility}
                   onDemolishFacility={handleDemolishFacility}
+                  onBuyStudioLand={(before, parcelId, price) => {
+                    if (!currentLotWorldInputOwner() || latestStateRef.current !== before)
+                      return { ok: false, error: 'The studio changed. Review the current land survey.' }
+                    const result = buyStudioLand(before, parcelId, price)
+                    if (result.ok) replaceAuthoritativeState(result.next)
+                    return result
+                  }}
                   onConstructionStaff={(before, action) => {
                     if (!currentLotWorldInputOwner() || latestStateRef.current !== before)
                       return { ok: false, error: 'The studio changed. Review the current construction schedule.' }
