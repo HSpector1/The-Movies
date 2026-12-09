@@ -198,7 +198,8 @@ it('packages a mature studio’s ready original while camera tests remain inacti
     sessionStatus: 'notStarted', results: null,
   }))
   const draft = greenlightDraftFor(state, original.id)
-  const review = requireAccepted(session.quote(castingQuoteEnvelope(session, 'review-package', draft)))
+  const review = session.quote(castingQuoteEnvelope(session, 'review-package', draft))
+  if (!review.accepted) throw new Error(review.message)
   expect(review.quote).toMatchObject({ kind: 'greenlightPicture', startsNow: true, queues: false })
   expect(session.command(commandEnvelope(session, 'greenlight', review.quote.intentId)).accepted).toBe(true)
   expect(session.gameState.scriptDevelopment.projects.find(p => p.id === original.id)?.status).toBe('inProduction')

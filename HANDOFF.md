@@ -32,7 +32,7 @@ Projection 80 / protocol 4 / Save51. Public engine `96964a51` is the canonical s
 
 **Mac candidate.** Projection 81 now supports title review on the Development desk. The Mac player commissioned Fay’s *The Quiet Prizefighter*, renamed it *After the Last Reel*, requested a rewrite and accepted the revised script. The earlier candidate then showed an empty Casting desk at week 6274. The corrected bridge offers the real package to studios that have activated script development and kept camera tests inactive. The regression greenlit the original under those conditions. The same Mac studio is being played onward from `checks/f01/ready-after-rewrite.save.json`.
 
-**Browser and save checks.** The Lot’s strict screenplay reader now recognizes the added concept ID. All 2,783 browser unit tests passed with five skips. The genuine 80-to-81 restart preserved Hedy and Leslie’s research across distinct working and named weeks. The native title gate passed 492 EditMode tests, Laboratory PlayMode and the Mac build. Regenerate the fixture receipts and rerun the native gates after the Casting correction.
+**Browser and save checks.** The Lot’s strict screenplay reader now recognizes the added concept ID. All 2,783 browser unit tests passed with five skips. The genuine 80-to-81 restart preserved Hedy and Leslie’s research across distinct working and named weeks. The native title gate passed 492 EditMode tests, Laboratory PlayMode and the Mac build. A typed casting regression also verifies the accepted quote. Regenerate the fixture receipts and rerun the native gates after the Casting correction.
 
 ## Next work
 
