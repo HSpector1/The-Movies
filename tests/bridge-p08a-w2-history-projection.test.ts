@@ -1,3 +1,5 @@
+import { ownedLandRects } from '../src/core/landMarket.js'
+import { landOfferProjection } from '../bridge/session.ts'
 import { financeProjection } from '../bridge/finance.ts'
 import {industrySummary} from '../bridge/industry.ts'
 import {beginFoundingHistoricalControl} from '../src/core/employment.js'
@@ -89,7 +91,7 @@ function releasedStudio(seed: string, historical = false): GameState {
 }
 const digest = (s: GameState) => createHash('sha256').update(exportSaveJson(s)).digest('hex')
 function bundleOf(state: GameState) {
-  return projectStudioProjectionBundle({
+  return projectStudioProjectionBundle({ landOffers: landOfferProjection(state), ownedLandRects: ownedLandRects(state),
     ...studioLotSnapshot(state),
     development: developmentProjection(state),
     casting: castingProjection(state),

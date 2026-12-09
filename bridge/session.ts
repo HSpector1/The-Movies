@@ -42,6 +42,7 @@ import type {
   FoundingApplicantRow,
   GameState,
 } from '../ui/src/engine/adapter.ts'
+import { landOffers, ownedLandRects } from '../src/core/landMarket.js'
 import { applyActions, crossoverTalentInput, importSave, LIVE_SAVE_VERSION, migrateToLive } from '../src/core/index.js'
 import { studioRemedies } from '../src/core/corporateConditionLive.js'
 import { isOperatingStudio } from '../src/core/studioClosure.js'
@@ -411,7 +412,7 @@ const CONFIRMATION_REQUIRED_KINDS: ReadonlySet<AvailableIntent['kind']> = new Se
  * ASTRA Sprint 27: the one-gesture acceptance of a rival's offer closes a purchase or a licence grant at once (money
  * moves; the title or licence passes), the same class as the loan shortcut, so its verb marks it required. The quoted
  * acceptance of a held title's sale (the decision B disclosure) is a quote-minted commit and stays `none`. */
-const CONFIRMATION_REQUIRED_ACTIONS: ReadonlySet<string> = new Set(['cancelPhysicalPlan', 'takeLoan', 'commitPictureToRelease', 'acceptRightsOffer', 'assignConstructionBuilder', 'unassignConstructionBuilder'])
+const CONFIRMATION_REQUIRED_ACTIONS: ReadonlySet<string> = new Set(['cancelPhysicalPlan', 'takeLoan', 'commitPictureToRelease', 'acceptRightsOffer', 'assignConstructionBuilder', 'unassignConstructionBuilder', 'purchaseLandParcel'])
 export const intentConfirmation = (kind: AvailableIntent['kind'], hiddenAction: unknown = null): AvailableIntent['confirmation'] => {
   if (CONFIRMATION_REQUIRED_KINDS.has(kind)) return 'required'
   const verb = typeof hiddenAction === 'object' && hiddenAction !== null ? (hiddenAction as { kind?: unknown }).kind : undefined
@@ -1317,10 +1318,30 @@ function crossoverCreationIntent(state: GameState): IntentApplication[] {
   }]
 }
 
+/** Offer rectangles, financial terms and commit tokens all describe this same immutable state. */
+function resolveLand(state: GameState) {
+  const stateDigest = authoritativeDigest(state)
+  const intents: IntentApplication[] = []
+  const offers = landOffers(state).map(offer => {
+    if (!offer.canBuy) return { ...offer, intent: null }
+    const action = { kind: 'purchaseLandParcel' as const, parcelId: offer.parcelId, expectedPrice: offer.price }
+    const published = option(stateDigest, {
+      kind: 'purchaseLandParcel', label: `Buy ${offer.label} for ${exactDollars(offer.price)}`,
+      detail: `Buy ${offer.width} × ${offer.depth} buildable cells for ${exactDollars(offer.price)}. Cash after purchase: ${exactDollars(state.studio.cash - offer.price)}. The access road and ground are available immediately.`,
+      projectId: null, productionId: null, castingSessionId: null,
+    }, action)
+    intents.push({ option: published, apply: current => caught(() => ({ ok: true, next: applyActions(current, [action]) })) })
+    return { ...offer, intent: published }
+  })
+  return { offers, intents }
+}
+
+export function landOfferProjection(state: GameState) { return resolveLand(state).offers }
+
 function resolveAvailableIntents(state: GameState): IntentApplication[] {
   // P15B Wave 4 (closure/v1; 1362-O §5.2): a closed player studio is read-only history and offers nothing.
   if (state.hollywood !== null && !isOperatingStudio(state, state.hollywood.playerStudioId)) return []
-  return [...resolveStudioIntents(state), ...resolveLoanIntents(state), ...resolveLaboratoryIntents(state), ...resolvePlanIntents(state), ...resolveOfficeIntents(state), ...resolveProductionSetupIntents(state), ...resolveCameoIntents(state), ...resolveTelevisionIntents(state), ...resolveRightsIntents(state), ...crossoverCreationIntent(state)]
+  return [...resolveStudioIntents(state), ...resolveLand(state).intents, ...resolveLoanIntents(state), ...resolveLaboratoryIntents(state), ...resolvePlanIntents(state), ...resolveOfficeIntents(state), ...resolveProductionSetupIntents(state), ...resolveCameoIntents(state), ...resolveTelevisionIntents(state), ...resolveRightsIntents(state), ...crossoverCreationIntent(state)]
 }
 
 export function availableIntents(state: GameState): AvailableIntent[] {
@@ -1656,6 +1677,8 @@ export class BridgeSession {
     // so the shared context facts never reach a served envelope by reference.
     const lot = context.lotSnapshot()
     const snapshot = projectStudioProjectionBundle({
+      landOffers: landOfferProjection(state),
+      ownedLandRects: ownedLandRects(state),
       industry:context.industry(),
       // P07A W2 — `results` now rides inside context.lotSnapshot() (the builder owns the
       // derivation, mirroring releasedFilms), so the projection partition invariant holds.

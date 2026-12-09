@@ -1093,6 +1093,7 @@ describe('prior protocol-4 acceptance boundary pins', () => {
       'sha256:97940e51e0566bed80231b223e5b7303a45d62db8d698f693e525eb244775211',
       // P4/P5: genuine1221 outgoing54 current-waived/saved-earned slots.
       'sha256:9c5bba3fcc58e857fe57e33623a86f096cd04e00547bea8f2dae3a656025b302',
+      'sha256:a45155cd4a2a01c400289297f0f996559bcb650dee9cdb98dda8a8467dcd9965', // outgoing projection 77
       'sha256:a481d14f3810ffbafcba2bbf509db7340263f3f0fd665a059507a1567d98923d',
       // 875: genuine outgoing projection51, preserved in the pre-bump C.2-RM runtime corpus.
       'sha256:a690e6f9e6f93f3a78f8eed8eaa20a1532a9ebd82812b0bc9414a04fdcb5968f',
@@ -1801,4 +1802,27 @@ it('preserves both slots and all 15 employee development rows from the genuine p
   expect(development.rows).toHaveLength(15)
   expect(development.rows.map(row => row.talentId).sort()).toEqual(session.gameState.contracts.map(contract => contract.talentId).sort())
   expect(development.rows.every(row => row.credits === 0 && row.recorded === 0 && row.change === 0 && !row.incomplete)).toBe(true)
+})
+
+it('retains both save slots and the current Builder booking while surveying the genuine projection-77 Mac campaign', () => {
+  const bytes = readFileSync(new URL('./fixtures/bridge/genuine-projection77-runtime/outgoing77.checkpoint.json.gz', import.meta.url))
+  expect(createHash('sha256').update(bytes).digest('hex')).toBe('bffb8fdde88abecaf052aa165a1ae30ec35687abea2eb153fa138104ddb21141')
+  const raw = gunzipSync(bytes).toString('utf8')
+  expect(createHash('sha256').update(raw).digest('hex')).toBe('9bed226824bbd3d94d93e5df262f6a69169f7b1ad992687366bf689ca558edc7')
+  const prior = JSON.parse(raw) as BridgeRuntimeCheckpointV1
+  expect(prior.schemaId).toBe('sha256:a45155cd4a2a01c400289297f0f996559bcb650dee9cdb98dda8a8467dcd9965')
+  expect(prior.journal).toHaveLength(2)
+  expect(prior.savedSaveJson).not.toBeNull()
+  expect(prior.currentSaveJson).toContain('"previousCompletionWeek":21')
+  const recovered = loadBridgeRuntimeCheckpoint(raw, undefined, () => 'land-recovery')
+  expect(recovered.migratedFromProtocolVersion).toBe(4)
+  expect(recovered.hydrated.checkpoint).toMatchObject({
+    schemaId: SCHEMA_ID, journal: [], currentSaveJson: prior.currentSaveJson, savedSaveJson: prior.savedSaveJson,
+    currentStateDigest: prior.currentStateDigest, savedStateDigest: prior.savedStateDigest,
+  })
+  const session = BridgeSession.fromRuntimeCheckpoint(recovered.hydrated)
+  const property = session.snapshot().snapshot.construction
+  expect(property.landOffers).toHaveLength(3)
+  expect(property.landOffers.every(row => !row.owned)).toBe(true)
+  expect(property.ownedLandRects).toHaveLength(1)
 })

@@ -326,7 +326,8 @@ export const PROTOCOL_VERSION = 4 as const
 // M8 exposes the player-owned release autopsy retained in Save51.
 // Projection 76 adds the public scouting biography and the first eligible arrival week.
 // Projection 77 publishes complete 52-week development comparisons for current employees.
-export const PROJECTION_VERSION = 77 as const
+// Projection 78 identifies prospective land surveys and confirmed purchases on the Build board.
+export const PROJECTION_VERSION = 78 as const
 
 const nonEmptyText = () => text({ minLength: 1 })
 const nonNegativeInteger = () => integer({ minimum: 0 })
@@ -958,6 +959,15 @@ const StudioPlacementSnapshot = object('StudioPlacementSnapshot', {
 const StudioPropertyBoundsSnapshot = object('StudioPropertyBoundsSnapshot', {
   width: integer({ minimum: 1 }),
   depth: integer({ minimum: 1 }),
+})
+
+const StudioLandOfferSnapshot = object('StudioLandOfferSnapshot', {
+  parcelId: nonEmptyText(), label: nonEmptyText(), price: nonNegativeInteger(),
+  rect: reference('StudioGridRectSnapshot', StudioGridRectSnapshot),
+  width: integer({ minimum: 1 }), depth: integer({ minimum: 1 }), buildableCells: nonNegativeInteger(),
+  boundsAfter: reference('StudioPropertyBoundsSnapshot', StudioPropertyBoundsSnapshot),
+  owned: bool(), canBuy: bool(), reason: nullable(nonEmptyText()),
+  intent: nullable(reference('StudioBridgeIntentOption', StudioBridgeIntentOption)),
 })
 
 const StudioPropertyBuildingSnapshot = object('StudioPropertyBuildingSnapshot', {
@@ -3323,6 +3333,8 @@ export const StudioPeopleProjectionSchema = object('StudioPeopleProjection', {
 
 export const StudioConstructionProjectionSchema = object('StudioConstructionProjection', {
   placement: studioLotSnapshotProperties.placement,
+  landOffers: array(reference('StudioLandOfferSnapshot', StudioLandOfferSnapshot)),
+  ownedLandRects: array(reference('StudioGridRectSnapshot', StudioGridRectSnapshot)),
 })
 
 export const StudioJourneyNoticesProjectionSchema = object('StudioJourneyNoticesProjection', {
@@ -3945,6 +3957,7 @@ const definitions = {
   StudioPlacementCatalogEntrySnapshot,
   StudioPlacementSnapshot,
   StudioPropertyBoundsSnapshot,
+  StudioLandOfferSnapshot,
   StudioPropertyBuildingSnapshot,
   StudioPropertySnapshot,
   StudioWeekTheaterSubjectSnapshot,

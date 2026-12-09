@@ -1,0 +1,22 @@
+{
+  "engineCommit": "ee8f6147940a48aee6913c38704c7a0d423d05ff",
+  "source": "Supervised macOS employee comparison campaign after a contract release and confirmed construction Builder assignment. Original compressed working checkpoint with both slots.",
+  "schemaId": "sha256:a45155cd4a2a01c400289297f0f996559bcb650dee9cdb98dda8a8467dcd9965",
+  "projectionVersion": 77,
+  "protocolVersion": 4,
+  "saveVersion": 51,
+  "workingWeek": 9,
+  "stateRevision": 2,
+  "journalEntries": 2,
+  "constructionBooking": {
+    "assignedWeek": 9,
+    "endedWeek": null,
+    "placementId": 1,
+    "previousCompletionWeek": 21,
+    "projectId": "construction-research-laboratory",
+    "talentId": "lot-builder-01",
+    "throughWeekExclusive": 15
+  },
+  "checkpointSha256": "9bed226824bbd3d94d93e5df262f6a69169f7b1ad992687366bf689ca558edc7",
+  "compressedSha256": "bffb8fdde88abecaf052aa165a1ae30ec35687abea2eb153fa138104ddb21141"
+}

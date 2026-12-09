@@ -961,7 +961,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 77,
+          "const": 78,
           "type": "integer"
         },
         "stateDigest": {
@@ -1078,7 +1078,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 77,
+          "const": 78,
           "type": "integer"
         },
         "stateDigest": {
@@ -1176,7 +1176,8 @@
             "rejectRightsOffer",
             "withdrawRightsOffer",
             "submitEstateBid",
-            "createCrossoverTalent"
+            "createCrossoverTalent",
+            "purchaseLandParcel"
           ],
           "type": "string"
         },
@@ -1643,7 +1644,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 77,
+          "const": 78,
           "type": "integer"
         },
         "stateDigest": {
@@ -1722,7 +1723,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 77,
+          "const": 78,
           "type": "integer"
         },
         "stateDigest": {
@@ -2066,7 +2067,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 77,
+          "const": 78,
           "type": "integer"
         },
         "stateDigest": {
@@ -4251,11 +4252,25 @@
     "StudioConstructionProjection": {
       "additionalProperties": false,
       "properties": {
+        "landOffers": {
+          "items": {
+            "$ref": "#/$defs/StudioLandOfferSnapshot"
+          },
+          "type": "array"
+        },
+        "ownedLandRects": {
+          "items": {
+            "$ref": "#/$defs/StudioGridRectSnapshot"
+          },
+          "type": "array"
+        },
         "placement": {
           "$ref": "#/$defs/StudioPlacementSnapshot"
         }
       },
       "required": [
+        "landOffers",
+        "ownedLandRects",
         "placement"
       ],
       "type": "object",
@@ -11500,6 +11515,88 @@
       ],
       "type": "object",
       "x-csharp-name": "StudioLaboratorySeat"
+    },
+    "StudioLandOfferSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "boundsAfter": {
+          "$ref": "#/$defs/StudioPropertyBoundsSnapshot"
+        },
+        "buildableCells": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "canBuy": {
+          "type": "boolean"
+        },
+        "depth": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "intent": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StudioBridgeIntentOption"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "label": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "owned": {
+          "type": "boolean"
+        },
+        "parcelId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "price": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rect": {
+          "$ref": "#/$defs/StudioGridRectSnapshot"
+        },
+        "width": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "boundsAfter",
+        "buildableCells",
+        "canBuy",
+        "depth",
+        "intent",
+        "label",
+        "owned",
+        "parcelId",
+        "price",
+        "reason",
+        "rect",
+        "width"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioLandOfferSnapshot"
     },
     "StudioLoanDraftPayload": {
       "additionalProperties": false,
@@ -24085,7 +24182,7 @@
       "x-csharp-name": "StudioWrapReceiptSnapshot"
     }
   },
-  "$id": "urn:project-studio:bridge:protocol-4:projection-77",
+  "$id": "urn:project-studio:bridge:protocol-4:projection-78",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Canonical wire contract owned by the authoritative TypeScript runtime.",
   "oneOf": [
@@ -24144,7 +24241,7 @@
   "title": "Project Studio TypeScript to Unity Bridge",
   "x-project-studio": {
     "contractId": "project-studio-current-game-unity-bridge",
-    "projectionVersion": 77,
+    "projectionVersion": 78,
     "protocolVersion": 4,
     "routes": {
       "campaignExport": "GET /campaigns/export",

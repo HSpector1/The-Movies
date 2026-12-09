@@ -1,3 +1,5 @@
+import { ownedLandRects } from '../src/core/landMarket.js'
+import { landOfferProjection } from '../bridge/session.ts'
 import {industrySummary} from '../bridge/industry.ts'
 import { financeProjection } from '../bridge/finance.ts'
 import { readFileSync } from 'node:fs'
@@ -78,17 +80,17 @@ describe('canonical Unity bridge schema', () => {
     assertEveryObjectIsClosed(BRIDGE_SCHEMA)
     expect(BRIDGE_SCHEMA['x-project-studio']).toMatchObject({
       protocolVersion: 4,
-      projectionVersion: 77,
+      projectionVersion: 78,
       transport: 'http-json-localhost',
     })
-    expect(BRIDGE_SCHEMA.$id).toBe('urn:project-studio:bridge:protocol-4:projection-77')
+    expect(BRIDGE_SCHEMA.$id).toBe('urn:project-studio:bridge:protocol-4:projection-78')
   })
 
   it('projects a real authoritative snapshot to the exact Unity DTO and validates the full envelope', () => {
     const state = createBridgeInitialState('bridge-schema-live-snapshot')
     // P03A/P04A: the Development and Casting boards join the broad selector
     // result at the bridge boundary (exactly as BridgeSession.snapshotFor composes it).
-    const broadSnapshot = {
+    const broadSnapshot = { landOffers: landOfferProjection(state), ownedLandRects: ownedLandRects(state),
       ...studioLotSnapshot(state),
       industry: industrySummary(state),
       development: developmentProjection(state),
@@ -289,6 +291,11 @@ describe('canonical Unity bridge schema', () => {
       development: BRIDGE_SCHEMA.$defs.StudioDevelopmentProjection.properties as Record<string, unknown>,
       casting: BRIDGE_SCHEMA.$defs.StudioCastingProjection.properties as Record<string, unknown>,
     }
+    // Land acquisition is a revision-bound addition to construction, beyond the legacy broad lot snapshot.
+    const { landOffers, ownedLandRects, ...legacyConstruction } = ownership.construction!
+    expect(landOffers).toBeDefined()
+    expect(ownedLandRects).toBeDefined()
+    ownership.construction = legacyConstruction
     const fields = Object.values(ownership).flatMap((properties) => Object.keys(properties))
     const legacyFields = Object.keys(StudioLotSnapshotSchema.properties as Record<string, unknown>)
     expect(fields.sort()).toEqual(legacyFields.sort())
@@ -337,8 +344,8 @@ describe('canonical Unity bridge schema', () => {
     expect(() => parseWireValue(definition, int32Overflow)).toThrow(/<= 2147483647/)
 
     const oldProjection = { ...clone(envelope), snapshotVersion: 24 }
-    expect(PROJECTION_VERSION).toBe(77)
-    expect(() => parseWireValue(definition, oldProjection)).toThrow(/expected literal 77/)
+    expect(PROJECTION_VERSION).toBe(78)
+    expect(() => parseWireValue(definition, oldProjection)).toThrow(/expected literal 78/)
 
     const missingSection = clone(envelope)
     delete (missingSection.snapshot as Partial<typeof missingSection.snapshot>).releaseResults
@@ -573,7 +580,7 @@ describe('canonical Unity bridge schema', () => {
     expect(checkedInSchema).toBe(canonicalJsonPretty(BRIDGE_SCHEMA))
     expect(generatedCsharp).toContain(`public const string SchemaId = "${SCHEMA_ID}";`)
     expect(generatedCsharp).toContain('public const int ProtocolVersion = 4;')
-    expect(generatedCsharp).toContain('public const int ProjectionVersion = 77;')
+    expect(generatedCsharp).toContain('public const int ProjectionVersion = 78;')
     expect(generatedCsharp).toContain('public int protocolVersion;')
     expect(generatedCsharp).toContain('public int snapshotVersion;')
     expect(generatedCsharp.match(/public string runtimeInstanceId;/g)).toHaveLength(2)
