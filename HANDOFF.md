@@ -20,13 +20,17 @@ Last writer: Codex, December 9, 2026. The owner wants each expansion playable in
 
 ## Current release
 
+Projection 84 pairs the [engine and browser](https://github.com/HSpector1/The-Movies/commit/fdedddc32bbba837b7c5550ee18212a63afde23c) with the [signed Mac player](https://github.com/HSpector1/project-studio-unity-visual-spike/commit/3b7771936125b3b840d21419249df57349fb5c93). In Industry → Television, negotiate performer options during Season 1, respond to a refusal or counteroffer after delivery, and place the second-season order. In both clients the studio exercised three deals for $19,430 and delivered six episodes for $600,000 in week 6396. Both reopened the pilot and the two seasons with each original cast and separate payments. Protocol 4 and Save51 continue to load earlier campaigns.
+
+All 2,794 browser tests passed with five skipped. All 78 bridge consumer tests, 581 native EditMode tests and the PlayMode test passed. All 184 files in the installed, signed Mac player matched the build. In the 2041 studio the fastest Mac clock advanced 58 consecutive weeks in a median 5.95 seconds per week. [Three named Mac credits](docs/design/outside-second-season-mac.png) · [Chrome credits](docs/design/outside-three-season-credits-chrome.png)
+
+## Previous releases
+
 Projection 83 pairs the [engine and browser](https://github.com/HSpector1/The-Movies/commit/10e12078287d657e863f8d7487f94b8490c333ce) with the [signed Mac player](https://github.com/HSpector1/project-studio-unity-visual-spike/commit/ca12ff4a2ef344897d560cdf49db3c5fee3be9a1). In Free Agents, compare adult crossover performers, invite one to read for a particular screenplay and part, wait for their reply and review the tape before making an employment offer. Both clients retained the named audition after signing and restarting. Protocol 4 and Save51 continue to load earlier campaigns.
 
 In Chrome, wrestler Hedy Brandt signed for 52 weeks with a $120,748 bonus and $670,800 guaranteed salary. On Mac, recording artist Riley King’s concert delayed the supporting-role tape for *The Crimson Archipelago* until week 4. The studio received a 48/100 result (42–54) in week 5, then signed Riley for 104 weeks at $15,241 per week with a $142,659 bonus. [Mac tape after reopening](docs/design/crossover-signed-tape-mac.png) · [Chrome employee roster](docs/design/crossover-signed-roster-chrome.png)
 
 The full browser suite passed 2,791 tests with five skipped. The Part selector regression uses an anchored accessible name compatible with the project’s Testing Library types. All 78 bridge consumer checks passed. The native build passed 565 EditMode tests, one PlayMode test and deep signing checks. All 184 files in the installed player matched the staged build. The migration test restores a genuine working week-525 campaign and its week-500 named save from projection 82.
-
-## Previous releases
 
 Projection 82 / protocol 4 / Save51. Both clients now support outside pilot pitches, reviewed offers, paid pilot delivery, a first-season order and recasting. The [canonical engine](https://github.com/HSpector1/The-Movies/commit/204c254825411982db683e2098a10696aa3c182b) and [Mac companion](https://github.com/HSpector1/project-studio-unity-visual-spike/commit/6a41e5017cc71d98f53956d2cd1421aa3c326c24) are paired. The browser suite passed 2,788 with five skips. The Mac passed 531 EditMode tests, one PlayMode test and its signed build. All 78 bridge consumer checks passed.
 
@@ -42,11 +46,9 @@ Projection 81 added the original-film workflow. The [engine](https://github.com/
 
 ## In progress and next work
 
-Projection 84 is in native qualification. The engine, browser and bridge are in `~/Studio-Roster/d04-wire84`. The native project is in `d04-native84`. The released pair remains projection 83. The browser played the opening, negotiated all three roles, ordered Season 2 in week 6383 and reopened the delivered season in week 6396. Its $600,000 agreement and six named credits were distinct from the earlier works. [Negotiation](docs/design/outside-season-return-counter-chrome.png) · [Reopened credits](docs/design/outside-three-season-credits-chrome.png)
+P19 incoming performer submissions and requested recommendations use [public source 5536501c](https://github.com/HSpector1/The-Movies/commit/5536501cea72df65d71295f26a68bdf919ea3b80) in `~/Studio-Roster/p19-wire85` and `p19-native85`. Chrome advanced an ordinary week-51 studio through the new annual class, received Bette Everhart’s application, requested a supporting-role recommendation, compared both candidates and signed Sylvia Petrov. The browser restart retained Bette’s dismissal and Sylvia’s contract. The 594 Mac EditMode tests, PlayMode test and signed build passed. Complete the corresponding Mac hiring and named restart in `checks/p19-inbound-native-play` before promoting 85. Use the checkpoint on each branch and preserve this TV release when merging.
 
-Use `checks/d04-renewal/mature-season-one-live.save.json` to begin the packaged Mac journey in week 6311. It was built from player actions and an existing film property. The distribution grant ends at the start of week 6383. `checks/d04-renewal/wire84` has 55 original packets from the same campaign, including the roster and quote for $19,430 in role fees. Run the native fixture, editor and build gates, play through the signed application and recover all three sets of credits on a fresh launch before promoting the pair. The full 84 browser suite passed 2,794 with five skips. The mature casting-office fix preserves the exact saved state and wire reply across three weeks. Its release checkout is `~/Studio-Roster/d04-performance84`. The native fixture source stays `e40c431f`. [Timings and remaining F05 work](docs/design/OWNER-ROLLOUT.md#casting-office-performance-in-the-mature-studio).
-
-P19 inbound performer submissions and requested representative recommendations are under development in `~/Studio-Roster/p19-inbound`. The source is the September talent outreach design. Preserve the original annual intake, performer identity, catch-up on older saves and normal contract negotiation. Editable roads (L03), historical prospect classes (P19b) and the owner playtest (H10) remain open. [Full expansion and source index](docs/design/OWNER-ROLLOUT.md)
+L03 editable roads and footpaths are in `lot-roads`, `l03-browser` and the integration checkout `lot-roads-wire86`. Verify the cost of changing surfaces, gate access to actual worksites, parcel purchases, named saves and the Mac build before release. Historical prospect classes (P19b) and the owner playtest (H10) remain open. [Full expansion plan and sources](docs/design/OWNER-ROLLOUT.md)
 
 ## Auto snapshot
 <!-- AUTO:BEGIN (handoff_guard.py rewrites this block) -->
