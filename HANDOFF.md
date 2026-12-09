@@ -1,10 +1,11 @@
 # Project Studio handoff
 
-Updated December 9, 2026. The owner wants each expansion playable in the ordinary game, reviewed, published to public main and recorded in the full plan.
+Last writer: Codex, December 9, 2026. The owner wants each expansion playable in the ordinary game, reviewed, published to public main and recorded in the full plan.
 
 ## Start here
 
 - [Full rollout with sources, acceptance criteria, status and dependencies](docs/design/OWNER-ROLLOUT.md). Update the individual feature ID at each checkpoint.
+- [Recovered Stars, family television and expansion plans](docs/design/OWNER-ROLLOUT.md#recovered-stars-tv-and-expansion-plans). The seven September talent documents, four other expansion concepts, July governance archive, original Stars package and 58-candidate facility catalogue are indexed by revision. The July inventory names a v2 design spec and four contracts that are still missing.
 - [Player guide with screenshots](docs/design/STAFF-ROSTER.md). It covers the free-agent comparison board, employee development and release, background casting, laboratories and buying land.
 - Public engine and browser at `~/Studio-Roster/engine`. The [private Unity companion](https://github.com/HSpector1/project-studio-unity-visual-spike/tree/feature/staff-roster) is at `~/Studio-Roster/unity`. Use the verified owner identity for author and committer. [Earlier handoff and evidence locations](https://github.com/HSpector1/The-Movies/blob/9197cb9abd55a5880fa58e76e7374b06ff250ead/HANDOFF.md).
 - On this Mac open `~/Studio-Roster/Play Studio Release.command`. Its release profile includes “Studio opening — 1920” and “Sound laboratory — 1925”. For verification use a disposable profile copy. Browser development uses Node 20.20.2, `npm ci` and `npm run dev`.
@@ -23,7 +24,11 @@ The 79 browser suite passed 2,781 tests with five skips. Mac passed 22 Build/app
 
 ## Next work
 
-The 79 rollout is ready for owner playtesting. Run `npm run proof:background-career` to replay the 420-week path from a 3-Star-Power extra to a 60.65 lead on the 31st credited release. The paired T01 test runs under the bridge configuration because it exercises published laboratory choices. Begin T03 for a third technology with prerequisites or L03 for editable roads. H10 needs the owner’s own playtest. Record the next chosen ID, branch and acceptance result in the [full rollout](docs/design/OWNER-ROLLOUT.md).
+D03 in Chrome commissioned *The Long Night* in week 428, delivered in week 441, earned and received $600,000, then reloaded with distribution through week 492. The prepared $30 million studio used player controls from commission onward. The first run reached one unit and then exceeded the former four-minute test budget. The full journey passed in 5.2 minutes with an eight-minute limit. [Played result](docs/design/limited-season-delivered.png)
+
+For television, finish D03's delivered-season proof on the packaged Mac using a disposable funded campaign. D04a then covers the first pilot, returning cast decision and recast. P19 is the adult talent milestone for role-based invitations and auditions. The youth program and owned channel each have their own source, rules and acceptance criteria. [Recovered plan and source index](docs/design/OWNER-ROLLOUT.md#recovered-stars-tv-and-expansion-plans)
+
+T03 adds a third research technology with prerequisites. L03 adds editable roads. F01 needs a client release of an original after catalogue exhaustion. H10 needs the owner’s own playtest. Run `npm run proof:background-career` for the existing extra-to-lead career. [Full rollout](docs/design/OWNER-ROLLOUT.md)
 
 ## Auto snapshot
 <!-- AUTO:BEGIN (handoff_guard.py rewrites this block) -->

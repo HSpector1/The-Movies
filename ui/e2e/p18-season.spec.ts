@@ -1,4 +1,4 @@
-// ── P18 browser journey: commission a limited-series season, advance to its first credited unit ──
+// ── P18 browser journey: commission, deliver and reopen a limited-series season ──
 //
 // Follows p17-continuation.spec.ts: stable test ids, a save imported through the Start screen, and real weeks walked
 // through the newspaper and release screens. The fixture is the P18 route the core lane runs GREEN
@@ -13,15 +13,11 @@
 // step that changes the studio is a visible control.
 
 import { test, expect, type Page } from '@playwright/test'
-import { mkdirSync } from 'node:fs'
-import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { SEED } from '../../tests/helpers/p18-season-world.ts'
 
 const STUDIO_LOT_OVERVIEW_FLAG = 'project-studio.flags.studio-lot-overview'
 const MAX_WEEKS_TO_FIRST_UNIT = 4
-const shotsDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'screenshots')
-mkdirSync(shotsDir, { recursive: true })
 
 const WORLD_MODULE = `/@fs${encodeURI(fileURLToPath(new URL('../../tests/helpers/p18-season-world.ts', import.meta.url)))}`
 
@@ -43,7 +39,7 @@ test.beforeEach(async ({ page }) => {
 })
 
 async function shot(page: Page, name: string) {
-  await page.screenshot({ path: join(shotsDir, `${name}.png`), fullPage: true })
+  await page.screenshot({ path: test.info().outputPath(`${name}.png`), fullPage: true })
 }
 
 /** One real week from the Dashboard (p17-continuation.spec.ts's poll per screen), back on the Dashboard. */
@@ -70,8 +66,9 @@ async function advanceWeek(page: Page) {
   throw new Error(`premise: week ${continuedWeek} settles within four screens`)
 }
 
-test('P18 journey: commission a season from Assembly, advance to its first credited unit, read the Dashboard row', async ({ page }) => {
-  test.setTimeout(240_000)
+test('P18 journey: commission a season, see its first credited unit, deliver and reload its settled agreement', async ({ page }) => {
+  // The mature studio is generated in Chromium; this walk adds up to twenty player advances.
+  test.setTimeout(480_000)
   // (1) Build the studio in the page, then import it through the Start screen.
   await page.goto('/')
   await expect(page.getByTestId('new-game')).toBeVisible()
@@ -111,4 +108,28 @@ test('P18 journey: commission a season from Assembly, advance to its first credi
   await expect(progress).toContainText('1 of 12 units credited')
   await progress.scrollIntoViewIfNeeded()
   await shot(page, 'p18-2-first-unit')
+
+  // The commissioner pays for a completed season master. Advance each week from the same
+  // campaign, then reopen it and check the title, final money and distribution window.
+  const season = page.locator('[data-testid^="season-row-"]').filter({ hasText: 'The Long Night' })
+  const status = season.locator('[data-testid^="season-state-"]')
+  for (let week = Number(await page.getByTestId('dash-week').textContent()); week < C + 20; week++) {
+    if ((await status.textContent()) !== 'In production') break
+    await advanceWeek(page)
+  }
+  const deliveredWeek = Number(await page.getByTestId('dash-week').textContent())
+  const delivered = `Delivered at week ${deliveredWeek}; on the commissioner’s service through week ${deliveredWeek + 51}`
+  const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
+  const earned = dollars.format(600_000 - 12_000 * Math.max(0, deliveredWeek - (C + 16)))
+  const payment = `Earned ${earned} of $600,000 · received ${earned}`
+  await expect(status).toHaveText(delivered)
+  await expect(season.locator('[data-testid^="season-money-"]')).toHaveText(payment)
+  await expect(season.getByRole('button', { name: 'Cancel the season' })).toHaveCount(0)
+  await shot(page, 'p18-3-delivered')
+
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await expect(page.getByTestId('dash-week')).toHaveText(String(deliveredWeek))
+  await expect(season).toHaveCount(1)
+  await expect(status).toHaveText(delivered)
+  await expect(season.locator('[data-testid^="season-money-"]')).toHaveText(payment)
 })
