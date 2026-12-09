@@ -467,8 +467,7 @@ function allCastingProjects(state: GameState) {
   ]
 }
 
-function castsFromReviewedAuditions(state: GameState, projectId: string) {
-  const project = allCastingProjects(state).find((candidate) => candidate.projectId === projectId)
+function castsFromReviewedAuditions(project: ReturnType<typeof allCastingProjects>[number] | undefined) {
   if (project?.results === null || project?.results === undefined || project.sessionId === null) return []
   const results = project.results
   const casts: Array<{
@@ -933,7 +932,7 @@ function resolveStudioIntents(state: GameState): IntentApplication[] {
       packageView.openAction === null ||
       (!packageView.availability.knownGatesClear && !capacityOnly)
     ) continue
-    const casts = castsFromReviewedAuditions(state, packageView.projectId)
+    const casts = castsFromReviewedAuditions(castingProjects.find(project => project.projectId === packageView.projectId))
     const director = studioPool(state, 'director').find((candidate) => candidate.available)
     const craft = studioPool(state, 'craft').find((candidate) => candidate.available)
     const packageConcept = findConcept(state, packageView.concept.id)

@@ -10,6 +10,7 @@ import { resolveShape } from './shape.js'
 import {
   scriptCapacityView,
   scriptProjectsReadModel,
+  type ReadyScriptPackageView,
   type ScriptCapacityView,
   type ScriptPackageAvailabilityView,
 } from './scriptReadModel.js'
@@ -278,10 +279,8 @@ function resultViews(
   }
 }
 
-function packageForProject(state: GameState, projectId: string) {
-  const packageView = scriptProjectsReadModel(state).packages.find(
-    (candidate) => candidate.projectId === projectId,
-  )
+function packageForProject(packages: ReadonlyMap<string, ReadyScriptPackageView>, projectId: string) {
+  const packageView = packages.get(projectId)
   if (packageView === undefined) {
     throw new Error(`castingReadModel: Ready project "${projectId}" has no package projection`)
   }
@@ -310,10 +309,11 @@ function projectView(
   state: GameState,
   project: ScriptProject,
   session: CastingSession | null,
+  packages: ReadonlyMap<string, ReadyScriptPackageView>,
 ): CastingProjectView {
   const concept = requireConcept(state, project.conceptId)
   const writer = requireTalent(state, project.writerId)
-  const packageView = project.status === 'ready' ? packageForProject(state, project.id) : null
+  const packageView = project.status === 'ready' ? packageForProject(packages, project.id) : null
   const packageAvailability =
     packageView === null ? null : ordinaryPackageAvailability(packageView.availability)
   const candidates = candidatePools(state, project, session)
@@ -429,9 +429,12 @@ export function castingSessionsReadModel(state: GameState): CastingSessionsReadM
     .filter((project) => project.status === 'ready')
     .slice()
     .sort((a, b) => compareId(a.id, b.id))
+  const packages = new Map(readyProjects.length
+    ? scriptProjectsReadModel(state).packages.map(row => [row.projectId, row] as const)
+    : [])
   for (const project of readyProjects) {
     const session = sessionsByProject.get(project.id) ?? null
-    const view = projectView(state, project, session)
+    const view = projectView(state, project, session, packages)
     if (session === null) sections.readyToPlan.push(view)
     else if (session.status === 'auditioning') sections.auditioning.push(view)
     else if (session.status === 'review') sections.needsReview.push(view)
@@ -441,7 +444,7 @@ export function castingSessionsReadModel(state: GameState): CastingSessionsReadM
   for (const session of [...state.castingSessions.sessions].sort((a, b) => compareId(a.id, b.id))) {
     if (readyProjects.some((project) => project.id === session.projectId)) continue
     const project = requireProject(state, session.projectId)
-    sections.history.push(projectView(state, project, session))
+    sections.history.push(projectView(state, project, session, packages))
   }
 
   // Session-backed sections follow canonical session identity, not screenplay
