@@ -122,7 +122,7 @@ export function StudioRoster({
   }
 
   return (
-    <div className="app-shell staff-directory">
+    <div className="app-shell staff-directory employee-directory">
       <div className="topbar">
         <div className="brand">
           <span className="mark">PROJECT: STUDIO</span>
@@ -136,9 +136,7 @@ export function StudioRoster({
         </div>
       </div>
 
-      <div className="card stack">
-        <h2>Payroll &amp; runway</h2>
-        <div className="row" style={{ gap: 24 }}>
+      <section className="employee-payroll" aria-label="Payroll and runway">
           <Metric label="Cash" small testid="roster-cash">
             <span className={payroll.cash < 0 ? 'money neg' : 'money pos'}>{money(payroll.cash)}</span>
           </Metric>
@@ -159,19 +157,11 @@ export function StudioRoster({
           <Metric label="Runway" small testid="roster-runway">
             {payroll.runway.infinite ? '—' : `${payroll.runway.weeks} wk`}
           </Metric>
-        </div>
-        <p className="hint" style={{ marginTop: 0 }}>
-          Runway is the studio-wide figure shown on the Dashboard: how many weeks current cash
-          lasts against weekly payroll <em>and</em> overhead, less any revenue from films already
-          in theaters. Weekly and annual payroll above are cost lines, not a runway of their own.
-        </p>
-      </div>
-
-      <div style={{ height: 16 }} />
+      </section>
 
       <div className="card stack">
         <div className="spread">
-          <h2 ref={headingRef} tabIndex={-1} data-testid="roster-heading">Roster</h2>
+          <h2 ref={headingRef} tabIndex={-1} data-testid="roster-heading">My Studio <span className="staff-count">{cards.length === all.length ? all.length : `${cards.length} of ${all.length}`}</span></h2>
           <div className="row" style={{ gap: 16 }}>
             {directory.controls}
             <label className="row" style={{ gap: 6 }}>
@@ -195,7 +185,7 @@ export function StudioRoster({
           </div>
         </div>
         {scouting.controls}
-        <p className="hint">OVR change and credits cover primary-role film work in weeks {Math.max(0, state.market.tick - 51)}–{state.market.tick} (up to 52 weeks), across studios. A dash means the film measure does not apply.</p>
+        <p className="hint employee-period">Development · weeks {Math.max(0, state.market.tick - 51)}–{state.market.tick} · Primary-role film credits across studios</p>
         {receipt && <p role="status">{receipt}</p>}
 
         {error !== null && (
@@ -216,7 +206,7 @@ export function StudioRoster({
                   <button type="button" onClick={() => directory.orderBy(key)}>{label}
                     {directory.sort === key && <span aria-hidden="true">{directory.ascending ? ' ↑' : ' ↓'}</span>}
                   </button>
-                </th>)}</tr></thead>
+                </th>)}<th scope="col">Contract</th></tr></thead>
             {cards.map((card) => (
               <RosterCard
                 key={card.profile.id}
@@ -301,24 +291,25 @@ function RosterCard({
             ? <button type="button" className="linkish" data-testid={`roster-open-profile-${id}`}
                 aria-label={`View ${profile.name}’s profile`} onClick={() => onOpenProfile(id)}>{profile.name}</button>
             : profile.name}</h3>
-          <div className="btn-row"><button type="button" className="linkish" data-testid={`roster-manage-${id}`} aria-expanded={termsOpen || pendingRelease}
-          onClick={() => { setTermsOpen(!termsOpen); onCancelRelease() }}>Review contract</button>
-          <button type="button" className="ghost" data-testid={`roster-release-${id}`} disabled={hold !== null || !contract}
-            title={hold ?? undefined} onClick={() => { setTermsOpen(true); onAskRelease() }}>Release</button>
-          </div>
+
         </th>
         <td>{staffJobTitle(profile)}</td><td>{ageYears(profile.age)}</td><td>{primary?.ovr ?? '—'}</td>
-        <td data-stat="growth">{growth}</td>
+        <td data-stat="growth" className="employee-growth">{growth}</td>
         <td data-stat="credits">{development.operational ? '—' : development.incomplete ? `${development.credits} known` : development.credits}</td>
         <td>{contract ? moneyExact(contract.weeklySalary) : '—'}</td><td>{contract?.remainingWeeks ?? '—'}</td>
-        <td data-testid={`roster-assignment-${id}`}>{hold || assignment}</td>
+        <td className="employee-assignment" title={hold || assignment} data-testid={`roster-assignment-${id}`}>{hold || assignment}</td>
         {columns.map(col => <td key={col.key} data-stat={col.key}>{scoutingValue(card, col.key) ?? '—'}</td>)}
         <td>{profile.scouting.beauty ?? '—'}</td><td>{primary ? `${primary.potentialLow}–${primary.potentialHigh}` : '—'}</td>
         <td>{profile.workEthic}</td><td>{starPower(profile.fame)}</td>
         {showPeak && <td>{Math.max(...profile.disciplines.map(d => d.ovr))}</td>}
 
+        <td><div className="employee-actions"><button type="button" className="linkish" data-testid={`roster-manage-${id}`} aria-expanded={termsOpen || pendingRelease}
+          onClick={() => { setTermsOpen(!termsOpen); onCancelRelease() }} aria-label={`Review contract for ${profile.name}`}>Review</button>
+          <button type="button" className="ghost" data-testid={`roster-release-${id}`} disabled={hold !== null || !contract}
+            title={hold ?? undefined} onClick={() => { setTermsOpen(true); onAskRelease() }}>Release</button>
+          </div></td>
       </tr>
-      {(termsOpen || pendingRelease) && <tr className="staff-terms-row"><td colSpan={15 + Number(showPeak)}>
+      {(termsOpen || pendingRelease) && <tr className="staff-terms-row"><td colSpan={16 + Number(showPeak)}>
         <div className="stack">
           <StaffDuties card={card} />
           <div className="row" style={{ gap: 16 }}>

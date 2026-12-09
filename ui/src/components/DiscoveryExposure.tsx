@@ -34,13 +34,14 @@ const mult = (m: number): string => `${Number(m.toFixed(2))}×`
 
 /**
  * Percentages for the support-vs-threshold sentence, rendered at ENOUGH PRECISION that the two
- * cannot come out equal. Zero decimals normally; one when they are within a point; two if even
+ * cannot come out equal or round a fractional threshold to a different whole percent. Add precision if even
  * that still collapses them (a support of 0.4499 renders "45.0%" at one decimal, which is how
  * "45% is below 45%" got on screen in the first place). Two decimals is the cap — beyond that
  * the shortfall is negligible and the sentence below says so instead of quoting a band.
  */
 function supportPair(support: number, threshold: number): { support: string; threshold: string } {
-  for (const d of [0, 1, 2]) {
+  const minimumDigits = Number.isInteger(threshold * 100) ? 0 : 1
+  for (let d = minimumDigits; d <= 2; d++) {
     const s = `${(support * 100).toFixed(d)}%`
     const t = `${(threshold * 100).toFixed(d)}%`
     if (s !== t || d === 2) return { support: s, threshold: t }

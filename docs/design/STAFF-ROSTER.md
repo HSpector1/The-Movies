@@ -40,4 +40,12 @@ Comic timing and emotional range describe individual acting skills. The Comedy a
 
 In this campaign Alma Vasquez is the stronger drama prospect (67), while Gloria Merrick leads in comedy (69). Both are 18. Gloria asks $90 less per week and has a higher estimated ceiling. Alma has the higher current job rating and work ethic.
 
+## Reviewing the current roster
+
+Open **My Studio** from the lot. Pick a job and compare people against the same two genre or skill columns. The browser includes OVR change and credited films in the main table. On Mac, select **Development · 52 weeks** to sort by those columns. The period counts each employee's primary-role film work at any studio. A performer can have no credits, a measured zero change, or a partial older record. **Worked without a gain** includes employees whose complete record shows a flat or declining OVR on credited work. Select the employee and review the actual release charge and next payroll before confirming.
+
+![Six employees with credited work and zero OVR gain in the packaged Mac game](staff-employee-development.png)
+
+In the played campaign, Leslie Underwood kept the credit for *Dawn of the Widow* after a $594,646 early release. The studio saved $22,871 per week in payroll and Leslie appeared in Free Agents. Reopening the campaign retained the credit and cash change. A contracted Builder at the same studio, Dolores Rourke, moved the opening of a funded research laboratory from week 21 to week 15.
+
 The engine and browser feature branch starts from `m8-native-alpha`. Use its matching `feature/staff-roster` branch in the Unity client for the native interface. [Unity client](https://github.com/HSpector1/project-studio-unity-visual-spike/tree/feature/staff-roster)
