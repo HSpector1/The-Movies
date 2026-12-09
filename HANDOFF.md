@@ -20,6 +20,14 @@ Last writer: Codex, December 9, 2026. The owner wants each expansion playable in
 
 ## Current release
 
+Projection 83 pairs the [engine and browser](https://github.com/HSpector1/The-Movies/commit/10e12078287d657e863f8d7487f94b8490c333ce) with the [signed Mac player](https://github.com/HSpector1/project-studio-unity-visual-spike/commit/ca12ff4a2ef344897d560cdf49db3c5fee3be9a1). In Free Agents, compare adult crossover performers, invite one to read for a particular screenplay and part, wait for their reply and review the tape before making an employment offer. Both clients retained the named audition after signing and restarting. Protocol 4 and Save51 continue to load earlier campaigns.
+
+In Chrome, wrestler Hedy Brandt signed for 52 weeks with a $120,748 bonus and $670,800 guaranteed salary. On Mac, recording artist Riley King’s concert delayed the supporting-role tape for *The Crimson Archipelago* until week 4. The studio received a 48/100 result (42–54) in week 5, then signed Riley for 104 weeks at $15,241 per week with a $142,659 bonus. [Mac tape after reopening](docs/design/crossover-signed-tape-mac.png) · [Chrome employee roster](docs/design/crossover-signed-roster-chrome.png)
+
+The full browser suite passed 2,791 tests with five skipped. All 78 bridge consumer checks passed. The native build passed 565 EditMode tests, one PlayMode test and deep signing checks. All 184 files in the installed player matched the staged build. The migration test restores a genuine working week-525 campaign and its week-500 named save from projection 82.
+
+## Previous releases
+
 Projection 82 / protocol 4 / Save51. Both clients now support outside pilot pitches, reviewed offers, paid pilot delivery, a first-season order and recasting. The [canonical engine](https://github.com/HSpector1/The-Movies/commit/204c254825411982db683e2098a10696aa3c182b) and [Mac companion](https://github.com/HSpector1/project-studio-unity-visual-spike/commit/6a41e5017cc71d98f53956d2cd1421aa3c326c24) are paired. The browser suite passed 2,788 with five skips. The Mac passed 531 EditMode tests, one PlayMode test and its signed build. All 78 bridge consumer checks passed.
 
 **Outside broadcaster.** The studios made *Fourth Street* with Evelyn Shore in the one-episode pilot and Nora Blythe in the six-episode season. The Mac signed at week 500 and delivered in 506, then ordered Season 1 in week 516 and delivered it in week 529. The two signed fees totaled $750,000. A fresh process loaded the work, contracts and both leads. Chrome also exercised the late branch. *After Hours* arrived one week late, earned $147,000 and retained its six credited participants when the outlet passed. [Casting on Mac](docs/design/returning-pilot-cast-mac.png) · [Credits in Chrome](docs/design/outside-series-credits-chrome.png) · [Late delivery](docs/design/outside-pilot-outlet-pass-chrome.png)
@@ -34,11 +42,9 @@ Projection 81 added the original-film workflow. The [engine](https://github.com/
 
 ## In progress and next work
 
-The projection 83 release candidate adds outbound casting enquiries to Free Agents. The week-6270 Chrome studio compared Hedy Brandt and Marlowe Rivers, invited Hedy to the supporting role in *The Iron Insurgent*, waited for her outside engagement and obtained a 37/100 reading with a 31–43 range. Reload preserved the exact role and result. The simulation also signed recording artist Riley King and released a film with that person’s credit. [Player instructions and comparison](docs/design/STAFF-ROSTER.md#auditioning-an-outside-performer)
+D04a continues with broadcaster renewal after Season 1 and performer options, negotiation and recasting for Season 2. The engine is in `~/Studio-Roster/d04-renewal`, browser in `d04-renewal-browser`, and version 84 bridge in `d04-wire84`. Use `checks/d04-renewal/mature-season-one-live.save.json` for a legally funded, active first season in week 6311. Its distribution window ends at the start of week 6383. Reopen all three works with separate agreements and credits in Chrome and the signed Mac before marking this delivery verified.
 
-The canonical source checkout for projection 83 is `~/Studio-Roster/p19-release83`. Match it to `p19-native83`, which starts at the released Mac 82 build. The new projection restores an actual native week-525 television campaign with its week-500 named slot, both works and the replacement lead. The ordinary owner installation stays on the paired release until qualification. Native input and packet evidence are in `checks/p19-wire`; the measured Chrome journey is in `checks/p19-browser`.
-
-Next, regenerate all native fixtures against this source, run the editor and signed-player gates, and use Free Agents to invite, wait, tape, sign and reopen the same person. Update P19 and publish to public main once both clients pass. D04a Season 2 and binding return options are in design/development in `d04-renewal`. Inbound talent recommendations, editable roads and the owner's own playtest remain open. [Full expansion and source index](docs/design/OWNER-ROLLOUT.md)
+P19 outbound auditions are playable in the release. Inbound approaches, representative recommendations and historical prospect class design remain outstanding. Editable roads (L03) and the owner playtest (H10) are also open. Browser and Mac signing receipts live under `~/Studio-Roster/checks/p19-browser/signed` and `checks/p19-native-play`. [Full expansion and source index](docs/design/OWNER-ROLLOUT.md)
 
 ## Auto snapshot
 <!-- AUTO:BEGIN (handoff_guard.py rewrites this block) -->

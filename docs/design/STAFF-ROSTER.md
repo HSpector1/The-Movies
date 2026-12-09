@@ -42,10 +42,12 @@ In this campaign Alma Vasquez is the stronger drama prospect (67), while Gloria 
 
 ## Auditioning an outside performer
 
-Open **Free Agents → Crossover auditions**, choose a ready screenplay, then choose Lead, Antagonist or Supporting. Compare the candidates and click **Invite to audition** on the person you want. The casting office checks one enquiry or self-tape at a time. A reply arrives the following week and can disclose a wrestling appearance, football engagement, concert tour or theatre run. A willing performer can send a self-tape once available.
+Open **Free Agents → Crossover auditions** in the browser or **Free Agents → Casting invitations** on Mac, choose a ready screenplay, then choose Lead, Antagonist or Supporting. Compare the candidates and click **Invite to audition** on the person you want. The casting office checks one enquiry or self-tape at a time. A reply arrives the following week and can disclose a wrestling appearance, football engagement, concert tour or theatre run. A willing performer can send a self-tape once available.
 
-In a 2040 studio, recording artist Marlowe Rivers and wrestler Hedy Brandt both scored 57 in Comedy. Rivers led in Drama, 60 to 54. Brandt had the higher Looks rating, 75 to 58, and the lower weekly ask, $12,900 to $15,053. Brandt read for a supporting part in *The Iron Insurgent*. The tape scored 37 with an estimated range of 31–43. Her audition stayed on file after reload. Use **Review terms** to make an employment decision. [Comparison board](crossover-free-agent-comparison.png) · [Saved audition](crossover-audition-after-reload.png)
+In a 2040 studio, recording artist Marlowe Rivers and wrestler Hedy Brandt both scored 57 in Comedy. Rivers led in Drama, 60 to 54. Brandt had the higher Looks rating, 75 to 58, and the lower weekly ask, $12,900 to $15,053. Brandt read for a supporting part in *The Iron Insurgent*. The tape scored 37 with an estimated range of 31–43. Use **Review terms** to see the bonus due now, salary and term before signing. Brandt signed for 52 weeks with a $120,748 bonus and $670,800 in guaranteed salary. After reopening she appeared in My Studio with the original audition still on file. [Comparison board](crossover-free-agent-comparison.png) · [Saved audition](crossover-audition-after-reload.png)
 
+
+On Mac, Riley King was on a concert tour through week 3. The studio requested a supporting-role tape in week 4 and received a 48/100 estimate (42–54) in week 5. Riley signed for two years at $15,241 per week with a $142,659 bonus. The casting desk kept the result after reopening. [Mac casting desk](crossover-signed-tape-mac.png) · [Browser employee roster after signing](crossover-signed-roster-chrome.png)
 
 ## Reviewing the current roster
 
