@@ -34,10 +34,10 @@ export type StudioCalendarDecisionView =
 
 export type StudioCalendarOccupantView = {
   /** P18 adds `television`: a live season's work-block hold, named like every other occupant. */
-  owner: 'production' | 'script' | 'casting' | 'television'
+  owner: 'production' | 'script' | 'casting' | 'television' | 'training'
   ownerId: string
   title: string
-  activity: ProductionPhase | 'drafting' | 'rewriting' | 'auditioning' | import('./tvTypes.js').TvWorkBlock
+  activity: ProductionPhase | 'drafting' | 'rewriting' | 'auditioning' | 'acting instruction' | import('./tvTypes.js').TvWorkBlock
 }
 
 export type StudioCalendarSlotView = {
@@ -458,6 +458,12 @@ function facilityViews(state: GameState): StudioCalendarFacilityView[] {
         break
       }
       // P18: a live television season's work-block hold reads as its series title and block.
+      case 'actorTraining': {
+        const person = state.talent.find(row => row.id === held.course.talentId)
+        claim(held.facilityId, held.slot, held.capability, { owner: 'training', ownerId: held.ownerId,
+          title: person?.name ?? held.course.talentId, activity: 'acting instruction' })
+        break
+      }
       case 'tvSeason': {
         const season = state.television?.seasons.find((candidate) => candidate.seasonId === held.ownerId)
         if (season === undefined) throw new Error(`studioCalendar: television reservation names unknown season "${held.ownerId}"`)

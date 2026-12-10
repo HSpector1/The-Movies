@@ -17,6 +17,7 @@ import {
   staffJobTitle,
 } from '../engine/adapter.ts'
 import { ageYears, money, moneyExact, starPower } from '../format.ts'
+import { ActorTraining, type TrainingCommand } from './ActorTraining.tsx'
 import { Metric } from '../components/common.tsx'
 import { StaffDuties, scoutingValue, useScoutingColumns, useStaffDirectory, type JobFilter, type ScoutingColumn, type SortKey } from './StaffDirectory.tsx'
 
@@ -40,7 +41,9 @@ export function StudioRoster({
   focusHeadingOnMount,
   initialJob,
   onOpenMarket,
+  onTraining,
 }: {
+  onTraining?: TrainingCommand | undefined
   initialJob?: JobFilter | undefined
   onOpenMarket?: (job: JobFilter) => void
   state: GameState
@@ -175,7 +178,7 @@ export function StudioRoster({
             </label>
             <label>Assignment
               <select value={assignmentFilter} onChange={event => setAssignmentFilter(event.target.value)}>
-                <option value="all">All assignments</option><option value="available">Available</option>
+                <option value="all">All assignments</option><option value="training">Actor training</option><option value="available">Available</option>
                 <option value="production">Film production</option><option value="script">Screenplay</option>
                 <option value="research">Research</option><option value="television">Television</option>
                 <option value="construction">Construction</option><option value="upkeep">Set upkeep</option><option value="unavailable">Unavailable</option>
@@ -206,11 +209,12 @@ export function StudioRoster({
                   <button type="button" onClick={() => directory.orderBy(key)}>{label}
                     {directory.sort === key && <span aria-hidden="true">{directory.ascending ? ' ↑' : ' ↓'}</span>}
                   </button>
-                </th>)}<th scope="col">Contract</th></tr></thead>
+                </th>)}<th scope="col">Actions</th></tr></thead>
             {cards.map((card) => (
               <RosterCard
                 key={card.profile.id}
                 card={card}
+                onTraining={onTraining}
                 assignmentReview={assignments.get(card.profile.id)!}
                 columns={scouting.columns}
                 showPeak={directory.sort === 'specialty'}
@@ -251,8 +255,10 @@ function RosterCard({
   onConfirmRelease,
   onRenew,
   onOpenProfile,
+  onTraining,
   cardRef,
 }: {
+  onTraining?: TrainingCommand | undefined
   card: EmploymentCard
   columns: readonly ScoutingColumn[]
   showPeak: boolean
@@ -276,6 +282,7 @@ function RosterCard({
   // SAME `contractOffer` the renew action itself calls — so the salary, the bonus, the whole
   // guaranteed obligation and its runway consequence are the real ones, not a placeholder set
   // of term lengths with an unknown price (which is what this screen used to offer).
+  const [trainingOpen, setTrainingOpen] = useState(false)
   const [termsOpen, setTermsOpen] = useState(false)
   const renewOffers = termsOpen && contract?.renewalOpen ? renewOfferTruths(state, id) : []
 
@@ -304,11 +311,18 @@ function RosterCard({
         {showPeak && <td>{Math.max(...profile.disciplines.map(d => d.ovr))}</td>}
 
         <td><div className="employee-actions"><button type="button" className="linkish" data-testid={`roster-manage-${id}`} aria-expanded={termsOpen || pendingRelease}
-          onClick={() => { setTermsOpen(!termsOpen); onCancelRelease() }} aria-label={`Review contract for ${profile.name}`}>Review</button>
+          onClick={() => { setTrainingOpen(false); setTermsOpen(!termsOpen); onCancelRelease() }} aria-label={`Review contract for ${profile.name}`}>Review</button>
+          {onTraining && contract && profile.role === 'actor' && profile.age >= 18 && (
+            <button type="button" className="linkish" aria-label={'Training for ' + profile.name} aria-expanded={trainingOpen}
+              onClick={() => { onCancelRelease(); setTermsOpen(false); setTrainingOpen(!trainingOpen) }}>Training</button>
+          )}
           <button type="button" className="ghost" data-testid={`roster-release-${id}`} disabled={hold !== null || !contract}
-            title={hold ?? undefined} onClick={() => { setTermsOpen(true); onAskRelease() }}>Release</button>
+            title={hold ?? undefined} onClick={() => { setTrainingOpen(false); setTermsOpen(true); onAskRelease() }}>Release</button>
           </div></td>
       </tr>
+      {trainingOpen && onTraining && !pendingRelease && (
+        <tr className="staff-terms-row"><td colSpan={16 + Number(showPeak)}><ActorTraining state={state} talentId={id} onTraining={onTraining} /></td></tr>
+      )}
       {(termsOpen || pendingRelease) && <tr className="staff-terms-row"><td colSpan={16 + Number(showPeak)}>
         <div className="stack">
           <StaffDuties card={card} />

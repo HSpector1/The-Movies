@@ -1230,6 +1230,9 @@ export function facilityEngagements(
         })
         break
       // P18: a live television season's work-block hold is one named engagement per slot.
+      case 'actorTraining':
+        holders.push({ kind: 'actorTraining', facilityId, holderId: held.ownerId, activity: 'private actor training' })
+        break
       case 'tvSeason':
         holders.push({
           kind: 'tvSeason',

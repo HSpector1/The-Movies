@@ -46,6 +46,7 @@ import {
 import { playerOfferOptions } from './talentMarket.js'
 import { offerObligation } from './economyView.js'
 import { releaseCommitmentFor } from './releaseAuthority.js'
+import { activeTrainingAssignment } from './actorTraining.js'
 import { tvSeasonEngaging, tvAssignmentLabel } from './tvReaders.js'
 import { TUNING } from './tuning.js'
 import { requiredNegative } from './filmPackage.js'
@@ -269,7 +270,8 @@ function poolAvailability(
     return { available: false, label: 'Locked screenplay writer' }
   }
   if (busyTalentIds(state).has(talentId)) {
-    return { available: false, label: 'Currently assigned to another production or screenplay' }
+    const course = activeTrainingAssignment(state, talentId)
+    return { available: false, label: course ? course.label + ' · returns week ' + course.expectedReturnWeek : 'Currently assigned to another production or screenplay' }
   }
   // P17 Shape A: a seat holds through release, so a reserved guest week refuses it (the greenlight's own law).
   const reserved = reservedGuestWeeks(state.cameos, talentId)
@@ -315,7 +317,7 @@ function currentWorkLabel(state: GameState, talentId: string): string | null {
     const season = tvSeasonEngaging(state.television, talentId)
     if (season) return 'Working on ' + tvAssignmentLabel(state.television, season)
   }
-  return 'Currently otherwise engaged'
+  return activeTrainingAssignment(state, talentId)?.label ?? 'Currently otherwise engaged'
 }
 
 /**
@@ -354,7 +356,7 @@ export function returnWeek(state: GameState, talentId: string): number | null {
     const project = state.scriptDevelopment.projects.find((entry) => entry.id === writing.projectId)
     if (project !== undefined && typeof project.dueWeek === 'number') return project.dueWeek
   }
-  return null
+  return activeTrainingAssignment(state, talentId)?.expectedReturnWeek ?? null
 }
 
 function genreExperienceLabel(exp: number): string {

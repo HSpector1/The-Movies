@@ -1,0 +1,32 @@
+{
+  "source": "Signed Mac 87 player, After the Last Reel Television pilot delivered before saving over the prior named week",
+  "sourceEngine": "bc8d6526a2396ed9fc54582b86ce625c6f11f473",
+  "projection": 87,
+  "sourceLibrarySha256": "060ba5a0afd68cf7558be11527675c372e76c6e1d580763cc1fea0e941144a13",
+  "gzipSha256": "7c390574ac04832dcdd0383e95ab0538394009e73fd36e1f9fe2ff16df0209c7",
+  "schemaId": "sha256:7b8f54dd9f99a65b49ba43196ad52e5f349a618bac66f13950a748b55d8a944d",
+  "catalogueReceipts": 1,
+  "namedLabel": "Television career \u2014 pilot",
+  "working": {
+    "checkpointSha256": "bf4c1ab45a72b6785c1f2508fad6eb555d0e8467507a7f45da67d6c805c008e4",
+    "stateDigest": "052dcde39a80d48a43ede5524d80dd453f69afa236d2a4e31a30b064893597ee",
+    "week": 6301,
+    "cash": 230314150.94628206,
+    "journalEntries": 2,
+    "tvSeasonId": "tv-season-3",
+    "tvStatus": "delivered",
+    "creditedPracticeCount": 6,
+    "performer": "Vera Fenwick"
+  },
+  "named": {
+    "checkpointSha256": "216062692baa917e6aabe334fed1be05304bf7d17fb36a5c675c312b1e0b5e91",
+    "stateDigest": "5bef2169a7cac69a775489761daf0f31c544ca2e3a5cacfbdb19313a954bc6aa",
+    "week": 6300,
+    "cash": 230374733.94628206,
+    "journalEntries": 0,
+    "tvSeasonId": "tv-season-3",
+    "tvStatus": "live",
+    "creditedPracticeCount": 0,
+    "performer": "Vera Fenwick"
+  }
+}

@@ -117,6 +117,7 @@ import { RightsDesk } from './screens/RightsDesk.tsx'
 import { Saves } from './screens/Saves.tsx'
 import { FoundingScreen } from './screens/FoundingScreen.tsx'
 import type { JobFilter } from './screens/StaffDirectory.tsx'
+import { actorTrainingCourses, applyActorTraining } from './engine/actorTraining.ts'
 import { StudioRoster } from './screens/StudioRoster.tsx'
 import { prospectArrivalWeeks } from './engine/adapter.ts'
 import { HiringMarket } from './screens/HiringMarket.tsx'
@@ -4685,6 +4686,7 @@ export function App() {
           profile={openProfile}
           history={talentCareerHistory(state, openProfile.id)}
           preV5Credits={preV5CreditCount(state, openProfile.id)}
+          trainingCourses={actorTrainingCourses(state).filter(course => course.talentId === openProfile.id)}
           televisionCredits={tvCareerCreditsByPerson(state.television).get(openProfile.id) ?? []}
           backgroundCredits={state.backgroundCalls?.filter(c => c.talentId === openProfile.id).flatMap(c => c.credit ? [c.credit] : []) ?? []}
           onClose={closeTalentProfile}
@@ -4799,6 +4801,7 @@ export function App() {
 
       {screen.kind === 'roster' && (
         <StudioRoster
+          onTraining={action => runSeasonAction(current => applyActorTraining(current, action))}
           initialJob={screen.initialJob}
           onOpenMarket={(initialJob) => setScreen({ kind: 'hiring', initialJob, returnContext: withoutTransientWorldReturnIntent(screen.returnContext) })}
           state={state}

@@ -513,8 +513,8 @@ describe('P4/P5 closed Bridge material and outgoing runtime authority', () => {
     const old = prior54(), preimage = canonicalJson(old.value), factory = vi.fn(() => '1236-prior54')
     const loaded = loadBridgeRuntimeCheckpoint(old.raw, undefined, factory)
     expect(loaded.migratedFromProtocolVersion).toBe(4); expect(factory).toHaveBeenCalledTimes(1)
-    expect(PROTOCOL_VERSION).toBe(4); expect(PROJECTION_VERSION).toBe(87)
-    expect(BRIDGE_SCHEMA.$id).toBe('urn:project-studio:bridge:protocol-4:projection-87')
+    expect(PROTOCOL_VERSION).toBe(4); expect(PROJECTION_VERSION).toBe(88)
+    expect(BRIDGE_SCHEMA.$id).toBe('urn:project-studio:bridge:protocol-4:projection-88')
     expect([...SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS].filter(([id]) => id === OLD_SCHEMA)).toEqual([[OLD_SCHEMA, 'projection-v54']])
     expect(SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS.has(SCHEMA_ID)).toBe(false)
     const older = [...SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS].filter(([id]) => id !== OLD_SCHEMA)
@@ -548,10 +548,10 @@ describe('P4/P5 closed Bridge material and outgoing runtime authority', () => {
     // M5.1 adds outgoing71. Compact sorted pairs reproduce the previous digest when that entry is excluded.
     // M7 adds the registered outgoing72 identity; excluding it reproduces the M5.1 pin.
     // Registering outgoing projection 74 retains the previously certified 61 identities.
-    // Preserve the released projection-86 registry independently of the newly accepted identity.
-    expect(sha(canonicalJson(older.filter(([id]) => id !== 'sha256:f737781beed3a4240f08c36b3b9adac70319f5a8f30ca3a0c5d18ca9e478f667')))).toBe('ccbdef22b382f17cc0f422200bacc63d07f76bf40960eafe42893a5c3fd9ce52')
-    expect(older).toHaveLength(74)
-    expect(sha(canonicalJson(older))).toBe('058e5203c3d92dab6a07aa6791ce83c4b31ff37dfc49766bcd7480dc68416376')
+    // Preserve the released projection-87 registry independently of the newly accepted identity.
+    expect(sha(canonicalJson(older.filter(([id]) => id !== 'sha256:7b8f54dd9f99a65b49ba43196ad52e5f349a618bac66f13950a748b55d8a944d')))).toBe('058e5203c3d92dab6a07aa6791ce83c4b31ff37dfc49766bcd7480dc68416376')
+    expect(older).toHaveLength(75)
+    expect(sha(canonicalJson(older))).toBe('ec5c521d8a2bb1311bca9749ab198d94aa7cb67a198d39f7377ff86d4b0cb2ad')
     const current = loaded.hydrated.checkpoint
     expect(current).toMatchObject({ schemaId: SCHEMA_ID, sessionId: '1236-prior54', stateRevision: 0, journal: [], journalDigest: sha('[]') })
     expect(current.sessionId).not.toBe(old.value.sessionId)

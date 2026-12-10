@@ -27,7 +27,8 @@ import { tvCareerCreditsByPerson, type TvCareerCredit } from '../src/core/tvCare
 import { employeeDevelopment, EMPLOYEE_DEVELOPMENT_WEEKS } from '../src/core/employeeDevelopment.js'
 import { submissionRosterSnapshot } from './talent-submissions.ts'
 import { outreachRosterSnapshot } from './casting-outreach.ts'
-import type { BridgeCastingOutreachBoard, BridgeEmployeeDevelopmentSnapshot } from './schema/bridge-schema.ts'
+import { trainingRosterSnapshot } from './actor-training.ts'
+import type { BridgeActorTrainingBoard, BridgeCastingOutreachBoard, BridgeEmployeeDevelopmentSnapshot } from './schema/bridge-schema.ts'
 import { staffJobTitle } from '../src/core/staffJobs.ts'
 import {
   capableButUnprovenLabels,
@@ -284,6 +285,7 @@ export type BridgeRosterRowSnapshot = {
 export type BridgeRosterOvrSnapshot = { discipline: Discipline; label: string; ovr: number }
 
 export type BridgeRosterSnapshot = {
+  training: BridgeActorTrainingBoard
   outreach: BridgeCastingOutreachBoard
   development: BridgeEmployeeDevelopmentSnapshot
   rows: BridgeRosterRowSnapshot[]
@@ -665,6 +667,9 @@ function buildWork(state: GameState, talentId: string): BridgePersonWorkSnapshot
   if (site) return { kind: 'assigned', assignmentKind: null, assignmentId: null, label: site, reason: null }
   const context = talentAssignmentContext(state, talentId)
   if (context.kind === 'assigned') {
+    if (context.assignment.kind === 'training') {
+      return { kind: 'assigned', assignmentKind: null, assignmentId: null, label: `${context.assignment.label} · Returns week ${context.assignment.expectedReturnWeek}`, reason: null }
+    }
     if (context.assignment.kind === 'television') {
       return { kind: 'assigned', assignmentKind: null, assignmentId: null, label: 'Television · ' + context.assignment.label, reason: null }
     }
@@ -875,6 +880,7 @@ function buildRoster(state: GameState, profiles: BridgePersonProfileSnapshot[]):
   return {
     ...submissionRosterSnapshot(state),
     outreach: outreachRosterSnapshot(state),
+    training: trainingRosterSnapshot(state),
     development: {
       fromWeek: Math.max(0, throughWeek - EMPLOYEE_DEVELOPMENT_WEEKS + 1), throughWeek,
       rows: [...employeeIds].map(talentId => ({ talentId, ...reports.get(talentId)! })),

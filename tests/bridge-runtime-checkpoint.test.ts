@@ -1084,6 +1084,7 @@ describe('prior protocol-4 acceptance boundary pins', () => {
       // Actual shipped projection57, independent of unlanded candidate57 identity.
       C17_SHIPPED_OUTGOING_57,
       // P16: outgoing61, the candidate's generated C# header (PATCH.diff d59d331b).
+      'sha256:7b8f54dd9f99a65b49ba43196ad52e5f349a618bac66f13950a748b55d8a944d', // Outgoing television practice, projection 87.
       'sha256:7d23fdb9a710175afb88208170cfe5692510febe06fb898a3ccd95edc9c53306',
       'sha256:7e3af4db0d3d18cdeaab00082e0034f304a9141f46ea87e9e64e5a99d985483c',
       'sha256:80f2f0fcd14d1b25e713c2624286a6c05a98c53ea5cfcb2b47612f8c030f5e47',
@@ -2162,9 +2163,55 @@ it('preserves the signed historical prospect and the separate named pre-hire stu
     expect(after.savedSaveJson).toBe(before.savedSaveJson)
     expect(after.journal).toEqual([])
     const restored = BridgeSession.fromRuntimeCheckpoint(decoded)
-    expect(restored.snapshot().snapshotVersion).toBe(87)
+    expect(restored.snapshot().snapshotVersion).toBe(88)
     const state = restored.gameState
     expect(state.studio.cash).toBe(hired ? 19_980_204 : 20_000_000)
     expect(state.contracts.filter(row => row.talentId === talentId)).toHaveLength(hired ? 1 : 0)
   }
+})
+
+it('recovers the Mac 87 delivered TV performance and its separate named pre-delivery studio before starting paid actor training', () => {
+  const fixture = new URL('./fixtures/bridge/genuine-projection87-runtime/outgoing87.library.json.gz', import.meta.url)
+  const bytes = gunzipSync(readFileSync(fixture)).toString('utf8')
+  expect(sha256(bytes)).toBe('060ba5a0afd68cf7558be11527675c372e76c6e1d580763cc1fea0e941144a13')
+  const limits = DEFAULT_BRIDGE_RUNTIME_CHECKPOINT_LIMITS
+  const original = decodeCampaignStorage(JSON.parse(bytes), limits.maxCheckpointBytes, CAMPAIGN_LIBRARY_MAX_RECORDS) as CampaignLibrary
+  const { library, session, changed } = loadCampaignLibrary(bytes, limits)
+  expect(changed).toBe(true)
+  expect(campaignDirty(library, session)).toBe(true)
+  expect(library.receipts).toEqual(original.receipts)
+  expect(library.records[0]!.label).toBe('Television career — pilot')
+  const talentId = 'intake-120-comedy'
+  for (const [oldSlot, newSlot, delivered] of [
+    [original.records[0]!.checkpointJson, library.records[0]!.checkpointJson, false],
+    [original.workingCheckpointJson, library.workingCheckpointJson, true],
+  ] as const) {
+    const before = JSON.parse(oldSlot) as BridgeRuntimeCheckpointV1
+    const decoded = decodeBridgeRuntimeCheckpoint(newSlot, limits)
+    expect(before.schemaId).toBe('sha256:7b8f54dd9f99a65b49ba43196ad52e5f349a618bac66f13950a748b55d8a944d')
+    expect(before.journal).toHaveLength(delivered ? 2 : 0)
+    expect(decoded.checkpoint).toMatchObject({ schemaId: SCHEMA_ID, currentSaveJson: before.currentSaveJson,
+      savedSaveJson: before.savedSaveJson, journal: [] })
+    const restored = BridgeSession.fromRuntimeCheckpoint(decoded)
+    expect(restored.snapshot().snapshotVersion).toBe(88)
+    expect(restored.gameState.market.tick).toBe(delivered ? 6301 : 6300)
+    const pilot = restored.gameState.television!.seasons[0]!
+    expect(pilot).toMatchObject({ seasonId: 'tv-season-3', status: delivered ? 'delivered' : 'live' })
+    if (delivered) {
+      expect(pilot.practice).toHaveLength(6)
+      expect(pilot.practice?.find(row => row.talentId === talentId)).toMatchObject({ role: 'lead', ovrBefore: 39, ovrAfter: 40 })
+    } else {
+      expect(pilot.practice).toBeUndefined()
+    }
+    expect(restored.gameState.actorTraining).toBeUndefined()
+  }
+  const address = { protocolVersion: PROTOCOL_VERSION, schemaId: SCHEMA_ID, sessionId: session.sessionId, expectedStateRevision: session.stateRevision }
+  const draft = { talentId, facilityId: 'facility-soundstage-07', skill: 'comicTiming' } as const
+  const review = session.quote({ ...address, commandId: 'review-after-tv-practice', type: 'quoteActorTraining', draft })
+  if (!review.accepted) throw new Error('The restored performer should be able to review training.')
+  expect(review.quote).toMatchObject({ kind: 'startActorTraining', price: 4_000 })
+  expect(session.command({ ...address, commandId: 'reserve-after-tv-practice', type: 'submitIntent', payload: { intentId: review.quote.intentId } }).accepted).toBe(true)
+  const reopened = BridgeSession.fromSaveJson(session.exportSaveJson())
+  expect(reopened.gameState.actorTraining).toMatchObject([{ ...draft, status: 'active', workedWeeks: 0 }])
+  expect(reopened.gameState.television!.seasons[0]!.practice).toHaveLength(6)
 })

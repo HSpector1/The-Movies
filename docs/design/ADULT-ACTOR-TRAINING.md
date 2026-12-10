@@ -1,0 +1,23 @@
+# Adult actor training
+
+A studio can book a contracted adult actor to practice one of the six acting skills on a working soundstage. The course competes with film rehearsal, shooting and television for the same physical stage slot. An established studio can use its original stages. A bare lot needs to build one.
+
+In **My Studio**, use **Find people** to put the names you want on the same screen. Separate names with commas. Choose **Training** on the actor’s row. Free Agents has the same multi-name comparison, with asking terms in place of employee pay.
+
+## Booking and cancellation
+
+The quote names the actor, skill and stage. It shows the available seats, conflicts, current scout rating, cost, four-week interval and estimated improvement of zero to two points. The actor must be employed for the full interval and available for the assignment. The studio pays $4,000 when it books the course. These are initial tuning values.
+
+A completed week consumes $1,000 of tuition. Cancelling after two weeks refunds $2,000 and immediately releases the stage and actor. The studio can cancel before the first week for a full refund. Studio closure also returns unused tuition. Each person can take two courses in a rolling 52-week window, across all skill choices. A course counts once work has begun.
+
+## Development and evidence
+
+On completing four weeks the actor practices the chosen skill. The gain uses acting learning rate and work ethic, with a maximum of two points and the person's existing skill ceiling. The ordinary scouting rule determines how much of the improvement the studio sees. The roster can compare the recorded skill and acting overall before and after. A capped actor can finish the course with no observed improvement.
+
+Each course keeps its original actor, stage, seat, price, focus, progress and result. A later building demolition or employment change leaves the record available. Earlier saves acquire this history on the first lawful booking. The 52-week credit-based staff report continues to count screen work. Private instruction has a separate history.
+
+## Training Vera Fenwick
+
+In the saved 2041 studio, Vera Fenwick began Comic timing on Soundstage 7 in week 6295. Her scout rating rose from 86 to 87 in week 6299 and her overall acting rating stayed at 39. Reloading at week 6297 restored two weeks of work. Cancelling at that point returned $2,000 of the $4,000 paid. The simulation regression also buys a new soundstage, books training, checks the demolition refusal, then completes the course and removes the building.
+
+The [P03 rollout](OWNER-ROLLOUT.md) calls for focused development with real facility capacity, duration and cost. The [September adult coaching proposal](https://github.com/HSpector1/The-Movies/blob/b8862bdcb66343d524793ea736d8ee66d647d9f3/docs/design/future-talent/TALENT-DEVELOPMENT-OUTREACH-AND-CASTING-INTEGRATION-PLAN.md#L204-L264) sets out resolved practice, per-person limits and paid capacity. The [Young Performers Program design](https://github.com/HSpector1/The-Movies/blob/b8862bdcb66343d524793ea736d8ee66d647d9f3/docs/design/future-talent/YOUNG-PERFORMERS-PROGRAM-DESIGN-AND-IMPLEMENTATION-ADDENDUM.md#L181-L261) describes the separately proposed youth program.

@@ -8,6 +8,8 @@
 
 import { useEffect, useRef } from 'react'
 import { staffJobTitle, type TalentProfile } from '../engine/adapter.ts'
+import { ActorTrainingHistory } from './ActorTrainingHistory.tsx'
+import type { actorTrainingCourses } from '../engine/actorTraining.ts'
 import type { CareerImpactRow } from '../engine/careerImpact.ts'
 import { CareerImpactCard } from './CareerImpact.tsx'
 import { tvPracticeLines, type TvCareerCredit } from '../engine/television.ts'
@@ -22,11 +24,13 @@ export function TalentProfileDrawer({
   history,
   preV5Credits,
   backgroundCredits = [],
+  trainingCourses = [],
   televisionCredits = [],
   onClose,
 }: {
   profile: TalentProfile
   history: CareerImpactRow[]
+  trainingCourses?: ReturnType<typeof actorTrainingCourses>
   backgroundCredits?: BackgroundCredit[]
   televisionCredits?: TvCareerCredit[]
   preV5Credits: number
@@ -210,6 +214,8 @@ export function TalentProfileDrawer({
             </table>
           </div>
         )}
+
+        <ActorTrainingHistory courses={trainingCourses} />
 
         {/* Career history — reuses the SAME CareerImpactCard the Autopsy uses (film mode). */}
         <div className="career-history" data-testid="talent-profile-history">

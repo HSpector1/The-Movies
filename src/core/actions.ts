@@ -1,3 +1,4 @@
+import { startActorTraining, cancelActorTraining, trainingHeldSlots } from './actorTraining.js'
 import { assignConstructionBuilder, unassignConstructionBuilder } from './constructionBuilders.js'
 import { CROSSOVER_BACKGROUNDS } from './crossoverTalent.js'
 import { openTalentIntake } from './talentIntake.js'
@@ -623,6 +624,7 @@ function applyGreenlight(
               ...castingOccupiedFacilitySlots(state.castingSessions),
               // P18: the slots a live television season holds.
               ...televisionOccupiedFacilitySlots(state.television),
+              ...trainingHeldSlots(state.actorTraining),
               // C2a-M2: the scenery crews the sets root is holding. A greenlight
               // opens in Development and takes no scenery slot, so this changes
               // nothing today — it is passed because the allocator's occupancy
@@ -3272,6 +3274,12 @@ export function applyActions(state: GameState, actions: Action[]): GameState {
         break
       case 'editLotRoute':
         next = editLotRoute(next, action, action.expectedCost)
+        break
+      case 'startActorTraining':
+        next = startActorTraining(next, action)
+        break
+      case 'cancelActorTraining':
+        next = cancelActorTraining(next, action.courseId)
         break
       case 'purchaseLandParcel':
         next = purchaseLandParcel(next, action.parcelId, action.expectedPrice)

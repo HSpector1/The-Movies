@@ -1,3 +1,4 @@
+import { validateActorTraining } from './actorTrainingSave.js'
 import { validateTalentSubmissions } from './talentSubmissionsSave.js'
 import { validateCastingOutreach } from './castingOutreachSave.js'
 import { validateBackgroundCalls } from './backgroundCalls.js'
@@ -2337,7 +2338,7 @@ function v8LedgerEntry(
             ? V11_LEDGER_KINDS
             : LEDGER_KINDS),
       ...(rightsAwarePolicy(policy) ? [...P16_LEDGER_KINDS,'absorbedRunRevenue'] : []),
-      ...(policy === "tv-p18" ? [...TV_LEDGER_KINDS, "landPurchase", "lotRoadwork"] : [])],
+      ...(policy === "tv-p18" ? [...TV_LEDGER_KINDS, "landPurchase", "lotRoadwork", "actorTraining"] : [])],
     `${label}.kind`,
   );
   v8Number(entry.amount, `${label}.amount`);
@@ -2353,7 +2354,7 @@ function v8LedgerEntry(
     }
     if (entry.kind === "claimPayment") v8String(entry.talentId, `${label}.talentId`, true);
   }
-  if (["landPurchase","lotRoadwork"].includes(String(entry.kind)) && ["talentId", "productionId", "constructionProjectId"].some(key => Object.hasOwn(entry, key))) v8Error(label, "land and roadwork charges cannot identify a person, production or construction project");
+  if (["landPurchase","lotRoadwork","actorTraining"].includes(String(entry.kind)) && ["talentId", "productionId", "constructionProjectId"].some(key => Object.hasOwn(entry, key))) v8Error(label, "this ledger category cannot identify a person, production or construction project");
   if (rightsAwarePolicy(policy) && entry.kind === 'absorbedRunRevenue') {
     if ((entry.amount as number) <= 0) v8Error(`${label}.amount`, 'must be positive earned run revenue');
     for(const key of ['talentId','productionId','constructionProjectId']) if(Object.hasOwn(entry,key)) v8Error(`${label}.${key}`,'is forbidden for absorption run revenue');
@@ -7251,6 +7252,7 @@ const LEDGER_KIND_PROVES_ENGAGEMENT = {
   constructionCapex: true,
   landPurchase: true,
   lotRoadwork: true,
+  actorTraining: true,
   // V12: a placed facility can only exist in a founded, engaged, managed studio,
   // so its weekly operating charge is decisive engagement evidence.
   facilityOpex: true,
@@ -12244,6 +12246,7 @@ export function validateSaveP18(save: unknown): SaveFileP18 {
   validateLandPurchases(raw as unknown as GameState)
   if (!Object.hasOwn(raw, 'lotRoadwork')) validateLotRoadwork(raw as unknown as GameState)
   validateP18Roots(raw, 'validateSaveP18');
+  validateActorTraining(raw as unknown as GameState);
   validateCastingOutreach(raw as unknown as GameState);
   validateTalentSubmissions(raw as unknown as GameState);
   validateBackgroundCalls(raw as unknown as GameState);

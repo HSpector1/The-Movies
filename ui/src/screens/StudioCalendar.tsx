@@ -216,6 +216,7 @@ const OWNER_LABELS: Record<StudioCalendarOccupantView['owner'], string> = {
   script: 'screenplay',
   casting: 'casting session',
   television: 'television season',
+  training: 'actor training',
 }
 
 function ownerLabel(owner: StudioCalendarOccupantView['owner']): string {

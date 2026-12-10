@@ -95,6 +95,11 @@ export function prospectArrivalWeeks(state: GameState): ReadonlyMap<string, numb
   return weeks
 }
 
+export function skillLabel(key: string): string {
+  const words = key.replace(/([A-Z])/g, char => ' ' + char.toLowerCase())
+  return words[0]!.toUpperCase() + words.slice(1)
+}
+
 /** Skills visible to scouts, weighted for each genre with the same base profile used in
  * production. Project-specific shape and role are unknown while hiring. */
 export function scoutingReport(talent: Talent, seed: string, arrivalWeek: number | null = null): StaffScoutingReport {
@@ -105,8 +110,7 @@ export function scoutingReport(talent: Talent, seed: string, arrivalWeek: number
   }
   const discipline = ROLE_TO_DISCIPLINE[talent.role]
   const attributes = SKILL_ORDER[discipline].map(key => {
-    const words = key.replace(/([A-Z])/g, char => ' ' + char.toLowerCase())
-    return { key, label: words[0]!.toUpperCase() + words.slice(1),
+    return { key, label: skillLabel(key),
       rating: Math.round(talent.skills[discipline][key]!.perceived) }
   })
   const genres = discipline === 'research' ? [] : GENRE_ORDER.map(genre => {

@@ -330,7 +330,8 @@ export const PROTOCOL_VERSION = 4 as const
 // Projection 79 adds reviewed one-week background work and the active film desk.
 // T03 publishes programmable lighting cues and the public research requirements for every technology.
 // Projection 82 adds outside pilot offers, pilot and first-season quotes, and distinct television credits.
-export const PROJECTION_VERSION = 87 as const
+// 88 adds the paid adult actor training board and quote-bound start and cancel actions.
+export const PROJECTION_VERSION = 88 as const
 
 const nonEmptyText = () => text({ minLength: 1 })
 const nonNegativeInteger = () => integer({ minimum: 0 })
@@ -2088,6 +2089,51 @@ const StudioTvRosterPayload = object('StudioTvRosterPayload', {
 const StudioTvCommissionDraftPayload = object('StudioTvCommissionDraftPayload', {
   seriesTitle: text(), propertyId: nonEmptyText(), roster: reference('StudioTvRosterPayload', StudioTvRosterPayload), adoptionId: nonEmptyText(),
 })
+const actorTrainingSkill = () => enumeration(['actingTechnique', 'emotionalRange', 'dialogueDelivery', 'comicTiming', 'physicalPerformance', 'screenPresence'])
+const StudioActorTrainingDraft = object('StudioActorTrainingDraft', {
+  talentId: nonEmptyText(), facilityId: nonEmptyText(), skill: actorTrainingSkill(),
+})
+const StudioActorTrainingCancellationDraft = object('StudioActorTrainingCancellationDraft', {
+  talentId: nonEmptyText(), courseId: nonEmptyText(),
+})
+const StudioQuoteActorTrainingRequest = object('StudioQuoteActorTrainingRequest', {
+  protocolVersion: literal(PROTOCOL_VERSION), schemaId: nonEmptyText(), sessionId: nonEmptyText(),
+  commandId: nonEmptyText(), expectedStateRevision: nonNegativeInteger(), type: literal('quoteActorTraining'),
+  draft: reference('StudioActorTrainingDraft', StudioActorTrainingDraft),
+})
+const StudioQuoteCancelActorTrainingRequest = object('StudioQuoteCancelActorTrainingRequest', {
+  protocolVersion: literal(PROTOCOL_VERSION), schemaId: nonEmptyText(), sessionId: nonEmptyText(),
+  commandId: nonEmptyText(), expectedStateRevision: nonNegativeInteger(), type: literal('quoteCancelActorTraining'),
+  draft: reference('StudioActorTrainingCancellationDraft', StudioActorTrainingCancellationDraft),
+})
+const StudioActorTrainingQuote = object('StudioActorTrainingQuote', {
+  intentId: nonEmptyText(), kind: enumeration(['startActorTraining','cancelActorTraining']), commitLabel: nonEmptyText(),
+  startsNow: bool(), queues: bool(), queueNote: nullable(text()), ok: bool(), refusalReason: nullable(text()),
+  talentId: nonEmptyText(), personName: nullable(text()), courseId: nullable(text()), facilityId: nullable(text()), facilityName: nullable(text()),
+  skill: nullable(actorTrainingSkill()), focusLabel: nullable(text()), slot: nullable(nonNegativeInteger()), capacity: nonNegativeInteger(), freeSlots: nonNegativeInteger(),
+  startWeek: nullable(nonNegativeInteger()), throughWeekExclusive: nullable(nonNegativeInteger()), durationWeeks: nonNegativeInteger(), workedWeeks: nonNegativeInteger(),
+  weeklyCost: nonNegativeInteger(), price: nonNegativeInteger(), refund: nonNegativeInteger(), currentRating: nullable(nonNegativeInteger()),
+  minimumGain: nullable(nonNegativeInteger()), maximumGain: nullable(nonNegativeInteger()),
+})
+const StudioActorTrainingFocus = object('StudioActorTrainingFocus', {key: actorTrainingSkill(), label: nonEmptyText(), rating: nonNegativeInteger()})
+const StudioActorTrainingActor = object('StudioActorTrainingActor', {
+  talentId: nonEmptyText(), name: nonEmptyText(), focusOptions: array(reference('StudioActorTrainingFocus', StudioActorTrainingFocus)),
+})
+const StudioActorTrainingSlot = object('StudioActorTrainingSlot', {slot: nonNegativeInteger(), reason: nullable(text())})
+const StudioActorTrainingFacility = object('StudioActorTrainingFacility', {
+  facilityId: nonEmptyText(), name: nonEmptyText(), capacity: nonNegativeInteger(), freeSlots: nonNegativeInteger(), slots: array(reference('StudioActorTrainingSlot', StudioActorTrainingSlot)),
+})
+const StudioActorTrainingCourse = object('StudioActorTrainingCourse', {
+  courseId: nonEmptyText(), talentId: nonEmptyText(), facilityId: nonEmptyText(), facilityName: nonEmptyText(), slot: nonNegativeInteger(),
+  pricePaid: nonNegativeInteger(), skill: actorTrainingSkill(), skillLabel: nonEmptyText(), status: enumeration(['active','cancelled','completed']),
+  startWeek: nonNegativeInteger(), endWeek: nullable(nonNegativeInteger()), throughWeekExclusive: nonNegativeInteger(), workedWeeks: nonNegativeInteger(),
+  activeRefund: nonNegativeInteger(), refundPaid: nonNegativeInteger(), scoutedBefore: nullable(number()), scoutedAfter: nullable(number()), ovrBefore: nullable(number()), ovrAfter: nullable(number()),
+})
+const StudioActorTrainingBoard = object('StudioActorTrainingBoard', {
+  facilities: array(reference('StudioActorTrainingFacility', StudioActorTrainingFacility)), actors: array(reference('StudioActorTrainingActor', StudioActorTrainingActor)),
+  courses: array(reference('StudioActorTrainingCourse', StudioActorTrainingCourse)),
+})
+
 const StudioLotRoadworkDraft = object('StudioLotRoadworkDraft', {
   surface: enumeration(['road', 'path', 'clear']), from: reference('StudioGridCellSnapshot', StudioGridCellSnapshot),
   to: reference('StudioGridCellSnapshot', StudioGridCellSnapshot),
@@ -2200,6 +2246,8 @@ const StudioQuoteRightsOfferRequest = object('StudioQuoteRightsOfferRequest', {
 })
 
 const StudioBridgeQuoteRequest = union('StudioBridgeQuoteRequest', [
+  reference('StudioQuoteActorTrainingRequest', StudioQuoteActorTrainingRequest),
+  reference('StudioQuoteCancelActorTrainingRequest', StudioQuoteCancelActorTrainingRequest),
   reference('StudioQuoteLotRoadworkRequest', StudioQuoteLotRoadworkRequest),
   reference('StudioQuoteTalentRecommendationRequest', StudioQuoteTalentRecommendationRequest),
   reference('StudioQuoteDismissSubmissionRequest', StudioQuoteDismissSubmissionRequest),
@@ -2719,6 +2767,7 @@ const StudioRightsOfferQuoteSnapshot = object('StudioRightsOfferQuoteSnapshot', 
 })
 
 const StudioQuoteSnapshot = union('StudioQuoteSnapshot', [
+  reference('StudioActorTrainingQuote', StudioActorTrainingQuote),
   reference('StudioLotRoadworkQuote', StudioLotRoadworkQuote),
   reference('StudioTalentSubmissionQuote', StudioTalentSubmissionQuote),
   reference('StudioCrossoverOutreachQuote', StudioCrossoverOutreachQuote),
@@ -3501,6 +3550,7 @@ const StudioTalentSubmissionsBoard = object('StudioTalentSubmissionsBoard', {
 })
 const StudioRosterSnapshot = object('StudioRosterSnapshot', {
   submissions: optional(reference('StudioTalentSubmissionsBoard', StudioTalentSubmissionsBoard)),
+  training: reference('StudioActorTrainingBoard', StudioActorTrainingBoard),
   outreach: reference('StudioCastingOutreachBoard', StudioCastingOutreachBoard),
   development: reference('StudioEmployeeDevelopmentSnapshot', StudioEmployeeDevelopmentSnapshot),
   rows: array(reference('StudioRosterRowSnapshot', StudioRosterRowSnapshot)),
@@ -4242,6 +4292,8 @@ const definitions = {
   StudioLotRoadworkDraft, StudioQuoteLotRoadworkRequest, StudioLotAccessChange, StudioLotRoadworkQuote, StudioLotWorksiteAccess, StudioLotRoadworkBoard,
   StudioRecommendationBriefDraft, StudioDismissSubmissionDraft, StudioQuoteTalentRecommendationRequest, StudioQuoteDismissSubmissionRequest,
   StudioTalentSubmissionQuote, StudioTalentSubmission, StudioTalentRecommendation, StudioAvailableRecommendationBrief, StudioTalentSubmissionsBoard,
+  StudioActorTrainingDraft, StudioActorTrainingCancellationDraft, StudioQuoteActorTrainingRequest, StudioQuoteCancelActorTrainingRequest, StudioActorTrainingQuote,
+  StudioActorTrainingFocus, StudioActorTrainingActor, StudioActorTrainingSlot, StudioActorTrainingFacility, StudioActorTrainingCourse, StudioActorTrainingBoard,
   StudioCrossoverInvitationDraft, StudioCrossoverContactDraft, StudioQuoteCrossoverInvitationRequest,
   StudioQuoteCrossoverContactRequest, StudioCrossoverOutreachQuote,
   StudioScreenplayTitleDraftPayload, StudioQuoteScreenplayTitleRequest, StudioScreenplayTitleQuoteSnapshot,
@@ -4596,6 +4648,10 @@ export type BridgeAbsorptionQuoteSnapshot = InferSchema<typeof StudioAbsorptionQ
 
 export type BridgeEmployeeDevelopmentSnapshot = InferSchema<typeof StudioEmployeeDevelopmentSnapshot>
 
+export type BridgeActorTrainingBoard = InferSchema<typeof StudioActorTrainingBoard>
+export type BridgeActorTrainingQuote = InferSchema<typeof StudioActorTrainingQuote>
+export type BridgeQuoteActorTrainingRequest = InferSchema<typeof StudioQuoteActorTrainingRequest>
+export type BridgeQuoteCancelActorTrainingRequest = InferSchema<typeof StudioQuoteCancelActorTrainingRequest>
 export type BridgeLotRoadworkDraft = InferSchema<typeof StudioLotRoadworkDraft>
 export type BridgeQuoteLotRoadworkRequest = InferSchema<typeof StudioQuoteLotRoadworkRequest>
 export type BridgeLotRoadworkQuote = InferSchema<typeof StudioLotRoadworkQuote>

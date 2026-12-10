@@ -750,6 +750,7 @@ export type LotFacilityEngagement = {
     | 'shootingTask'
     | 'screenplay'
     | 'castingSession'
+    | 'actorTraining'
     | 'legacyConstructionProject'
     | 'set'
     // P18: a live television season's work-block hold (src/core/placement.ts facilityEngagements).

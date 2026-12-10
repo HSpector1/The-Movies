@@ -502,6 +502,7 @@ const KIND_FIELD: Record<LedgerKind, keyof FinanceTotals> = {
   constructionCapex: 'construction',
   landPurchase: 'construction',
   lotRoadwork: 'construction',
+  actorTraining: 'overhead',
   constructionRefund: 'construction',
   // C1-M3a: a demolition refund recovers CAPITAL, so it reports in the same
   // bucket its capex row did. `construction` therefore reads as NET capital
@@ -638,6 +639,7 @@ export function periodSummary(state: GameState, fromWeek: number, toWeekInclusiv
       // distinct kind on the ledger and reports inside the overhead bucket it
       // economically belongs to (see KIND_FIELD above). It is given an EXPLICIT
       // case here rather than falling through `default:` or `otherCash`.
+      case 'actorTraining':
       case 'facilityOpex':
         s.overhead += e.amount
         break

@@ -240,6 +240,7 @@ export function releaseRefusal(state: GameState, studioId: string, talentId: str
   const player = h === null || studioId === h.playerStudioId
   if (player) {
     if (state.founding !== null) return 'the founding draft is still open; release waits until the studio is founded (R2)'
+    if (state.actorTraining?.some(course => course.talentId === talentId && course.status === 'active')) return 'Cancel the active training course before releasing this actor.'
     const seated = seatingProduction(state, talentId)
     if (seated !== undefined) return `talent "${talentId}" is seated on active production "${seated.id}" until it is released (R2)`
     const writing = activeScriptWriterAssignments(state.scriptDevelopment, state.concepts).find((a) => a.talentId === talentId)

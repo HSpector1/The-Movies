@@ -580,6 +580,622 @@
       "type": "object",
       "x-csharp-name": "StudioActionQuoteComponent"
     },
+    "StudioActorTrainingActor": {
+      "additionalProperties": false,
+      "properties": {
+        "focusOptions": {
+          "items": {
+            "$ref": "#/$defs/StudioActorTrainingFocus"
+          },
+          "type": "array"
+        },
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "talentId": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "focusOptions",
+        "name",
+        "talentId"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioActorTrainingActor"
+    },
+    "StudioActorTrainingBoard": {
+      "additionalProperties": false,
+      "properties": {
+        "actors": {
+          "items": {
+            "$ref": "#/$defs/StudioActorTrainingActor"
+          },
+          "type": "array"
+        },
+        "courses": {
+          "items": {
+            "$ref": "#/$defs/StudioActorTrainingCourse"
+          },
+          "type": "array"
+        },
+        "facilities": {
+          "items": {
+            "$ref": "#/$defs/StudioActorTrainingFacility"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "actors",
+        "courses",
+        "facilities"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioActorTrainingBoard"
+    },
+    "StudioActorTrainingCancellationDraft": {
+      "additionalProperties": false,
+      "properties": {
+        "courseId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "talentId": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "courseId",
+        "talentId"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioActorTrainingCancellationDraft"
+    },
+    "StudioActorTrainingCourse": {
+      "additionalProperties": false,
+      "properties": {
+        "activeRefund": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "courseId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "endWeek": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "facilityId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "facilityName": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "ovrAfter": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ovrBefore": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pricePaid": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "refundPaid": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "scoutedAfter": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scoutedBefore": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "skill": {
+          "enum": [
+            "actingTechnique",
+            "emotionalRange",
+            "dialogueDelivery",
+            "comicTiming",
+            "physicalPerformance",
+            "screenPresence"
+          ],
+          "type": "string"
+        },
+        "skillLabel": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "slot": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "startWeek": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "cancelled",
+            "completed"
+          ],
+          "type": "string"
+        },
+        "talentId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "throughWeekExclusive": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "workedWeeks": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "activeRefund",
+        "courseId",
+        "endWeek",
+        "facilityId",
+        "facilityName",
+        "ovrAfter",
+        "ovrBefore",
+        "pricePaid",
+        "refundPaid",
+        "scoutedAfter",
+        "scoutedBefore",
+        "skill",
+        "skillLabel",
+        "slot",
+        "startWeek",
+        "status",
+        "talentId",
+        "throughWeekExclusive",
+        "workedWeeks"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioActorTrainingCourse"
+    },
+    "StudioActorTrainingDraft": {
+      "additionalProperties": false,
+      "properties": {
+        "facilityId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "skill": {
+          "enum": [
+            "actingTechnique",
+            "emotionalRange",
+            "dialogueDelivery",
+            "comicTiming",
+            "physicalPerformance",
+            "screenPresence"
+          ],
+          "type": "string"
+        },
+        "talentId": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "facilityId",
+        "skill",
+        "talentId"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioActorTrainingDraft"
+    },
+    "StudioActorTrainingFacility": {
+      "additionalProperties": false,
+      "properties": {
+        "capacity": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "facilityId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "freeSlots": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "slots": {
+          "items": {
+            "$ref": "#/$defs/StudioActorTrainingSlot"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "capacity",
+        "facilityId",
+        "freeSlots",
+        "name",
+        "slots"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioActorTrainingFacility"
+    },
+    "StudioActorTrainingFocus": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "enum": [
+            "actingTechnique",
+            "emotionalRange",
+            "dialogueDelivery",
+            "comicTiming",
+            "physicalPerformance",
+            "screenPresence"
+          ],
+          "type": "string"
+        },
+        "label": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "rating": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "rating"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioActorTrainingFocus"
+    },
+    "StudioActorTrainingQuote": {
+      "additionalProperties": false,
+      "properties": {
+        "capacity": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "commitLabel": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "courseId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "currentRating": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "durationWeeks": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "facilityId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "facilityName": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "focusLabel": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "freeSlots": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "intentId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "startActorTraining",
+            "cancelActorTraining"
+          ],
+          "type": "string"
+        },
+        "maximumGain": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "minimumGain": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "personName": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "price": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "queueNote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "queues": {
+          "type": "boolean"
+        },
+        "refund": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "refusalReason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "skill": {
+          "anyOf": [
+            {
+              "enum": [
+                "actingTechnique",
+                "emotionalRange",
+                "dialogueDelivery",
+                "comicTiming",
+                "physicalPerformance",
+                "screenPresence"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "slot": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "startWeek": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "startsNow": {
+          "type": "boolean"
+        },
+        "talentId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "throughWeekExclusive": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "weeklyCost": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "workedWeeks": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "capacity",
+        "commitLabel",
+        "courseId",
+        "currentRating",
+        "durationWeeks",
+        "facilityId",
+        "facilityName",
+        "focusLabel",
+        "freeSlots",
+        "intentId",
+        "kind",
+        "maximumGain",
+        "minimumGain",
+        "ok",
+        "personName",
+        "price",
+        "queueNote",
+        "queues",
+        "refund",
+        "refusalReason",
+        "skill",
+        "slot",
+        "startWeek",
+        "startsNow",
+        "talentId",
+        "throughWeekExclusive",
+        "weeklyCost",
+        "workedWeeks"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioActorTrainingQuote"
+    },
+    "StudioActorTrainingSlot": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "slot": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "reason",
+        "slot"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioActorTrainingSlot"
+    },
     "StudioAdoptionComponent": {
       "additionalProperties": false,
       "properties": {
@@ -1043,7 +1659,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 87,
+          "const": 88,
           "type": "integer"
         },
         "stateDigest": {
@@ -1160,7 +1776,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 87,
+          "const": 88,
           "type": "integer"
         },
         "stateDigest": {
@@ -1275,7 +1891,9 @@
             "dismissTalentSubmission",
             "closeCrossoverContact",
             "purchaseLandParcel",
-            "editLotRoute"
+            "editLotRoute",
+            "startActorTraining",
+            "cancelActorTraining"
           ],
           "type": "string"
         },
@@ -1400,6 +2018,12 @@
     },
     "StudioBridgeQuoteRequest": {
       "anyOf": [
+        {
+          "$ref": "#/$defs/StudioQuoteActorTrainingRequest"
+        },
+        {
+          "$ref": "#/$defs/StudioQuoteCancelActorTrainingRequest"
+        },
         {
           "$ref": "#/$defs/StudioQuoteLotRoadworkRequest"
         },
@@ -1772,7 +2396,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 87,
+          "const": 88,
           "type": "integer"
         },
         "stateDigest": {
@@ -1851,7 +2475,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 87,
+          "const": 88,
           "type": "integer"
         },
         "stateDigest": {
@@ -2195,7 +2819,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 87,
+          "const": 88,
           "type": "integer"
         },
         "stateDigest": {
@@ -19632,6 +20256,94 @@
       "type": "object",
       "x-csharp-name": "StudioQuoteAbsorptionRequest"
     },
+    "StudioQuoteActorTrainingRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "commandId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "draft": {
+          "$ref": "#/$defs/StudioActorTrainingDraft"
+        },
+        "expectedStateRevision": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "protocolVersion": {
+          "const": 4,
+          "type": "integer"
+        },
+        "schemaId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sessionId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": {
+          "const": "quoteActorTraining",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "draft",
+        "expectedStateRevision",
+        "protocolVersion",
+        "schemaId",
+        "sessionId",
+        "type"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioQuoteActorTrainingRequest"
+    },
+    "StudioQuoteCancelActorTrainingRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "commandId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "draft": {
+          "$ref": "#/$defs/StudioActorTrainingCancellationDraft"
+        },
+        "expectedStateRevision": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "protocolVersion": {
+          "const": 4,
+          "type": "integer"
+        },
+        "schemaId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sessionId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": {
+          "const": "quoteCancelActorTraining",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "draft",
+        "expectedStateRevision",
+        "protocolVersion",
+        "schemaId",
+        "sessionId",
+        "type"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioQuoteCancelActorTrainingRequest"
+    },
     "StudioQuoteCastingRequest": {
       "additionalProperties": false,
       "properties": {
@@ -20382,6 +21094,9 @@
     },
     "StudioQuoteSnapshot": {
       "anyOf": [
+        {
+          "$ref": "#/$defs/StudioActorTrainingQuote"
+        },
         {
           "$ref": "#/$defs/StudioLotRoadworkQuote"
         },
@@ -22549,13 +23264,17 @@
         },
         "submissions": {
           "$ref": "#/$defs/StudioTalentSubmissionsBoard"
+        },
+        "training": {
+          "$ref": "#/$defs/StudioActorTrainingBoard"
         }
       },
       "required": [
         "counts",
         "development",
         "outreach",
-        "rows"
+        "rows",
+        "training"
       ],
       "type": "object",
       "x-csharp-name": "StudioRosterSnapshot"
@@ -26970,7 +27689,7 @@
       "x-csharp-name": "StudioWrapReceiptSnapshot"
     }
   },
-  "$id": "urn:project-studio:bridge:protocol-4:projection-87",
+  "$id": "urn:project-studio:bridge:protocol-4:projection-88",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Canonical wire contract owned by the authoritative TypeScript runtime.",
   "oneOf": [
@@ -27029,7 +27748,7 @@
   "title": "Project Studio TypeScript to Unity Bridge",
   "x-project-studio": {
     "contractId": "project-studio-current-game-unity-bridge",
-    "projectionVersion": 87,
+    "projectionVersion": 88,
     "protocolVersion": 4,
     "routes": {
       "campaignExport": "GET /campaigns/export",

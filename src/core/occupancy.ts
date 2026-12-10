@@ -95,6 +95,7 @@ export type ResourceKind = 'facility' | 'set' | 'mount'
 
 /** Every persisted root that can hold studio capacity. */
 export type ResourceOwnerKind =
+  | 'actorTraining'
   | 'installation'
   | 'research'
   | 'production'
@@ -125,6 +126,7 @@ type ResourceClaimBase = {
  * cross-checks without re-walking state.
  */
 export type ResourceClaim =
+  | (ResourceClaimBase & { readonly owner: 'actorTraining'; readonly slot: number; readonly capability: 'soundstage'; readonly facilitySlotKey: string; readonly course: import('./actorTraining.js').ActorTrainingCourse })
   | (ResourceClaimBase & {
       readonly owner: 'installation'
       readonly slot: number
@@ -256,6 +258,7 @@ export type OccupancySources = {
   readonly rights?:RightsRoot
   readonly hollywood?:HollywoodState|null
   readonly placement?: StudioPlacement
+  readonly actorTraining?: import('./actorTraining.js').ActorTrainingCourse[]
   readonly technology?: StudioTechnology
   readonly operations?: StudioOperations
   readonly scriptDevelopment?: ScriptDevelopment
@@ -364,6 +367,12 @@ export function resourceClaimsOf(occupancy: ResourceOccupancy): ResourceClaim[] 
 export function resourceClaims(sources: OccupancySources): ResourceClaim[] {
   const claims: ResourceClaim[] = []
 
+  for (const course of sources.actorTraining ?? []) {
+    if (course.status !== 'active') continue
+    claims.push({ kind: 'facility', owner: 'actorTraining', ownerId: course.id, course,
+      key: resourceSlotKey('facility', course.facilityId, course.slot), facilitySlotKey: facilitySlotKey(course.facilityId, course.slot),
+      facilityId: course.facilityId, slot: course.slot, capability: 'soundstage' })
+  }
   for (const installation of sources.placement?.facilities ?? []) {
     if (!installation.installation) continue
     // P13B-S6 — A CANCELLED JOB CLAIMS NOTHING. The body-level claim below is the

@@ -31,6 +31,7 @@ import { staffJobTitle as coreStaffJobTitle } from '../../../src/core/staffJobs.
 import { releaseRefusal } from '../../../src/core/corporateConditionLive.ts'
 import { constructionDuty } from '../../../src/core/constructionBuilders.ts'
 import { technologyEntry } from '../../../src/core/technologyCatalogue.ts'
+import { trainingAssignment } from '../../../src/core/actorTraining.ts'
 import { tvAssignmentLabel, tvReservedPeople, tvSeasonEngaging } from '../../../src/core/tvReaders.ts'
 import {
   flattenParticipants,
@@ -1434,7 +1435,7 @@ export type PlayerVisibleTalent = {
 }
 
 export type TalentAssignmentView = {
-  kind: 'production' | 'script' | 'research' | 'television'
+  kind: 'production' | 'script' | 'research' | 'television' | 'training'
   label: string
   expectedReturnWeek?: number | null
 }
@@ -1448,6 +1449,7 @@ export type TalentAssignmentContext =
         | { kind: 'script'; assignmentId: string; label: string }
         | { kind: 'research'; assignmentId: string; label: string }
         | { kind: 'television'; assignmentId: string; label: string }
+        | ReturnType<typeof trainingAssignment>
     }
   | { kind: 'ambiguous' }
 
@@ -1522,6 +1524,10 @@ export function talentAssignmentContext(
     if (season) work.push({ kind: 'television', assignmentId: season.seasonId, label: tvAssignmentLabel(state.television, season) })
   }
 
+  for (const course of state.actorTraining ?? []) {
+    if (course.status === 'active' && course.talentId === talentId) work.push(trainingAssignment(course))
+  }
+
   if (work.length > 0) {
     return work.length === 1 ? { kind: 'assigned', assignment: work[0]! } : { kind: 'ambiguous' }
   }
@@ -1565,6 +1571,9 @@ function engagedTalentIds(state: GameState): Map<string, TalentAssignmentView> {
       const booking: TalentAssignmentView = { kind: 'television', label: tvAssignmentLabel(state.television, season) }
       for (const personId of tvReservedPeople(season)) busy.set(personId, booking)
     }
+  }
+  for (const course of state.actorTraining ?? []) {
+    if (course.status === 'active') busy.set(course.talentId, trainingAssignment(course))
   }
   return busy
 }
@@ -1629,6 +1638,7 @@ export function talentEligibility(
   if (!talent.available) {
     let reason = `Already working on ${talent.engagedIn} — busy until it releases.`
     if (talent.assignmentKind === 'script') reason = `Already assigned to ${talent.engagedIn} until the screenplay reaches review.`
+    if (talent.assignmentKind === 'training') reason = `${talent.engagedIn}. Complete or cancel the course to free this actor.`
     if (talent.assignmentKind === 'research') reason = `${talent.engagedIn} — pause or cancel research to free this Scientist.`
     if (talent.assignmentKind === 'television') {
       reason = talent.role === 'writer'
@@ -4269,7 +4279,8 @@ export function employeeReleaseReview(state: GameState, card: EmploymentCard) {
   const seriesTitle = season && state.television?.series.find(series => series.seriesId === season.seriesId)?.title
   const tvAssignment = season ? (seriesTitle ?? 'Television season') : null
   const refusal = releaseRefusal(state, state.hollywood?.playerStudioId ?? '', profile.id)
-  const hold = profile.assignmentKind === 'script' ? `${profile.engagedIn} — unavailable until the screenplay reaches review.`
+  const hold = profile.assignmentKind === 'training' ? `${profile.engagedIn}. ${refusal ?? 'The course is in progress.'}`
+    : profile.assignmentKind === 'script' ? `${profile.engagedIn} — unavailable until the screenplay reaches review.`
     : tvAssignment ? `Working on ${tvAssignment} until the season is delivered or cancelled.`
     : refusal && profile.engagedIn ? `Working on ${profile.engagedIn} until it releases.` : refusal
   const job = coreStaffJobTitle(profile)
@@ -6325,6 +6336,8 @@ function operationalAnnexOccupant(
   }
 
   switch (occupant.owner) {
+    case 'training':
+      return annexProjectionError('acting instruction must occupy a soundstage')
     case 'script':
       if (occupant.activity !== 'drafting' && occupant.activity !== 'rewriting') {
         return annexProjectionError(

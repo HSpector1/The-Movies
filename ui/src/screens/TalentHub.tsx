@@ -195,7 +195,7 @@ function RosterCard({ t, onOpen }: { t: TalentProfile; onOpen: (id: string) => v
             ? `${t.engagedIn} — busy until the screenplay reaches review.`
             : t.assignmentKind === 'research'
               ? `${t.engagedIn} — pause or cancel research to free this Scientist.`
-              : t.assignmentKind === 'television'
+              : t.assignmentKind === 'television' || t.assignmentKind === 'training'
                 ? `Working on ${t.engagedIn}.`
                 : `Working on ${t.engagedIn} — busy until it releases.`}
         </div>

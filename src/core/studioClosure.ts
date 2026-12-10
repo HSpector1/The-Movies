@@ -1,3 +1,4 @@
+import { cancelActorTraining } from './actorTraining.js'
 import { cancelMatchingBackgroundCalls } from './backgroundCalls.js'
 import { returnUnemployedConstructionBuilders } from './constructionBuilders.js'
 import { acquiredActiveRunFilms } from './absorbedRuns.js'
@@ -665,6 +666,11 @@ function advanceClosureBoundary(state: GameState, options: ClosurePhaseOptions, 
     if (record.studioId === h.playerStudioId && options.deferPlayerClosure === true) continue
     const cause = condition.events.filter((e) => e.studioId === record.studioId && e.to === 'closed').at(-1)
     if (cause === undefined) throw new Error(`closure/v1: ${record.studioId} is closure due without a closure event`)
+    if (record.studioId === h.playerStudioId) {
+      for (const course of next.actorTraining ?? []) {
+        if (course.status === 'active') next = cancelActorTraining(next, course.id)
+      }
+    }
     next = prepareStudioClosure(next, record.studioId, cause.eventId)
   }
   // Whole-save validation is paid only for actual new closure/finale publication, not ordinary ticks.

@@ -1,3 +1,4 @@
+import { advanceActorTraining } from './actorTraining.js'
 import { advanceTalentSubmissions } from './talentSubmissions.js'
 import { advanceCastingOutreach } from './castingOutreach.js'
 import { openTalentIntake } from './talentIntake.js'
@@ -388,7 +389,7 @@ export function tick(state: GameState, options?: TickOptions): GameState {
     currentTick,
     new Set([...committedReleaseIds,...continuedCommittedReleaseIds(workInput)]),
     new Set([
-      ...resourceClaims(state).filter(c => c.owner === 'installation' && c.facilitySlotKey !== null).map(c => c.facilitySlotKey!),
+      ...resourceClaims(state).filter(c => (c.owner === 'installation' || c.owner === 'actorTraining') && c.facilitySlotKey !== null).map(c => c.facilitySlotKey!),
       ...scriptOccupiedFacilitySlots({...scriptDevelopment,projects:[...scriptDevelopment.projects,...buyerScriptDevelopment(state).projects.filter(p=>!state.scriptDevelopment.projects.some(own=>own.id===p.id))]}),
       ...castingOccupiedFacilitySlots(castingSessions),
       ...setOccupiedFacilitySlots(
@@ -1304,6 +1305,7 @@ export function tick(state: GameState, options?: TickOptions): GameState {
     // assessments. The batch takes the tick's first P15 numbers, before the ranking record.
     ...(marketBatch === null ? {} : appendMarketBatch(admitted, marketBatch)),
   }
+  finalized = advanceActorTraining(finalized)
   finalized = openTalentIntake(openLotStaffPool(finalized))
   for(const production of releasing)finalized=markCarriedScriptProduced(finalized,production.id,currentTick)
   for(const identity of finalized.hollywood?.identities ?? []) {

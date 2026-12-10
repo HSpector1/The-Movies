@@ -413,6 +413,7 @@ export type P16LedgerKind = 'rightsConsideration' | 'dueDiligenceFee' | 'acquisi
 export type LedgerKind =
   | LedgerKindV13
   | 'lotRoadwork'
+  | 'actorTraining'
   | 'landPurchase'
   | 'constructionRefund'
   | 'setCapex'
@@ -547,7 +548,7 @@ export type LedgerEntry =
   // its `note` names the rights transaction id, which the rights root reconciles.
   | {
       week: number
-      kind: P16LedgerKind | 'absorbedRunRevenue' | 'landPurchase' | 'lotRoadwork'
+      kind: P16LedgerKind | 'absorbedRunRevenue' | 'landPurchase' | 'lotRoadwork' | 'actorTraining'
       amount: number
       talentId?: never
       productionId?: never
@@ -1290,6 +1291,7 @@ export type PlacedFacility = {
 
 /** Where an engagement on a facility comes from. One per persisted holder. */
 export type FacilityEngagementKind =
+  | 'actorTraining'
   | 'installation'
   | 'research'
   /** A production workflow reservation. Open-ended: held for the whole phase. */
@@ -2969,7 +2971,7 @@ export type GameStateP17 = GameStateV49 & P17StepRoots
 export type GameStateV50 = GameStateP17
 // P18 (Save51; tvSave.ts): the `television` root is absent until the first commission and never empties (no row is
 // deleted), so absence is the one encoding of "no season" and a Save50 world migrates by version alone.
-export type P18StepRoots = { lotRoadwork?: import('./lotRouteGrid.js').LotRoadwork[]; talentSubmissions?: import('./talentSubmissions.js').TalentSubmissions; castingOutreach?: import('./castingOutreach.js').OutreachContact[]; television?: import('./tvTypes.js').TelevisionRoot; backgroundCalls?: import('./backgroundCalls.js').BackgroundCall[] }
+export type P18StepRoots = { actorTraining?: import('./actorTraining.js').ActorTrainingCourse[]; lotRoadwork?: import('./lotRouteGrid.js').LotRoadwork[]; talentSubmissions?: import('./talentSubmissions.js').TalentSubmissions; castingOutreach?: import('./castingOutreach.js').OutreachContact[]; television?: import('./tvTypes.js').TelevisionRoot; backgroundCalls?: import('./backgroundCalls.js').BackgroundCall[] }
 export type GameStateP18 = GameStateP17 & P18StepRoots
 export type GameStateV51 = GameStateP18
 
@@ -3104,6 +3106,7 @@ export type Action =
   // ── P17: mint an authored SubProperty hook on an exact film of a property the studio may spin off (rev02 §9.1-2) ──
   | { kind: 'mintSubProperty'; productionId: string; hookKind: SubPropertyKind; citedTalentIds: string[] }
   // ── P17 Shape A: explicitly cancel one unperformed featured booking (its one linked refund of fee − retained) ──
+  | import('./actorTraining.js').ActorTrainingAction
   | import('./talentSubmissions.js').TalentSubmissionAction
   | import('./castingOutreach.js').OutreachAction
   | { kind: 'bookBackgroundActor'; productionId: string; talentId: string }

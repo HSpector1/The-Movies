@@ -99,6 +99,7 @@ function sortValue(card: EmploymentCard, key: SortKey, kind: ListKind, scoutColu
 
 export function useStaffDirectory(kind: 'roster' | 'market', initialJob: JobFilter = 'all', scoutColumns?: readonly ScoutingColumn[], development?: ReadonlyMap<string, EmployeeDevelopment>, assignment?: ReadonlyMap<string, { assignment: string }>) {
   const [job, setJob] = useState(initialJob)
+  const [search, setSearch] = useState('')
   const [maxAge, setMaxAge] = useState('')
   const [minStar, setMinStar] = useState('')
   const [sort, setSort] = useState<SortKey>(kind === 'roster' ? 'name' : 'ovr')
@@ -106,7 +107,9 @@ export function useStaffDirectory(kind: 'roster' | 'market', initialJob: JobFilt
   const listId = kind === 'roster' ? 'roster' : 'hiring'
 
   function list(cards: EmploymentCard[], listKind: ListKind = kind) {
+    const names = search.toLowerCase().split(',').map(name => name.trim()).filter(Boolean)
     const filtered = cards.filter(({ profile }) =>
+      (!names.length || names.some(name => profile.name.toLowerCase().includes(name))) &&
       (job === 'all' || staffJobTitle(profile) === job) && (!maxAge || Math.floor(profile.age) <= Number(maxAge)) &&
       (!minStar || Math.round(profile.fame) >= Number(minStar)))
     return filtered.sort((a, b) => {
@@ -131,6 +134,9 @@ export function useStaffDirectory(kind: 'roster' | 'market', initialJob: JobFilt
 
   const controls = (
     <div className="staff-controls">
+      <label>Find people
+        <input type="search" placeholder="Names, separated by commas" value={search} onChange={event => setSearch(event.target.value)} />
+      </label>
       <label>Job title
         <select data-testid={listId + '-filter-profession'} value={job} onChange={(e) => setJob(e.target.value as JobFilter)}>
           <option value="all">All jobs</option>
@@ -160,6 +166,7 @@ export function useStaffDirectory(kind: 'roster' | 'market', initialJob: JobFilt
   )
   function resetFilters() {
     setJob('all')
+    setSearch('')
     setMaxAge('')
     setMinStar('')
   }

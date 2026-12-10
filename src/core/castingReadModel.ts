@@ -3,6 +3,7 @@
 // scouting summaries and persisted audition observations. Hidden execution,
 // actual skills/persona, ceilings, seed, and RNG state never cross this module.
 
+import { activeTrainingAssignment } from './actorTraining.js'
 import { activeContract, busyTalentIds, freelancerMarketIds } from './employment.js'
 import { nextCastingSessionNeedingReview } from './castingSessions.js'
 import { hasQueuedCastingSession } from './productionQueue.js'
@@ -141,7 +142,8 @@ function currentAvailability(
   if (talent.role !== 'actor') return { available: false, label: 'Outside the primary Actor pool' }
   if (talentId === writerId) return { available: false, label: 'Locked screenplay writer' }
   if (busyTalentIds(state).has(talentId)) {
-    return { available: false, label: 'Currently assigned to another production or screenplay' }
+    const course = activeTrainingAssignment(state, talentId)
+    return { available: false, label: course ? course.label + ' · returns week ' + course.expectedReturnWeek : 'Currently assigned to another production or screenplay' }
   }
   if (activeContract(state, talentId) !== undefined) {
     return { available: true, label: 'Studio-contracted and currently available' }

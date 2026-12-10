@@ -528,6 +528,8 @@ describe('CF-08 sound union-to-C# generation', () => {
       ])).toEqual([
         // P16: the healthy-absorption and paid-due-diligence quote families join the envelope (bridge-schema.ts).
         ['StudioQuoteAbsorptionRequest', ['quoteHealthyAbsorption'], ['draft', 'type']],
+        ['StudioQuoteActorTrainingRequest', ['quoteActorTraining'], ['draft', 'type']],
+        ['StudioQuoteCancelActorTrainingRequest', ['quoteCancelActorTraining'], ['draft', 'type']],
         ['StudioQuoteCastingRequest', ['quoteCasting'], ['draft', 'type']],
         ['StudioQuoteCommissionRequest', ['quoteCommission'], ['draft', 'type']],
         // P10-R1: the contract quote family (renewal / early release) joins the same envelope.
@@ -620,10 +622,10 @@ describe('CF-08 sound union-to-C# generation', () => {
       // Projection 84 adds Season 2 renewal terms and orders.
       const generated = generateCsharpContract({ schema, protocolVersion: 4, projectionVersion: 59 })
       expect(generated).toContain(
-        '// Schema identity: sha256:7b8f54dd9f99a65b49ba43196ad52e5f349a618bac66f13950a748b55d8a944d',
+        '// Schema identity: sha256:86acb8cf9932b306287355d3ec908fa00ad2622c550806aa9670a11d4b1a3c5b',
       )
       expect(schemaIdentity(schema)).toBe(
-        'sha256:7b8f54dd9f99a65b49ba43196ad52e5f349a618bac66f13950a748b55d8a944d',
+        'sha256:86acb8cf9932b306287355d3ec908fa00ad2622c550806aa9670a11d4b1a3c5b',
       )
       expect(generated).toContain('public sealed partial class StudioQuoteCastingRequest : StudioBridgeQuoteRequest')
       expect(generated).toContain('public StudioCastingDraftPayload draft;')
@@ -814,8 +816,8 @@ describe('CF-08 sound union-to-C# generation', () => {
         // of the same pure function over the same fixture schema before this pin was written (F10 and F11 the same body by
         // construction); F12 unchanged.
         // Projection 86 includes road segments, prices and affected worksite routes. Both fixtures independently emitted 652,393 bytes.
-        F10_CURRENT_QUOTE_UNIONS: '2269cd70015ae8f81650a576dabd464f5231db0a46f3551a73f3b4eb04fdf3d4',
-        F11_CURRENT_COMMAND_UNION: '2269cd70015ae8f81650a576dabd464f5231db0a46f3551a73f3b4eb04fdf3d4',
+        F10_CURRENT_QUOTE_UNIONS: 'ffb77b114dedfeb07183ffc78863e1c33b8b9d9ea8bfd9205e5ba95b1ef5f410',
+        F11_CURRENT_COMMAND_UNION: 'ffb77b114dedfeb07183ffc78863e1c33b8b9d9ea8bfd9205e5ba95b1ef5f410',
         F12_P05_PRODUCTION_SENTINEL: '78d68a2d7670585946f79ebbfc449c85c8ad98ac381b422a8a9abea66702bde6',
       } as const
       for (const [name, expectedHash] of Object.entries(expected)) {

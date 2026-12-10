@@ -1,3 +1,4 @@
+import { TRAINING_WEEKS } from './actorTraining.js'
 // ── The Studio Queue — the DERIVED law-2 surface (charter §3.3) ──────────────
 //
 // Owner law 2, in full: *when capacity is unavailable, QUEUE, DON'T MAGICALLY
@@ -204,12 +205,16 @@ function occupantsOf(
 
 function freesInWeeksFor(
   state: GameState,
-  owner: 'production' | 'script' | 'casting' | 'television',
+  owner: 'production' | 'script' | 'casting' | 'television' | 'training',
   ownerId: string,
   capability: FacilityCapability,
 ): number | null {
   // P18: a season's hold frees when its block completes, which waits on paid units and stalls the
   // engine cannot foresee; the honest answer is "not derivable" (null), never a guess.
+  if (owner === 'training') {
+    const course = state.actorTraining?.find(row => row.id === ownerId && row.status === 'active')
+    return course ? TRAINING_WEEKS - course.workedWeeks : null
+  }
   if (owner === 'television') return null
   if (owner === 'production') {
     const production = state.studio.activeProductions.find(
