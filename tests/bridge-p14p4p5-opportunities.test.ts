@@ -513,8 +513,8 @@ describe('P4/P5 closed Bridge material and outgoing runtime authority', () => {
     const old = prior54(), preimage = canonicalJson(old.value), factory = vi.fn(() => '1236-prior54')
     const loaded = loadBridgeRuntimeCheckpoint(old.raw, undefined, factory)
     expect(loaded.migratedFromProtocolVersion).toBe(4); expect(factory).toHaveBeenCalledTimes(1)
-    expect(PROTOCOL_VERSION).toBe(4); expect(PROJECTION_VERSION).toBe(95)
-    expect(BRIDGE_SCHEMA.$id).toBe('urn:project-studio:bridge:protocol-4:projection-95')
+    expect(PROTOCOL_VERSION).toBe(4); expect(PROJECTION_VERSION).toBe(96)
+    expect(BRIDGE_SCHEMA.$id).toBe('urn:project-studio:bridge:protocol-4:projection-96')
     expect([...SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS].filter(([id]) => id === OLD_SCHEMA)).toEqual([[OLD_SCHEMA, 'projection-v54']])
     expect(SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS.has(SCHEMA_ID)).toBe(false)
     const older = [...SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS].filter(([id]) => id !== OLD_SCHEMA)
@@ -549,7 +549,8 @@ describe('P4/P5 closed Bridge material and outgoing runtime authority', () => {
     // M7 adds the registered outgoing72 identity; excluding it reproduces the M5.1 pin.
     // Registering outgoing projection 74 retains the previously certified 61 identities.
     // Preserve the released projection-87 registry independently of the newly accepted identity.
-    const through93 = older.filter(([id]) => id !== 'sha256:2f7bef62894772d05bcf5c7e11a7922c851d4a8050771e2e8bb58474da692581')
+    const through94 = older.filter(([id]) => id !== 'sha256:b9ee8b76b3029d00addc4fa0d4a55d397692f1be21ce211dd7cefd54170b5711')
+    const through93 = through94.filter(([id]) => id !== 'sha256:2f7bef62894772d05bcf5c7e11a7922c851d4a8050771e2e8bb58474da692581')
     const through92 = through93.filter(([id]) => id !== 'sha256:a96a5735fc40d62f2c44ae826f664c267fb1f5d0749c556573090230bac5650c')
     const through91 = through92.filter(([id]) => id !== 'sha256:c1c7eadbc78fee78b38915dda6e3b2c8bc3206da728bb6115b7313456ccea2ed')
     const through90 = through91.filter(([id]) => id !== 'sha256:afdce47a4cfe3bc4b6b68803a55926569e8ef681f716e0b382dc13579f15f2c4')
@@ -557,7 +558,7 @@ describe('P4/P5 closed Bridge material and outgoing runtime authority', () => {
     const through88 = through89.filter(([id]) => id !== 'sha256:118bb59b60a3d1abbe7bf8fd63d50b1b07b667139b710505d247026cad1146ba')
     const through87 = through88.filter(([id]) => id !== 'sha256:86acb8cf9932b306287355d3ec908fa00ad2622c550806aa9670a11d4b1a3c5b')
     expect(sha(canonicalJson(through87.filter(([id]) => id !== 'sha256:7b8f54dd9f99a65b49ba43196ad52e5f349a618bac66f13950a748b55d8a944d')))).toBe('058e5203c3d92dab6a07aa6791ce83c4b31ff37dfc49766bcd7480dc68416376')
-    expect(older).toHaveLength(82)
+    expect(older).toHaveLength(83)
     expect(sha(canonicalJson(through87))).toBe('ec5c521d8a2bb1311bca9749ab198d94aa7cb67a198d39f7377ff86d4b0cb2ad')
     expect(sha(canonicalJson(through88))).toBe('89288bc870f358566356f29ab195cffdc930b20f5d46180ccbf9c78f3a445adc')
     expect(sha(canonicalJson(through89))).toBe('5551dd9434ec991fed79ff55e0c85b90886ed1a1e16ef2d428871a989fd15a45')
@@ -565,7 +566,8 @@ describe('P4/P5 closed Bridge material and outgoing runtime authority', () => {
     expect(sha(canonicalJson(through91))).toBe('db4553cf915a53e0a00c8dc3d41836e7f37fe2f8932987aa147394dc984a5a08')
     expect(sha(canonicalJson(through92))).toBe('663e78804268f4b668ad59876f20ba152bfd99c793b6c9378a13180926c19ba1')
     expect(sha(canonicalJson(through93))).toBe('f05ad16beab1ad941abb890305a410accf3b9e37275613c0b982da196b8f872a')
-    expect(sha(canonicalJson(older))).toBe('b52a66bde20267881bff9385403a4592a2bb2ac2d7ccbbf00b709eb8aff7c996')
+    expect(sha(canonicalJson(through94))).toBe('b52a66bde20267881bff9385403a4592a2bb2ac2d7ccbbf00b709eb8aff7c996')
+    expect(sha(canonicalJson(older))).toBe('32dc9b658764fd226ec3a2f56f21f8c52755c5a0f801260624d5a35e67c13abe')
     const current = loaded.hydrated.checkpoint
     expect(current).toMatchObject({ schemaId: SCHEMA_ID, sessionId: '1236-prior54', stateRevision: 0, journal: [], journalDigest: sha('[]') })
     expect(current.sessionId).not.toBe(old.value.sessionId)

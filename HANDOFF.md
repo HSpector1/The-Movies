@@ -1,6 +1,6 @@
 # Project Studio handoff
 
-Updated December 10, 2026. Publish reviewed expansions to public `main`, keep the Mac companion paired and update the individual item in the full rollout.
+Updated December 10, 2026 by Codex. Publish reviewed expansions to public `main`, keep the Mac companion paired and update the individual item in the full rollout.
 
 ## Start here
 
@@ -28,7 +28,10 @@ The final public package and private signed app reopened both disposable studios
 
 ## In progress and next work
 
-1. **People.** P01c’s browser readout is complete. The Mac needs a career-wide recorded high from the engine. Its ordinary profile has at most 24 film-change rows, so using those alone can lose the peak from an earlier credit. Preserve the separate first breakthrough and the legacy-history caveat. [Original career policy, §35](https://github.com/HSpector1/The-Movies/blob/6a5d41ec233152ecbe8cc3bfc960c31514b6cded/docs/design/CODEX-STARS-CAREERS-STAFF-PACKAGE-10.md#L1089-L1115)
+1. **People.** Projection 96 publishes the unrounded current and highest observed Star Power on each person profile. The dated film includes its actual ratings before and after release. Older credits can have no ratings. The engine reads all preserved performances independently of the 24 displayed career rows. Four named strict profiles were checked, including Olive Hart’s 47.41 high and 47.33 current rating and the acting retiree’s three unmeasured credits. [Source policy and played careers](docs/design/STAR-RECOGNITION.md#recorded-peak-star-power)
+
+   New and earlier registry checks passed 307 cases. Two original signed 95 libraries recovered all four working/named slots, including both week-6328 copies with their six actual broadcasts. [Authentic archived inputs](tests/fixtures/bridge/genuine-projection95-runtime/README.md) · [Peak profile tests](tests/bridge-recorded-star-power.test.ts). Local captures are in `~/Studio-Roster/checks/peak-projection96`. Regenerate retained native fixtures from this checkpoint, prove an early high outside 24 rows, and complete the signed Mac career screen before promoting it. Protocol 4 and Save51 remain current.
+
 2. **Television.** The remaining D04b decisions cover the showrunner’s authority and how recorded audiences affect an outlet’s renewal offer. Later family-label and owned-outlet work has its own sourced rows. [TV program](docs/design/OWNER-ROLLOUT.md#television-and-the-family-studio)
 3. **Studio expansion.** Follow the individual rows for future workload, coaching and representation, research eras, facilities, distribution, awards and owner playtesting. Annual arrivals, applicant backstories, the working laboratory, adjoining land purchases and a 52-week employee review are already playable. [Full program and source inventory](docs/design/OWNER-ROLLOUT.md) · [Roster, research and land controls](docs/design/STAFF-ROSTER.md)
 

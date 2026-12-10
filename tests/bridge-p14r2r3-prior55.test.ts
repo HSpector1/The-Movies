@@ -183,8 +183,8 @@ describe('P14 1308-C: the outgoing projection55 runtime checkpoint migrates to c
 
     // The schema/projection literals the migration target must already carry.
     expect(PROTOCOL_VERSION).toBe(4)
-    expect(PROJECTION_VERSION).toBe(95)
-    expect(BRIDGE_SCHEMA.$id).toBe('urn:project-studio:bridge:protocol-4:projection-95')
+    expect(PROJECTION_VERSION).toBe(96)
+    expect(BRIDGE_SCHEMA.$id).toBe('urn:project-studio:bridge:protocol-4:projection-96')
     expect([...SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS].filter(([id]) => id === OLD_SCHEMA)).toEqual([[OLD_SCHEMA, 'projection-v55']])
     expect(SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS.has(SCHEMA_ID)).toBe(false)
     // 1308-D required change 1 / 1308-F item 1 (B55-3-style older-roster pin, mirrored from
@@ -219,7 +219,8 @@ describe('P14 1308-C: the outgoing projection55 runtime checkpoint migrates to c
     // M7 adds the registered outgoing72 identity; excluding it reproduces the M5.1 pin.
     // Registering outgoing projection 74 retains the previously certified 61 identities.
     // Preserve the released projection-87 registry independently of the newly accepted identity.
-    const through93 = older.filter(([id]) => id !== 'sha256:2f7bef62894772d05bcf5c7e11a7922c851d4a8050771e2e8bb58474da692581')
+    const through94 = older.filter(([id]) => id !== 'sha256:b9ee8b76b3029d00addc4fa0d4a55d397692f1be21ce211dd7cefd54170b5711')
+    const through93 = through94.filter(([id]) => id !== 'sha256:2f7bef62894772d05bcf5c7e11a7922c851d4a8050771e2e8bb58474da692581')
     const through92 = through93.filter(([id]) => id !== 'sha256:a96a5735fc40d62f2c44ae826f664c267fb1f5d0749c556573090230bac5650c')
     const through91 = through92.filter(([id]) => id !== 'sha256:c1c7eadbc78fee78b38915dda6e3b2c8bc3206da728bb6115b7313456ccea2ed')
     const through90 = through91.filter(([id]) => id !== 'sha256:afdce47a4cfe3bc4b6b68803a55926569e8ef681f716e0b382dc13579f15f2c4')
@@ -227,7 +228,7 @@ describe('P14 1308-C: the outgoing projection55 runtime checkpoint migrates to c
     const through88 = through89.filter(([id]) => id !== 'sha256:118bb59b60a3d1abbe7bf8fd63d50b1b07b667139b710505d247026cad1146ba')
     const through87 = through88.filter(([id]) => id !== 'sha256:86acb8cf9932b306287355d3ec908fa00ad2622c550806aa9670a11d4b1a3c5b')
     expect(sha(canonicalJson(through87.filter(([id]) => id !== 'sha256:7b8f54dd9f99a65b49ba43196ad52e5f349a618bac66f13950a748b55d8a944d')))).toBe('f1091f9587b2df7cd361241e22e3440acdb87338169749c678c20a51418fdf73')
-    expect(older).toHaveLength(82)
+    expect(older).toHaveLength(83)
     expect(sha(canonicalJson(through87))).toBe('42f4867a785c4a16d6e3f9c340e4b10ccbe03504fe79317189527dcc8568ea28')
     expect(sha(canonicalJson(through88))).toBe('962940fe0a0f9808c12ea094b3281cf64c6827f10a2fbd7a24b5499b6cad1e7a')
     expect(sha(canonicalJson(through89))).toBe('8f831ce31921e5f1e7eaa79a7f71b0f38630a40b510cce0b74833da53e01016e')
@@ -235,7 +236,8 @@ describe('P14 1308-C: the outgoing projection55 runtime checkpoint migrates to c
     expect(sha(canonicalJson(through91))).toBe('d99c58ae445a9a986b80dcc4ee02df58b237338f6b4ee98e6b5131eef2906738')
     expect(sha(canonicalJson(through92))).toBe('d056666e221d1b72359fed09a6d4d6b008fc0a57f1d5934b2c98e601d48598bb')
     expect(sha(canonicalJson(through93))).toBe('621b5989a85209a4ddd3851c313568e8e69a396d8c5c2d5f43b18dc1b90103f1')
-    expect(sha(canonicalJson(older))).toBe('d778dfba204b083e590ba4a675e1d8c70a71fd41c1cb533da6ab5fc16f1ae8b1')
+    expect(sha(canonicalJson(through94))).toBe('d778dfba204b083e590ba4a675e1d8c70a71fd41c1cb533da6ab5fc16f1ae8b1')
+    expect(sha(canonicalJson(older))).toBe('efaa7088653020fdc0b84c792d5765ee7ef8f0a08b5fd85a58fed3d16be16a86')
 
     const loaded = loadBridgeRuntimeCheckpoint(old.raw, undefined, factory)
     expect(loaded.migratedFromProtocolVersion).toBe(4)

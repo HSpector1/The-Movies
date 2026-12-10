@@ -17,7 +17,7 @@ it('attributes a dated peak to an actual paid performance, separate from title e
   expect(recordedStarPowerPeak(state, talentId)).toEqual({ value: 70, observation: null, hasReleaseRatings: false })
   const released = advanceNamedPartProduction(state, productionId)
   const result = recordedStarPowerPeak(released, talentId)!
-  expect(result).toEqual({ value: 70.29689347894464, hasReleaseRatings: true, observation: { filmId: productionId, filmTitle: title, week: 9, timing: 'after' } })
+  expect(result).toEqual({ value: 70.29689347894464, hasReleaseRatings: true, observation: { filmId: productionId, filmTitle: title, week: 9, before: 70, after: 70.29689347894464, timing: 'after' } })
   expect(starRecognition(released, talentId)).toEqual({ title: 'Star', firstBreakthrough: {
     filmId: productionId, filmTitle: title, starPower: result.value, week: 9,
   } })

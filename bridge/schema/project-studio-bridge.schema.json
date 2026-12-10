@@ -1677,7 +1677,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 95,
+          "const": 96,
           "type": "integer"
         },
         "stateDigest": {
@@ -1794,7 +1794,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 95,
+          "const": 96,
           "type": "integer"
         },
         "stateDigest": {
@@ -2432,7 +2432,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 95,
+          "const": 96,
           "type": "integer"
         },
         "stateDigest": {
@@ -2511,7 +2511,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 95,
+          "const": 96,
           "type": "integer"
         },
         "stateDigest": {
@@ -2855,7 +2855,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 95,
+          "const": 96,
           "type": "integer"
         },
         "stateDigest": {
@@ -17473,6 +17473,9 @@
           },
           "type": "array"
         },
+        "recordedStarPowerPeak": {
+          "$ref": "#/$defs/StudioRecordedStarPowerPeak"
+        },
         "scouting": {
           "$ref": "#/$defs/StudioStaffScoutingSnapshot"
         },
@@ -22221,6 +22224,42 @@
       "type": "object",
       "x-csharp-name": "StudioRecommendationBriefDraft"
     },
+    "StudioRecordedStarPowerPeak": {
+      "additionalProperties": false,
+      "properties": {
+        "current": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "number"
+        },
+        "hasReleaseRatings": {
+          "type": "boolean"
+        },
+        "observation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StudioStarPowerObservation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "current",
+        "hasReleaseRatings",
+        "observation",
+        "value"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioRecordedStarPowerPeak"
+    },
     "StudioRelationshipBlock": {
       "additionalProperties": false,
       "properties": {
@@ -25922,6 +25961,52 @@
       "type": "object",
       "x-csharp-name": "StudioStarBreakthrough"
     },
+    "StudioStarPowerObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "number"
+        },
+        "before": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "number"
+        },
+        "filmId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "filmTitle": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "timing": {
+          "enum": [
+            "before",
+            "at",
+            "after"
+          ],
+          "type": "string"
+        },
+        "week": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "after",
+        "before",
+        "filmId",
+        "filmTitle",
+        "timing",
+        "week"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioStarPowerObservation"
+    },
     "StudioStarRecognition": {
       "additionalProperties": false,
       "properties": {
@@ -29581,7 +29666,7 @@
       "x-csharp-name": "StudioWrapReceiptSnapshot"
     }
   },
-  "$id": "urn:project-studio:bridge:protocol-4:projection-95",
+  "$id": "urn:project-studio:bridge:protocol-4:projection-96",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Canonical wire contract owned by the authoritative TypeScript runtime.",
   "oneOf": [
@@ -29640,7 +29725,7 @@
   "title": "Project Studio TypeScript to Unity Bridge",
   "x-project-studio": {
     "contractId": "project-studio-current-game-unity-bridge",
-    "projectionVersion": 95,
+    "projectionVersion": 96,
     "protocolVersion": 4,
     "routes": {
       "campaignExport": "GET /campaigns/export",

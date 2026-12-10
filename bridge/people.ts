@@ -31,7 +31,7 @@ import { employeeDevelopment, EMPLOYEE_DEVELOPMENT_WEEKS } from '../src/core/emp
 import { submissionRosterSnapshot } from './talent-submissions.ts'
 import { outreachRosterSnapshot } from './casting-outreach.ts'
 import { namedPartCredits, type NamedPartCredit } from '../src/core/namedParts.js'
-import { recentStudioStarBreakthroughs, starRecognition, starTitle, type StarRecognition } from '../src/core/starRecognition.js'
+import { recentStudioStarBreakthroughs, recordedStarPowerPeak, starRecognition, starTitle, type RecordedStarPowerPeak, type StarRecognition } from '../src/core/starRecognition.js'
 import { trainingRosterSnapshot } from './actor-training.ts'
 import type { BridgeActorTrainingBoard, BridgeCastingOutreachBoard, BridgeEmployeeDevelopmentSnapshot } from './schema/bridge-schema.ts'
 import { staffJobTitle } from '../src/core/staffJobs.ts'
@@ -232,6 +232,7 @@ export type BridgePersonProfileSnapshot = {
   temperament: string
   starPower: number
   starRecognition: StarRecognition
+  recordedStarPowerPeak?: RecordedStarPowerPeak & { current: number }
   starPowerDefinition: string
   potentialNotice: string
   employment: BridgePersonEmploymentSnapshot
@@ -550,6 +551,7 @@ function buildProfile(
   const viewerStudioId = state.hollywood?.playerStudioId ?? ''
   const marketCase = marketCaseProjection(state, talent.id, viewerStudioId, input.week)
   const attention = decideAttention(employment, work, presence, input.week, lifecycle, marketCase)
+  const peak = recordedStarPowerPeak(state, talent.id)
   const privateTrailer = viewerStudioId === state.hollywood?.playerStudioId ? signedStarTrailer(state, talent.id) : null
   return {
     lifecycle,
@@ -586,6 +588,7 @@ function buildProfile(
     workEthicEffect: WORK_ETHIC_EFFECT,
     temperament: profile.temperament,
     starPower: talent.fame,
+    ...(peak ? { recordedStarPowerPeak: { current: talent.fame, ...peak } } : {}),
     starRecognition: starRecognition(state, talent.id),
     starPowerDefinition: STAR_POWER_DEFINITION,
     potentialNotice: POTENTIAL_NOTICE,

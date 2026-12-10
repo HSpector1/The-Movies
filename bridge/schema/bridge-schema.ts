@@ -333,7 +333,8 @@ export const PROTOCOL_VERSION = 4 as const
 // 88 adds the paid adult actor training board and quote-bound start and cancel actions.
 // Projection 93 adds paid supporting-role options based on a measured first airing.
 // Projection 95 adds six-episode running orders and the reviewed filing intent.
-export const PROJECTION_VERSION = 95 as const
+// Projection 96 adds a dated, read-only Star Power history to individual profiles.
+export const PROJECTION_VERSION = 96 as const
 
 const nonEmptyText = () => text({ minLength: 1 })
 const nonNegativeInteger = () => integer({ minimum: 0 })
@@ -3547,12 +3548,27 @@ const StudioStarRecognition = object('StudioStarRecognition', {
   title: nullable(literal('Star')),
   firstBreakthrough: nullable(reference('StudioStarBreakthrough', StudioStarBreakthrough)),
 })
+const StudioStarPowerObservation = object('StudioStarPowerObservation', {
+  filmId: nonEmptyText(),
+  filmTitle: nonEmptyText(),
+  week: nonNegativeInteger(),
+  timing: enumeration(['before', 'at', 'after']),
+  before: number({ minimum: 0, maximum: 100 }),
+  after: number({ minimum: 0, maximum: 100 }),
+})
+const StudioRecordedStarPowerPeak = object('StudioRecordedStarPowerPeak', {
+  current: number({ minimum: 0, maximum: 100 }),
+  value: number({ minimum: 0, maximum: 100 }),
+  hasReleaseRatings: bool(),
+  observation: nullable(reference('StudioStarPowerObservation', StudioStarPowerObservation)),
+})
 const StudioRecentStarBreakthrough = object('StudioRecentStarBreakthrough', {
   talentId: nonEmptyText(),
   name: nonEmptyText(),
   breakthrough: reference('StudioStarBreakthrough', StudioStarBreakthrough),
 })
 const StudioPersonProfileSnapshot = object('StudioPersonProfileSnapshot', {
+  recordedStarPowerPeak: optional(reference('StudioRecordedStarPowerPeak', StudioRecordedStarPowerPeak)),
   signedStarTrailer: optional(reference('StudioSignedStarTrailer', StudioSignedStarTrailer)),
   scouting: reference('StudioStaffScoutingSnapshot', StudioStaffScoutingSnapshot),
   lifecycle: reference('StudioPersonLifecycle', StudioPersonLifecycle),
@@ -4561,7 +4577,7 @@ const definitions = {
   StudioScoutedAttribute,
   StudioScoutedGenre,
   StudioStaffScoutingSnapshot,
-  StudioStarBreakthrough, StudioStarRecognition, StudioRecentStarBreakthrough,
+  StudioStarBreakthrough, StudioStarRecognition, StudioRecentStarBreakthrough, StudioStarPowerObservation, StudioRecordedStarPowerPeak,
   StudioPersonProfileSnapshot,
   StudioRosterOvrSnapshot,
   StudioRosterRowSnapshot,

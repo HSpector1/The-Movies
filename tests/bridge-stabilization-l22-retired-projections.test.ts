@@ -36,7 +36,8 @@ const PROJECTION_90 = 'sha256:62af383c5f6bff1a820c1ea305d12ba8a513b19066198cdf3b
 const PROJECTION_91 = 'sha256:afdce47a4cfe3bc4b6b68803a55926569e8ef681f716e0b382dc13579f15f2c4' // Star recognition
 const PROJECTION_92 = 'sha256:c1c7eadbc78fee78b38915dda6e3b2c8bc3206da728bb6115b7313456ccea2ed' // First television audience
 const PROJECTION_93 = 'sha256:a96a5735fc40d62f2c44ae826f664c267fb1f5d0749c556573090230bac5650c' // Outside television casting
-const HIGHEST_REGISTERED = 'sha256:2f7bef62894772d05bcf5c7e11a7922c851d4a8050771e2e8bb58474da692581' // Negotiated Star trailers
+const PROJECTION_94 = 'sha256:2f7bef62894772d05bcf5c7e11a7922c851d4a8050771e2e8bb58474da692581' // Negotiated Star trailers
+const HIGHEST_REGISTERED = 'sha256:b9ee8b76b3029d00addc4fa0d4a55d397692f1be21ce211dd7cefd54170b5711' // Television episode calendar
 const RETIRED_LABELS = Array.from({ length: 13 }, (_, i) => `projection-v${String(32 + i)}`)
 
 const sha256 = (value: string): string => createHash('sha256').update(value, 'utf8').digest('hex')
@@ -126,9 +127,10 @@ describe('L-22: projections 32–44 are retired by name, and the registered rang
     resolves(PROJECTION_91, 'projection-v91')
     resolves(PROJECTION_92, 'projection-v92')
     resolves(PROJECTION_93, 'projection-v93')
+    resolves(PROJECTION_94, 'projection-v94')
   })
 
-  it('the highest registered projection (94) resolves and takes the governed prior path', () => {
-    resolves(HIGHEST_REGISTERED, 'projection-v94', Math.max)
+  it('the highest registered projection (95) resolves and takes the governed prior path', () => {
+    resolves(HIGHEST_REGISTERED, 'projection-v95', Math.max)
   })
 })

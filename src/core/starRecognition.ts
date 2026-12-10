@@ -9,7 +9,7 @@ export function starTitle(fame: number): 'Star' | null {
 export type StarBreakthrough = { filmId: string; filmTitle: string; week: number; starPower: number }
 export type StarRecognition = { title: 'Star' | null; firstBreakthrough: StarBreakthrough | null }
 
-type StarPowerObservation = { filmId: string; filmTitle: string; week: number; timing: 'before' | 'after' | 'at' }
+type StarPowerObservation = { filmId: string; filmTitle: string; week: number; before: number; after: number; timing: 'before' | 'after' | 'at' }
 export type RecordedStarPowerPeak = { value: number; observation: StarPowerObservation | null; hasReleaseRatings: boolean }
 
 type RecordedCareer = {
@@ -34,7 +34,7 @@ function recognitionByPerson(state: GameState) {
     const high = entry.releaseHigh
     if (!high || value > high.value || (value === high.value && week < high.observation.week)) {
       const timing = before > after ? 'before' : before < after ? 'after' : 'at'
-      entry.releaseHigh = { value, observation: { filmId, filmTitle, week, timing } }
+      entry.releaseHigh = { value, observation: { filmId, filmTitle, week, before, after, timing } }
     }
     if (before > STAR_POWER_THRESHOLD || !starTitle(after)) return
     const first = entry.recognition.firstBreakthrough

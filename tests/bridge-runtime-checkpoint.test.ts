@@ -1119,6 +1119,7 @@ describe('prior protocol-4 acceptance boundary pins', () => {
       'sha256:b779faa92227bd1f2e623ad04d0899c87e7ddc60ce43f9ae9c39a7626c20a83d',
       // Projection69 (playtest-response slice): outgoing68 (the b3c179b0 snapshot's identity), prior beneath current69 (its genuine capture below).
       'sha256:b91efc9c632b2503a0f5ca0f33a243164e97775b2c13f566746ba004d7835851',
+      'sha256:b9ee8b76b3029d00addc4fa0d4a55d397692f1be21ce211dd7cefd54170b5711', // Outgoing 95, episode calendar.
       'sha256:ba9cd199704f66d375585d0bec2128c950618a3ba6a8cf0845a5550fde41659f',
       'sha256:be7ed660d04ed9b1056f48e946f86f26c10cab42b950a273d57ad9cba372f5bb',
       // Native R05 preview12 manifest/DTO, before the Profile date-label addition.
@@ -2170,7 +2171,7 @@ it('preserves the signed historical prospect and the separate named pre-hire stu
     expect(after.savedSaveJson).toBe(before.savedSaveJson)
     expect(after.journal).toEqual([])
     const restored = BridgeSession.fromRuntimeCheckpoint(decoded)
-    expect(restored.snapshot().snapshotVersion).toBe(95)
+    expect(restored.snapshot().snapshotVersion).toBe(96)
     const state = restored.gameState
     expect(state.studio.cash).toBe(hired ? 19_980_204 : 20_000_000)
     expect(state.contracts.filter(row => row.talentId === talentId)).toHaveLength(hired ? 1 : 0)
@@ -2200,7 +2201,7 @@ it('recovers the Mac 87 delivered TV performance and its separate named pre-deli
     expect(decoded.checkpoint).toMatchObject({ schemaId: SCHEMA_ID, currentSaveJson: before.currentSaveJson,
       savedSaveJson: before.savedSaveJson, journal: [] })
     const restored = BridgeSession.fromRuntimeCheckpoint(decoded)
-    expect(restored.snapshot().snapshotVersion).toBe(95)
+    expect(restored.snapshot().snapshotVersion).toBe(96)
     expect(restored.gameState.market.tick).toBe(delivered ? 6301 : 6300)
     const pilot = restored.gameState.television!.seasons[0]!
     expect(pilot).toMatchObject({ seasonId: 'tv-season-3', status: delivered ? 'delivered' : 'live' })
@@ -2244,7 +2245,7 @@ it('upgrades the paid Mac 88 course and its separate earlier named print without
     expect(original.journal).toHaveLength(worked ? 4 : 0)
     expect(upgraded.checkpoint).toMatchObject({ schemaId: SCHEMA_ID, currentSaveJson: original.currentSaveJson, savedSaveJson: original.savedSaveJson, journal: [] })
     const restored = BridgeSession.fromRuntimeCheckpoint(upgraded)
-    expect(restored.snapshot().snapshotVersion).toBe(95)
+    expect(restored.snapshot().snapshotVersion).toBe(96)
     expect(restored.gameState.market.tick).toBe(worked ? 6297 : 6295)
     expect(restored.gameState.ledger.filter(row => row.kind === 'actorTraining').map(row => row.amount)).toEqual(worked ? [-4_000] : [])
     expect(restored.gameState.actorTraining ?? []).toMatchObject(worked
@@ -2472,5 +2473,53 @@ it('recovers the signed Star trailer and its earlier named studio from the real 
     expect(state.starTrailerAwards ?? []).toHaveLength(signed ? 1 : 0)
     expect(state.ledger.filter(e => e.kind === 'signingBonus' && e.talentId === talentId && e.week === 416 && e.amount === -210_367)).toHaveLength(signed ? 1 : 0)
     expect(state.television?.seasons.some(s => s.episodeSchedule) ?? false).toBe(false)
+  }
+})
+
+describe('projection 95 episode calendars opened with recorded career peaks', () => {
+  const saves = {
+    6323: 'b3bc601bd7274bf7e66d1617983d6ee9297e6ea574da535f8c91ac29431813cc',
+    6325: '5c783687d3da6010ef06c20237cb684b6154ed8bf7d1f6a34ea8c199290bc365',
+    6328: '86f08a80a16027c755ec11d93d16ba0dea95605263a48f8db45af62c6917d98d',
+  } as const
+  const cases = [
+    { name: 'midrun', hash: 'c2416e1605d0d58fd404f642d02a6c20c81ee14b3142dc876c7d75d5932092b7', working: 6325, named: 6323 },
+    { name: 'finale', hash: '103da90ce40c47bfb9efec39b8167ee161526cfd92a518442be4d43370f487b7', working: 6328, named: 6328 },
+  ] as const
+  for (const { name, hash, working, named } of cases) {
+    it('restores both signed ' + name + ' slots with their exact earned broadcasts and unchanged Save51 bytes', () => {
+      const file = new URL('./fixtures/bridge/genuine-projection95-runtime/' + name + '.library.json.gz', import.meta.url)
+      const raw = gunzipSync(readFileSync(file)).toString('utf8')
+      expect(sha256(raw)).toBe(hash)
+      const limits = DEFAULT_BRIDGE_RUNTIME_CHECKPOINT_LIMITS
+      const original = decodeCampaignStorage(JSON.parse(raw), limits.maxCheckpointBytes, CAMPAIGN_LIBRARY_MAX_RECORDS) as CampaignLibrary
+      const { library, changed } = loadCampaignLibrary(raw, limits)
+      expect(changed).toBe(true)
+      expect(library.receipts).toEqual(original.receipts)
+      expect(library.activeCampaignId).toBe(original.activeCampaignId)
+      expect(library.records[0]!.label).toBe('After the Last Reel · unfiled, one week to delivery')
+      for (const [source, upgraded, week] of [
+        [original.workingCheckpointJson, library.workingCheckpointJson, working],
+        [original.records[0]!.checkpointJson, library.records[0]!.checkpointJson, named],
+      ] as const) {
+        const previous = JSON.parse(source) as BridgeRuntimeCheckpointV1
+        expect(previous.schemaId).toBe('sha256:b9ee8b76b3029d00addc4fa0d4a55d397692f1be21ce211dd7cefd54170b5711')
+        expect(previous.journal).toHaveLength(week === 6323 ? 0 : week === 6325 ? 4 : 9)
+        expect(sha256(previous.currentSaveJson)).toBe(saves[week])
+        const restored = decodeBridgeRuntimeCheckpoint(upgraded, limits)
+        expect(restored.checkpoint).toMatchObject({
+          schemaId: SCHEMA_ID, currentSaveJson: previous.currentSaveJson, savedSaveJson: previous.savedSaveJson,
+          currentStateDigest: previous.currentStateDigest, journal: [],
+        })
+        const session = BridgeSession.fromRuntimeCheckpoint(restored)
+        expect(session.gameState.market.tick).toBe(week)
+        const season = session.gameState.television!.seasons.find(row => row.seasonId === 'tv-season-26')!
+        expect(season.episodeSchedule?.aired.map(episode => episode.week) ?? []).toEqual(
+          week === 6323 ? [] : week === 6325 ? [6324, 6324] : [6324, 6324, 6325, 6326, 6326, 6327])
+        const profiles = session.snapshot().snapshot.talent.talent.profiles
+        expect(profiles.length).toBeGreaterThan(0)
+        expect(profiles.every(person => person.recordedStarPowerPeak?.current === person.starPower)).toBe(true)
+      }
+    })
   }
 })
