@@ -19,6 +19,8 @@ versioned saves are product constraints, not implementation details.
 
 ## Running your studio
 
+On a Mac with the paired Studio release installed, double-click the gold clapperboard **The Movies** on your Desktop. It opens your saved studios and uses the latest locally installed Mac release each time. To restore the icon, run `scripts/macos/install-desktop-launcher.sh` from this checkout. [Desktop installer](scripts/macos/install-desktop-launcher.sh)
+
 Open **Free Agents** to compare prospects and their asking prices. **My Studio** shows your employees, recent development and release terms. During shooting, **Background casting** lets a newcomer earn a first film credit. To grow the lot, open **Build → Buy neighboring land** on Mac or **Expand studio land** in the browser, then choose **Build here** on the purchased parcel. [Player guide with screenshots](docs/design/STAFF-ROSTER.md) · [Full expansion plan and release status](docs/design/OWNER-ROLLOUT.md)
 
 ## Quickstart
