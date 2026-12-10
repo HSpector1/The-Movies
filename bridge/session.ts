@@ -81,6 +81,8 @@ import { backgroundSpecs, type BackgroundIntent } from './backgroundCasting.ts'
 import {cameoCancelSpecs,type CameoIntent} from './appearances.ts'
 import { screenplayTitleQuoteSnapshot } from './development.ts'
 import { renameScreenplayAction } from '../ui/src/engine/screenplay.ts'
+import { staffWalkQuote } from './staff-walk.ts'
+import type { StaffWalkDraft } from '../src/core/staffCommutes.js'
 import { copyLotRoadworkDraft, roadworkBoard, roadworkQuoteSnapshot } from './lot-roadwork.ts'
 import { submissionQuote } from './talent-submissions.ts'
 import type { TalentSubmissionAction } from '../src/core/talentSubmissions.js'
@@ -128,6 +130,7 @@ import type {
   BridgeScreenplayTitleDraftPayload, BridgeQuoteScreenplayTitleRequest, BridgeScreenplayTitleQuoteSnapshot,
   BridgeNamedPartQuote, BridgeQuoteAuthorNamedPartRequest, BridgeQuoteChooseNamedPartRequest,
   BridgeActorTrainingQuote, BridgeQuoteActorTrainingRequest, BridgeQuoteCancelActorTrainingRequest,
+  BridgeQuoteStaffWalkRequest, BridgeStaffWalkQuote,
   BridgeLotRoadworkDraft, BridgeLotRoadworkQuote, BridgeQuoteLotRoadworkRequest,
   BridgeQuoteTalentRecommendationRequest, BridgeQuoteDismissSubmissionRequest, BridgeTalentSubmissionQuote,
   BridgeQuoteTvPilotRequest,
@@ -228,6 +231,7 @@ type PendingQuote =
   | { family:'absorption'; draft:BridgeAbsorptionDraftPayload; quotedAtWeek:number; quoteAgePolicyVersion:typeof QUOTE_AGE_POLICY_VERSION; stateDigest:string; kind:'absorbStudio'; commitLabel:string }
   | { family: 'loan'; draft: BridgeLoanDraftPayload; stateDigest: string; kind: 'takeLoan'; commitLabel: string }
   | { family: 'screenplayTitle'; draft: BridgeScreenplayTitleDraftPayload; stateDigest: string; kind: 'renameScreenplay'; commitLabel: string }
+  | { family: 'staffWalk'; action: { kind: 'walkToWork' } & StaffWalkDraft; stateDigest: string; kind: 'walkToWork'; commitLabel: string }
   | { family: 'lotRoadwork'; draft: BridgeLotRoadworkDraft; expectedCost: number; stateDigest: string; kind: 'editLotRoute'; commitLabel: string }
   | { family: 'tvReturn'; draft: BridgeTvReturnDraft; stateDigest: string; kind: 'offerTvReturn'; commitLabel: string }
   | { family: 'television'; action: TvQuoteAction; stateDigest: string; kind: TvQuoteAction['kind']; commitLabel: string }
@@ -1850,7 +1854,7 @@ export class BridgeSession {
           : pending.family==='diligence'?diligenceDraftApply(current,pending.draft)
             : absorptionDraftApply(current,pending.draft,pending.quotedAtWeek,pending.quoteAgePolicyVersion)}
     }
-    if (pending.family === 'outreach' || pending.family === 'actorTraining' || pending.family === 'namedPart') {
+    if (pending.family === 'outreach' || pending.family === 'actorTraining' || pending.family === 'namedPart' || pending.family === 'staffWalk') {
       return { option: { intentId, kind: pending.kind, label: pending.commitLabel, detail: '',
         projectId: 'projectId' in pending.action ? pending.action.projectId : null,
         castingSessionId: null, productionId: null, confirmation: intentConfirmation(pending.kind) },
@@ -2072,6 +2076,7 @@ export class BridgeSession {
   quote(request: BridgeQuoteTalentRecommendationRequest | BridgeQuoteDismissSubmissionRequest): AcceptedQuoteResponseFor<BridgeTalentSubmissionQuote> | RejectedResponse
   quote(request: BridgeQuoteAuthorNamedPartRequest | BridgeQuoteChooseNamedPartRequest): AcceptedQuoteResponseFor<BridgeNamedPartQuote> | RejectedResponse
   quote(request: BridgeQuoteActorTrainingRequest | BridgeQuoteCancelActorTrainingRequest): AcceptedQuoteResponseFor<BridgeActorTrainingQuote> | RejectedResponse
+  quote(request: BridgeQuoteStaffWalkRequest): AcceptedQuoteResponseFor<BridgeStaffWalkQuote> | RejectedResponse
   quote(request: BridgeQuoteLotRoadworkRequest): AcceptedQuoteResponseFor<BridgeLotRoadworkQuote> | RejectedResponse
   quote(request: BridgeQuoteTvReturnRequest): AcceptedQuoteResponseFor<BridgeTvReturnQuoteSnapshot> | RejectedResponse
   quote(request: BridgeQuoteTvCommissionRequest | BridgeQuoteTvPilotRequest | BridgeQuoteFirstTvSeasonRequest | BridgeQuoteSecondTvSeasonRequest): AcceptedQuoteResponseFor<BridgeTvCommissionQuoteSnapshot> | RejectedResponse
@@ -2148,6 +2153,15 @@ export class BridgeSession {
       const quote = screenplayTitleQuoteSnapshot(this.state, draft, intentId)
       return this.mintQuoteResponse(request, started, stateDigest, quote, quote.ok
         ? { intentId, entry: { family: 'screenplayTitle', draft, stateDigest, kind: 'renameScreenplay', commitLabel: quote.commitLabel } }
+        : undefined)
+    }
+    if (request.type === 'quoteStaffWalk') {
+      const stateDigest = authoritativeDigest(this.state)
+      const draft = { talentId: request.draft.talentId, from: { ...request.draft.from }, to: { ...request.draft.to } }
+      const intentId = opaqueIntentId(stateDigest, { type: request.type, sessionId: this.sessionId, revision: this.revision, draft })
+      const quote = staffWalkQuote(this.state, draft, intentId)
+      return this.mintQuoteResponse(request, started, stateDigest, quote, quote.ok
+        ? { intentId, entry: { family: 'staffWalk', action: { kind: 'walkToWork', ...draft }, stateDigest, kind: 'walkToWork', commitLabel: quote.commitLabel } }
         : undefined)
     }
     if (request.type === 'quoteLotRoadwork') {

@@ -98,6 +98,7 @@ export const AVAILABLE_INTENT_KINDS = [
   'dismissTalentSubmission',
   'closeCrossoverContact',
   'purchaseLandParcel',
+  'walkToWork',
   'editLotRoute',
   'authorNamedPart',
   'chooseNamedPart',

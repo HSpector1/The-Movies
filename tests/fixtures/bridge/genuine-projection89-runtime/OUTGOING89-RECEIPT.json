@@ -1,0 +1,33 @@
+{
+  "source": "Signed Mac player after Fredric Ravel performed Mara Vale in the booked week. The named opening predates the character.",
+  "sourceEngine": "ddd2d3012a8965fc9656a441ee24e282e48b15d2",
+  "sourceNative": "f59b515fbcc645f4ca20fd629049c4999881d4e2",
+  "projection": 89,
+  "sourceLibrarySha256": "e0edef0b2c52733804e6223570b7fd855766a19be2587d1d577eaf2cf451c4cc",
+  "gzipSha256": "4d5a6eb811441c56a9ded2da21ec686e7c22c2b62edea1e4f7c99b27408ab811",
+  "catalogueReceipts": 1,
+  "namedLabel": "The named character",
+  "schemaId": "sha256:118bb59b60a3d1abbe7bf8fd63d50b1b07b667139b710505d247026cad1146ba",
+  "named": {
+    "checkpointSha256": "9c40d94f3998df2247e3b7cdb4002521a2d89b6ba7d7db90db76fb2da40f30bb",
+    "week": 1,
+    "cash": 19729739,
+    "journalEntries": 0,
+    "namedParts": []
+  },
+  "working": {
+    "checkpointSha256": "b88aa80c8b9882797a6b8225baab7b8cb81920a223cda2f9bfe2f617418ade65",
+    "week": 6,
+    "cash": 14565738,
+    "journalEntries": 11,
+    "namedParts": [
+      {
+        "characterName": "Mara Vale",
+        "performer": "intake-0-comedy",
+        "workWeek": 5,
+        "fee": 15155,
+        "status": "performed"
+      }
+    ]
+  }
+}

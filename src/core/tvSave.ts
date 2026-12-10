@@ -31,7 +31,7 @@ import type { GameState } from './types.js'
 /** Cancellations the tick writes at boundary T, whose settlement rows are dated the advance week T − 1. */
 const TICK_CANCELLATION_CAUSES: ReadonlySet<unknown> = new Set(['deadline', 'rights', 'participant'])
 
-export const P18_ROOT_KEYS = ['television', 'backgroundCalls', 'castingOutreach', 'talentSubmissions', 'lotRoadwork', 'actorTraining', 'namedParts'] as const
+export const P18_ROOT_KEYS = ['television', 'backgroundCalls', 'castingOutreach', 'talentSubmissions', 'lotRoadwork', 'actorTraining', 'namedParts', 'staffPositions'] as const
 const ROOT_KEYS = ['agreements', 'nextId', 'receipts', 'seasons', 'series', 'version']
 const SERIES_KEYS = ['createdWeek', 'producerStudioId', 'propertyId', 'seasonIds', 'seriesId', 'title']
 const SEASON_KEYS = ['adoptionId', 'agreementId', 'commissionerId', 'commitWeek', 'credits', 'distributionLicenceId', 'dueWeek', 'episodes', 'finalWeek',
@@ -84,6 +84,7 @@ export function p18DowngradeRefusal(state: Record<string, unknown>): string | nu
     return 'cannot downgrade recorded scientist research ratings to Save50'
   }
   if (Object.hasOwn(state, 'talentSubmissions')) return 'cannot discard recorded talent submissions or recommendation requests'
+  if (Object.hasOwn(state, 'staffPositions')) return 'cannot discard recorded staff walk positions'
   return null
 }
 

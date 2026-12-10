@@ -1,3 +1,4 @@
+import { validateStaffPositions } from './staffCommutesSave.js'
 import { validateNamedParts } from './namedPartsSave.js'
 import { validateActorTraining } from './actorTrainingSave.js'
 import { validateTalentSubmissions } from './talentSubmissionsSave.js'
@@ -12247,6 +12248,7 @@ export function validateSaveP18(save: unknown): SaveFileP18 {
   validateLandPurchases(raw as unknown as GameState)
   if (!Object.hasOwn(raw, 'lotRoadwork')) validateLotRoadwork(raw as unknown as GameState)
   validateP18Roots(raw, 'validateSaveP18');
+  validateStaffPositions(raw as unknown as GameState);
   validateNamedParts(raw as unknown as GameState);
   validateActorTraining(raw as unknown as GameState);
   validateCastingOutreach(raw as unknown as GameState);

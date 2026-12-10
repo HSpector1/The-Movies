@@ -1,3 +1,4 @@
+import { walkToWork } from './staffCommutes.js'
 import { applyNamedPart, cancelNamedParts, prepareNamedPart } from './namedParts.js'
 import { startActorTraining, cancelActorTraining, trainingHeldSlots } from './actorTraining.js'
 import { assignConstructionBuilder, unassignConstructionBuilder } from './constructionBuilders.js'
@@ -3284,6 +3285,9 @@ export function applyActions(state: GameState, actions: Action[]): GameState {
         break
       case 'editLotRoute':
         next = editLotRoute(next, action, action.expectedCost)
+        break
+      case 'walkToWork':
+        next = walkToWork(next, action)
         break
       case 'authorNamedPart':
       case 'chooseNamedPart':

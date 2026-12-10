@@ -1,3 +1,4 @@
+import { settleStaffWalks } from './staffCommutes.js'
 import { workNamedParts, releaseNamedParts } from './namedParts.js'
 import { advanceActorTraining } from './actorTraining.js'
 import { advanceTalentSubmissions } from './talentSubmissions.js'
@@ -1371,7 +1372,7 @@ export function tick(state: GameState, options?: TickOptions): GameState {
   const settled = advanceCastingOutreach(freezeCampaignLegacyWeek(advanceStudioClosureWeek(advanceCorporateConditionWeek(recordPowerRankingQuarter(
     advanceLifecycleSettlement(advanceTalentMarketWeek(advancePromisesWeek(advanceLifecycleIntent(withRights, birthdays)))))),
     { deferPlayerClosure: options?.deferPlayerClosure === true })))
-  return advanceTalentSubmissions(settled)
+  return settleStaffWalks(state, advanceTalentSubmissions(settled))
 }
 
 /**

@@ -98,10 +98,10 @@ describe('canonical Unity bridge schema', () => {
     assertEveryObjectIsClosed(BRIDGE_SCHEMA)
     expect(BRIDGE_SCHEMA['x-project-studio']).toMatchObject({
       protocolVersion: 4,
-      projectionVersion: 89,
+      projectionVersion: 90,
       transport: 'http-json-localhost',
     })
-    expect(BRIDGE_SCHEMA.$id).toBe('urn:project-studio:bridge:protocol-4:projection-89')
+    expect(BRIDGE_SCHEMA.$id).toBe('urn:project-studio:bridge:protocol-4:projection-90')
   })
 
   it('projects a real authoritative snapshot to the exact Unity DTO and validates the full envelope', () => {
@@ -309,11 +309,12 @@ describe('canonical Unity bridge schema', () => {
       development: BRIDGE_SCHEMA.$defs.StudioDevelopmentProjection.properties as Record<string, unknown>,
       casting: BRIDGE_SCHEMA.$defs.StudioCastingProjection.properties as Record<string, unknown>,
     }
-    // Land acquisition is a revision-bound addition to construction, beyond the legacy broad lot snapshot.
-    const { landOffers, ownedLandRects, roadwork, ...legacyConstruction } = ownership.construction!
+    // The construction projection also owns land, road edits, and the routes of assigned employees.
+    const { landOffers, ownedLandRects, roadwork, staffCommutes, ...legacyConstruction } = ownership.construction!
     expect(landOffers).toBeDefined()
     expect(ownedLandRects).toBeDefined()
     expect(roadwork).toBeDefined()
+    expect(staffCommutes).toBeDefined()
     ownership.construction = legacyConstruction
     const fields = Object.values(ownership).flatMap((properties) => Object.keys(properties))
     const legacyFields = Object.keys(StudioLotSnapshotSchema.properties as Record<string, unknown>)
@@ -363,7 +364,7 @@ describe('canonical Unity bridge schema', () => {
     expect(() => parseWireValue(definition, int32Overflow)).toThrow(/<= 2147483647/)
 
     const oldProjection = { ...clone(envelope), snapshotVersion: 24 }
-    expect(PROJECTION_VERSION).toBe(89)
+    expect(PROJECTION_VERSION).toBe(90)
     expect(() => parseWireValue(definition, oldProjection)).toThrow(`expected literal ${PROJECTION_VERSION}`)
 
     const missingSection = clone(envelope)

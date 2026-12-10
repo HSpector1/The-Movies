@@ -1034,6 +1034,7 @@ describe('prior protocol-4 acceptance boundary pins', () => {
       'sha256:0285e92f32c27cd2960df802b3f7ea156a15372f05001ad1f4964c2f25db55b5',
       'sha256:0474ceafd6c148f329fe99eac328c79ed0b0caf906e0f7442b7f3cf0fe40cb4f',
       'sha256:0b12594dfa16eb25f247bcc26661ab67d3c6d5c689782895be7db6a5ce26201a', // M7 outgoing projection 72, captured at 35886986d
+      'sha256:118bb59b60a3d1abbe7bf8fd63d50b1b07b667139b710505d247026cad1146ba', // Named screenplay parts, outgoing projection 89.
       // Actual published outgoing58 remains supported beneath current62.
       'sha256:13b7933fdd1e3dc9851dd08630e46efd43e70227f5e0c6f6cf130d885752ab74',
       'sha256:15033cf9ca43be65abcb25fc6f910f9487ac23056090126ec7d3e2353f6ce587',
@@ -2164,7 +2165,7 @@ it('preserves the signed historical prospect and the separate named pre-hire stu
     expect(after.savedSaveJson).toBe(before.savedSaveJson)
     expect(after.journal).toEqual([])
     const restored = BridgeSession.fromRuntimeCheckpoint(decoded)
-    expect(restored.snapshot().snapshotVersion).toBe(89)
+    expect(restored.snapshot().snapshotVersion).toBe(90)
     const state = restored.gameState
     expect(state.studio.cash).toBe(hired ? 19_980_204 : 20_000_000)
     expect(state.contracts.filter(row => row.talentId === talentId)).toHaveLength(hired ? 1 : 0)
@@ -2194,7 +2195,7 @@ it('recovers the Mac 87 delivered TV performance and its separate named pre-deli
     expect(decoded.checkpoint).toMatchObject({ schemaId: SCHEMA_ID, currentSaveJson: before.currentSaveJson,
       savedSaveJson: before.savedSaveJson, journal: [] })
     const restored = BridgeSession.fromRuntimeCheckpoint(decoded)
-    expect(restored.snapshot().snapshotVersion).toBe(89)
+    expect(restored.snapshot().snapshotVersion).toBe(90)
     expect(restored.gameState.market.tick).toBe(delivered ? 6301 : 6300)
     const pilot = restored.gameState.television!.seasons[0]!
     expect(pilot).toMatchObject({ seasonId: 'tv-season-3', status: delivered ? 'delivered' : 'live' })
@@ -2238,7 +2239,7 @@ it('upgrades the paid Mac 88 course and its separate earlier named print without
     expect(original.journal).toHaveLength(worked ? 4 : 0)
     expect(upgraded.checkpoint).toMatchObject({ schemaId: SCHEMA_ID, currentSaveJson: original.currentSaveJson, savedSaveJson: original.savedSaveJson, journal: [] })
     const restored = BridgeSession.fromRuntimeCheckpoint(upgraded)
-    expect(restored.snapshot().snapshotVersion).toBe(89)
+    expect(restored.snapshot().snapshotVersion).toBe(90)
     expect(restored.gameState.market.tick).toBe(worked ? 6297 : 6295)
     expect(restored.gameState.ledger.filter(row => row.kind === 'actorTraining').map(row => row.amount)).toEqual(worked ? [-4_000] : [])
     expect(restored.gameState.actorTraining ?? []).toMatchObject(worked
@@ -2255,4 +2256,54 @@ it('upgrades the paid Mac 88 course and its separate earlier named print without
   const reopened = BridgeSession.fromSaveJson(session.exportSaveJson())
   expect(reopened.gameState.namedParts).toMatchObject([{ ...draft, decision: null, bookings: [] }])
   expect(reopened.gameState.actorTraining).toMatchObject([{ talentId: 'intake-120-comedy', status: 'active', workedWeeks: 2 }])
+})
+
+it('keeps the paid Mac 89 performance separate from its earlier named print and lets a Builder walk in the restored studio', async () => {
+  const fixture = new URL('./fixtures/bridge/genuine-projection89-runtime/outgoing89.library.json.gz', import.meta.url)
+  const raw = gunzipSync(readFileSync(fixture)).toString('utf8')
+  expect(sha256(raw)).toBe('e0edef0b2c52733804e6223570b7fd855766a19be2587d1d577eaf2cf451c4cc')
+  const limits = DEFAULT_BRIDGE_RUNTIME_CHECKPOINT_LIMITS
+  const source = decodeCampaignStorage(JSON.parse(raw), limits.maxCheckpointBytes, CAMPAIGN_LIBRARY_MAX_RECORDS) as CampaignLibrary
+  const { library, session, changed } = loadCampaignLibrary(raw, limits)
+  expect(changed).toBe(true)
+  expect(campaignDirty(library, session)).toBe(true)
+  expect(library.receipts).toEqual(source.receipts)
+  expect(library.records[0]!.label).toBe('The named character')
+  for (const [originalJson, convertedJson, performed] of [
+    [source.records[0]!.checkpointJson, library.records[0]!.checkpointJson, false],
+    [source.workingCheckpointJson, library.workingCheckpointJson, true],
+  ] as const) {
+    const before = JSON.parse(originalJson) as BridgeRuntimeCheckpointV1
+    const converted = decodeBridgeRuntimeCheckpoint(convertedJson, limits)
+    expect(before.schemaId).toBe('sha256:118bb59b60a3d1abbe7bf8fd63d50b1b07b667139b710505d247026cad1146ba')
+    expect(before.journal).toHaveLength(performed ? 11 : 0)
+    expect(converted.checkpoint).toMatchObject({ schemaId: SCHEMA_ID, currentSaveJson: before.currentSaveJson, savedSaveJson: before.savedSaveJson, journal: [] })
+    const state = BridgeSession.fromRuntimeCheckpoint(converted).gameState
+    expect(state.market.tick).toBe(performed ? 6 : 1)
+    expect(state.studio.cash).toBe(performed ? 14565738 : 19729739)
+    expect(state.staffPositions).toBeUndefined()
+    expect(state.namedParts ?? []).toMatchObject(performed ? [{ characterName: 'Mara Vale', bookings: [{ status: 'performed', talentId: 'intake-0-comedy', workWeek: 5, fee: 15155, credit: null }] }] : [])
+  }
+  const { applyActions, makeSave } = await import('../src/core/index.js')
+  const { landOffers } = await import('../src/core/landMarket.js')
+  const { staffCommutes } = await import('../src/core/staffCommutes.js')
+  const { connectEastYard } = await import('./helpers/staff-walks.js')
+  const east = landOffers(session.gameState).find(row => row.label === 'East Yard')!
+  const talentId = 'lot-builder-01'
+  const studio = connectEastYard(applyActions(session.gameState, [
+    { kind: 'purchaseLandParcel', parcelId: east.parcelId, expectedPrice: east.price },
+    { kind: 'signContract', talentId, termWeeks: 52 },
+    { kind: 'placeFacility', placement: { blueprintId: 'research-laboratory', origin: { gx: east.rect.x0, gy: east.rect.y0 } } },
+    { kind: 'assignConstructionBuilder', placementId: 1, talentId },
+  ]))
+  const route = staffCommutes(studio).find(person => person.talentId === talentId)!.route
+  const current = BridgeSession.fromSaveJson(exportSave(makeSave(studio)))
+  const envelope = { protocolVersion: PROTOCOL_VERSION, schemaId: SCHEMA_ID, sessionId: current.sessionId, expectedStateRevision: current.stateRevision }
+  const review = current.quote({ ...envelope, commandId: 'walk-after-named-film-call', type: 'quoteStaffWalk', draft: { talentId, from: route[0]!, to: route[1]! } })
+  if (!review.accepted) throw new Error('The restored studio should be able to review its first walking step.')
+  expect(review.quote).toMatchObject({ kind: 'walkToWork', ok: true })
+  expect(current.command({ ...envelope, commandId: 'confirm-after-named-film-call', type: 'submitIntent', payload: { intentId: review.quote.intentId } }).accepted).toBe(true)
+  const reopened = BridgeSession.fromSaveJson(current.exportSaveJson()).gameState
+  expect(staffCommutes(reopened).find(worker => worker.talentId === talentId)?.current).toEqual(route[1])
+  expect(reopened.namedParts).toEqual(session.gameState.namedParts)
 })

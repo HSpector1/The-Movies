@@ -1,3 +1,4 @@
+import { staffCommutes } from '../../../src/core/staffCommutes.js'
 import type { TalentSubmissionAction } from '../../../src/core/talentSubmissions.ts'
 export { talentSubmissionsBoard, type TalentSubmissionAction } from '../../../src/core/talentSubmissions.ts'
 import type { OutreachAction } from '../../../src/core/castingOutreach.ts'
@@ -7536,6 +7537,7 @@ export function studioLotSnapshot(state: GameState): StudioLotSnapshotWithJourne
   // Presence on the Lot V1: the engine's own decomposition of this week, joined to
   // the Calendar for its three display strings. Pure and cheap; computed once here,
   // with the rest of the snapshot, so canvas and DOM read one identical answer.
+  const commutes = staffCommutes(state)
   const presence = lotPresenceProjection(state, calendar)
   // Studio Week Theater V1 (C2a-M5, §4.2): what the PLANT is doing this week,
   // computed beside presence and from the same state, so the people and the work
@@ -8223,6 +8225,7 @@ export function studioLotSnapshot(state: GameState): StudioLotSnapshotWithJourne
     annexWork,
     placement: placementProjection,
     property: propertyProjection,
+    ...(commutes.length ? { staffCommutes: commutes } : {}),
     ...(presence === undefined ? {} : { presence }),
     ...(weekTheater === undefined ? {} : { weekTheater }),
     // Emitted in managed mode only: legacy operations hold no facilities to derive

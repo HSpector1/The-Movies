@@ -1677,7 +1677,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 89,
+          "const": 90,
           "type": "integer"
         },
         "stateDigest": {
@@ -1794,7 +1794,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 89,
+          "const": 90,
           "type": "integer"
         },
         "stateDigest": {
@@ -1909,6 +1909,7 @@
             "dismissTalentSubmission",
             "closeCrossoverContact",
             "purchaseLandParcel",
+            "walkToWork",
             "editLotRoute",
             "authorNamedPart",
             "chooseNamedPart",
@@ -2049,6 +2050,9 @@
         },
         {
           "$ref": "#/$defs/StudioQuoteCancelActorTrainingRequest"
+        },
+        {
+          "$ref": "#/$defs/StudioQuoteStaffWalkRequest"
         },
         {
           "$ref": "#/$defs/StudioQuoteLotRoadworkRequest"
@@ -2422,7 +2426,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 89,
+          "const": 90,
           "type": "integer"
         },
         "stateDigest": {
@@ -2501,7 +2505,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 89,
+          "const": 90,
           "type": "integer"
         },
         "stateDigest": {
@@ -2845,7 +2849,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 89,
+          "const": 90,
           "type": "integer"
         },
         "stateDigest": {
@@ -5123,6 +5127,12 @@
         },
         "roadwork": {
           "$ref": "#/$defs/StudioLotRoadworkBoard"
+        },
+        "staffCommutes": {
+          "items": {
+            "$ref": "#/$defs/StudioStaffCommute"
+          },
+          "type": "array"
         }
       },
       "required": [
@@ -21735,6 +21745,9 @@
           "$ref": "#/$defs/StudioActorTrainingQuote"
         },
         {
+          "$ref": "#/$defs/StudioStaffWalkQuote"
+        },
+        {
           "$ref": "#/$defs/StudioLotRoadworkQuote"
         },
         {
@@ -21790,6 +21803,50 @@
         }
       ],
       "x-csharp-name": "StudioQuoteSnapshot"
+    },
+    "StudioQuoteStaffWalkRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "commandId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "draft": {
+          "$ref": "#/$defs/StudioStaffWalkDraft"
+        },
+        "expectedStateRevision": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "protocolVersion": {
+          "const": 4,
+          "type": "integer"
+        },
+        "schemaId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sessionId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": {
+          "const": "quoteStaffWalk",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "draft",
+        "expectedStateRevision",
+        "protocolVersion",
+        "schemaId",
+        "sessionId",
+        "type"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioQuoteStaffWalkRequest"
     },
     "StudioQuoteTalentRecommendationRequest": {
       "additionalProperties": false,
@@ -24840,6 +24897,116 @@
       "type": "object",
       "x-csharp-name": "StudioSetupRecipeAction"
     },
+    "StudioStaffCommute": {
+      "additionalProperties": false,
+      "properties": {
+        "assignmentId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "assignmentKind": {
+          "enum": [
+            "construction",
+            "research",
+            "writing",
+            "production",
+            "training"
+          ],
+          "type": "string"
+        },
+        "current": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StudioGridCellSnapshot"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "destination": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StudioGridCellSnapshot"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "facilityId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "facilityLabel": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "job": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "lastWalk": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StudioStaffWalkRecord"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "route": {
+          "items": {
+            "$ref": "#/$defs/StudioGridCellSnapshot"
+          },
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "walking",
+            "arrived",
+            "blocked"
+          ],
+          "type": "string"
+        },
+        "talentId": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "assignmentId",
+        "assignmentKind",
+        "current",
+        "destination",
+        "facilityId",
+        "facilityLabel",
+        "job",
+        "lastWalk",
+        "name",
+        "reason",
+        "route",
+        "status",
+        "talentId"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioStaffCommute"
+    },
     "StudioStaffScoutingSnapshot": {
       "additionalProperties": false,
       "properties": {
@@ -24912,6 +25079,205 @@
       ],
       "type": "object",
       "x-csharp-name": "StudioStaffScoutingSnapshot"
+    },
+    "StudioStaffWalkDraft": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/StudioGridCellSnapshot"
+        },
+        "talentId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "to": {
+          "$ref": "#/$defs/StudioGridCellSnapshot"
+        }
+      },
+      "required": [
+        "from",
+        "talentId",
+        "to"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioStaffWalkDraft"
+    },
+    "StudioStaffWalkQuote": {
+      "additionalProperties": false,
+      "properties": {
+        "assignmentId": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "commitLabel": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "destination": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StudioGridCellSnapshot"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "draft": {
+          "$ref": "#/$defs/StudioStaffWalkDraft"
+        },
+        "facilityId": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "facilityLabel": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "intentId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "job": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kind": {
+          "const": "walkToWork",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "path": {
+          "items": {
+            "$ref": "#/$defs/StudioGridCellSnapshot"
+          },
+          "type": "array"
+        },
+        "queueNote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "queues": {
+          "type": "boolean"
+        },
+        "refusalReason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "startsNow": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "assignmentId",
+        "commitLabel",
+        "destination",
+        "draft",
+        "facilityId",
+        "facilityLabel",
+        "intentId",
+        "job",
+        "kind",
+        "name",
+        "ok",
+        "path",
+        "queueNote",
+        "queues",
+        "refusalReason",
+        "startsNow"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioStaffWalkQuote"
+    },
+    "StudioStaffWalkRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "assignmentId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "facilityId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "from": {
+          "$ref": "#/$defs/StudioGridCellSnapshot"
+        },
+        "path": {
+          "items": {
+            "$ref": "#/$defs/StudioGridCellSnapshot"
+          },
+          "type": "array"
+        },
+        "to": {
+          "$ref": "#/$defs/StudioGridCellSnapshot"
+        },
+        "week": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "assignmentId",
+        "facilityId",
+        "from",
+        "path",
+        "to",
+        "week"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioStaffWalkRecord"
     },
     "StudioStageLogisticsCueSnapshot": {
       "additionalProperties": false,
@@ -28326,7 +28692,7 @@
       "x-csharp-name": "StudioWrapReceiptSnapshot"
     }
   },
-  "$id": "urn:project-studio:bridge:protocol-4:projection-89",
+  "$id": "urn:project-studio:bridge:protocol-4:projection-90",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Canonical wire contract owned by the authoritative TypeScript runtime.",
   "oneOf": [
@@ -28385,7 +28751,7 @@
   "title": "Project Studio TypeScript to Unity Bridge",
   "x-project-studio": {
     "contractId": "project-studio-current-game-unity-bridge",
-    "projectionVersion": 89,
+    "projectionVersion": 90,
     "protocolVersion": 4,
     "routes": {
       "campaignExport": "GET /campaigns/export",

@@ -331,7 +331,7 @@ export const PROTOCOL_VERSION = 4 as const
 // T03 publishes programmable lighting cues and the public research requirements for every technology.
 // Projection 82 adds outside pilot offers, pilot and first-season quotes, and distinct television credits.
 // 88 adds the paid adult actor training board and quote-bound start and cancel actions.
-export const PROJECTION_VERSION = 89 as const
+export const PROJECTION_VERSION = 90 as const
 
 const nonEmptyText = () => text({ minLength: 1 })
 const nonNegativeInteger = () => integer({ minimum: 0 })
@@ -2181,6 +2181,32 @@ const StudioActorTrainingBoard = object('StudioActorTrainingBoard', {
   courses: array(reference('StudioActorTrainingCourse', StudioActorTrainingCourse)),
 })
 
+const staffAssignmentKind = () => enumeration(['construction', 'research', 'writing', 'production', 'training'])
+const walkCell = () => reference('StudioGridCellSnapshot', StudioGridCellSnapshot)
+const StudioStaffWalkDraft = object('StudioStaffWalkDraft', {
+  talentId: nonEmptyText(), from: walkCell(), to: walkCell(),
+})
+const StudioStaffWalkRecord = object('StudioStaffWalkRecord', {
+  week: nonNegativeInteger(), from: walkCell(), to: walkCell(), path: array(walkCell()),
+  assignmentId: nonEmptyText(), facilityId: nonEmptyText(),
+})
+const StudioStaffCommute = object('StudioStaffCommute', {
+  talentId: nonEmptyText(), name: nonEmptyText(), job: nonEmptyText(), assignmentKind: staffAssignmentKind(), assignmentId: nonEmptyText(),
+  facilityId: nonEmptyText(), facilityLabel: nonEmptyText(), current: nullable(walkCell()), destination: nullable(walkCell()),
+  route: array(walkCell()), status: enumeration(['walking', 'arrived', 'blocked']), reason: nullable(text()),
+  lastWalk: nullable(reference('StudioStaffWalkRecord', StudioStaffWalkRecord)),
+})
+const StudioQuoteStaffWalkRequest = object('StudioQuoteStaffWalkRequest', {
+  protocolVersion: literal(PROTOCOL_VERSION), schemaId: nonEmptyText(), sessionId: nonEmptyText(), commandId: nonEmptyText(),
+  expectedStateRevision: nonNegativeInteger(), type: literal('quoteStaffWalk'), draft: reference('StudioStaffWalkDraft', StudioStaffWalkDraft),
+})
+const StudioStaffWalkQuote = object('StudioStaffWalkQuote', {
+  intentId: nonEmptyText(), kind: literal('walkToWork'), commitLabel: nonEmptyText(), startsNow: bool(), queues: bool(),
+  queueNote: nullable(text()), ok: bool(), refusalReason: nullable(text()), draft: reference('StudioStaffWalkDraft', StudioStaffWalkDraft),
+  name: nullable(text()), job: nullable(text()), assignmentId: nullable(nonEmptyText()), facilityId: nullable(nonEmptyText()),
+  facilityLabel: nullable(text()), destination: nullable(walkCell()), path: array(walkCell()),
+})
+
 const StudioLotRoadworkDraft = object('StudioLotRoadworkDraft', {
   surface: enumeration(['road', 'path', 'clear']), from: reference('StudioGridCellSnapshot', StudioGridCellSnapshot),
   to: reference('StudioGridCellSnapshot', StudioGridCellSnapshot),
@@ -2297,6 +2323,7 @@ const StudioBridgeQuoteRequest = union('StudioBridgeQuoteRequest', [
   reference('StudioQuoteChooseNamedPartRequest', StudioQuoteChooseNamedPartRequest),
   reference('StudioQuoteActorTrainingRequest', StudioQuoteActorTrainingRequest),
   reference('StudioQuoteCancelActorTrainingRequest', StudioQuoteCancelActorTrainingRequest),
+  reference('StudioQuoteStaffWalkRequest', StudioQuoteStaffWalkRequest),
   reference('StudioQuoteLotRoadworkRequest', StudioQuoteLotRoadworkRequest),
   reference('StudioQuoteTalentRecommendationRequest', StudioQuoteTalentRecommendationRequest),
   reference('StudioQuoteDismissSubmissionRequest', StudioQuoteDismissSubmissionRequest),
@@ -2819,6 +2846,7 @@ const StudioRightsOfferQuoteSnapshot = object('StudioRightsOfferQuoteSnapshot', 
 const StudioQuoteSnapshot = union('StudioQuoteSnapshot', [
   reference('StudioNamedPartQuote', StudioNamedPartQuote),
   reference('StudioActorTrainingQuote', StudioActorTrainingQuote),
+  reference('StudioStaffWalkQuote', StudioStaffWalkQuote),
   reference('StudioLotRoadworkQuote', StudioLotRoadworkQuote),
   reference('StudioTalentSubmissionQuote', StudioTalentSubmissionQuote),
   reference('StudioCrossoverOutreachQuote', StudioCrossoverOutreachQuote),
@@ -3646,6 +3674,7 @@ const StudioLotRoadworkBoard = object('StudioLotRoadworkBoard', {
 export const StudioConstructionProjectionSchema = object('StudioConstructionProjection', {
   placement: studioLotSnapshotProperties.placement,
   landOffers: array(reference('StudioLandOfferSnapshot', StudioLandOfferSnapshot)),
+  staffCommutes: optional(array(reference('StudioStaffCommute', StudioStaffCommute))),
   roadwork: optional(reference('StudioLotRoadworkBoard', StudioLotRoadworkBoard)),
   ownedLandRects: array(reference('StudioGridRectSnapshot', StudioGridRectSnapshot)),
 })
@@ -4341,6 +4370,7 @@ const definitions = {
   StudioLoanDraftPayload,
   StudioQuoteLoanRequest,
   StudioLoanQuoteSnapshot,
+  StudioStaffWalkDraft, StudioStaffWalkRecord, StudioStaffCommute, StudioQuoteStaffWalkRequest, StudioStaffWalkQuote,
   StudioLotRoadworkDraft, StudioQuoteLotRoadworkRequest, StudioLotAccessChange, StudioLotRoadworkQuote, StudioLotWorksiteAccess, StudioLotRoadworkBoard,
   StudioRecommendationBriefDraft, StudioDismissSubmissionDraft, StudioQuoteTalentRecommendationRequest, StudioQuoteDismissSubmissionRequest,
   StudioTalentSubmissionQuote, StudioTalentSubmission, StudioTalentRecommendation, StudioAvailableRecommendationBrief, StudioTalentSubmissionsBoard,
@@ -4712,6 +4742,8 @@ export type BridgeQuoteCancelActorTrainingRequest = InferSchema<typeof StudioQuo
 export type BridgeLotRoadworkDraft = InferSchema<typeof StudioLotRoadworkDraft>
 export type BridgeQuoteLotRoadworkRequest = InferSchema<typeof StudioQuoteLotRoadworkRequest>
 export type BridgeLotRoadworkQuote = InferSchema<typeof StudioLotRoadworkQuote>
+export type BridgeQuoteStaffWalkRequest = InferSchema<typeof StudioQuoteStaffWalkRequest>
+export type BridgeStaffWalkQuote = InferSchema<typeof StudioStaffWalkQuote>
 export type BridgeLotRoadworkBoard = InferSchema<typeof StudioLotRoadworkBoard>
 export type BridgeTalentSubmissionsBoard = InferSchema<typeof StudioTalentSubmissionsBoard>
 export type BridgeTalentSubmissionQuote = InferSchema<typeof StudioTalentSubmissionQuote>

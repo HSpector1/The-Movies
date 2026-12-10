@@ -1206,6 +1206,7 @@ type StudioLotSnapshotBase = {
    * `propertyOf(state)` fallback uses.
    */
   property?: LotPropertyProjection
+  staffCommutes?: import('../../../../src/core/staffCommutes.ts').StaffCommute[]
   /**
    * Presence on the Lot V1 truth. Optional ONLY so the older hand-authored
    * presentation fixtures stay source-compatible; `studioLotSnapshot()` always emits
