@@ -16,3 +16,22 @@ A studio with $230.87 million in earned capital and two staffed teams opened *Th
 In week 6299 the studio called each director to their assigned stage and scheduled each take. At release it authorized each film separately. The saved week-6304 studio had $221,797,691.31. A fresh Mac process reopened each actor’s career with a different named lead credit. Chrome reopened both released titles and each separate film chronicle, with Carole and Vera in their signed roles. Each client used its own reviewed production budgets. [Mac second shooting call](two-pictures-stage-12-mac.png) · [Carole’s credit](two-pictures-carole-credit-mac.png) · [Vera’s credit](two-pictures-vera-credit-mac.png) · [Chrome releases](two-pictures-released-chrome.png)
 
 The lot showed both crews at work. In Chrome, selecting each shooting group opened the matching director, stage and shoot controls. A separate studio started two films with a third queued. One press ran at least twelve weeks, opened the scenery shop, admitted the waiting picture and paused automatically when cash went negative. On Mac, six uninterrupted weeks at the fastest speed took a median 5.08 seconds apiece. Pictures → Find also kept the active search usable when changing between full titles, fragments and a search with no matches. [Both shooting crews in Chrome](two-pictures-shoot-chrome.png) · [Queue and cash-pause regression](../../ui/e2e/c2a-m5-living-turn-v1.spec.ts)
+
+## When both pictures need a background actor
+
+The Production Board opens background casting when a film reaches shooting. A contracted actor with 20 Star Power or less can take one available day call. Each call costs $250 on top of regular payroll. Review the other picture’s casting list before booking. In the browser, a booked actor stays listed with the reason. On Mac, the Background casting desk offers the remaining eligible people.
+
+In the 2041 studio above, Gary Vance was the only available background performer when both pictures reached shooting in week 6299. Casting him in *The Iron Insurgent* disabled his entry on *The Wayward Cartel*. The studio signed Loretta Cabral, a 24-year-old free agent, to a 52-week contract for the second film.
+
+| Cost in the shoot week | Amount |
+| --- | ---: |
+| Gary’s background call on *The Iron Insurgent* | $250 |
+| Loretta’s signing bonus | $52,164 |
+| Loretta’s background call on *The Wayward Cartel* | $250 |
+| Additional weekly payroll for Loretta’s $289,800 annual salary | $5,573 |
+
+Each production scheduled its director and completed the take on its own soundstage. At release in week 6303 Gary retained a horror credit and Loretta retained a comedy credit. Both acting ratings held steady while each gained experience in the film’s genre. The same studio running both shoots without the extra hire paid $65,583 in weekly payroll. With Loretta on the roster it paid $71,156.
+
+The Mac studio signed Loretta for two years instead. Its offer was $268,333 a year, with a $48,300 signing bonus. Weekly payroll rose to $70,743. Her shooting call also cost $250. After reopening the named studio, each actor’s Career showed the matching picture, the background role and the 2041 release date. [Loretta’s one-year contract in Chrome](two-extra-calls-contract-chrome.png) · [Loretta’s released film credit on Mac](two-extra-calls-credit-mac.png)
+
+Run `npm run proof:two-extra-calls` from the repository root to repeat both branches from the archived playable campaign and verify the saved credits. [Reproducible playthrough](../../scripts/prove-two-extra-calls.ts)

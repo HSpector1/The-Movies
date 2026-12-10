@@ -1,3 +1,5 @@
+import { StarTitle, StarBreakthroughLine } from './StarRecognition.tsx'
+import type { StarBreakthrough } from '../../../src/core/starRecognition.ts'
 import type { NamedPartCredit } from '../engine/namedParts.ts'
 // ── D-14 Phase 2 — the ONE reusable Talent Profile (drawer) ───────────────────
 //
@@ -23,7 +25,7 @@ import type { BackgroundCredit } from '../engine/adapter.ts'
 
 export function TalentProfileDrawer({
   profile,
-  history,
+  history, breakthrough = null,
   preV5Credits,
   backgroundCredits = [],
   namedParts = [],
@@ -32,6 +34,7 @@ export function TalentProfileDrawer({
   onClose,
 }: {
   profile: TalentProfile
+  breakthrough?: StarBreakthrough | null
   history: CareerImpactRow[]
   trainingCourses?: ReturnType<typeof actorTrainingCourses>
   namedParts?: NamedPartCredit[]
@@ -126,7 +129,7 @@ export function TalentProfileDrawer({
         <div className="drawer-head">
           <div>
             <strong id="talent-profile-name" data-testid="talent-profile-name">
-              {profile.name}
+              {profile.name} <StarTitle fame={profile.fame} />
             </strong>
             <div className="hint" data-testid="talent-profile-identity">
               {staffJobTitle(profile)} · {primary?.label ?? ''}
@@ -137,6 +140,7 @@ export function TalentProfileDrawer({
           </button>
         </div>
 
+        <StarBreakthroughLine breakthrough={breakthrough} />
         {profile.scouting?.biography && <p className="card">{profile.scouting.biography}</p>}
 
         {/* Overview — the distinct axes a player must be able to tell apart. */}

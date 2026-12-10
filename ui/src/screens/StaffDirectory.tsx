@@ -1,7 +1,7 @@
 // Shared comparison columns and controls for the studio roster and hiring market.
 import { useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
-import { GENRE_ORDER, offerObligation, staffJobTitle, STAFF_JOB_TITLES, type EmploymentCard } from '../engine/adapter.ts'
+import { GENRE_ORDER, offerObligation, starTitle, staffJobTitle, STAFF_JOB_TITLES, type EmploymentCard } from '../engine/adapter.ts'
 import { genreLabel } from '../content.ts'
 import type { EmployeeDevelopment } from '../engine/adapter.ts'
 import { ageYears, moneyExact, starPower } from '../format.ts'
@@ -102,16 +102,17 @@ export function useStaffDirectory(kind: 'roster' | 'market', initialJob: JobFilt
   const [search, setSearch] = useState('')
   const [maxAge, setMaxAge] = useState('')
   const [minStar, setMinStar] = useState('')
+  const [starsOnly, setStarsOnly] = useState(false)
   const [sort, setSort] = useState<SortKey>(kind === 'roster' ? 'name' : 'ovr')
   const [ascending, setAscending] = useState(kind === 'roster')
   const listId = kind === 'roster' ? 'roster' : 'hiring'
 
   const names = search.toLowerCase().split(',').map(name => name.trim()).filter(Boolean)
-  function list(cards: EmploymentCard[], listKind: ListKind = kind) {
-    const filtered = cards.filter(({ profile }) =>
+  function list(cards: EmploymentCard[], listKind: ListKind = kind, applyFilters = true) {
+    const filtered = !applyFilters ? [...cards] : cards.filter(({ profile }) =>
       (!names.length || names.some(name => profile.name.toLowerCase().includes(name))) &&
       (job === 'all' || staffJobTitle(profile) === job) && (!maxAge || Math.floor(profile.age) <= Number(maxAge)) &&
-      (!minStar || Math.round(profile.fame) >= Number(minStar)))
+      (!minStar || Math.round(profile.fame) >= Number(minStar)) && (!starsOnly || starTitle(profile.fame) === 'Star'))
     return filtered.sort((a, b) => {
       const av = sortValue(a, sort, listKind, scoutColumns, development, assignment)
       const bv = sortValue(b, sort, listKind, scoutColumns, development, assignment)
@@ -149,6 +150,7 @@ export function useStaffDirectory(kind: 'roster' | 'market', initialJob: JobFilt
       <label>Min star power
         <input type="number" min={0} max={100} placeholder="Any" value={minStar} onChange={(event) => setMinStar(event.target.value)} />
       </label>
+      <label className="row"><input type="checkbox" checked={starsOnly} onChange={event => setStarsOnly(event.target.checked)} /> Stars only</label>
       <label>Sort by
         <select data-testid={listId + '-sort'} value={sort} onChange={(e) => {
           const key = e.target.value as SortKey
@@ -169,8 +171,37 @@ export function useStaffDirectory(kind: 'roster' | 'market', initialJob: JobFilt
     setSearch('')
     setMaxAge('')
     setMinStar('')
+    setStarsOnly(false)
   }
-  return { job, maxAge, minStar, searching: names.length > 0, controls, list, sort, ascending, orderBy, resetFilters }
+  return { job, maxAge, minStar, starsOnly, searching: names.length > 0, controls, list, sort, ascending, orderBy, resetFilters }
+}
+
+/** Picks use current person IDs, so sorting, identical names, and a hire or release are safe. */
+export function useStaffPicks(available: readonly EmploymentCard[]) {
+  const [ids, setIds] = useState<ReadonlySet<string>>(new Set())
+  const [comparing, setComparing] = useState(false)
+  const picked = available.filter(card => ids.has(card.profile.id))
+  const active = comparing && picked.length > 0
+  function checkbox(card: EmploymentCard) {
+    const id = card.profile.id
+    return <input type="checkbox" className="staff-pick" checked={ids.has(id)}
+      aria-label={'Select ' + card.profile.name + ' for comparison'} onChange={event => {
+        const selected = event.target.checked
+        if (!selected && picked.length === 1) setComparing(false)
+        setIds(previous => {
+          const next = new Set(previous)
+          if (selected) next.add(id)
+          else next.delete(id)
+          return next
+        })
+      }} />
+  }
+  const controls = picked.length > 0 && <div className="row staff-pick-actions">
+    <button type="button" aria-pressed={active} onClick={() => setComparing(!active)}>
+      {active ? 'Back to filtered list' : 'Compare selected (' + picked.length + ')'}</button>
+    <button type="button" className="linkish" onClick={() => { setIds(new Set()); setComparing(false) }}>Clear selections</button>
+  </div>
+  return { active, picked, checkbox, controls, browse: () => setComparing(false) }
 }
 
 export function StaffDuties({ card }: { card: EmploymentCard }) {

@@ -155,6 +155,48 @@ describe('HiringMarket — sign a free agent; freelancers shown separately', () 
     expect(visibleNames()).toEqual(quoted.sort((a,b) => b.weeklySalary - a.weeklySalary || a.card.profile.name.localeCompare(b.card.profile.name)).map((q) => q.card.profile.name))
   })
 
+  for (const kind of ['hiring', 'roster'] as const) {
+    it(kind + ' filters Stars by their actual reputation, including the first fraction above 70', () => {
+      const opening = newFoundedGame('staff-directory')
+      const cards = kind === 'hiring' ? hiringMarketCards(opening).filter(c => c.employment.offerOptions.length) : rosterCards(opening)
+      const [at, above] = cards
+      const state = { ...opening, talent: opening.talent.map(person =>
+        person.id === at!.profile.id ? { ...person, fame: 70 } :
+        person.id === above!.profile.id ? { ...person, fame: 70.01 } : person) }
+      render(kind === 'hiring' ? <HiringMarket state={state} onChange={() => {}} onCreate={() => {}} onBack={() => {}} /> :
+        <StudioRoster state={state} onChange={() => {}} onBack={() => {}} />)
+      const filter = screen.getByRole('checkbox', { name: 'Stars only' })
+      fireEvent.click(filter)
+      expect(screen.queryByTestId(kind + '-card-' + at!.profile.id)).toBeNull()
+      expect(screen.getByTestId(kind + '-card-' + above!.profile.id)).toHaveTextContent('Star')
+      fireEvent.click(filter)
+      expect(screen.getByTestId(kind + '-card-' + at!.profile.id)).toBeVisible()
+    })
+
+    it(kind + ' compares selected people across separate searches and restores the previous search', () => {
+      const state = newFoundedGame('staff-directory')
+      const cards = kind === 'hiring' ? hiringMarketCards(state).filter(c => c.employment.offerOptions.length) : rosterCards(state)
+      const [first, second] = cards
+      render(kind === 'hiring' ? <HiringHarness seed="staff-directory" /> : <RosterHarness seed="staff-directory" />)
+      const search = screen.getByLabelText('Find people')
+      for (const card of [first!, second!]) {
+        fireEvent.change(search, { target: { value: card.profile.name } })
+        fireEvent.click(within(screen.getByTestId(kind + '-card-' + card.profile.id)).getByRole('checkbox'))
+      }
+      fireEvent.click(screen.getByRole('button', { name: 'Compare selected (2)' }))
+      const table = screen.getByTestId(kind + '-list')
+      expect(within(table).getAllByRole('rowheader')).toHaveLength(2)
+      fireEvent.click(within(table).getByRole('button', { name: /^Age$/ }))
+      expect(within(table).getAllByRole('rowheader').map(cell => within(cell).getByRole('heading').textContent)).toEqual(
+        [first!, second!].sort((a, b) => a.profile.age - b.profile.age || a.profile.name.localeCompare(b.profile.name)).map(c => c.profile.name))
+      fireEvent.click(screen.getByRole('button', { name: 'Back to filtered list' }))
+      expect(search).toHaveValue(second!.profile.name)
+      expect(screen.queryByTestId(kind + '-card-' + first!.profile.id)).not.toBeInTheDocument()
+      fireEvent.click(screen.getByRole('button', { name: 'Clear selections' }))
+      expect(within(screen.getByTestId(kind + '-card-' + second!.profile.id)).getByRole('checkbox')).not.toBeChecked()
+    })
+  }
+
   it('compares 18-year-old actors by scouted genres, role skills, Looks, estimated potential and work ethic', () => {
     const state = newFoundedGame('staff-directory')
     render(<HiringMarket state={state} onChange={() => {}} onCreate={() => {}} onBack={() => {}} />)

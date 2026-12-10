@@ -1,3 +1,4 @@
+import { StarTitle } from '../components/StarRecognition.tsx'
 // ── Studio Roster (D-11.3 / .7 / .9 / .19) ───────────────────────────────────
 // Manage the contracted roster: review payroll & runway, renew contracts inside
 // their renewal window, and release talent (with the exact termination cost shown
@@ -19,7 +20,7 @@ import {
 import { ageYears, money, moneyExact, starPower } from '../format.ts'
 import { ActorTraining, type TrainingCommand } from './ActorTraining.tsx'
 import { Metric } from '../components/common.tsx'
-import { StaffDuties, scoutingValue, useScoutingColumns, useStaffDirectory, type JobFilter, type ScoutingColumn, type SortKey } from './StaffDirectory.tsx'
+import { StaffDuties, scoutingValue, useScoutingColumns, useStaffDirectory, useStaffPicks, type JobFilter, type ScoutingColumn, type SortKey } from './StaffDirectory.tsx'
 
 import { employeeDevelopment, employeeReleaseReview, noGainOnCreditedWork, type EmployeeDevelopment } from '../engine/adapter.ts'
 
@@ -61,6 +62,7 @@ export function StudioRoster({
   const [assignmentFilter, setAssignmentFilter] = useState('all')
   const scouting = useScoutingColumns(all)
   const directory = useStaffDirectory('roster', initialJob, scouting.columns, development, assignments)
+  const picks = useStaffPicks(all)
   const [noGainOnly, setNoGainOnly] = useState(false)
   const columns: Array<[SortKey, string]> = [
     ['name', 'Name'], ['job', 'Job title'], ['age', 'Age'], ['ovr', 'Rating'],
@@ -82,7 +84,7 @@ export function StudioRoster({
   )
 
   const payroll = payrollSummary(state)
-  const cards = directory.list(all).filter((card) => (!renewalsOnly || card.employment.contract?.renewalOpen) &&
+  const cards = picks.active ? directory.list(picks.picked, 'roster', false) : directory.list(all).filter((card) => (!renewalsOnly || card.employment.contract?.renewalOpen) &&
     (!noGainOnly || noGainOnCreditedWork(development.get(card.profile.id))) &&
     (assignmentFilter === 'all' || assignmentFilter === assignments.get(card.profile.id)?.assignmentKind))
 
@@ -167,6 +169,7 @@ export function StudioRoster({
           <h2 ref={headingRef} tabIndex={-1} data-testid="roster-heading">My Studio <span className="staff-count">{cards.length === all.length ? all.length : `${cards.length} of ${all.length}`}</span></h2>
           <div className="row" style={{ gap: 16 }}>
             {directory.controls}
+            {picks.controls}
             <label className="row" style={{ gap: 6 }}>
               <input
                 type="checkbox"
@@ -188,7 +191,7 @@ export function StudioRoster({
           </div>
         </div>
         {scouting.controls}
-        <p className="hint employee-period">Development · weeks {Math.max(0, state.market.tick - 51)}–{state.market.tick} · Primary-role film credits across studios</p>
+        <p className="hint employee-period">Select names to compare employees. Development · weeks {Math.max(0, state.market.tick - 51)}–{state.market.tick} · Primary-role film credits across studios</p>
         {receipt && <p role="status">{receipt}</p>}
 
         {error !== null && (
@@ -214,6 +217,7 @@ export function StudioRoster({
               <RosterCard
                 key={card.profile.id}
                 card={card}
+                pick={picks.checkbox(card)}
                 onTraining={onTraining}
                 assignmentReview={assignments.get(card.profile.id)!}
                 columns={scouting.columns}
@@ -243,7 +247,7 @@ export function StudioRoster({
 // One employee card: identity, all four discipline OVRs, potential, contract terms,
 // termination cost, and renew/release actions.
 function RosterCard({
-  card,
+  card, pick,
   columns,
   showPeak,
   assignmentReview,
@@ -260,6 +264,7 @@ function RosterCard({
 }: {
   onTraining?: TrainingCommand | undefined
   card: EmploymentCard
+  pick: import('react').ReactNode
   columns: readonly ScoutingColumn[]
   showPeak: boolean
   assignmentReview: ReturnType<typeof employeeReleaseReview>
@@ -294,11 +299,12 @@ function RosterCard({
     <tbody className="staff-row" data-testid={`roster-card-${id}`} ref={cardRef} tabIndex={-1}>
       <tr>
         <th scope="row">
-          <h3>{onOpenProfile
+          {pick}<h3>{onOpenProfile
             ? <button type="button" className="linkish" data-testid={`roster-open-profile-${id}`}
                 aria-label={`View ${profile.name}’s profile`} onClick={() => onOpenProfile(id)}>{profile.name}</button>
             : profile.name}</h3>
 
+          <StarTitle fame={profile.fame} />
         </th>
         <td>{staffJobTitle(profile)}</td><td>{ageYears(profile.age)}</td><td>{primary?.ovr ?? '—'}</td>
         <td data-stat="growth" className="employee-growth">{growth}</td>

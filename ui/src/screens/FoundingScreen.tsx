@@ -1,3 +1,4 @@
+import { StarTitle } from '../components/StarRecognition.tsx'
 // ── Founding screen (D-11.2 / D-11.D) ────────────────────────────────────────
 // The player hires an initial roster from the bounded applicant pool (drawing the
 // recruitment fund for signing bonuses, NOT operating cash) and founds the studio once
@@ -465,7 +466,7 @@ function ApplicantCard({
           {row.ovr} · {row.ovrTier}
         </Metric>
         <Metric label="Star power" small>
-          {starPower(row.fame)}
+          {starPower(row.fame)} <StarTitle fame={row.fame} />
         </Metric>
         <Metric label="Age" small>
           {ageYears(row.age)}

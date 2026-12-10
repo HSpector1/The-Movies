@@ -1,3 +1,5 @@
+import { StarTitle, StarBreakthroughLine } from '../components/StarRecognition.tsx'
+import { starRecognition } from '../engine/adapter.ts'
 // ── Talent Hub (Phase 5.1) ───────────────────────────────────────────────────
 // A browsable roster over the studio's talent. Every number shown is a read-only
 // engine SUMMARY (roleOVR / roleTier / temperamentSummary / expectedPotential* /
@@ -150,7 +152,7 @@ function RosterCard({ t, onOpen }: { t: TalentProfile; onOpen: (id: string) => v
     >
       <div className="spread">
         <span className="opt-title">
-          {t.name}
+          {t.name} <StarTitle fame={t.fame} />
           {t.authored && (
             <span className="badge authored" style={{ marginLeft: 8 }}>
               Authored
@@ -315,12 +317,13 @@ function ProfileView({
   profile: TalentProfile
   onBackToRoster: () => void
 }) {
+  const breakthrough = starRecognition(state, profile.id).firstBreakthrough
   return (
     <div className="stack" data-testid="hub-profile" style={{ gap: 16 }}>
       <div className="card stack">
         <div className="spread">
           <h2 style={{ margin: 0 }}>
-            {profile.name}
+            {profile.name} <StarTitle fame={profile.fame} />
             {profile.authored && (
               <span className="badge authored" style={{ marginLeft: 8 }}>
                 Authored
@@ -333,13 +336,15 @@ function ProfileView({
         </div>
 
         <div className="opt-desc mono">
-          Primary {DISCIPLINE_LABEL[profile.primaryDiscipline]} · Age {ageYears(profile.age)} · Fame{' '}
+          Primary {DISCIPLINE_LABEL[profile.primaryDiscipline]} · Age {ageYears(profile.age)} · Star Power{' '}
           {starPower(profile.fame)} · Salary {money(profile.salary)}
           {!profile.available &&
             (profile.assignmentKind === 'script'
               ? ` · ${profile.engagedIn}`
               : ` · Working on ${profile.engagedIn}`)}
         </div>
+
+        <StarBreakthroughLine breakthrough={breakthrough} />
 
         <div className="fact-block stack">
           <div>

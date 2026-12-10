@@ -2247,3 +2247,10 @@ th.num {
 .employee-actions { display: flex; align-items: center; gap: 8px; }
 .employee-actions > button { min-height: 28px; padding: 2px 6px; font-size: 12px; }
 @media (max-width: 800px) { .employee-payroll { gap: 6px 16px; } }
+
+.staff-table input.staff-pick { width: 1rem; height: 1rem; margin: 0 .4rem 0 0; vertical-align: middle; }
+.staff-table input.staff-pick + h3 { display: inline; }
+.staff-pick-actions { gap: .75rem; }
+
+.studio-star-title { display: inline-block; color: #f3cf78; background: #393021; border: 1px solid #947443; border-radius: .25rem; padding: .1rem .35rem; font-size: .72rem; font-weight: 700; white-space: nowrap; vertical-align: middle; }
+.star-milestone { color: var(--accent); }

@@ -1,3 +1,4 @@
+import { starTitle, STAR_POWER_THRESHOLD } from '../../src/core/starRecognition.js'
 // Pure formatting helpers for the UI (no simulation logic; display only).
 
 export function money(n: number): string {
@@ -21,6 +22,8 @@ export function score(n: number, digits = 1): string {
 // authoritative fractional value (sorting/RNG/reception read it); this is presentation
 // only (D-11.A A5). Centralized so no screen re-formats Star Power locally.
 export function starPower(n: number): string {
+  // A newly earned title can sit a fraction above the line while an integer display still reads 70.
+  if (starTitle(n) && Math.round(n) === STAR_POWER_THRESHOLD) return STAR_POWER_THRESHOLD + '+'
   return String(Math.round(n))
 }
 

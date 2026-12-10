@@ -16,7 +16,7 @@ import type { BuyStudioLand } from '../engine/land.ts'
 // canvas cannot expose a reliable accessibility tree. Neither surface owns GameState:
 // they emit identity/intent and the host dispatches only engine-projected commands.
 
-import { prospectArrivalWeeks, talentSubmissionUpdates } from '../engine/adapter.ts'
+import { recentStudioStarBreakthroughs, prospectArrivalWeeks, talentSubmissionUpdates } from '../engine/adapter.ts'
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type {
   ActionOutcome,
@@ -1057,6 +1057,7 @@ export function StudioLotScreen({
   const openRoadwork = () => { if (!worldInputSuspended) setRoadworkOpen(true) }
   const arrivalFrom = Math.max(0, state.market.tick - 3)
   const recentSubmissions = talentSubmissionUpdates(state, arrivalFrom - 1, state.market.tick)
+  const starBreakthroughs = useMemo(() => recentStudioStarBreakthroughs(state), [state])
   const recentArrivals = [...prospectArrivalWeeks(state).values()].filter(week => week >= arrivalFrom && week <= state.market.tick).length
   const advanceFeedback = cadenceFeedback?.kind === 'week'
     ? cadenceFeedback
@@ -8597,6 +8598,11 @@ export function StudioLotScreen({
             onClick={() => { if (!worldInputSuspendedRef.current) onNavigateRef.current({ kind: 'hiring', submissions: true }) }}>
             {recentSubmissions} casting inbox {recentSubmissions === 1 ? 'update' : 'updates'}
           </button>}
+          {starBreakthroughs.map(({ talentId, name, breakthrough }) =>
+            <button key={talentId} type="button" className="ghost star-milestone" disabled={worldInputSuspended || !onOpenTalentProfile}
+              onClick={() => { if (!worldInputSuspendedRef.current) onOpenTalentProfile?.(talentId) }}>
+              <span aria-hidden="true">★ </span>{name} became a Star · {breakthrough.filmTitle}
+            </button>)}
           {recentArrivals > 0 && <button type="button" className="ghost" disabled={worldInputSuspended}
             onPointerDown={containWorldInput} onMouseDown={containWorldInput} onTouchStart={containWorldInput}
             onClick={() => { if (!worldInputSuspendedRef.current) onNavigateRef.current({ kind: 'hiring',

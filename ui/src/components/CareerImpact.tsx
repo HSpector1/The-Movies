@@ -1,3 +1,4 @@
+import { starTitle } from '../engine/adapter.ts'
 // ── D-14 Phase 2 — Career Impact (the canonical development + Star Power view) ─
 //
 // Renders ONLY the frozen TalentCareerEvent records (via filmCareerImpact). It never
@@ -36,6 +37,7 @@ export function CareerImpactCard({ row, heading = 'participant' }: { row: Career
       <div className="ci-head">
         <strong data-testid={`career-impact-name-${key}`}>
           {heading === 'film' ? row.filmTitle : row.name}
+          {!starTitle(row.starPowerBefore) && starTitle(row.starPowerAfter) && <span className="studio-star-title">Became a Star</span>}
         </strong>
         <span className="hint">
           {heading === 'film' ? `Week ${row.releaseWeek} · ` : ''}

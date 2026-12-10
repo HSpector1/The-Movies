@@ -2,7 +2,7 @@
 
 A studio can book a contracted adult actor to practice one of the six acting skills on a working soundstage. The course competes with film rehearsal, shooting and television for the same physical stage slot. An established studio can use its original stages. A bare lot needs to build one.
 
-In **My Studio**, use **Find people** to put the names you want on the same screen. Separate names with commas. Choose **Training** on the actor’s row. Free Agents has the same multi-name comparison, with asking terms in place of employee pay.
+In **My Studio**, tick the people you want to compare and choose **Compare selected**. You can also search for several names separated by commas. Choose **Training** on the actor’s row. Free Agents has the same multi-name comparison, with asking terms in place of employee pay.
 
 ## Booking and cancellation
 
