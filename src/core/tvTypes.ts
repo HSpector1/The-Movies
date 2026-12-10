@@ -27,6 +27,7 @@ export const TV_SECOND_SEASON_RULESET = 'tv-outside-second-season/v1' as const
 export const TV_PITCH_WEEKS = 4
 
 export type TvPilotPitch = {
+  outsideRole?: import('./tvOutsideRole.js').TvOutsideRole
   pitchId: string
   offeredWeek: number
   expiresWeekExclusive: number
@@ -199,6 +200,8 @@ export type TvReceipt = TvReceiptBase & (
   | { kind: 'advancePaid'; amount: number }
   | { kind: 'returnOptionFee'; amount: number; dealId: string }
   | { kind: 'returnRoleFee'; amount: number; dealId: string }
+  | { kind: 'outsideRoleFee'; amount: number; pitchId: string }
+  | { kind: 'outsideRoleDeliveryPayment'; amount: number; pitchId: string }
   | { kind: 'unitCredited'; block: TvWorkBlock; creditedUnits: number; amount: number }
   | { kind: 'blockCompleted'; block: TvWorkBlock }
   | { kind: 'writerReleased'; talentId: string }

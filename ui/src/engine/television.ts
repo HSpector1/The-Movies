@@ -1,3 +1,4 @@
+export { tvOutsideRolePreview } from '../../../src/core/tvOutsideRole.ts'
 // ── P18 browser boundary: commission a limited-series season, read it, cancel it, settle what it owes ──────────
 //
 // A module of the one engine boundary (like continuation.ts). Every value is a core read: the choices and the season
@@ -107,7 +108,7 @@ export { tvCareerCreditsByPerson, tvPracticeLines, type TvCareerCredit } from '.
 export { deliveredTvCreditsByPerson, type DeliveredTvCredit } from '../../../src/core/tvReaders.js'
 
 export { tvPilotPreview, firstTvSeasonPreview, tvPilotOffers, tvPilotPickupLabel }
-export type TvPilotAction = Extract<Parameters<typeof applyActions>[1][number], { kind: 'pitchTvPilot' | 'acceptTvPilot' | 'orderFirstTvSeason' }>
+export type TvPilotAction = Extract<Parameters<typeof applyActions>[1][number], { kind: 'pitchTvPilot' | 'acceptTvPilot' | 'orderFirstTvSeason' | 'acceptTvOutsideRole' | 'declineTvOutsideRole' }>
 export type HandleTvPilotAction = (action: TvPilotAction) => ActionOutcome | undefined
 export const applyTvPilotAction = (state: GameState, action: TvPilotAction): ActionOutcome => run(state, action)
 

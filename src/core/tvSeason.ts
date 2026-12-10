@@ -309,6 +309,14 @@ function deliverTvSeason(worked: TelevisionAdvance, season: TvSeason, boundary: 
   const ledger = [...worked.ledger]
   let cash = worked.cash
   root = earnMilestone(root, season, 'delivery', terms.milestones.delivery - reduction, boundary, week, ledger, (amount) => { cash += amount })
+  const pitch = root.pilotPitches?.find(row => row.pilotSeasonId === season.seasonId)
+  if (pitch?.outsideRole?.status === 'accepted') {
+    const amount = pitch.outsideRole.deliveryPremium
+    const paid = appendTvReceipt(root, { ...base, kind: 'outsideRoleDeliveryPayment', pitchId: pitch.pitchId, amount })
+    root = paid.root
+    ledger.push({ kind: 'tvMilestonePayment', week, amount, note: paid.receiptId })
+    cash += amount
+  }
   root = replaceSeason(root, { ...season, status: 'delivered', deliveredWeek: boundary, work: { ...season.work, stall: null } })
   return { ...worked, television: root, cash, ledger, deliveredSeasonId: season.seasonId }
 }

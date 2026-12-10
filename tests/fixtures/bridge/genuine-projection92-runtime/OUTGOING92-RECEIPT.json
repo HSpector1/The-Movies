@@ -1,0 +1,24 @@
+{
+  "source": "Signed macOS player, 92. After the Last Reel Television was already delivered in the named campaign. The next played week added its first airing and actor survey to the working studio.",
+  "engineCommit": "f12b92b8456ca8283c428014bd26c2e1a4108cbc",
+  "nativeCommit": "4bc997479a45a37462c8bbed9e1d11d10c6975e9",
+  "schemaId": "sha256:c1c7eadbc78fee78b38915dda6e3b2c8bc3206da728bb6115b7313456ccea2ed",
+  "librarySha256": "77d1827fb264ed2c5dd38aaceffb92ef3e9fa4799c91e7c8c74e67c52c04320f",
+  "compressedSha256": "73f8f791bbc5d446669fbb485a877ceabaf06fd8897e04e02f89c4c0fd94fa7f",
+  "working": {
+    "week": 6302,
+    "saveSha": "769b7a08fbe6e6ac10e3bee429258bf333506800ba61253da23918f3973d5135",
+    "journal": 2,
+    "deliveredWeek": 6301,
+    "veraFame": 6,
+    "firstAiringWeek": 6301
+  },
+  "named": {
+    "week": 6301,
+    "saveSha": "4537398689b634e652206aec835fb96b349cc3068352169d38a7dc46435879d8",
+    "journal": 0,
+    "deliveredWeek": 6301,
+    "veraFame": 6,
+    "firstAiringWeek": null
+  }
+}

@@ -635,10 +635,10 @@ describe('CF-08 sound union-to-C# generation', () => {
       // Projection 90 includes employee routes and their signed walk quotes.
       const generated = generateCsharpContract({ schema, protocolVersion: 4, projectionVersion: 59 })
       expect(generated).toContain(
-        '// Schema identity: sha256:c1c7eadbc78fee78b38915dda6e3b2c8bc3206da728bb6115b7313456ccea2ed',
+        '// Schema identity: sha256:a96a5735fc40d62f2c44ae826f664c267fb1f5d0749c556573090230bac5650c',
       )
       expect(schemaIdentity(schema)).toBe(
-        'sha256:c1c7eadbc78fee78b38915dda6e3b2c8bc3206da728bb6115b7313456ccea2ed',
+        'sha256:a96a5735fc40d62f2c44ae826f664c267fb1f5d0749c556573090230bac5650c',
       )
       expect(generated).toContain('public sealed partial class StudioQuoteCastingRequest : StudioBridgeQuoteRequest')
       expect(generated).toContain('public StudioCastingDraftPayload draft;')
@@ -828,9 +828,9 @@ describe('CF-08 sound union-to-C# generation', () => {
         // quote's `instrument` and closed the licence `use` enumeration); measured on the FIX-1 tree by a standalone vite-node run
         // of the same pure function over the same fixture schema before this pin was written (F10 and F11 the same body by
         // construction); F12 unchanged.
-        // Projection 92 includes first broadcast audiences. Both fixtures independently emitted 700,654 bytes.
-        F10_CURRENT_QUOTE_UNIONS: '0fd3c282139ce4ab3df8c4d7cd6ebf581e8dc7eb210aec3992b928f50509745c',
-        F11_CURRENT_COMMAND_UNION: '0fd3c282139ce4ab3df8c4d7cd6ebf581e8dc7eb210aec3992b928f50509745c',
+        // Projection 93 includes the paid casting decision. Both fixtures independently emitted 704,568 bytes.
+        F10_CURRENT_QUOTE_UNIONS: '3a044bcfcae573c02213fb5ecdde37be3659f7f50343b3613b2b352e20c60713',
+        F11_CURRENT_COMMAND_UNION: '3a044bcfcae573c02213fb5ecdde37be3659f7f50343b3613b2b352e20c60713',
         F12_P05_PRODUCTION_SENTINEL: '78d68a2d7670585946f79ebbfc449c85c8ad98ac381b422a8a9abea66702bde6',
       } as const
       for (const [name, expectedHash] of Object.entries(expected)) {

@@ -33,7 +33,8 @@ const PROJECTION_87 = 'sha256:7b8f54dd9f99a65b49ba43196ad52e5f349a618bac66f13950
 const PROJECTION_88 = 'sha256:86acb8cf9932b306287355d3ec908fa00ad2622c550806aa9670a11d4b1a3c5b' // actor training
 const PROJECTION_89 = 'sha256:118bb59b60a3d1abbe7bf8fd63d50b1b07b667139b710505d247026cad1146ba' // named screenplay parts
 const PROJECTION_90 = 'sha256:62af383c5f6bff1a820c1ea305d12ba8a513b19066198cdf3b159b1fb973df63' // named employee walks
-const HIGHEST_REGISTERED = 'sha256:afdce47a4cfe3bc4b6b68803a55926569e8ef681f716e0b382dc13579f15f2c4' // Star recognition
+const PROJECTION_91 = 'sha256:afdce47a4cfe3bc4b6b68803a55926569e8ef681f716e0b382dc13579f15f2c4' // Star recognition
+const HIGHEST_REGISTERED = 'sha256:c1c7eadbc78fee78b38915dda6e3b2c8bc3206da728bb6115b7313456ccea2ed' // First television audience
 const RETIRED_LABELS = Array.from({ length: 13 }, (_, i) => `projection-v${String(32 + i)}`)
 
 const sha256 = (value: string): string => createHash('sha256').update(value, 'utf8').digest('hex')
@@ -114,15 +115,16 @@ describe('L-22: projections 32–44 are retired by name, and the registered rang
     resolves(LOWEST_REGISTERED, 'projection-v4-early', Math.min)
   })
 
-  it('the former upper boundaries (74, 87, 88, 89, and 90) still resolve and take the governed prior path', () => {
+  it('the former upper boundaries (74, 87, 88, 89, 90, and 91) still resolve and take the governed prior path', () => {
     resolves(PROJECTION_74, 'projection-v74')
     resolves(PROJECTION_87, 'projection-v87')
     resolves(PROJECTION_88, 'projection-v88')
     resolves(PROJECTION_89, 'projection-v89')
     resolves(PROJECTION_90, 'projection-v90')
+    resolves(PROJECTION_91, 'projection-v91')
   })
 
-  it('the highest registered projection (91) resolves and takes the governed prior path', () => {
-    resolves(HIGHEST_REGISTERED, 'projection-v91', Math.max)
+  it('the highest registered projection (92) resolves and takes the governed prior path', () => {
+    resolves(HIGHEST_REGISTERED, 'projection-v92', Math.max)
   })
 })

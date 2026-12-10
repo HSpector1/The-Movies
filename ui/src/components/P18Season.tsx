@@ -3,6 +3,7 @@
 // the admission the commit runs; a refusal is voiced in the player's words with the core's own sentence one click away
 // (the P17 pattern), and the commit stays disabled.
 
+import { OutsidePilotRole } from './OutsidePilotRole.tsx'
 import { useState } from 'react'
 import { campaignDate, type ActionOutcome, type GameState } from '../engine/adapter.ts'
 import {
@@ -203,6 +204,7 @@ function PilotOffer({ state, offer, act }: {
     <span>One episode · fee {moneyExact(offer.terms.fee)} · advance {moneyExact(offer.terms.advance)} on acceptance</span>
     <span>Offered week {offer.offeredWeek}. Accept through week {offer.expiresWeekExclusive - 1}.</span>
     <span>If signed this week: {tvPilotPickupLabel(offer.terms)}</span>
+    <OutsidePilotRole state={state} pitchId={offer.pitchId} act={act} />
     <button type="button" className="ghost" aria-expanded={reviewing} onClick={() => setReviewing(!reviewing)}>Review pilot offer</button>
     {reviewing && <>
       <p>Production dates start at signing. With acceptance this week, delivery is due week {offer.terms.dueWeek}, final week {offer.terms.finalWeek}.
@@ -215,7 +217,8 @@ function PilotOffer({ state, offer, act }: {
       <button type="button" className="accent" disabled={offer.refusal !== null || !act} onClick={() => {
         const result = act?.({ kind: 'acceptTvPilot', pitchId: offer.pitchId })
         if (result && !result.ok) setError(result.error)
-      }}>Accept pilot order</button>
+      }}>{state.television?.pilotPitches?.find(p => p.pitchId === offer.pitchId)?.outsideRole?.status === 'offered'
+        ? 'Accept original cast and pass on paid offer' : 'Accept pilot order'}</button>
     </>}
   </div>
 }
@@ -269,7 +272,7 @@ export function PilotOrders({ state, act, openPitch }: { state: GameState; act?:
     {firstSeasons.filter(offer => offer.orderedSeasonId === null).map(offer =>
       <FirstSeasonOffer key={offer.pilotSeasonId} state={state} offer={offer} act={act} />)}
     {closed.length > 0 && <details><summary>Past pilot offers ({closed.length})</summary>
-      <ul>{closed.map(offer => <li key={offer.pitchId}>{offer.title} · {offer.status === 'expired' ? `Expired week ${offer.expiresWeekExclusive}` : 'Accepted'}</li>)}</ul>
+      <ul>{closed.map(offer => <li key={offer.pitchId}>{offer.title} · {offer.status === 'expired' ? `Expired week ${offer.expiresWeekExclusive}` : 'Accepted'}<OutsidePilotRole state={state} pitchId={offer.pitchId} /></li>)}</ul>
     </details>}
   </section>
 }
@@ -328,6 +331,11 @@ function FirstBroadcastAudience({ state, seasonId }: { state: GameState; seasonI
       <tbody>{airing.segments.map(segment => <tr key={segment.segmentId}>
         <th scope="row">{segmentLabel(segment.segmentId)}</th><td>{segment.panel}</td><td>{segment.watched}</td><td>{segment.liked}</td>
       </tr>)}</tbody>
+      <tfoot><tr><th scope="row">Total</th>
+        <td>{airing.segments.reduce((sum, segment) => sum + segment.panel, 0).toLocaleString('en-US')}</td>
+        <td>{airing.segments.reduce((sum, segment) => sum + segment.watched, 0)}</td>
+        <td>{airing.segments.reduce((sum, segment) => sum + segment.liked, 0)}</td>
+      </tr></tfoot>
     </table>
   </details>
 }

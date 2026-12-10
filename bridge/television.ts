@@ -1,3 +1,4 @@
+import { tvOutsideRolePreview } from '../src/core/tvOutsideRole.js'
 import { tvFirstAiring } from '../src/core/tvAiring.js'
 /** P18 Sprint 13 slice B (projection 68): the limited-series season on the Bridge. Every figure, refusal and verdict is
  * the core's own: the quote is `tvCommissionPreview` (the same admission the action runs), the view is `tvView`, and the
@@ -15,7 +16,7 @@ import type { AvailableIntent } from './protocol.ts'
 import type { BridgeSecondTvSeasonDraftPayload, BridgeFirstTvSeasonDraftPayload, BridgeTvCommissionDraftPayload, BridgeTvCommissionQuoteSnapshot } from './schema/bridge-schema.ts'
 import type { TelevisionPage } from './schema/industry-schema.ts'
 
-type TvImmediateKind = 'cancelTvSeason' | 'settleTvObligations' | 'acceptTvPilot' | 'acceptTvReturnCounter' | 'waiveTvReturn' | 'declineTvRenewal'
+type TvImmediateKind = 'cancelTvSeason' | 'settleTvObligations' | 'acceptTvPilot' | 'acceptTvOutsideRole' | 'declineTvOutsideRole' | 'acceptTvReturnCounter' | 'waiveTvReturn' | 'declineTvRenewal'
 export type TvIntentSpec = {
   targetId: string
   kind: TvImmediateKind
@@ -109,11 +110,26 @@ export function tvIntentSpecs(state: GameState): TvIntentSpec[] {
   }
   const pending = state.television?.pilotPitches?.some(p => p.pilotSeasonId === null && p.expiresWeekExclusive > state.market.tick)
   for (const offer of pending ? tvPilotOffers(state).pitches : []) {
-    if (offer.status !== 'offered' || offer.refusal !== null) continue
+    if (offer.status !== 'offered') continue
+    const outside = tvOutsideRolePreview(state, offer.pitchId)
+    if (outside?.status === 'offered') {
+      if (!outside.refusal && outside.requiredCash !== null) specs.push({
+        targetId: offer.pitchId, kind: 'acceptTvOutsideRole', label: `Cast ${outside.name} in support and accept ${offer.title}`,
+        detail: `Sign the pilot and pay ${outside.name} ${money(outside.fee)} now. Cash required including the pilot reserve: ${money(outside.requiredCash)}. The outlet adds ${money(outside.deliveryPremium)} on delivery.`,
+        action: { kind: 'acceptTvOutsideRole', pitchId: offer.pitchId, talentId: outside.talentId, expectedFee: outside.fee },
+      })
+      specs.push({
+        targetId: offer.pitchId, kind: 'declineTvOutsideRole', label: `Pass on ${outside.name} for ${offer.title}`,
+        detail: 'Keep the original pilot offer open with its six named people. No performer fee is paid.',
+        action: { kind: 'declineTvOutsideRole', pitchId: offer.pitchId },
+      })
+    }
+    if (offer.refusal !== null) continue
     specs.push({
       targetId: offer.pitchId, kind: 'acceptTvPilot', label: 'Accept the pilot for ' + offer.title,
       detail: 'Book the six people named in the offer. The outlet advances ' + money(offer.terms.advance)
-        + ' against a fee of ' + money(offer.terms.fee) + '. ' + (tvPilotPickupLabel(offer.terms) ?? ''),
+        + ' against a fee of ' + money(offer.terms.fee) + '. ' + (tvPilotPickupLabel(offer.terms) ?? '')
+        + (outside?.status === 'offered' ? ` This passes on the paid alternative for ${outside.name}.` : ''),
       action: { kind: 'acceptTvPilot', pitchId: offer.pitchId },
     })
   }
@@ -153,7 +169,17 @@ export function televisionPage(state: GameState, targetId: string | null, page: 
   })
   const pilotOffers = offers.pitches.slice(start, end).map(offer => {
     const { firstSeasonCondition, ...terms } = offer.terms
+    const outside = tvOutsideRolePreview(state, offer.pitchId)
     return {
+      ...(outside ? { outsideRole: {
+        talentId: outside.talentId, name: outside.name, slot: outside.slot, sourceSeasonId: outside.sourceSeasonId,
+        sourceTitle: outside.sourceTitle, sourceWorkId: outside.sourceWorkId, airedWeek: outside.airedWeek,
+        evidence: { ...outside.evidence }, fee: outside.fee, deliveryPremium: outside.deliveryPremium,
+        earnedPremium: outside.earnedPremium, requiredCash: outside.requiredCash, status: outside.status,
+        decisionWeek: outside.decisionWeek, fromWeek: outside.fromWeek, throughWeekExclusive: outside.throughWeekExclusive,
+        refusal: outside.refusal, acceptIntent: option(offer.pitchId, 'acceptTvOutsideRole'),
+        declineIntent: option(offer.pitchId, 'declineTvOutsideRole'),
+      } } : {}),
       pitchId: offer.pitchId, status: offer.status, offeredWeek: offer.offeredWeek,
       expiresWeekExclusive: offer.expiresWeekExclusive, pilotSeasonId: offer.pilotSeasonId,
       commission: offer.commission, terms, requiredCash: offer.preview.quote.required,

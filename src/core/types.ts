@@ -3174,6 +3174,8 @@ export type Action =
   // explicit settlement of a cancelled agreement's outstanding refund and charge.
   | { kind: 'pitchTvPilot'; commission: import('./tvTypes.js').CommissionTvSeasonRequest }
   | { kind: 'acceptTvPilot'; pitchId: string }
+  | { kind: 'acceptTvOutsideRole'; pitchId: string; talentId: string; expectedFee: number }
+  | { kind: 'declineTvOutsideRole'; pitchId: string }
   | import('./tvRenewal.js').TvRenewalAction
   | { kind: 'orderFirstTvSeason'; pilotSeasonId: string; roster: import('./tvTypes.js').TvRoster }
   | { kind: 'commissionTvSeason'; commission: import('./tvTypes.js').CommissionTvSeasonRequest }

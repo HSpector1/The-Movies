@@ -43,6 +43,8 @@ it('keeps the pitch separate from employment, cash and rights, and refuses stale
 it('opens an existing v1 limited series unchanged and preserves it when another proposal upgrades the television root', () => {
   const route = seasonRoute()
   const live = commissioned(route)
+  // This contract predates broadcaster surveys. A new v1 limited series qualifies for its own first airing.
+  delete live.television!.airingFromSeasonId
   const old = tickUntil(live, state => state.television!.seasons[0]!.status === 'delivered', 20, 'limited series')
   const legacy = reload(old)
   expect(legacy.television).toEqual(old.television)

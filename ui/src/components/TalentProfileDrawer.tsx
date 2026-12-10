@@ -238,6 +238,10 @@ export function TalentProfileDrawer({
                 <tbody>{credit.audience.segments.map(segment => <tr key={segment.segmentId}>
                   <th scope="row">{segmentLabel(segment.segmentId)}</th><td>{segment.watched}</td><td>{segment.recognized}</td>
                 </tr>)}</tbody>
+                <tfoot><tr><th scope="row">Total</th>
+                  <td>{credit.audience.segments.reduce((sum, segment) => sum + segment.watched, 0)}</td>
+                  <td>{credit.audience.segments.reduce((sum, segment) => sum + segment.recognized, 0)}</td>
+                </tr></tfoot>
               </table>
             </details>}
           </article>)}

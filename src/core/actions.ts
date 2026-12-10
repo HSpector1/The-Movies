@@ -86,7 +86,7 @@ import { closeAbsorption } from './acquisition.js'
 import { submitEstateBid } from './estate.js'
 // ── P18 bounded first season: the commission verb and the season's slot holds ──
 import { acceptTvReturnCounter, declineTvRenewal, offerTvReturn, orderSecondTvSeason, waiveTvReturn } from './tvRenewal.js'
-import { acceptTvPilot, orderFirstTvSeason, pitchTvPilot } from './tvPilot.js'
+import { acceptTvOutsideRole, acceptTvPilot, declineTvOutsideRole, orderFirstTvSeason, pitchTvPilot } from './tvPilot.js'
 import { commissionTvSeason } from './tvCommission.js'
 import { cancelTvSeason, settleTvObligations } from './tvSettlement.js'
 import { televisionOccupiedFacilitySlots, reservedTvReturnActors } from './tvReaders.js'
@@ -3393,6 +3393,12 @@ export function applyActions(state: GameState, actions: Action[]): GameState {
       // P18 (contract §3): the engine's own commitment; the dispatch adds no rule of its own.
       case 'pitchTvPilot':
         next = pitchTvPilot(next, action.commission)
+        break
+      case 'acceptTvOutsideRole':
+        next = acceptTvOutsideRole(next, action.pitchId, action.talentId, action.expectedFee)
+        break
+      case 'declineTvOutsideRole':
+        next = declineTvOutsideRole(next, action.pitchId)
         break
       case 'acceptTvPilot':
         next = acceptTvPilot(next, action.pitchId)

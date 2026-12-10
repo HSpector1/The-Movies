@@ -73,6 +73,8 @@ export const AVAILABLE_INTENT_KINDS = [
   'commissionTvSeason',
   'pitchTvPilot',
   'acceptTvPilot',
+  'acceptTvOutsideRole',
+  'declineTvOutsideRole',
   'orderFirstTvSeason',
   'offerTvReturn',
   'acceptTvReturnCounter',

@@ -1,0 +1,85 @@
+{
+  "sourceWorkId": "tv-work-4",
+  "sourceTitle": "After the Last Reel Television",
+  "sourceSeasonId": "tv-season-3",
+  "airingWeek": 6301,
+  "segment": {
+    "segmentId": "adult",
+    "watched": 184,
+    "liked": 124,
+    "recognized": 109
+  },
+  "performer": "Vera Fenwick",
+  "talentId": "intake-120-comedy",
+  "pitchId": "tv-pitch-26",
+  "title": "The Iron Insurgent on Television",
+  "propertyId": "story-property:c-00",
+  "offerWeek": 6311,
+  "expiresWeekExclusive": 6315,
+  "serviceThroughWeekExclusive": 6323,
+  "requiredCash": 1376636,
+  "contractualBaseFee": 150000,
+  "supplementalPayments": [
+    {
+      "agreementId": "tv-agreement-30",
+      "amount": 4640,
+      "kind": "outsideRoleFee",
+      "pitchId": "tv-pitch-26",
+      "receiptId": "tv-receipt-33",
+      "seasonId": "tv-season-28",
+      "week": 6311
+    },
+    {
+      "agreementId": "tv-agreement-30",
+      "amount": 6960,
+      "kind": "outsideRoleDeliveryPayment",
+      "pitchId": "tv-pitch-26",
+      "receiptId": "tv-receipt-51",
+      "seasonId": "tv-season-28",
+      "week": 6317
+    }
+  ],
+  "actualLedger": [
+    {
+      "amount": -4640,
+      "kind": "tvProductionSpend",
+      "note": "tv-receipt-33",
+      "week": 6311
+    },
+    {
+      "amount": 6960,
+      "kind": "tvMilestonePayment",
+      "note": "tv-receipt-51",
+      "week": 6316
+    }
+  ],
+  "pilotSeasonId": "tv-season-28",
+  "deliveredWeek": 6317,
+  "credit": {
+    "contractId": "studio-fa1c1996-player:contract:intake-120-comedy:6295:player-64",
+    "role": "support",
+    "talentId": "intake-120-comedy"
+  },
+  "newAiring": [
+    {
+      "segment": "youngAdult",
+      "watched": 172,
+      "recognized": 68
+    },
+    {
+      "segment": "family",
+      "watched": 133,
+      "recognized": 38
+    },
+    {
+      "segment": "adult",
+      "watched": 179,
+      "recognized": 48
+    },
+    {
+      "segment": "prestige",
+      "watched": 77,
+      "recognized": 22
+    }
+  ]
+}

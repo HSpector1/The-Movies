@@ -428,7 +428,7 @@ function opaqueIntentId(stateDigest: string, descriptor: unknown): string {
 /** ASTRA Sprint 20 (projection 70): the one-click intents a client must confirm with a second gesture: every cancellation
  * of work or of a booking, and the payment of a cancelled season's obligations. The contract carries the verdict
  * (`confirmation`), so no client can treat them as ordinary memo clicks. */
-const CONFIRMATION_REQUIRED_KINDS: ReadonlySet<AvailableIntent['kind']> = new Set(['cancellationAction', 'cancelFeaturedBooking', 'backgroundCallAction', 'cancelTvSeason', 'settleTvObligations', 'acceptTvPilot', 'acceptTvReturnCounter', 'waiveTvReturn', 'declineTvRenewal'])
+const CONFIRMATION_REQUIRED_KINDS: ReadonlySet<AvailableIntent['kind']> = new Set(['cancellationAction', 'cancelFeaturedBooking', 'backgroundCallAction', 'cancelTvSeason', 'settleTvObligations', 'acceptTvPilot', 'acceptTvOutsideRole', 'declineTvOutsideRole', 'acceptTvReturnCounter', 'waiveTvReturn', 'declineTvRenewal'])
 /** Engine verbs published under a broader kind that are cancellations all the same (review FIX-1): the plan cancel rides
  * `physicalPlanAction`. `cancelResearch` (under `researchAction`) keeps every verified result and is NOT marked (Sprints 22
  * to 26 decision A keeps it one gesture).

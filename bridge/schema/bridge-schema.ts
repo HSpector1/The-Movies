@@ -331,8 +331,8 @@ export const PROTOCOL_VERSION = 4 as const
 // T03 publishes programmable lighting cues and the public research requirements for every technology.
 // Projection 82 adds outside pilot offers, pilot and first-season quotes, and distinct television credits.
 // 88 adds the paid adult actor training board and quote-bound start and cancel actions.
-// Projection 92 adds licensed first-airing panels and dated screen-performer recognition.
-export const PROJECTION_VERSION = 92 as const
+// Projection 93 adds paid supporting-role options based on a measured first airing.
+export const PROJECTION_VERSION = 93 as const
 
 const nonEmptyText = () => text({ minLength: 1 })
 const nonNegativeInteger = () => integer({ minimum: 0 })

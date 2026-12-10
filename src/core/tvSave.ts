@@ -1,3 +1,4 @@
+import { outsideRoleEvidence, outsideRoleFee, outsideRoleRoster } from './tvOutsideRole.js'
 import { sampleTvFirstAiring } from './tvAiring.js'
 import { tvDistributionAvailable } from './tvCommission.js'
 import { validateTvPractice } from './tvCareerPractice.js'
@@ -44,6 +45,7 @@ const AGREEMENT_KEYS = ['agreementId', 'commissionerId', 'earned', 'milestones',
 const RECEIPT_KEYS: Record<TvReceipt['kind'], string[]> = {
   commissioned: ['seriesId', 'distributionLicenceId'],
   returnOptionFee: ['amount', 'dealId'], returnRoleFee: ['amount', 'dealId'],
+  outsideRoleFee: ['amount', 'pitchId'], outsideRoleDeliveryPayment: ['amount', 'pitchId'],
   advancePaid: ['amount'],
   unitCredited: ['block', 'creditedUnits', 'amount'],
   blockCompleted: ['block'],
@@ -137,7 +139,7 @@ export function validateP18Roots(raw: Record<string, unknown>, label: string): v
   validateTvRenewals(root, rest, fail)
   const claimedPilots = new Set<string>()
   for (const pitch of root.pilotPitches ?? []) {
-    if (!sameKeys(pitch, ['pitchId', 'offeredWeek', 'expiresWeekExclusive', 'commission', 'pilotSeasonId'])) fail('pilot pitch fields')
+    if (!sameKeys(pitch, ['pitchId', 'offeredWeek', 'expiresWeekExclusive', 'commission', 'pilotSeasonId', ...(Object.hasOwn(pitch, 'outsideRole') ? ['outsideRole'] : [])])) fail('pilot pitch fields')
     id(pitch.pitchId, 'tv-pitch')
     if (!whole(pitch.offeredWeek) || pitch.offeredWeek < 0 || pitch.offeredWeek > week || pitch.expiresWeekExclusive !== pitch.offeredWeek + TV_PITCH_WEEKS) fail('pilot offer dates')
     const c = pitch.commission
@@ -149,7 +151,7 @@ export function validateP18Roots(raw: Record<string, unknown>, label: string): v
     if (pitch.pilotSeasonId !== null) {
       const pilot = root.seasons.find(row => row.seasonId === pitch.pilotSeasonId)
       if (!pilot || pilot.rulesetVersion !== TV_PILOT_RULESET || pilot.propertyId !== c.propertyId || pilot.adoptionId !== c.adoptionId
-        || canonical(pilot.roster) !== canonical(c.roster) || pilot.commitWeek < pitch.offeredWeek || pilot.commitWeek >= pitch.expiresWeekExclusive
+        || canonical(pilot.roster) !== canonical(outsideRoleRoster(pitch)) || pilot.commitWeek < pitch.offeredWeek || pilot.commitWeek >= pitch.expiresWeekExclusive
         || !root.series.some(row => row.seriesId === pilot.seriesId && row.title === c.seriesTitle) || claimedPilots.has(pitch.pilotSeasonId)) fail('accepted pilot must join exactly once to its offered production')
       claimedPilots.add(pitch.pilotSeasonId)
     }
@@ -240,6 +242,7 @@ export function validateP18Roots(raw: Record<string, unknown>, label: string): v
       if (engagedElsewhere.has(person)) fail(`season ${s.seasonId} engages ${person}, who also holds a production, writing or research assignment or a reserved guest week`)
     }
   }
+  validateOutsideRoles(root, rest, fail)
   // agreements and receipts. The reverse television-claims join first: a claim naming no agreement is refused as the
   // fabricated creditor it is, before the forward join measures the agreements' own claims.
   validateTelevisionClaimsName(root, rest, fail)
@@ -269,10 +272,10 @@ export function validateP18Roots(raw: Record<string, unknown>, label: string): v
   for (const row of tvRows) {
     const r = receiptRows.get(row.note)
     const expected = r === undefined ? null
-      : r.kind === 'returnOptionFee' || r.kind === 'returnRoleFee' ? {kind: 'tvProductionSpend', amount: -r.amount, week:r.week}
+      : r.kind === 'returnOptionFee' || r.kind === 'returnRoleFee' || r.kind === 'outsideRoleFee' ? {kind: 'tvProductionSpend', amount: -r.amount, week:r.week}
       : r.kind === 'advancePaid' ? { kind: 'tvAdvance', amount: r.amount, week: r.week }
         : r.kind === 'unitCredited' ? { kind: 'tvProductionSpend', amount: -r.amount, week: r.week - 1 }
-          : r.kind === 'milestonePaid' ? { kind: 'tvMilestonePayment', amount: r.amount, week: r.week - 1 }
+          : r.kind === 'milestonePaid' || r.kind === 'outsideRoleDeliveryPayment' ? { kind: 'tvMilestonePayment', amount: r.amount, week: r.week - 1 }
             : r.kind === 'advanceRefundPaid' ? { kind: 'tvAdvanceRefund', amount: -r.amount, week: paymentWeek(r) }
               : r.kind === 'cancellationChargePaid' ? { kind: 'tvCancellationCharge', amount: -r.amount, week: paymentWeek(r) } : null
     if (expected === null || carried.has(row.note) || row.kind !== expected.kind || row.amount !== expected.amount || row.week !== expected.week) {
@@ -281,7 +284,7 @@ export function validateP18Roots(raw: Record<string, unknown>, label: string): v
     carried.add(row.note)
   }
   for (const r of root.receipts) {
-    if ((r.kind === 'returnOptionFee' || r.kind === 'returnRoleFee' || r.kind === 'advancePaid' || r.kind === 'unitCredited' || r.kind === 'milestonePaid' || r.kind === 'advanceRefundPaid' || r.kind === 'cancellationChargePaid')
+    if ((r.kind === 'outsideRoleFee' || r.kind === 'outsideRoleDeliveryPayment' || r.kind === 'returnOptionFee' || r.kind === 'returnRoleFee' || r.kind === 'advancePaid' || r.kind === 'unitCredited' || r.kind === 'milestonePaid' || r.kind === 'advanceRefundPaid' || r.kind === 'cancellationChargePaid')
       && !carried.has(r.receiptId)) fail(`receipt ${r.receiptId} has no ledger row carrying it`)
   }
   for (const l of tvLicences) if (!root.seasons.some((s) => s.distributionLicenceId === l.id)) fail(`counterparty licence ${l.id} belongs to no season`)
@@ -292,6 +295,48 @@ export function validateP18Roots(raw: Record<string, unknown>, label: string): v
 /** Key-order-insensitive JSON: exportSave writes sorted keys (stableStringify), so a reloaded record differs in order only. */
 const canonical = (value: unknown): string => JSON.stringify(value, (_key, v: unknown) =>
   v !== null && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) : v)
+
+function validateOutsideRoles(root: TelevisionRoot, state: GameState, fail: (rule: string) => never) {
+  const payments = root.receipts.filter(row => row.kind === 'outsideRoleFee' || row.kind === 'outsideRoleDeliveryPayment')
+  const used = new Set<string>()
+  for (const pitch of root.pilotPitches ?? []) {
+    if (!Object.hasOwn(pitch, 'outsideRole')) continue
+    const deal = pitch.outsideRole!
+    if (!sameKeys(deal, ['sourceSeasonId', 'talentId', 'segmentId', 'contractId', 'fee', 'deliveryPremium', 'status', 'decisionWeek'])) {
+      fail('outside role terms are incomplete')
+    }
+    const source = root.seasons.find(season => season.seasonId === deal.sourceSeasonId)
+    if (!source?.firstAiring || source.propertyId === pitch.commission.propertyId || source.firstAiring.week >= pitch.offeredWeek ||
+      pitch.offeredWeek - source.firstAiring.week > 52 || Object.values(pitch.commission.roster.cast).includes(deal.talentId) ||
+      !outsideRoleEvidence(source, deal.talentId, deal.segmentId)) fail('outside role needs a measured performer from a different licensed production')
+    const employment = state.hollywood!.employment.find(row => row.contractId === deal.contractId)
+    if (!employment || employment.studioId !== state.hollywood!.playerStudioId || employment.terms.talentId !== deal.talentId ||
+      employment.terms.startWeek > pitch.offeredWeek || employment.terms.endWeekExclusive <= pitch.offeredWeek ||
+      (employment.endedWeek !== null && employment.endedWeek < pitch.offeredWeek)) fail('outside role names no current performer contract at offer')
+    const price = outsideRoleFee(employment!.terms.annualSalary)
+    if (deal.fee !== price.fee || deal.deliveryPremium !== price.deliveryPremium) fail('outside role payment differs from the signed terms')
+    if (deal.status === 'offered') {
+      if (deal.decisionWeek !== null || pitch.pilotSeasonId !== null) fail('outside role remains open after decision or order')
+    } else if ((deal.status !== 'accepted' && deal.status !== 'declined') || !whole(deal.decisionWeek) ||
+      deal.decisionWeek < pitch.offeredWeek || deal.decisionWeek >= pitch.expiresWeekExclusive || deal.decisionWeek > state.market.tick) {
+      fail('outside role decision is outside the original offer')
+    }
+    if (deal.status !== 'accepted') continue
+    const pilot = root.seasons.find(season => season.seasonId === pitch.pilotSeasonId)
+    if (!pilot || pilot.commitWeek !== deal.decisionWeek || !pilot.credits.some(credit => credit.role === 'support' &&
+      credit.talentId === deal.talentId && credit.contractId === deal.contractId)) fail('outside role needs the same signed pilot and performer')
+    for (const kind of ['outsideRoleFee', 'outsideRoleDeliveryPayment'] as const) {
+      if (kind === 'outsideRoleDeliveryPayment' && pilot!.status !== 'delivered') continue
+      const matches = payments.filter(row => row.pitchId === pitch.pitchId && row.kind === kind)
+      const row = matches[0]
+      if (matches.length !== 1 || !row || row.seasonId !== pilot!.seasonId || row.agreementId !== pilot!.agreementId ||
+        row.week !== (kind === 'outsideRoleFee' ? pilot!.commitWeek : pilot!.deliveredWeek) ||
+        row.amount !== (kind === 'outsideRoleFee' ? deal.fee : deal.deliveryPremium)) fail('outside role requires its exact dated payment')
+      used.add(row!.receiptId)
+    }
+  }
+  if (payments.some(row => !used.has(row.receiptId))) fail('outside role payment lacks an accepted booking or delivery')
+}
 
 /** The frozen v1 terms, exactly (contract §5): the producer froze tvTermsFor(C) at acceptance and the record must equal it. */
 function validateTerms(t: TvAgreementTerms, commitWeek: number, ruleset: string, label: string, fail: (rule: string) => never): TvAgreementTerms {
