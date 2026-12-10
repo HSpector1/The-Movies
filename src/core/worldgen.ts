@@ -572,12 +572,12 @@ export function generateIndustryTalent(seed: string, id: string, role: Talent['r
 }
 
 /** One bounded named candidate, drawn from a separate purpose seed and stream. */
-export function generateScientist(seed: string, id = 't-sci-00', name?: string): Talent {
+export function generateScientist(seed: string, id = 't-sci-00', name?: string, age?: number): Talent {
   // Reuse P10 persona, naming, age and skills generation on an isolated seed. The
   // existing world's 60 people, concept draws and simulation RNG stay untouched.
   const person = generateTalent(`${seed}:p13-scientist/v1:${id}`, [
     { role: 'craft', prefix: 'sci', count: 1 },
-  ])[0]!
+  ], age)[0]!
   const profile = stream(seed, 'worldgen', `p13-scientist-profile/v1:${id}`)
   const actuals = SKILL_ORDER.research.map(() => profile.truncatedNormal(60, 8, 40, 80))
   const skills = buildDisciplineSkills('research', actuals, profile, TUNING.GEN_PERCEIVED_SD)

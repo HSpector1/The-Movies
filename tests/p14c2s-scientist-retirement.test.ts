@@ -193,8 +193,8 @@ describe('C.2 Scientist retirement: literal eligibility, hard announcement and o
   }, 30_000)
 })
 
-describe('Scientist supply is measured; no replacement policy is invented', () => {
-  it('S9 retired identity is retained/refused; default recruit skips it to next legal fixed-pool identity', () => {
+describe('Scientist retirement and prospective laboratory recruitment', () => {
+  it('S9 retired identity is retained/refused and default recruitment prefers the next original applicant', () => {
     const initial = scientistWorld()
     const before = scientistAt('hardIdle', 618)
     expect(record(before)?.status).toBe('retired')
@@ -213,7 +213,7 @@ describe('Scientist supply is measured; no replacement policy is invented', () =
     expect(measured[0]!.latentIds).toHaveLength(7)
     expect(measured[2]!.recruitableIds).not.toContain(SCI)
     expect(measured[3]!.playerEmployedIds).toEqual(['t-sci-01'])
-    expect(measured[3]!.latentIds).toHaveLength(6)
+    expect(measured[3]!.latentIds).toEqual([])
     console.log('C2s bounded Scientist supply (latent ids have no historical age)', JSON.stringify(measured))
     const initialIds = new Set(initial.talent.map(person => person.id))
     const newScientists = after.talent.filter(person => person.role === 'scientist' && !initialIds.has(person.id))
@@ -225,26 +225,25 @@ describe('Scientist supply is measured; no replacement policy is invented', () =
         employmentStudios: [...new Set(after.hollywood!.employment.filter(row => row.terms.talentId === person.id).map(row => row.studioId))] }))))
   }, 30_000)
 
-  it('S9b SYNTHETIC materialized age71 pool, real8 contracts: all retired at728 means zero supply, not eight employed or a ninth person', () => {
+  it('S9b all eight older scientists retain their actual retirement records while eight distinct successors can join', () => {
     const state = exhaustedScientistPool()
+    const originals = Array.from({ length: 8 }, (_, i) => 't-sci-' + String(i).padStart(2, '0'))
+    for (const id of originals) {
+      expect(retirementRecordFor(state, id)?.status).toBe('retired')
+      expect(activeContract(state, id)).toBeUndefined()
+      expect(() => applyActions(state, [{ kind: 'recruitScientist', laboratoryFacilityId: labId(state), scientistId: id }]))
+        .toThrow(/retiredFromProfession/)
+    }
     const supply = scientistSupply(state)
-    expect(supply.rawIds).toEqual(Array.from({ length: 8 }, (_, index) => `t-sci-${String(index).padStart(2, '0')}`))
+    expect(supply.rawIds).toHaveLength(8)
+    expect(supply.rawIds.every(id => id.startsWith('intake-') && !originals.includes(id))).toBe(true)
     expect(supply.materializedIds).toEqual(supply.rawIds)
-    expect(supply.latentIds).toEqual([])
-    expect(supply.statuses.every(row => row.status === 'retired')).toBe(true)
+    expect(supply.recruitableIds).toEqual(supply.rawIds)
+    expect(supply.lifecycleTermHireableIds).toEqual(supply.rawIds)
     expect(supply.playerEmployedIds).toEqual([])
-    expect(supply.recruitableIds).toEqual([])
-    expect(supply.lifecycleTermHireableIds).toEqual([])
-    const before = bytes(state)
-    let refusal = ''
-    try { applyActions(state, [{ kind: 'recruitScientist', laboratoryFacilityId: labId(state) }]) }
-    catch (error) { refusal = (error as Error).message }
-    expect(refusal).toMatch(/no .*Scientist|no .*candidate|none .*available|no .*available|cannot.*recruit/i)
-    expect(refusal).not.toMatch(/already employs.*eight/i)
-    expect(bytes(state)).toBe(before)
+    expect(state.talent.filter(person => originals.includes(person.id))).toHaveLength(8)
     expect(state.talent.some(person => person.id === 't-sci-08')).toBe(false)
-    expect(bytes(saveRoundTrip(state))).toBe(before)
-    console.log('C2s bounded exhausted materialized pool; no replacement decision', JSON.stringify(supply))
+    expect(bytes(saveRoundTrip(state))).toBe(bytes(state))
   }, 30_000)
 })
 

@@ -19,6 +19,7 @@ import { isOpportunityPredicate } from './opportunityPromises.js'
 import { industryBusyTalentIds, moveRivalMoney, rivalCapacityOpex, rivalWeeklyOperatingCost, uniqueIdentity } from './hollywood.js'
 import { loanInstallmentDueFor, releaseRefusal } from './corporateConditionLive.js'
 import { absorbedWeekOf, closedWeekOf, terminalWeekOf } from './operatingState.js'
+import { isResearchRecruit } from './scientistSupply.js'
 import { admitRivalPlansInWeek, advanceRivalResearch, completeRivalPlans, disposeEligibleRivalFacilities, rivalScientistDemand } from './rivalResearch.js'
 import { researchAfterEmploymentRelease } from './technology.js'
 import { RIVAL_TEAM_ROLES } from './hollywoodStartingData.js'
@@ -163,7 +164,10 @@ function staff(state:GameState,h:HollywoodState,b:RivalBusiness,talent:Talent[],
     if(retained){filled.add(retained.terms.talentId);continue}
     const expired=[...h.employment].reverse().find(e=>e.studioId===b.studioId && next.find(t=>t.id===e.terms.talentId)?.role===role && !filled.has(e.terms.talentId))
     let person=expired&&!unavailable.has(expired.terms.talentId)&&!capped(expired.terms.talentId)?next.find(t=>t.id===expired.terms.talentId):undefined
-    person ??= next.find(t=>t.role===role&&!isStudioSupportStaff(t)&&!unavailable.has(t.id)&&!capped(t.id))
+    // The player's first-time lab applicants have their own recruiting channel.
+    // Once employed, they can return to the shared market like any released scientist.
+    person ??= next.find(t=>t.role===role&&!isStudioSupportStaff(t)&&!unavailable.has(t.id)&&!capped(t.id)
+      && (role!=='scientist' || !isResearchRecruit(t.id) || h.employment.some(row=>row.terms.talentId===t.id)))
     let supplied=false
     let exactAge=0
     if(!person) {

@@ -35,7 +35,7 @@ import { recordPlayerEmployment } from './industryEmployment.js'
 import {
   commitRetirementExtension, contractEndRefusal, extensionIssuer, lateCareerHiringRefusal, lifecycleRefusal, readExtensionUsed, retirementRecordFor,
 } from './careerLifecycle.js'
-import { activeContract, canAfford, contractOffer, guaranteedComp, renewalWindowOpen, terminationCost } from './employment.js'
+import { activeContract, canAfford, contractOffer, guaranteedComp, renewalWindowOpen, researchProgrammeFull, terminationCost } from './employment.js'
 import type { ContractOffer, TerminationLaw } from './employment.js'
 import { attachPromise, attachedPromiseDigest, promiseFeasibility, proposalDigest, trustDescriptor } from './promises.js'
 import { isOpportunityPredicate } from './opportunityPromises.js'
@@ -1264,10 +1264,11 @@ function survivesFreeze(
   if (reservation !== null) return reservation
   if (subjectTerms(state, proposal.talentId, week) !== undefined) return 'subjectCommittedElsewhere'
   if (proposal.startWeek !== week) return 'startWeekMoved'
-  // The seat budget binds a RIVAL only. The player's roster law is P10's and has no
-  // RIVAL_TEAM_ROLES-shaped cap anywhere; nothing here invents one for it.
+  // A competing offer must fit the same eight positions as an ordinary studio hire.
+  const subject = state.talent.find(t => t.id === proposal.talentId)
+  if (proposal.issuerStudioId === hollywood.playerStudioId && subject?.role === 'scientist' && researchProgrammeFull(state, week)) return 'noSeatForRole'
+  // Rival production teams have their own role budgets.
   if (proposal.issuerStudioId !== hollywood.playerStudioId) {
-    const subject = state.talent.find((t) => t.id === proposal.talentId)
     if (subject && isStudioSupportStaff(subject)) return 'noSeatForRole'
     const role = subject?.role
     if (role !== undefined && seatsHeldAfter(state, hollywood, proposal.issuerStudioId, role, week)

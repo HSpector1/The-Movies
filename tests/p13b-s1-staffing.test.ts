@@ -47,7 +47,8 @@ describe('P13B-S1 named research candidates', () => {
     expect(candidates.map(c => c.id)).toEqual(['t-sci-00', 't-sci-01', 't-sci-02', 't-sci-03', 't-sci-04', 't-sci-05', 't-sci-06', 't-sci-07'])
     expect(candidates.every(c => c.role === 'scientist' && c.name.trim() !== '')).toBe(true)
     expect(researchCandidates(entry)).toEqual(candidates)
-    expect(entry.talent.some(t => t.role === 'scientist')).toBe(false)
+    expect(candidates.every(person => entry.talent.includes(person))).toBe(true)
+    expect(employedScientists(entry)).toHaveLength(0)
   })
 
   it('recruits by explicit id, defaults to the first unemployed candidate, and refuses a ninth employed Scientist', () => {

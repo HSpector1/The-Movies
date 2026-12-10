@@ -1,3 +1,5 @@
+import { EmployeeNegotiation, EmployeePromises } from './EmployeeNegotiation.tsx'
+import { employeeDecision } from '../engine/employeeNegotiation.ts'
 import { StarTitle } from '../components/StarRecognition.tsx'
 // ── Studio Roster (D-11.3 / .7 / .9 / .19) ───────────────────────────────────
 // Manage the contracted roster: review payroll & runway, renew contracts inside
@@ -229,6 +231,7 @@ export function StudioRoster({
                 onCancelRelease={() => setPendingRelease(null)}
                 onConfirmRelease={() => release(card.profile.id)}
                 onRenew={renew}
+                onProposal={onChange}
                 onOpenProfile={onOpenProfile}
                 cardRef={(node) => {
                   if (node) cardRefs.current.set(card.profile.id, node)
@@ -258,6 +261,7 @@ function RosterCard({
   onCancelRelease,
   onConfirmRelease,
   onRenew,
+  onProposal,
   onOpenProfile,
   onTraining,
   cardRef,
@@ -274,6 +278,7 @@ function RosterCard({
   onAskRelease: () => void
   onCancelRelease: () => void
   onConfirmRelease: () => void
+  onProposal: (next: GameState) => void
   onRenew: (talentId: string, termWeeks: number) => void
   onOpenProfile?: ((id: string) => void) | undefined
   cardRef?: (node: HTMLTableSectionElement | null) => void
@@ -289,7 +294,8 @@ function RosterCard({
   // of term lengths with an unknown price (which is what this screen used to offer).
   const [trainingOpen, setTrainingOpen] = useState(false)
   const [termsOpen, setTermsOpen] = useState(false)
-  const renewOffers = termsOpen && contract?.renewalOpen ? renewOfferTruths(state, id) : []
+  const decision = employeeDecision(state, id)
+  const renewOffers = termsOpen && !decision && contract?.renewalOpen ? renewOfferTruths(state, id) : []
 
   const { hold, assignment } = assignmentReview
   const growth = development.operational ? '—' : development.recorded === 0
@@ -305,6 +311,7 @@ function RosterCard({
             : profile.name}</h3>
 
           <StarTitle fame={profile.fame} />
+          {decision && <span className="hint">Contract decision {decision.date} · {decision.competitors} competing {decision.competitors === 1 ? 'offer' : 'offers'}</span>}
         </th>
         <td>{staffJobTitle(profile)}</td><td>{ageYears(profile.age)}</td><td>{primary?.ovr ?? '—'}</td>
         <td data-stat="growth" className="employee-growth">{growth}</td>
@@ -390,7 +397,9 @@ function RosterCard({
                 Some releases in this period lack complete credit or rating records. The change shown includes only recorded primary-role work.
               </p>}
 
-              {contract.renewalOpen && (
+              <EmployeePromises state={state} id={id} />
+              {decision && <EmployeeNegotiation state={state} id={id} onChange={onProposal} />}
+              {!decision && contract.renewalOpen && (
                 <div className="stack" data-testid={`roster-renew-${id}`}>
                   <span className="hint">Renewal window open</span>
                   {renewOffers.map((t) => {

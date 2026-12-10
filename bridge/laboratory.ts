@@ -1,5 +1,8 @@
 import { announcementLabel, technologyUseRule } from '../src/core/technologyTimeline.js'
 /** P13A's private player Laboratory read side. Engine actions/quotes remain the authority. */
+import { playerOffer } from '../src/core/talentMarket.js'
+import { laboratoryCandidates, RESEARCH_HIRING_TERM } from '../src/core/scientistSupply.js'
+import { rivalEmployment } from '../src/core/hollywood.js'
 import { applyActions } from '../src/core/actions.js'
 import { campaignDate } from '../src/core/calendar.js'
 import { withdrawnPersonIds } from '../src/core/careerLifecycle.js'
@@ -8,7 +11,7 @@ import { weeklyBurn, weeklyOverhead } from '../src/core/economyView.js'
 import { hasOperationalFacilityInstallation } from '../src/core/facilityEffects.js'
 import { blueprintById, facilityInstallationPhase, queryFacilityInstallation } from '../src/core/placement.js'
 import { TUNING } from '../src/core/tuning.js'
-import { occupiedSeats, playerTechnologyAccess, PROJECT_UNIT, researchCandidates, researchWeekQuote, scientistResearchRating, SYNCHRONIZED_SOUND, weeklyResearchPayroll, RESEARCH_SCIENTISTS_PER_STUDIO } from '../src/core/technology.js'
+import { occupiedSeats, playerTechnologyAccess, PROJECT_UNIT, researchWeekQuote, scientistResearchRating, SYNCHRONIZED_SOUND, weeklyResearchPayroll, RESEARCH_SCIENTISTS_PER_STUDIO } from '../src/core/technology.js'
 import type { ResearchWeekQuote } from '../src/core/technology.js'
 import { TECHNOLOGY_CATALOGUE, technologyEntry } from '../src/core/technologyCatalogue.js'
 import { replacementDescriptor, technologyForecast } from '../src/core/technologyDisclosure.js'
@@ -276,9 +279,10 @@ export function laboratoryActionSpecs(state: GameState): readonly LaboratoryActi
     const labProjects = projectsOnLaboratory(state, own, lab.facilityId)
     // One selectable row per named candidate who is free to be employed, while
     // the programme still has room for another Scientist (P13B-S1).
-    if (scientists.length < RESEARCH_SCIENTISTS_PER_STUDIO) for (const candidate of researchCandidates(state)) {
-        if (activeContract(state, candidate.id) || withdrawn.has(candidate.id)) continue
-        const offer = offerForTalent(state.seed, candidate, 208, state.market.tick)
+    if (scientists.length < RESEARCH_SCIENTISTS_PER_STUDIO) for (const candidate of laboratoryCandidates(state)) {
+        if (activeContract(state, candidate.id) || rivalEmployment(state, candidate.id, state.market.tick) || withdrawn.has(candidate.id)) continue
+        const offer = state.talent.includes(candidate) ? playerOffer(state, candidate.id, RESEARCH_HIRING_TERM, state.market.tick)
+          : offerForTalent(state.seed, candidate, RESEARCH_HIRING_TERM, state.market.tick)
         const grades = TECHNOLOGY_CATALOGUE.map(entry =>
           `${entry.name} ${scientistResearchRating(candidate, entry.id)}/99`).join(' · ')
         add(`recruit-${lab.id}-${candidate.id}`, { kind: 'recruitScientist', laboratoryFacilityId: lab.facilityId, scientistId: candidate.id },
@@ -515,7 +519,16 @@ export function laboratoryPage(state: GameState, buildingId: string | null, inte
   const person = seatedPeople[0] ?? null
   const employedScientist = ordered(state.talent.filter(t => t.role === 'scientist' && activeContract(state, t.id) && !seatedProject(state, own, t.id)))[0]
   const capacity = state.operations.facilities.find(f => f.id === lab.facilityId)?.capacity ?? 4
-  const seatLine = (t: NonNullable<typeof person>) => `${t.name} · ${activeContract(state, t.id) ? 'employed Scientist' : 'contract no longer active'} · ${scientistEmploymentDetail(state, t.id)}`
+  const reserved = seatedPeople.filter(t => !activeContract(state, t.id) || seatedProject(state, own, t.id)?.status === 'completed')
+  const current = seatedPeople.filter(t => !reserved.includes(t))
+  const assignments = reserved.length
+    ? `Employed assignees on open projects: ${current.length}. Reserved seats: ${reserved.map(t => t.name).join(', ')}. Use Release seat to free one.`
+    : seats.length ? `Seated: ${seatedPeople.map(t => t.name).join(', ')}.` : 'No seat is occupied.'
+  const seatLine = (t: NonNullable<typeof person>) => {
+    const held = seatedProject(state, own, t.id)
+    const reservation = reserved.includes(t) && held ? `Seat retained on ${technologyEntry(held.technologyId).name} (${held.status}) · no current research contribution · ` : ''
+    return `${t.name} · ${reservation}${activeContract(state, t.id) ? 'employed Scientist' : 'contract no longer active'} · ${scientistEmploymentDetail(state, t.id)}`
+  }
   const instrumentsOperational = hasOperationalFacilityInstallation(state, lab.facilityId, 'acoustic-instruments')
   const quote = project ? researchWeekQuote(state, project) : null
   const estimate = project && project.status !== 'completed' ? researchWeekQuote(state, { ...project, status: 'active' }) : null
@@ -529,7 +542,7 @@ export function laboratoryPage(state: GameState, buildingId: string | null, inte
   return { totalRows: actions.length, pageCount, laboratory: {
     buildingId: buildingId!, title: state.operations.facilities.find(f => f.id === lab.facilityId)?.name ?? 'Research Laboratory',
     statusLabel: lab.status === 'operational' ? 'Laboratory operational' : `Laboratory under construction · opens ${campaignDate(lab.completesWeek).label}`,
-    seatLabel: `Seats assigned: ${seats.length} of ${capacity}. ${seats.length === 0 ? 'No seat is occupied.' : `Seated: ${seatedPeople.map(t => t.name).join(', ')}.`} Each employed Scientist can use $${SYNCHRONIZED_SOUND.usableBudgetPerScientist.toLocaleString('en-US')}/week of the ceiling; up to ${RESEARCH_SCIENTISTS_PER_STUDIO} Scientists may be employed.`,
+    seatLabel: `Seats assigned: ${seats.length} of ${capacity}. ${assignments} Each employed Scientist can use $${SYNCHRONIZED_SOUND.usableBudgetPerScientist.toLocaleString('en-US')}/week of the ceiling; up to ${RESEARCH_SCIENTISTS_PER_STUDIO} Scientists may be employed.`,
     scientistId: person?.id ?? null,
     scientistLabel: seatedPeople.length ? seatedPeople.map(seatLine).join('\n')
       : employedScientist ? `${employedScientist.name} is employed. Assign this Scientist to a Laboratory seat to create the research project. ${scientistEmploymentDetail(state, employedScientist.id)}`

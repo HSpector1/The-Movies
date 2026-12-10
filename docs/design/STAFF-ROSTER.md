@@ -91,6 +91,12 @@ Open **My Studio** from the lot. Pick a job and compare people against the same 
 
 In the played campaign, Leslie Underwood kept the credit for *Dawn of the Widow* after a $594,646 early release. The studio saved $22,871 per week in payroll and Leslie appeared in Free Agents. Reopening the campaign retained the credit and cash change. A contracted Builder at the same studio, Dolores Rourke, moved the opening of a funded research laboratory from week 21 to week 15.
 
+### When another studio wants your employee
+
+On **My Studio**, look for the contract decision date under a person’s name. Choose **Review** to see which studios have filed offers, their published lengths and the person’s preferences. Set the contract length and percentage of the ask. An actor can receive a commitment to a film appearance and a director can receive a directing commitment. The studio checks whether it can deliver the work before it files. You can revise or withdraw before the decision. A final retirement extension has a fixed end date and offers pay only.
+
+Bright Meridian Studios offered Gloria Halberstam 208 weeks. In week 6395, her employer proposed 104 weeks at 125% of ask and promised one film appearance. The filing left cash at $219,507,419.95. Gloria chose her employer in week 6396 at $990,816 a year with a $178,347 bonus. After reopening, **Work commitments** showed zero of one appearances fulfilled and an end date for the work. In a separate replay, withdrawing the proposal sent Gloria to Bright Meridian. [Competing offer](employee-negotiation-competing-chrome.png) · [Signed deal and commitment](employee-negotiation-renewed-chrome.png)
+
 ## Giving a new actor their first credit
 
 During shooting, open the active film and select **Background casting**. Choose a contracted actor with 20 Star Power or less who is free that week and outside the film’s principal cast. The review names the actor, picture, workweek and $250 day fee. Withdrawing before the shoot refunds the fee. A missed shoot also returns it. When the film releases, someone who worked the shoot receives a named background credit, acting and genre experience, and a share of the film’s effect on Star Power. Cast that person in supporting and leading roles on later pictures and compare the resulting track record and next contract ask. [Career and contract tests](../../tests/background-calls.test.ts)

@@ -35,7 +35,9 @@ describe('P13A Scientist expiration at the shared Gate Hiring boundary', () => {
       requestId: 'expired-scientist-lab', sessionId: session.sessionId, expectedStateRevision: session.stateRevision,
       view: 'laboratory', targetId: 'placed-1', page: 0, pageSize: 50, lane: 'audienceAwareness', period: 'all' })
     if (!('laboratory' in page) || !page.laboratory) throw new Error('Laboratory is absent after Scientist expiry')
-    expect(page.laboratory.seatLabel).toContain('Seats assigned: 1 of 4')
+    expect(page.laboratory.seatLabel).toContain('Seats assigned: 1 of 4. Employed assignees on open projects: 0.')
+    expect(page.laboratory.seatLabel).toContain('Reserved seats: ' + scientist.name)
+    expect(page.laboratory.scientistLabel).toContain('no current research contribution')
     expect(page.laboratory.scientistLabel).toContain('contract no longer active')
     expect(page.laboratory.scientistLabel).toContain('$0/week Scientist payroll')
     expect(page.laboratory.scientistLabel).not.toContain('$1,500/week employment overhead for this Scientist')

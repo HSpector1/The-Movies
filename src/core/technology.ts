@@ -4,7 +4,8 @@ import { hasOperationalFacilityInstallation } from './facilityEffects.js'
 import { commitFacilityInstallation, queryFacilityInstallation } from './placement.js'
 import { campaignDate } from './calendar.js'
 import { productionHasBegunFilming, retargetProductionTechnologyChoice, assertProductionTechnologyBindings } from './technologyProduction.js'
-import { generateScientist } from './worldgen.js'
+export { RESEARCH_SCIENTISTS_PER_STUDIO } from './employment.js'
+export { researchCandidates } from './scientistSupply.js'
 import { isTechnologyId, technologyEntry } from './technologyCatalogue.js'
 import { terminalWeekOf } from './operatingState.js'
 import {
@@ -25,8 +26,6 @@ import type { ResearchLabContribution, ResearchProject, ResearchProjectV1, Resea
 export const SYNCHRONIZED_SOUND = Object.freeze({
   ...technologyEntry('synchronized-sound'), baseWeeklyOutput: 1, saturatedWeeklyOutput: 1.5,
 })
-/** Provisional P13B tuning (companion §4: two Labs × four seats). Not Owner-approved balance. */
-export const RESEARCH_SCIENTISTS_PER_STUDIO = 8
 /** A whole budget dollar earns exactly 1/20,000 of a Laboratory's own raw output; every raw output is that integer numerator. */
 const WORK_UNIT = 20_000
 /**
@@ -189,13 +188,6 @@ export function commercialAccessRefusal(state: GameState, studioId: string, tech
   return null
 }
 
-/** Deterministic named recruitment pool: purpose-seeded people, no world RNG draw, existing identities reused (Otto stays first). */
-export function researchCandidates(state: Pick<GameState, 'seed' | 'talent'>): Talent[] {
-  return Array.from({length: RESEARCH_SCIENTISTS_PER_STUDIO}, (_, index) => {
-    const id = `t-sci-${String(index).padStart(2, '0')}`
-    return state.talent.find(t => t.id === id) ?? generateScientist(state.seed, id)
-  })
-}
 /** The seat-bearing part of a project: enough for every eligibility read, and the shape a frozen root still satisfies. */
 type SeatedProject = Pick<ResearchProject, 'laboratoryFacilityId' | 'technologyId' | 'seats'> & {studioId?: string}
 /** Seats currently held (not released), optionally within one Laboratory. */

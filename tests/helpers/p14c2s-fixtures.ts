@@ -133,7 +133,7 @@ let exhausted: GameState | undefined
 /** Honest exhaustion stress input: materialize all EIGHT via real recruitment at
  * 520, then shift their age anchors by whole years so each is 71 now. Each keeps
  * its actual birthday fraction, contract, provenance kind/week and receipts.
- * No latent person is claimed to have aged while absent, and no ninth is created. */
+ * No latent person ages while absent. Their successors are observed only as the weeks advance. */
 export function exhaustedScientistPool(): GameState {
   if (exhausted === undefined) {
     let state = fund(scientistWorld()) // explicitly ledger-balanced cash bootstrap

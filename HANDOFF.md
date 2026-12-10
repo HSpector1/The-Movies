@@ -58,6 +58,11 @@ The laboratory and TV career update uses Projection 93, Protocol 4 and Save51. [
 
 ## In progress and next work
 
+**Combined scientist and contract candidate.** `scientists-and-employee-offers-release` is based on public `0a2e62688`. It includes the scientist replacements from `9406294f8` and employee negotiation from `920b7fa05`. The career arrival reader retains scientific and trade intake together. This uses Projection 93, Protocol 4 and Save51.
+
+**Next action.** Launch this exact packaged candidate with the signed 93 client (`65306133`) and a disposable copy of `checks/scientist-succession-native/ready.json`'s campaign. Advance into week 7296, review Gene Ferro in the Laboratory and Free Agents, hire him once and reopen the paid contract. The 2043 studio has two genuine outcomes for Gloria Halberstam: renewing with one promised film appearance or signing with Bright Meridian when her studio withdraws. Chrome played the winning offer and reopened its terms. Check all six outgoing saved slots and broad suites before main promotion. Local evidence is in `checks/scientist-employee-release`, `checks/scientist-succession` and `checks/employee-renewal-market`.
+
+
 1. **Film credit wording.** The separate film discipline summary below the new TV credit heading still says “recorded production credits” in the native client. Qualify the phrase as film credits, then check a profile with paid TV roles. The comparison release has already passed both signed hiring and employee journeys.
 2. **Scientist recruitment, H03/T03.** The original eight could all retire, leaving a mature lab with zero hires. The `scientist-succession` checkout tests named arrivals and the eight-person simultaneous cap through week 8464. Check free-agent and laboratory recruitment, old saves and how unpaid seat reservations are shown before integrating.
 3. **Employee negotiation, P05.** `employee-renewal-market` adds normal browser proposals to My Studio when an employee receives competing offers. The mature studio can bid for Gloria Halberstam before week 6396. Review work-promise preservation, a final extension and the saved settlement. Native already has a proposal desk. Evidence is in `checks/employee-renewal-market`.

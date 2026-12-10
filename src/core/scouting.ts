@@ -1,4 +1,5 @@
 import { campaignDate } from './calendar.js'
+import { isResearchRecruit } from './scientistSupply.js'
 import { CROSSOVER_LABELS } from './crossoverTalent.js'
 import { historicalProspectProfile } from './historicalProspects.js'
 import { stream } from './rng.js'
@@ -50,6 +51,7 @@ export function recordedTalentBackgrounds(state: GameState): ReadonlyMap<string,
 }
 
 function originLabel(talent: Talent): string | null {
+  if (talent.role === 'scientist' && isResearchRecruit(talent.id)) return 'Research recruit'
   const historical = historicalProspectProfile(talent.id)
   if (historical) return historical.year + ' prospect · ' + historical.craft
   const match = talent.authored
@@ -132,7 +134,7 @@ export function prospectArrivalWeeks(state: GameState): ReadonlyMap<string, numb
   for (const row of root.rows) {
     if (row.kind !== 'authored_exact_week') continue
     const replacementTrade = supportJob({ id: row.personId }) && !/-0[12]$/.test(row.personId)
-    if (replacementTrade || /^(intake-\d+-|person-cohort-\d+-|era-prospect-\d+-)/.test(row.personId)) {
+    if (replacementTrade || isResearchRecruit(row.personId) || /^(intake-\d+-|person-cohort-\d+-|era-prospect-\d+-)/.test(row.personId)) {
       weeks.set(row.personId, row.entryWeek)
     }
   }

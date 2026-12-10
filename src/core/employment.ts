@@ -468,12 +468,19 @@ export function freelancerMarketIds(state: GameState, week: number = state.marke
   return sampleIds(pool, TUNING.HIRING_FREELANCER_MARKET_SIZE, s)
 }
 
-/** Every available person can receive a studio contract. Former employees retain their
- * stored listing order. The founding recruitment budget uses its own applicant list. */
+/** P13B programme capacity: two laboratories with four seats each. */
+export const RESEARCH_SCIENTISTS_PER_STUDIO = 8
+export function researchProgrammeFull(state: GameState, week = state.market.tick): boolean {
+  return state.talent.filter(person => person.role === 'scientist' && isContracted(state, person.id, week)).length >= RESEARCH_SCIENTISTS_PER_STUDIO
+}
+
+/** Former employees retain their stored listing order. Founding has its own applicant list. */
 export function hiringMarketIds(state: GameState, week: number = state.market.tick): string[] {
   if (state.founding !== null || (state.hollywood && terminalWeekOf(state).has(state.hollywood.playerStudioId))) return []
   const endWeek = week + TUNING.CONTRACT_MIN_WEEKS
+  const programmeFull = researchProgrammeFull(state, week)
   const eligible = new Set(signableUniverse(state, week)
+    .filter(person => person.role !== 'scientist' || !programmeFull)
     .filter(person => contractEndRefusal(state, person.id, endWeek) === null)
     .map(person => person.id))
   return [...new Set([...state.freeAgents.filter(id => eligible.has(id)), ...eligible])]

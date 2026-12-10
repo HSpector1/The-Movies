@@ -1,3 +1,5 @@
+import { rivalEmployment } from './hollywood.js'
+import { laboratoryCandidates, RESEARCH_HIRING_TERM } from './scientistSupply.js'
 import { walkToWork } from './staffCommutes.js'
 import { applyNamedPart, cancelNamedParts, prepareNamedPart } from './namedParts.js'
 import { startActorTraining, cancelActorTraining, trainingHeldSlots } from './actorTraining.js'
@@ -8,7 +10,7 @@ import { continuedScriptOwner, buyerScriptDevelopment, buyerScriptConcepts, acce
 import { continuedReleaseOwner, cancelContinuedProduction, buyerOperatedProductions, buyerOperationsForAllWork, withBuyerOperations, publishBuyerOperationsAction } from './continuedWork.js'
 import { buildFilmParticipants } from './filmParticipants.js'
 import { liveRetirementWritingAuthority, prepareLiveWritingContext, type LiveWritingContext } from './liveRetirementWriting.js'
-import { applyTechnologyAction, researchAfterEmploymentRelease, researchCandidates, RESEARCH_SCIENTISTS_PER_STUDIO, spelled } from './technology.js'
+import { applyTechnologyAction, researchAfterEmploymentRelease, RESEARCH_SCIENTISTS_PER_STUDIO, spelled } from './technology.js'
 import { discardUnfilmedProductionTechnology } from './technologyProduction.js'
 import { withResearchFoundation } from './researchPeople.js'
 import { ageAt, withTalentProvenance } from './aging.js'
@@ -64,6 +66,7 @@ import {
   hiringMarketIds,
   isContracted,
   renewalWindowOpen,
+  researchProgrammeFull,
   terminationCost,
 } from './employment.js'
 import { computeForecast, type ForecastContext } from './forecast.js'
@@ -2772,6 +2775,9 @@ function applySignContract(state: GameState, action: Action & { kind: 'signContr
   // `retirementAnnounced` and the effective week rather than "not available to sign".
   const capRefusal = contractEndRefusal(state, talentId, offer.endWeekExclusive)
   if (capRefusal !== null) throw new Error(`applyActions: signContract rejected — ${capRefusal}`)
+  if (state.talent.find(person => person.id === talentId)?.role === 'scientist' && researchProgrammeFull(state)) {
+    throw new Error(`This studio's research programme already employs its ${spelled(RESEARCH_SCIENTISTS_PER_STUDIO)} Scientists.`)
+  }
   const contract: Contract = {
     talentId,
     annualSalary: offer.annualSalary,
@@ -3147,10 +3153,10 @@ export function applyActions(state: GameState, actions: Action[]): GameState {
         if (!next.hollywood || next.founding !== null || !next.operations.facilities.some(f => f.id === action.laboratoryFacilityId && f.capability === 'laboratory')) {
           throw new Error('Complete this Research Laboratory before recruiting its Scientist.')
         }
-        const candidates = researchCandidates(next)
+        const candidates = laboratoryCandidates(next)
         const scientist = action.scientistId === undefined
-          ? candidates.find(candidate => !activeContract(next, candidate.id)
-            && contractEndRefusal(next, candidate.id, next.market.tick + 208) === null)
+          ? candidates.find(candidate => !activeContract(next, candidate.id) && !rivalEmployment(next, candidate.id, next.market.tick)
+            && contractEndRefusal(next, candidate.id, next.market.tick + RESEARCH_HIRING_TERM) === null)
           : candidates.find(candidate => candidate.id === action.scientistId)
         if (!scientist) {
           if (action.scientistId !== undefined) throw new Error('That person is not a research candidate for this studio.')
@@ -3160,18 +3166,14 @@ export function applyActions(state: GameState, actions: Action[]): GameState {
             : 'No research candidate is available for this programme\'s 208-week contract.')
         }
         if (activeContract(next, scientist.id)) throw new Error(`This programme already employs ${scientist.name}.`)
-        if (next.talent.filter(t => t.role === 'scientist' && activeContract(next, t.id)).length >= RESEARCH_SCIENTISTS_PER_STUDIO) throw new Error(`This studio's research programme already employs its ${spelled(RESEARCH_SCIENTISTS_PER_STUDIO)} Scientists.`)
+        if (rivalEmployment(next, scientist.id, next.market.tick)) throw new Error('This Scientist is employed by another studio.')
         if (next.talent.some(t => t.id === scientist.id && t !== scientist)) throw new Error('The Scientist identity is already in use.')
-        // P14C.1 (record 762 §4, 759-C amendment 2): a recruited Scientist derived from
-        // `researchCandidates` was never in `state.talent`, so this is a genuine fifth
-        // append site — and it writes a row only on the branch that really appends.
-        // The committed Scientist stores the floor of the exact age the row anchors on;
-        // `researchCandidates` returns the STORED object once one exists, so a second
-        // recruit of the same identity still short-circuits on `includes`.
+        // An old save may recruit an original applicant before its first weekly
+        // lab intake. Record that actual entry once; a known person keeps their birthday and history.
         const candidate = next.talent.includes(scientist) ? next
           : withTalentProvenance({...next, talent:[...next.talent,{...scientist, age:Math.floor(scientist.age)}],
               freeAgents:[...next.freeAgents,scientist.id]}, scientist)
-        next = applySignContract(candidate,{kind:'signContract',talentId:scientist.id,termWeeks:208})
+        next = applySignContract(candidate,{kind:'signContract',talentId:scientist.id,termWeeks:RESEARCH_HIRING_TERM})
         break
       }
       case 'installAcousticInstruments':

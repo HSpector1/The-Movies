@@ -878,7 +878,7 @@ describe('13. provenance is written at the append, not the mint call', () => {
     expect(nextBirthdayWeek(row!, 29)).not.toBe(entryWeek + 52)
   })
 
-  it('actions.ts:2842 recruitScientist adds exactly one row for the recruited scientist', () => {
+  it('a scientist already discovered by the operational lab keeps their original entry when hired', () => {
     const generated = generateWorld('p14c1-red-scientist-append-1')
     let state = initializeHollywood(applyActions({ ...generated, economyEngagedEver: true }, [{ kind: 'activateStudioOperations' }]), 'fresh')
     state = commitPlacement(state, { blueprintId: 'research-laboratory', origin: { gx: 0, gy: 9 } })
@@ -887,14 +887,12 @@ describe('13. provenance is written at the append, not the mint call', () => {
     state = applyActions(state, [{ kind: 'installAcousticInstruments', laboratoryFacilityId }])
     while (state.market.tick < 260) state = tick(state)
 
-    const before = withProvenance(state).talentProvenance.rows.length
+    const original = withProvenance(state).talentProvenance.rows
+    const observed = original.find(r => r.personId === 't-sci-00')
+    expect(observed).toMatchObject({ kind: 'authored_exact_week', entryWeek: 12 })
     state = applyActions(state, [{ kind: 'recruitScientist', laboratoryFacilityId }])
-    const after = withProvenance(state)
-    expect(after.talentProvenance.rows).toHaveLength(before + 1)
-    const scientist = state.talent.find((t) => t.role === 'scientist')
-    expect(scientist, 'recruitScientist did not add a scientist').toBeDefined()
-    const row = after.talentProvenance.rows.find((r) => r.personId === scientist!.id)
-    expect(row, 'no provenance row for the recruited scientist').toBeDefined()
+    expect(state.contracts.some(c => c.talentId === 't-sci-00' && c.startWeek === 260)).toBe(true)
+    expect(withProvenance(state).talentProvenance.rows).toEqual(original)
   })
 
   it('hollywood.ts:223 enterRival (762 §9, narrower than record 760): a fresh rival appends one row per NEWLY MINTED person (never for a reused one); the anchor is the EXACT age after the authored-template raise and BEFORE the floor (765 correction — never equal to the already-floored `person.age`), the committed person is that floor, the birthday derives from the actual entry week, and the pricing path (hollywood.ts:224) consumed the committed floor', () => {

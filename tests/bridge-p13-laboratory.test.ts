@@ -5,6 +5,7 @@ import { initializeHollywood } from '../src/core/hollywood.js'
 import { commitPlacement } from '../src/core/placement.js'
 import { tick } from '../src/core/tick.js'
 import { campaignDate } from '../src/core/calendar.js'
+import { activeContract } from '../src/core/employment.js'
 import { weeklyBurn } from '../src/core/economyView.js'
 import type { GameState } from '../src/core/types.js'
 import { laboratoryActionSpecs } from '../bridge/laboratory.ts'
@@ -92,7 +93,7 @@ describe('P13A Laboratory bridge', () => {
     expect(specs.some(s => s.action.kind === 'recruitScientist' && s.enabled)).toBe(true)
     expect(JSON.stringify(state)).toBe(before)
     expect(state.technology.projects).toHaveLength(0)
-    expect(state.talent.some(t => t.role === 'scientist')).toBe(false)
+    expect(state.talent.filter(t => t.role === 'scientist' && activeContract(state, t.id))).toHaveLength(0)
   })
 
   it('commits the exact named hire once, rejects its stale sibling intent, then publishes each seat refused until its research opens', () => {
@@ -109,7 +110,7 @@ describe('P13A Laboratory bridge', () => {
     const cash = session.gameState.studio.cash
     expect(session.command(command).accepted).toBe(true)
     expect(session.gameState.studio.cash).toBe(cash)
-    expect(session.gameState.talent.filter(t => t.role === 'scientist')).toHaveLength(1)
+    expect(session.gameState.talent.filter(t => t.role === 'scientist' && activeContract(session.gameState, t.id))).toHaveLength(1)
     expect(session.command({ ...command, commandId: 'stale-instruments', expectedStateRevision: session.stateRevision,
       payload: { intentId: instruments.intent!.intentId } })).toMatchObject({ accepted: false, reasonCode: 'INTENT_NOT_AVAILABLE' })
     const current = session.industry(query({ expectedStateRevision: session.stateRevision }))

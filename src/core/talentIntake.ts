@@ -1,3 +1,4 @@
+import { openScientistSuccession } from './scientistSupply.js'
 import { withTalentProvenance } from './aging.js'
 import { openLotStaffPool } from './lotStaff.js'
 import { campaignDate } from './calendar.js'
@@ -75,5 +76,5 @@ export function openTalentIntake(state: GameState): GameState {
     next = withTalentProvenance({ ...next, talent: [...next.talent, person],
       freeAgents: [...next.freeAgents, person.id] }, person)
   }
-  return next
+  return openScientistSuccession(next)
 }
