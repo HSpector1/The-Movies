@@ -1,0 +1,82 @@
+{
+  "title": "After the Last Reel Television",
+  "seriesId": "tv-series-2",
+  "seasonId": "tv-season-26",
+  "work": "tv-work-27",
+  "deliveredWeek": 6324,
+  "earned": 600000,
+  "received": 600000,
+  "licence": "rights-licence-11",
+  "serviceEndExclusive": 6376,
+  "rightsEndExclusive": 6383,
+  "firstSurveyWeek": 6324,
+  "schedule": {
+    "filedWeek": 6323,
+    "doubleBills": [
+      2,
+      5
+    ],
+    "aired": [
+      {
+        "episode": 1,
+        "week": 6324
+      },
+      {
+        "episode": 2,
+        "week": 6324
+      },
+      {
+        "episode": 3,
+        "week": 6325
+      },
+      {
+        "episode": 4,
+        "week": 6326
+      },
+      {
+        "episode": 5,
+        "week": 6326
+      },
+      {
+        "episode": 6,
+        "week": 6327
+      }
+    ]
+  },
+  "weekly": {
+    "filedWeek": 6323,
+    "doubleBills": [],
+    "aired": [
+      {
+        "episode": 1,
+        "week": 6324
+      },
+      {
+        "episode": 2,
+        "week": 6325
+      },
+      {
+        "episode": 3,
+        "week": 6326
+      },
+      {
+        "episode": 4,
+        "week": 6327
+      },
+      {
+        "episode": 5,
+        "week": 6328
+      },
+      {
+        "episode": 6,
+        "week": 6329
+      }
+    ]
+  },
+  "origin": "tests/fixtures/television/after-first-airing.save.json.gz",
+  "unchangedPriorAndNewSaveSha256": "b3bc601bd7274bf7e66d1617983d6ee9297e6ea574da535f8c91ac29431813cc",
+  "priorProjection": 94,
+  "priorEngine": "15d4e79f93ab500aea137a539f3c1560a25cf38b",
+  "namedSave": "after-last-reel-episode-calendar.save.json.gz",
+  "namedSaveSha256": "43b7e73c59f4679f459d3c3b889145b3e386efb9441496f3ec76279bd650f9b6"
+}

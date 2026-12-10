@@ -90,6 +90,7 @@ import { submitEstateBid } from './estate.js'
 import { acceptTvReturnCounter, declineTvRenewal, offerTvReturn, orderSecondTvSeason, waiveTvReturn } from './tvRenewal.js'
 import { acceptTvOutsideRole, acceptTvPilot, declineTvOutsideRole, orderFirstTvSeason, pitchTvPilot } from './tvPilot.js'
 import { commissionTvSeason } from './tvCommission.js'
+import { fileTvEpisodeSchedule } from './tvEpisodeSchedule.js'
 import { cancelTvSeason, settleTvObligations } from './tvSettlement.js'
 import { televisionOccupiedFacilitySlots, reservedTvReturnActors } from './tvReaders.js'
 import { breakPromisesOnCancel, breakPromisesOnGreenlight, breakPromisesOnTermination, waivePromise } from './promises.js'
@@ -3426,6 +3427,9 @@ export function applyActions(state: GameState, actions: Action[]): GameState {
         next = commissionTvSeason(next, action.commission)
         break
       // Sprint 13 (contract §7): the engine's own settlement law; the dispatch adds no rule of its own.
+      case 'fileTvEpisodeSchedule':
+        next = fileTvEpisodeSchedule(next, action.seasonId, action.doubleBills)
+        break
       case 'cancelTvSeason':
         next = cancelTvSeason(next, action.seasonId)
         break

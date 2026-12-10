@@ -3,6 +3,7 @@
 // the admission the commit runs; a refusal is voiced in the player's words with the core's own sentence one click away
 // (the P17 pattern), and the commit stays disabled.
 
+import { EpisodeSchedule } from './EpisodeSchedule.tsx'
 import { OutsidePilotRole } from './OutsidePilotRole.tsx'
 import { useState } from 'react'
 import { campaignDate, type ActionOutcome, type GameState } from '../engine/adapter.ts'
@@ -358,10 +359,12 @@ function DeliveredSeasonCredits({ state, seasonId }: { state: GameState; seasonI
 /** The Dashboard's season rows: live progress, the cancel with its settlement shown first, settle when owed, terminal state. */
 export function SeasonCard({
   state,
+  onSchedule,
   onCancel,
   onSettle,
 }: {
   state: GameState
+  onSchedule?: ((seasonId: string, doubleBills: number[]) => ActionOutcome | undefined) | undefined
   onCancel?: ((seasonId: string) => ActionOutcome | undefined) | undefined
   onSettle?: ((agreementId: string, expectedRemaining: number, amount: number) => ActionOutcome | undefined) | undefined
 }) {
@@ -381,6 +384,7 @@ export function SeasonCard({
       {rows.map((row) => (
         <div className="inset stack" key={row.seasonId} data-testid={`season-row-${row.seasonId}`} style={{ gap: 4 }}>
           <span><strong>{row.seriesTitle}</strong> · {row.workLabel} · <SeasonStatus state={state} row={row} /></span>
+          <EpisodeSchedule state={state} seasonId={row.seasonId} onFile={onSchedule} />
           {row.status === 'delivered' && <>
             <FirstBroadcastAudience state={state} seasonId={row.seasonId} />
             <DeliveredSeasonCredits state={state} seasonId={row.seasonId} />

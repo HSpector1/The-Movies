@@ -112,7 +112,7 @@ import type { StudioCalendarRoute } from './screens/StudioCalendar.tsx'
 import { StudioDevelopment } from './screens/StudioDevelopment.tsx'
 import { ReleaseResult } from './screens/ReleaseResult.tsx'
 import { cancelCameoBookingAction } from './engine/continuation.ts'
-import { applyTvPilotAction, applyTvRenewalAction, cancelTvSeasonAction, commissionTvSeasonAction, televisionProfileCredits, settleTvObligationsAction, type CommissionTvSeasonRequest } from './engine/television.ts'
+import { applyTvPilotAction, applyTvRenewalAction, fileTvEpisodeScheduleAction, cancelTvSeasonAction, commissionTvSeasonAction, televisionProfileCredits, settleTvObligationsAction, type CommissionTvSeasonRequest } from './engine/television.ts'
 import { Autopsy } from './screens/Autopsy.tsx'
 import { TalentCreator } from './screens/TalentCreator.tsx'
 import { TalentHub } from './screens/TalentHub.tsx'
@@ -3220,6 +3220,8 @@ export function App() {
   }
   const handleCommissionTvSeason = (request: CommissionTvSeasonRequest, done: () => void) =>
     runSeasonAction((current) => commissionTvSeasonAction(current, request), done)
+  const handleScheduleTvEpisodes = (seasonId: string, doubleBills: number[]) =>
+    runSeasonAction((current) => fileTvEpisodeScheduleAction(current, seasonId, doubleBills))
   const handleCancelTvSeason = (seasonId: string) => runSeasonAction((current) => cancelTvSeasonAction(current, seasonId))
   const handleSettleTvObligations = (agreementId: string, expectedRemaining: number, amount: number) =>
     runSeasonAction((current) => settleTvObligationsAction(current, agreementId, expectedRemaining, amount))
@@ -4797,6 +4799,7 @@ export function App() {
           onOpenPilotPitch={() => setScreen({kind: 'assembly', returnContext: dashboardDeepReturnContext, openPilotPitch: true})}
           onPilotAction={action => runSeasonAction(current => applyTvPilotAction(current, action))}
           onRenewalAction={action => runSeasonAction(current => applyTvRenewalAction(current, action))}
+          onScheduleTvEpisodes={handleScheduleTvEpisodes}
           onCancelTvSeason={handleCancelTvSeason}
           onSettleTvObligations={handleSettleTvObligations}
           {...(screen.focusProductionId ? { focusProductionId: screen.focusProductionId } : {})}

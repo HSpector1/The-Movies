@@ -93,6 +93,9 @@ function run(state: GameState, action: Parameters<typeof applyActions>[1][number
 
 export const commissionTvSeasonAction = (state: GameState, commission: CommissionTvSeasonRequest): ActionOutcome =>
   run(state, { kind: 'commissionTvSeason', commission })
+export { tvEpisodeBoard, tvEpisodeCalendar } from '../../../src/core/tvEpisodeSchedule.js'
+export const fileTvEpisodeScheduleAction = (state: GameState, seasonId: string, doubleBills: number[]): ActionOutcome =>
+  run(state, { kind: 'fileTvEpisodeSchedule', seasonId, doubleBills })
 export const cancelTvSeasonAction = (state: GameState, seasonId: string): ActionOutcome => run(state, { kind: 'cancelTvSeason', seasonId })
 /** Pays what the settle preview offers now (the whole balance, or the available cash), guarded by the balance shown. */
 export const settleTvObligationsAction = (state: GameState, agreementId: string, expectedRemaining: number, amount: number): ActionOutcome =>

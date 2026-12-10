@@ -44,3 +44,17 @@ The Mac Television desk lets you review the performer, the audience that remembe
 ## Reading film and television experience together
 
 Open a performer in **People** on Mac or **Talent Hub** in the browser. Vera Fenwick’s week-6318 profile lists **2 television credits · Supporting actor, Lead actor**. Her acting rating is 40 and her television credits list the paid role in each property. Film credits and film specializations continue to reflect the films she has made. A performer with experience in both media keeps both in their career summary. [Vera’s reopened Mac profile](television-credited-career-mac.png)
+
+## Schedule six episodes on the broadcaster’s service
+
+On the browser Dashboard, open your six-episode season under **Television** and choose **Schedule six episodes**. Each episode can take the following week or share its predecessor’s date in a double bill. The order runs from episode 1 to 6. A week holds at most two episodes. The preview shows how many weeks the broadcaster will carry new episodes and when the finale will air.
+
+Choose **File episode schedule** to keep the dates with this season. You may revise the running order during production or in the week the broadcaster accepts the delivered master. Dates are relative to delivery until the master arrives. After a licensed service week closes, the episode rows on those dates change to **Aired**. Cancelling an unfinished season records zero airings. Older completed programs keep the history the studio actually recorded. [Filed season and $600,000 contract](television-episode-running-order-chrome.png)
+
+In the funded *After the Last Reel Television* campaign, the outlet accepted Season 1 in week 6324. Episodes 1 and 2 aired together in week 6324, episode 3 in week 6325, episodes 4 and 5 in week 6326, and the finale in week 6327. The same season on a weekly schedule finished in week 6329. Both earned the signed $600,000 fee, carried six participant credits, and held the same exclusive service window through week 6375. The broadcaster’s first-program survey remains its only observed audience measurement. [All six dates after reopening](television-episode-calendar-reopened-chrome.png)
+
+The week-6328 browser download and an independent simulation produced identical save bytes. Decompress the archive and use **Import** to reopen this season. [Named studio save](../../tests/fixtures/television/after-last-reel-episode-calendar.save.json.gz) · [Dates and contract receipt](../../tests/fixtures/television/episode-calendar-receipt.json)
+
+A studio that sold the underlying property for $12,058 during production lost its production permission. The season was cancelled in week 6313 with zero episodes aired. Selling the title after the premiere left the outlet’s already-signed distribution permission in force. Reopening after that licence expired in week 6383 still showed the six original air dates.
+
+The showrunner and renewal audience measures remain separate design decisions. The native Television desk requires a paired wire and player integration for this episode calendar.

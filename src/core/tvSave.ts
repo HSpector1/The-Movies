@@ -22,6 +22,7 @@ import { isBackgroundCost } from './backgroundCalls.js'
 // absence/presence encoding and the downgrade guard are unchanged. The validator replays delivery (milestone less the
 // late reduction), the distribution expiry receipt, the frozen U0/K settlement and every refund/charge payment.
 
+import { validateTvEpisodeSchedule } from './tvEpisodeSchedule.js'
 import { assignmentBlockedTalentIds } from './employment.js'
 import { assertNoDoubleBookedResourceSlots } from './occupancy.js'
 import { RIGHTS_COUNTERPARTY_IDS, holderBeforeWrite, resolveTitles, type Licence } from './rights.js'
@@ -185,7 +186,7 @@ export function validateP18Roots(raw: Record<string, unknown>, label: string): v
     // FIX-S13A-1 item 9: the status is read by name before it indexes anything, so a forged status (even an Object
     // prototype key) refuses here, never as a TypeError.
     if (!Object.hasOwn(TERMINAL_KEYS, String(s.status))) fail(`season ${String(s.seasonId)} status ${String(s.status)} is not live, delivered or cancelled`)
-    const seasonKeys = [...SEASON_KEYS, ...TERMINAL_KEYS[String(s.status)]!, ...['practice', 'firstAiring'].filter(key => Object.hasOwn(s, key))]
+    const seasonKeys = [...SEASON_KEYS, ...TERMINAL_KEYS[String(s.status)]!, ...['practice', 'firstAiring', 'episodeSchedule'].filter(key => Object.hasOwn(s, key))]
     if (!sameKeys(s, seasonKeys)) fail(`season must carry exactly ${seasonKeys.join(', ')}`)
     id(s.seasonId, 'tv-season')
     id(s.workId, 'tv-work')
@@ -225,6 +226,7 @@ export function validateP18Roots(raw: Record<string, unknown>, label: string): v
     validateWork(s, rest, adoption!.stageFacilityId, adoption!.postFacilityId!, fail)
     validateTerminal(s, rest, fail)
     validateTvPractice(root, s, fail)
+    validateTvEpisodeSchedule(rest, s, terms, fail)
     let airingWeek: number | undefined
     if (airingStart >= 0 && root.seasons.indexOf(s) >= airingStart && s.status === 'delivered') {
       const delivered = s.deliveredWeek!

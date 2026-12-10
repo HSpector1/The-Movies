@@ -1845,6 +1845,7 @@ export { P18_SAVE_VERSION, P18_PREDECESSOR_SAVE_VERSION, validateSaveP18, conver
   validateSaveV51, convertV50ToV51, convertV51ToV50, migrateToV51 } from './save.js'
 export type { SaveFileP18, SaveFileV51 } from './save.js'
 // P18: the commission preview and admission quote (the same admission the action runs).
+export { tvEpisodeBoard, tvEpisodeCalendar, fileTvEpisodeSchedule } from './tvEpisodeSchedule.js'
 export { tvCommissionPreview, tvAdmissionQuote, tvDistributionAvailable, type TvCommissionPreview, type TvAdmissionQuote } from './tvCommission.js'
 // P18 Sprint 13: cancellation, settlement and the distribution window readers.
 // FIX-S13A-1 item 13: the closure handoff stays internal to the P15B closure transaction (studioClosure.ts); no public export.

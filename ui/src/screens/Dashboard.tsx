@@ -76,6 +76,7 @@ export function Dashboard({
   onCommitPictureToRelease,
   onCancelCameoBooking,
   onCancelTvSeason,
+  onScheduleTvEpisodes,
   onPilotAction,
   onRenewalAction,
   onOpenPilotPitch,
@@ -131,6 +132,7 @@ export function Dashboard({
   onOpenPilotPitch?: (() => void) | undefined
   onPilotAction?: HandleTvPilotAction | undefined
   onRenewalAction?: HandleTvRenewalAction | undefined
+  onScheduleTvEpisodes?: (seasonId: string, doubleBills: number[]) => ActionOutcome | undefined
   onCancelTvSeason?: (seasonId: string) => ActionOutcome | undefined
   onSettleTvObligations?: (agreementId: string, expectedRemaining: number, amount: number) => ActionOutcome | undefined
   /** Navigation-only handoffs from the Studio Calendar. */
@@ -693,7 +695,7 @@ export function Dashboard({
 
       <PilotOrders state={state} act={onPilotAction} openPitch={onOpenPilotPitch} />
       <TelevisionRenewals state={state} act={onRenewalAction} />
-      <SeasonCard state={state} onCancel={onCancelTvSeason} onSettle={onSettleTvObligations} />
+      <SeasonCard state={state} onSchedule={onScheduleTvEpisodes} onCancel={onCancelTvSeason} onSettle={onSettleTvObligations} />
 
       <div className="card">
         <h2 ref={releasesHeadingRef} tabIndex={-1} data-testid="dashboard-releases-heading">

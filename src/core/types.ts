@@ -3182,6 +3182,7 @@ export type Action =
   | import('./tvRenewal.js').TvRenewalAction
   | { kind: 'orderFirstTvSeason'; pilotSeasonId: string; roster: import('./tvTypes.js').TvRoster }
   | { kind: 'commissionTvSeason'; commission: import('./tvTypes.js').CommissionTvSeasonRequest }
+  | { kind: 'fileTvEpisodeSchedule'; seasonId: string; doubleBills: number[] }
   | { kind: 'cancelTvSeason'; seasonId: string }
   | { kind: 'settleTvObligations'; agreementId: string; expectedRemaining: number; amount: number }
 

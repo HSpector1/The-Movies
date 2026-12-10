@@ -108,6 +108,7 @@ export type TvSeries = {
 }
 
 export type TvSeason = {
+  episodeSchedule?: import('./tvEpisodeSchedule.js').TvEpisodeSchedule
   firstAiring?: import('./tvAiring.js').TvFirstAiring
   /** Prospective delivery evidence for the six signed roles, recorded once. */
   practice?: import('./tvCareerPractice.js').TvPracticeEffect[]
