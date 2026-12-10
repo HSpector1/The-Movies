@@ -6,7 +6,7 @@ import { BRIDGE_SCHEMA } from '../bridge/protocol.ts'
 import { BridgeSession, createBridgeInitialState, intentConfirmation } from '../bridge/session.ts'
 
 const REQUIRED_KINDS = ['cancellationAction', 'cancelFeaturedBooking', 'backgroundCallAction', 'cancelTvSeason', 'settleTvObligations',
-  'acceptTvPilot', 'acceptTvReturnCounter', 'waiveTvReturn', 'declineTvRenewal'] as const
+  'acceptTvPilot', 'acceptTvOutsideRole', 'declineTvOutsideRole', 'acceptTvReturnCounter', 'waiveTvReturn', 'declineTvRenewal'] as const
 
 describe('intent confirmation (projection 70)', () => {
   it('the contract carries the field as a closed enumeration on every option', () => {
@@ -16,7 +16,7 @@ describe('intent confirmation (projection 70)', () => {
     expect(INTENT_CONFIRMATION_KINDS).toEqual(['none', 'required'])
   })
 
-  it('derives required for the cancellations and the obligation settlement, none for every other kind', () => {
+  it('requires review for the listed binding decisions, including paid casting acceptance and decline', () => {
     for (const kind of AVAILABLE_INTENT_KINDS) {
       expect(intentConfirmation(kind), kind).toBe((REQUIRED_KINDS as readonly string[]).includes(kind) ? 'required' : 'none')
     }
