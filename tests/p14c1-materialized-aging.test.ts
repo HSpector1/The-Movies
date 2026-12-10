@@ -35,7 +35,8 @@ import { enterRival, initializeHollywood } from '../src/core/hollywood.js'
 import { commitPlacement } from '../src/core/placement.js'
 import { publicPreferredOpportunity, publicPreferredTerm, publicPriorityOrder } from '../src/core/talentMarket.js'
 import { generateIndustryTalent } from '../src/core/worldgen.js'
-import { offerForTalent, busyTalentIds } from '../src/core/employment.js'
+import { openTalentIntake } from '../src/core/talentIntake.js'
+import { offerForTalent } from '../src/core/employment.js'
 import * as SaveModule from '../src/core/save.js'
 import {
   ageAt, anchorOf, buildTalentProvenance, materializeAges, nextBirthdayWeek, provenanceRowFor, withTalentProvenance,
@@ -566,12 +567,8 @@ describe('7. the 30 crossing is a market decision (talentMarket.ts:690 isProven)
     // 'authored' corpus, ticked normally to week 12 by the real tick(). One
     // not-yet-entered rival identity (measured for this corpus: studio-2e45b791-r05,
     // eligibleWeek 520) is given an eligibleWeek of 13 so its SCHEDULED entry fires
-    // on the very tick that crosses 'authored-0001' to 30. Every OTHER free agent of
-    // 'authored-0001's role is removed so `enterRival`'s `talent.find(...)` (never
-    // authored for a 'scheduled' origin — hollywood.ts:198 — so it always attempts
-    // reuse first) deterministically reuses 'authored-0001' rather than some other
-    // free actor. Nothing about `tick()`, `enterRival`, `materializeAges` or the
-    // market's own decision logic is touched; only the INPUT is arranged.
+    // on the target's thirtieth birthday. Put the target first in the list that the
+    // rival scans when hiring. The studio retains every other candidate and their records.
     const { save } = loadCorpus('authored')
     const migrated = migrateForTick(save)
     const state12 = tickN(migrated, 12)
@@ -580,33 +577,15 @@ describe('7. the 30 crossing is a market decision (talentMarket.ts:690 isProven)
     expect(target.age).toBe(29) // pre-crossing, confirmed before the real tick runs
 
     const h = state12.hollywood!
-    const reserved = busyTalentIds(state12)
-    for (const id of state12.founding?.applicantIds ?? []) reserved.add(id)
-    for (const c of state12.contracts) reserved.add(c.talentId)
-    for (const ordinal of h.activeEmploymentOrdinals) {
-      const e = h.employment[ordinal]!
-      if (e.endedWeek === null && e.terms.endWeekExclusive > state12.market.tick) reserved.add(e.terms.talentId)
-    }
-    const otherFreeSameRole = new Set(
-      state12.talent.filter((t) => t.role === target.role && t.id !== target.id && !reserved.has(t.id)).map((t) => t.id),
-    )
-    expect(otherFreeSameRole.size, 'fixture no longer has other free agents of this role to remove').toBeGreaterThan(0)
-
     const targetIdentity = h.identities.find((s) => s.studioId === 'studio-2e45b791-r05')
     expect(targetIdentity, 'fixture no longer has the measured not-yet-entered rival identity').toBeDefined()
     expect(targetIdentity!.enteredWeek).toBeNull()
 
-    const newTalent = state12.talent.filter((t) => !otherFreeSameRole.has(t.id))
-    const newRows = state12.talentProvenance.rows.filter((r) => !otherFreeSameRole.has(r.personId))
-    const newDue = state12.talentProvenance.due
-      .map((d) => ({ ...d, personIds: d.personIds.filter((id) => !otherFreeSameRole.has(id)) }))
-      .filter((d) => d.personIds.length > 0)
     const newIdentities = h.identities.map((s) => (s.studioId === 'studio-2e45b791-r05' ? { ...s, eligibleWeek: 13 } : s))
     const constructed = withProvenance({
       ...state12,
-      talent: newTalent,
+      talent: [target, ...state12.talent.filter(person => person.id !== target.id)],
       hollywood: { ...h, identities: newIdentities },
-      talentProvenance: { ...state12.talentProvenance, rows: newRows, due: newDue },
     })
 
     // THE REAL FUNCTION. Not reconstructed, not reordered.
@@ -1012,10 +991,11 @@ describe('13. provenance is written at the append, not the mint call', () => {
 
     const newBusinesses = h.businesses.map((b) => (b.studioId === studioId ? { ...b, account: { ...b.account, cash: -50_000_000 } } : b))
     const newHollywood = { ...h, employment: newEmployment, activeEmploymentOrdinals: newActiveOrdinals, businesses: newBusinesses }
-    const constructed = withProvenance({
+    // Admit the ordinary starting class before measuring the separate rival vacancy.
+    const constructed = withProvenance(openTalentIntake({
       ...migrated, talent: newTalent, hollywood: newHollywood,
       talentProvenance: { ...migrated.talentProvenance, rows: newRows, due: newDue },
-    })
+    }))
 
     let after: ProvenanceState | undefined
     expect(() => { after = withProvenance(tick(constructed)) }).not.toThrow()

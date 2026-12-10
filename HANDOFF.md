@@ -60,6 +60,8 @@ The laboratory and TV career update uses Projection 93, Protocol 4 and Save51. [
 
 **Combined scientist and contract candidate.** `scientists-and-employee-offers-release` is based on public `0a2e62688`. It includes the scientist replacements from `9406294f8` and employee negotiation from `920b7fa05`. The career arrival reader retains scientific and trade intake together. This uses Projection 93, Protocol 4 and Save51.
 
+**Existing regression fixtures.** Three assertions failed on the previous public source as well as the new candidate. One birthday setup removed recorded annual entrants and then tried to generate them twice. Another expected a studio's scheduled intake to add zero people. The seat-budget setup hired every new candidate until there was no cash for its renewal. The corrected fixtures keep all identities, establish the annual intake before isolating a discarded recruit, and hire one actor above the rival’s cap. Both complete suites now pass all 50 cases. Gameplay is identical to `54350b7fb`.
+
 **Next action.** Launch this exact packaged candidate with the signed 93 client (`65306133`) and a disposable copy of `checks/scientist-succession-native/ready.json`'s campaign. Advance into week 7296, review Gene Ferro in the Laboratory and Free Agents, hire him once and reopen the paid contract. The 2043 studio has two genuine outcomes for Gloria Halberstam: renewing with one promised film appearance or signing with Bright Meridian when her studio withdraws. Chrome played the winning offer and reopened its terms. Check all six outgoing saved slots and broad suites before main promotion. Local evidence is in `checks/scientist-employee-release`, `checks/scientist-succession` and `checks/employee-renewal-market`.
 
 

@@ -106,13 +106,8 @@
 //     NO copy-on-write extension of an `endWeekExclusive` was needed — the
 //     premise the assigning instruction anticipated as a possible fallback is
 //     satisfied naturally on this seed and is named here rather than invented.
-//   - Case C signs every signable actor in the week-0 hiring market
-//     (`hiringMarketIds`) to exceed `RIVAL_TEAM_ROLES`'s 3-actor cap on the
-//     PLAYER's own roster. Measured on the default seed: 6 actor candidates
-//     are listed, 2 refuse (D-11.14, already unavailable), 4 sign
-//     successfully — more than the 3-actor cap, satisfying the premise. The
-//     test throws loud if fewer than 4 (i.e. <= 3) sign, rather than silently
-//     running a case that no longer over-caps the player.
+//   - Case C signs one actor beyond a rival's cap. This leaves enough cash for
+//     the enhanced renewal offer when the starting contracts approach expiry.
 //   - Case D (added test-author, P14A.1 T2, guarding the landed
 //     `noSeatForRole` predicate at the unit scale): reuses case B's own
 //     programmatic "full rival" discovery unchanged, but ALSO submits the
@@ -249,6 +244,7 @@ describe('P14A.1: rival seat budget at freeze (commitRivalWinner has no seat cap
       try {
         state = applyActions(state, [{ kind: 'signContract', talentId: t!.id, termWeeks: 52 }])
         signedActorIds.push(t!.id)
+        if (signedActorIds.length > requiredActors) break
       } catch {
         // Not every candidate is available at week 0 (D-11.14) — skip, not required.
       }
