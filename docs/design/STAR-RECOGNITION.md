@@ -32,6 +32,14 @@ In the signed Mac player, the studio also selected Nell Aldermere and Tomas Fenw
 
 Earlier saves use the film career records they already contain. A film credit with no recorded before-and-after reputation can still appear in a filmography. Only a recorded crossing supplies the name and date of a breakthrough. The rollout tracks contractual perks and industry honours separately. [Expansion plan](OWNER-ROLLOUT.md)
 
+## Recorded peak Star Power
+
+Open a profile from **My Studio**, **Free Agents** or the **Talent Hub** to see the highest Star Power observed in the campaign. A dated film record shows the title, release week and whether the reading came before or after release. The profile also shows the current rating when it has fallen. The first Star breakthrough keeps its own film and date even when a later performance sets a higher mark.
+
+Writer Olive Hart earned $488,850 a year with another studio. Her Star Power reached **47.41** on *The Restless Estuary* in week 36 of 1921. After *The Golden Prizefighter* and *Portrait of a Automaton*, she was at **47.33**. In another career, Cecil Arden first crossed 70 on *Return to Boulevard* and reached **75.73** more than two years later on *The Wild Cascade*. [Olive’s reopened profile](olive-peak-star-power-chrome.png) · [Cecil’s first breakthrough and later peak](cecil-peak-star-power-chrome.png) · [Inez’s paid lead and first breakthrough](inez-peak-star-power-chrome.png)
+
+A previous campaign can contain a film credit without a Star Power reading. A retiree whose only surviving rating is 25.00 sees that value and **Recorded peak unknown**. The game keeps earlier credits without assigning them a reputation change. [Archived Stars plan, §35](https://github.com/HSpector1/The-Movies/blob/6a5d41ec233152ecbe8cc3bfc960c31514b6cded/docs/design/CODEX-STARS-CAREERS-STAFF-PACKAGE-10.md#L1091-L1114) · [Played film and retirement cases](../../tests/recorded-star-power.test.ts)
+
 ## A private trailer in a contract offer
 
 From **Build**, place a Star Dressing Trailer on two by two road-served cells. Its price is **$250,000**, with four construction weeks and **$1,200 per operating week**. The operating charge starts when the trailer opens and continues while it stands empty. Each finished trailer has a distinct number and room for one contract. The Craft Services Annex continues to serve the crew through its existing freelancer terms. [Placement review on the West Lawn](star-trailer-build-chrome.png)

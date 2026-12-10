@@ -1,5 +1,5 @@
-import { StarTitle, StarBreakthroughLine } from './StarRecognition.tsx'
-import type { StarBreakthrough } from '../../../src/core/starRecognition.ts'
+import { StarTitle, StarBreakthroughLine, StarPowerRecord } from './StarRecognition.tsx'
+import type { RecordedStarPowerPeak, StarBreakthrough } from '../../../src/core/starRecognition.ts'
 import type { NamedPartCredit } from '../engine/namedParts.ts'
 // ── D-14 Phase 2 — the ONE reusable Talent Profile (drawer) ───────────────────
 //
@@ -27,7 +27,7 @@ import type { BackgroundCredit } from '../engine/adapter.ts'
 
 export function TalentProfileDrawer({
   profile, employment, dates,
-  history, breakthrough = null,
+  history, breakthrough = null, peak = null,
   preV5Credits,
   backgroundCredits = [],
   namedParts = [],
@@ -38,6 +38,7 @@ export function TalentProfileDrawer({
   profile: TalentProfile
   dates?: ReturnType<typeof careerDates>
   employment?: EmploymentInfo | undefined
+  peak?: RecordedStarPowerPeak | null
   breakthrough?: StarBreakthrough | null
   history: CareerImpactRow[]
   trainingCourses?: ReturnType<typeof actorTrainingCourses>
@@ -147,6 +148,7 @@ export function TalentProfileDrawer({
           </button>
         </div>
 
+        <StarPowerRecord peak={peak} current={profile.fame} earlierCredits={preV5Credits} />
         <StarBreakthroughLine breakthrough={breakthrough} />
         {profile.scouting?.biography && <p className="card">{profile.scouting.biography}</p>}
 

@@ -1,9 +1,10 @@
+import { preV5CreditCount } from '../engine/careerImpact.ts'
 import { CareerDates } from '../components/CareerDates.tsx'
 import { careerDates } from '../engine/careerDates.ts'
 import { EmployeeNegotiation, SignedStarTrailer } from './EmployeeNegotiation.tsx'
 import { employeeDecision } from '../engine/employeeNegotiation.ts'
-import { StarTitle, StarBreakthroughLine } from '../components/StarRecognition.tsx'
-import { employmentInfo, isEconomyEngaged, starRecognition } from '../engine/adapter.ts'
+import { StarTitle, StarBreakthroughLine, StarPowerRecord } from '../components/StarRecognition.tsx'
+import { employmentInfo, isEconomyEngaged, recordedStarPowerPeak, starRecognition } from '../engine/adapter.ts'
 // ── Talent Hub (Phase 5.1) ───────────────────────────────────────────────────
 // A browsable roster over the studio's talent. Every number shown is a read-only
 // engine SUMMARY (roleOVR / roleTier / temperamentSummary / expectedPotential* /
@@ -358,6 +359,7 @@ function ProfileView({
 
         {dates && <CareerDates record={dates} age={profile.age} />}
         {profile.televisionCreditLabel && <div data-testid="hub-profile-career-summary">{screenCareerIdentityLabel(profile)}</div>}
+        <StarPowerRecord peak={recordedStarPowerPeak(state, profile.id)} current={profile.fame} earlierCredits={preV5CreditCount(state, profile.id)} />
         <StarBreakthroughLine breakthrough={breakthrough} />
         <SignedStarTrailer state={state} id={profile.id} />
         {onChange && employeeDecision(state, profile.id) && <details>

@@ -9,21 +9,36 @@ export function starTitle(fame: number): 'Star' | null {
 export type StarBreakthrough = { filmId: string; filmTitle: string; week: number; starPower: number }
 export type StarRecognition = { title: 'Star' | null; firstBreakthrough: StarBreakthrough | null }
 
-const cache = new WeakMap<GameState, Map<string, StarRecognition>>()
+type StarPowerObservation = { filmId: string; filmTitle: string; week: number; timing: 'before' | 'after' | 'at' }
+export type RecordedStarPowerPeak = { value: number; observation: StarPowerObservation | null; hasReleaseRatings: boolean }
+
+type RecordedCareer = {
+  current: number
+  recognition: StarRecognition
+  releaseHigh: { value: number; observation: StarPowerObservation } | null
+}
+const cache = new WeakMap<GameState, Map<string, RecordedCareer>>()
 
 /** Reconstruct the earliest recorded crossing from released performances, including earlier saves.
  * A crossover with an established following can hold the title without a studio film to attribute it to. */
 function recognitionByPerson(state: GameState) {
   const previous = cache.get(state)
   if (previous) return previous
-  const byId = new Map<string, StarRecognition>(state.talent.map(person =>
-    [person.id, { title: starTitle(person.fame), firstBreakthrough: null }]))
+  const byId = new Map<string, RecordedCareer>(state.talent.map(person => [person.id, {
+    current: person.fame, recognition: { title: starTitle(person.fame), firstBreakthrough: null }, releaseHigh: null,
+  }]))
   function observe(id: string, filmId: string, filmTitle: string, week: number, before: number, after: number) {
-    if (before > STAR_POWER_THRESHOLD || !starTitle(after)) return
     const entry = byId.get(id)
     if (!entry) return
-    const first = entry.firstBreakthrough
-    if (!first || week < first.week) entry.firstBreakthrough = { filmId, filmTitle, week, starPower: after }
+    const value = Math.max(before, after)
+    const high = entry.releaseHigh
+    if (!high || value > high.value || (value === high.value && week < high.observation.week)) {
+      const timing = before > after ? 'before' : before < after ? 'after' : 'at'
+      entry.releaseHigh = { value, observation: { filmId, filmTitle, week, timing } }
+    }
+    if (before > STAR_POWER_THRESHOLD || !starTitle(after)) return
+    const first = entry.recognition.firstBreakthrough
+    if (!first || week < first.week) entry.recognition.firstBreakthrough = { filmId, filmTitle, week, starPower: after }
   }
   for (const events of [state.careerEvents, state.hollywood?.careerEvents ?? []]) {
     for (const e of events) observe(e.talentId, e.filmId, e.filmTitle, e.releaseWeek, e.starPowerBefore, e.starPowerAfter)
@@ -41,7 +56,16 @@ function recognitionByPerson(state: GameState) {
 }
 
 export function starRecognition(state: GameState, talentId: string): StarRecognition {
-  return recognitionByPerson(state).get(talentId) ?? { title: null, firstBreakthrough: null }
+  return recognitionByPerson(state).get(talentId)?.recognition ?? { title: null, firstBreakthrough: null }
+}
+
+export function recordedStarPowerPeak(state: GameState, talentId: string): RecordedStarPowerPeak | null {
+  const career = recognitionByPerson(state).get(talentId)
+  if (!career) return null
+  if (career.releaseHigh && career.releaseHigh.value >= career.current) {
+    return { ...career.releaseHigh, hasReleaseRatings: true }
+  }
+  return { value: career.current, observation: null, hasReleaseRatings: career.releaseHigh !== null }
 }
 
 export function recentStudioStarBreakthroughs(state: GameState) {

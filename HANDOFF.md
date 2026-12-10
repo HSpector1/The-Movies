@@ -10,6 +10,10 @@ Last writer: Codex, December 10, 2026. The owner wants each expansion playable i
 - Public engine and browser at `~/Studio-Roster/engine`. The [private Unity companion](https://github.com/HSpector1/project-studio-unity-visual-spike/tree/feature/staff-roster) is at `~/Studio-Roster/unity`. Use the verified owner identity for author and committer. [Earlier handoff and evidence locations](https://github.com/HSpector1/The-Movies/blob/9197cb9abd55a5880fa58e76e7374b06ff250ead/HANDOFF.md).
 - On this Mac open `~/Studio-Roster/Play Studio Release.command`. Its release profile includes “Studio opening — 1920” and “Sound laboratory — 1925”. For verification use a disposable profile copy. Browser development uses Node 20.20.2, `npm ci` and `npm run dev`.
 
+## Recorded career peaks
+
+The browser Talent Hub and My Studio profile show current Star Power, the first earned Star milestone, and the highest rating in this campaign’s available dated film records. Olive Hart’s paid work in *The Restless Estuary* records 47.41. Her current rating after two later films was 47.33. Cecil Arden became a Star on *Return to Boulevard*, then reached 75.73 on *The Wild Cascade*. Older alumni without dated film ratings display the gap. This read-only feature preserves Save51 and the projection 95 contract. [Career guide and genuine Chrome captures](docs/design/STAR-RECOGNITION.md)
+
 ## Browser episode calendar
 
 December 10, 2026. From the browser Dashboard, a studio can file or revise the running order for a paid six-episode season until its delivery week closes. Select the following week for another broadcast date, or pair an episode with its predecessor to finish sooner. The running order follows the actual delivery, and each episode earns its dated airing only inside the commissioner’s existing P16 licence. The number of occupied weeks and finale date are visible together. [Guide and both screenshots](docs/design/TELEVISION-CAREERS.md#schedule-six-episodes-on-the-broadcasters-service)

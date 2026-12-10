@@ -1,6 +1,6 @@
 import { deliveredTvCreditsByPerson, type DeliveredTvCredit } from '../../../src/core/tvReaders.js'
 import { contractEndRefusal } from '../../../src/core/careerLifecycle.ts'
-export { starRecognition, starTitle, recentStudioStarBreakthroughs } from '../../../src/core/starRecognition.js'
+export { recordedStarPowerPeak, starRecognition, starTitle, recentStudioStarBreakthroughs } from '../../../src/core/starRecognition.js'
 import { staffCommutes } from '../../../src/core/staffCommutes.js'
 import { starTrailerLotStatus } from '../../../src/core/starTrailers.js'
 import type { TalentSubmissionAction } from '../../../src/core/talentSubmissions.ts'
