@@ -1861,7 +1861,7 @@ export type { ContinuationType, LineageEdge, LineageEdgeType, PropertyMeter, Fra
 // ASTRA Sprint 22 (review finding 1): the browser's release-commit review must see continued (absorbed) pictures too.
 export { buyerOperatedProductions } from './continuedWork.js'
 
-export { scoutingReport, prospectArrivalWeeks } from './scouting.js'
+export { scoutingReport, prospectArrivalWeeks, recordedTalentBackgrounds } from './scouting.js'
 export type { StaffScoutingReport } from './scouting.js'
 
 export { CROSSOVER_BACKGROUNDS, crossoverTalentInput, type CrossoverBackground } from './crossoverTalent.js'

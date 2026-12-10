@@ -1,4 +1,5 @@
 import { withTalentProvenance } from './aging.js'
+import { openLotStaffPool } from './lotStaff.js'
 import { campaignDate } from './calendar.js'
 import { historicalProspectClass } from './historicalProspects.js'
 import { clamp } from './math.js'
@@ -64,10 +65,11 @@ export function openTalentIntake(state: GameState): GameState {
     entrants.push(createEntrant(state.seed, year, kind))
   }
   // An annual intake already present when a campaign reopens is a completed class.
-  if (state.market.tick % 52 === 0 && !present.has(`intake-${year}-comedy`)) {
+  const newAnnualClass = state.market.tick % 52 === 0 && !present.has(`intake-${year}-comedy`)
+  if (newAnnualClass) {
     entrants.push(...historicalProspectClass(state.seed, campaignDate(state.market.tick).year))
   }
-  let next = state
+  let next = openLotStaffPool(state, year > 0 && newAnnualClass)
   for (const person of entrants) {
     if (present.has(person.id)) continue
     next = withTalentProvenance({ ...next, talent: [...next.talent, person],

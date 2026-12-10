@@ -31,9 +31,8 @@ import { buyerScriptConcepts, isStudioSupportStaff } from '../../../src/core/ind
 // The core is pure and deterministic; this adapter adds no randomness of its own
 // (no Math.random anywhere) and never mutates GameState outside engine actions.
 
-import { staffJobTitle as coreStaffJobTitle } from '../../../src/core/staffJobs.ts'
 import { releaseRefusal } from '../../../src/core/corporateConditionLive.ts'
-import { constructionDuty } from '../../../src/core/constructionBuilders.ts'
+import { lotUpkeepForecast } from '../../../src/core/lotStaff.ts'
 import { technologyEntry } from '../../../src/core/technologyCatalogue.ts'
 import { trainingAssignment } from '../../../src/core/actorTraining.ts'
 import { tvAssignmentLabel, tvReservedPeople, tvSeasonEngaging } from '../../../src/core/tvReaders.ts'
@@ -109,6 +108,7 @@ import {
   roleOVR,
   scoutingReport,
   prospectArrivalWeeks,
+  recordedTalentBackgrounds,
   roleTier,
   projectFit,
   expectedPerformance,
@@ -4286,12 +4286,10 @@ export function employeeReleaseReview(state: GameState, card: EmploymentCard) {
     : profile.assignmentKind === 'script' ? `${profile.engagedIn} — unavailable until the screenplay reaches review.`
     : tvAssignment ? `Working on ${tvAssignment} until the season is delivered or cancelled.`
     : refusal && profile.engagedIn ? `Working on ${profile.engagedIn} until it releases.` : refusal
-  const job = coreStaffJobTitle(profile)
-  const site = constructionDuty(state, profile.id)
-  const assignment = tvAssignment ?? site ?? profile.engagedIn ?? (job === 'Cleaner' || job === 'Builder'
-    ? 'Set upkeep' : profile.available ? 'Available' : 'Unavailable')
-  const assignmentKind = tvAssignment ? 'television' : site ? 'construction' : profile.assignmentKind ?? (job === 'Cleaner' || job === 'Builder'
-    ? 'upkeep' : profile.available ? 'available' : 'unavailable')
+  const shift = lotUpkeepForecast(state, profile.id)
+  const assignment = tvAssignment ?? profile.engagedIn ?? shift?.label ?? (profile.available ? 'Available' : 'Unavailable')
+  const assignmentKind = tvAssignment ? 'television' : profile.assignmentKind ??
+    (shift ? (shift.kind === 'engaged' ? 'construction' : 'upkeep') : profile.available ? 'available' : 'unavailable')
   return { hold, assignment, assignmentKind }
 }
 
@@ -4818,6 +4816,7 @@ export function toTalentProfile(
   seed: string,
   engaged: Map<string, TalentAssignmentView>,
   arrivalWeek: number | null = null,
+  background?: Parameters<typeof scoutingReport>[3],
 ): TalentProfile {
   const primary = ROLE_TO_DISCIPLINE[t.role]
   const assignment = engaged.get(t.id) ?? null
@@ -4845,7 +4844,7 @@ export function toTalentProfile(
     workEthic: t.workEthic,
     workEthicLabel: workEthicLabel(t.workEthic),
     disciplines: (t.role === 'scientist' ? PERSON_DISCIPLINE_ORDER : DISCIPLINE_ORDER).map((d) => disciplineSummary(t, d, seed, primary)),
-    scouting: scoutingReport(t, seed, arrivalWeek),
+    scouting: scoutingReport(t, seed, arrivalWeek, background),
     genreExperience: genreExp,
     careerIdentity: careerIdentity(t), // RULING B: capability vs credited identity
   }
@@ -4876,7 +4875,8 @@ export function talentCareerIdentity(state: GameState, id: string): CareerIdenti
 export function talentHubRoster(state: GameState): TalentProfile[] {
   const engaged = engagedTalentIds(state)
   const arrivals = prospectArrivalWeeks(state)
-  return state.talent.map((t) => toTalentProfile(t, state.seed, engaged, arrivals.get(t.id)))
+  const backgrounds = recordedTalentBackgrounds(state)
+  return state.talent.map((t) => toTalentProfile(t, state.seed, engaged, arrivals.get(t.id), backgrounds.get(t.id)))
 }
 
 // A single talent's profile, or undefined if the id is unknown.
@@ -4884,7 +4884,7 @@ export function talentProfile(state: GameState, id: string): TalentProfile | und
   const t = findTalent(state, id)
   if (!t) return undefined
   const engaged = engagedTalentIds(state)
-  return toTalentProfile(t, state.seed, engaged, prospectArrivalWeeks(state).get(t.id))
+  return toTalentProfile(t, state.seed, engaged, prospectArrivalWeeks(state).get(t.id), recordedTalentBackgrounds(state).get(t.id))
 }
 
 // ── Cross-role assessment (D-9.9) ─────────────────────────────────────────────

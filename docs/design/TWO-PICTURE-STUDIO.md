@@ -35,3 +35,7 @@ Each production scheduled its director and completed the take on its own soundst
 The Mac studio signed Loretta for two years instead. Its offer was $268,333 a year, with a $48,300 signing bonus. Weekly payroll rose to $70,743. Her shooting call also cost $250. After reopening the named studio, each actor’s Career showed the matching picture, the background role and the 2041 release date. [Loretta’s one-year contract in Chrome](two-extra-calls-contract-chrome.png) · [Loretta’s released film credit on Mac](two-extra-calls-credit-mac.png)
 
 Run `npx --no-install vite-node scripts/prove-two-extra-calls.ts` from the repository root to repeat both branches from the archived playable campaign and verify the saved credits. [Reproducible playthrough](../../scripts/prove-two-extra-calls.ts)
+
+## Shared set upkeep after the shoots
+
+During concurrent filming, Stage 7 was occupied by *The Iron Insurgent* and Stage 12 by *The Wayward Cartel*. Eight releases over the campaign eventually left Stage 7 below shooting condition. In week 6358 the studio signed Builder Basil Beaumont and Cleaner Rita Fairbanks to 52-week contracts and compared their next shifts in My Studio. In week 6359 both sets reopened with the forecast improvements. Assigning Basil to the Development & Casting Annex instead left Stage 7 at 28 while Rita still cleaned Stage 12. [Trade assignments, payroll and the annual intake](STAFF-ROSTER.md#paid-set-upkeep-and-annual-hiring)

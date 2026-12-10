@@ -36,6 +36,12 @@ Tick people in the directory and choose **Compare selected**. Your picks follow 
 
 A newly founded studio gets two cleaners and two builders in its labor market. An older founded campaign adds those candidates on its next weekly advance. Cleaners maintain idle, shootable standing sets. Builders restore idle standing sets that are too damaged to shoot. Construction requirement P09-REQ-039 now uses those named people. On a managed lot, select an unfinished new building to assign one contracted Builder. Each assigned week finishes one extra ordinary week of construction. The confirmation shows paid capital, the existing wage, the earlier opening and its weekly operating cost. Returning a Builder to repairs, releasing their contract or demolishing the project ends future shifts and preserves completed work. Ratings affect the amount of upkeep each employee completes. Staff begin receiving wages under the ordinary contract and payroll rules.
 
+### Paid set upkeep and annual hiring
+
+In **My Studio**, compare the next shifts of two employees. Each paid Builder or Cleaner can work on one idle set per week. The assignment names the set and shows its projected condition after the shift. A set below 35 needs a Builder. From 35 through 99, it needs a Cleaner. Each worker takes the lowest-condition eligible set after earlier shifts have been allocated. A film using a set, a television production holding its stage, or a Builder assigned to construction can change that forecast. Standby employees keep their contracted wages. The annual labor intake restores up to two available applicants per trade when the market runs short.
+
+In the 2041 studio, Basil Beaumont earned $1,326 a week and raised Stage 7 from 28 to 32. Rita Fairbanks earned $696 and raised Stage 12 from 91 to 93 in the same week. Both wages were included in the studio’s single $64,035 weekly payroll. At the next annual intake the market added Cleaner Myrna Sunderland and Builder Vivien Marchetti. Choose **This year’s prospects**, tick both names and click **Compare selected** to review their asking prices together. [Paid shifts on My Studio](support-two-paid-shifts-chrome.png) · [Annual applicants in Free Agents](support-annual-arrivals-chrome.png)
+
 The recurring class includes two 18-year-old background performers and young writers and directors. Established performers from professional wrestling, football, music or the stage also enter the market periodically. A player can introduce a named performer at any time after founding through the crossover form. The entered age and star power are campaign choices. Signing puts that person on payroll. Casting them in successful supporting or lead roles grows their filmography, skills and audience recognition.
 
 Comic timing and emotional range describe individual acting skills. The Comedy and Drama ratings weight the scouted skills using the production model for each genre. A new actor can be talented at comedy before they have any comedy credits. Looks is a scouting attribute for actors. The role rating, genre scores, wages and audience recognition use their existing independent rules.
@@ -43,6 +49,12 @@ Comic timing and emotional range describe individual acting skills. The Comedy a
 ![Two 18-year-old free agents compared by weekly ask, drama, comedy, looks, potential and work ethic](staff-prospect-comparison.png)
 
 In this campaign Alma Vasquez is the stronger drama prospect (67), while Gloria Merrick leads in comedy (69). Both are 18. Gloria asks $90 less per week and has a higher estimated ceiling. Alma has the higher current job rating and work ethic.
+
+## Reading someone’s earliest career record
+
+In **My Studio**, open the employee’s profile. In **Free Agents**, choose **Review terms** to read the candidate’s background alongside their contract. Barbara Salazar revised dialogue at rehearsals before bringing an original screenplay to the studio. Her opening register lists her as a writer, age 30 in the first week of 1920. A year later, Victor Thorne entered the same studio’s market as an 18-year-old background performer with experience making a live audience laugh. His starting Star Power was 1. [Barbara’s employee profile](career-register-writer-chrome.png) · [Victor’s free-agent terms](career-register-prospect-chrome.png)
+
+The date and age come from the studio’s saved register. In an older research campaign, the first surviving age record for scientist Otto Salazar is 56 in the first week of 1925. That date is labeled as the beginning of the surviving record. Film and television credits keep their own production and delivery dates. [New studio, later intake and older save tests](../../ui/src/engine/recorded-career-background.test.ts)
 
 ## Comparing a new historical class
 

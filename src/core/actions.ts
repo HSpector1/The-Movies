@@ -4,7 +4,6 @@ import { startActorTraining, cancelActorTraining, trainingHeldSlots } from './ac
 import { assignConstructionBuilder, unassignConstructionBuilder } from './constructionBuilders.js'
 import { CROSSOVER_BACKGROUNDS } from './crossoverTalent.js'
 import { openTalentIntake } from './talentIntake.js'
-import { openLotStaffPool } from './lotStaff.js'
 import { continuedScriptOwner, buyerScriptDevelopment, buyerScriptConcepts, acceptContinuedScript, rewriteContinuedScript, linkCarriedScriptToProduction, returnCarriedScriptToReady, carriedScriptForProduction, carriedProductionAuthority, type QueuedCarriedValidation } from './continuedScripts.js'
 import { continuedReleaseOwner, cancelContinuedProduction, buyerOperatedProductions, buyerOperationsForAllWork, withBuyerOperations, publishBuyerOperationsAction } from './continuedWork.js'
 import { buildFilmParticipants } from './filmParticipants.js'
@@ -1361,7 +1360,7 @@ function applyFoundStudio(state: GameState, _action: Action & { kind: 'foundStud
         week,
       )
     : state.studioHistory
-  return openTalentIntake(openLotStaffPool({ ...state, founding: null, studioHistory }))
+  return openTalentIntake({ ...state, founding: null, studioHistory })
 }
 
 // ── Production Operations V1 actions ────────────────────────────────────────

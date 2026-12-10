@@ -1,7 +1,8 @@
+import { campaignDate } from './calendar.js'
 import { CROSSOVER_LABELS } from './crossoverTalent.js'
 import { historicalProspectProfile } from './historicalProspects.js'
 import { stream } from './rng.js'
-import { supportJob } from './staffJobs.js'
+import { staffJobTitle, supportJob } from './staffJobs.js'
 import { GENRE_ORDER, GENRE_SKILL_WEIGHTS, ROLE_TO_DISCIPLINE, SKILL_ORDER } from './tuning.js'
 import type { GameState, Genre, Talent } from './types.js'
 
@@ -12,6 +13,40 @@ export type StaffScoutingReport = {
   beauty: number | null
   attributes: { key: string; label: string; rating: number }[]
   genres: { genre: Genre; rating: number }[]
+}
+
+type CareerBackground = { opening: boolean; firstRole: Talent['role'] | undefined; note: string }
+const backgrounds = new WeakMap<GameState, ReadonlyMap<string, CareerBackground>>()
+const occupation = { Actor: 'actor', Director: 'director', Writer: 'writer', Crew: 'crew member',
+  Cleaner: 'cleaner', Builder: 'builder', Scientist: 'scientist' } as const
+
+/** The age register predates the profession register in some saves. A migration date is the
+ * first surviving age observation, and a later profession entry cannot identify someone’s earlier job. */
+export function recordedTalentBackgrounds(state: GameState): ReadonlyMap<string, CareerBackground> {
+  const cached = backgrounds.get(state)
+  if (cached) return cached
+  const found = new Map<string, CareerBackground>()
+  const professions = new Map((state.careerLifecycle?.professionAnchors ?? []).map(row => [row.personId, row]))
+  for (const record of state.talentProvenance?.rows ?? []) {
+    if (record.kind === 'legacy_age_anchor') {
+      const date = campaignDate(record.migrationWeek).label
+      found.set(record.personId, { opening: false, firstRole: undefined,
+        note: `The surviving age record begins in ${date} at age ${Math.floor(record.ageAtMigration)}.` })
+      continue
+    }
+    const anchor = professions.get(record.personId)
+    const firstRole = anchor?.recordedWeek === record.entryWeek ? anchor.profession : undefined
+    const job = firstRole && occupation[staffJobTitle({ id: record.personId, role: firstRole })]
+    const opening = record.entryWeek === 0 && anchor?.kind === 'existing' && firstRole !== undefined
+    const date = campaignDate(record.entryWeek).label
+    const age = Math.floor(record.ageAtEntry)
+    const role = job ? ` as ${job === 'actor' ? 'an' : 'a'} ${job}` : ''
+    const note = opening ? `The opening industry register lists this ${job} at age ${age} (${date}).`
+      : `Entered the industry register${role} at age ${age} (${date}).`
+    found.set(record.personId, { opening, firstRole, note })
+  }
+  backgrounds.set(state, found)
+  return found
 }
 
 function originLabel(talent: Talent): string | null {
@@ -49,6 +84,14 @@ const earlyCareers: Record<string, readonly string[]> = {
     'Staged small productions with a travelling troupe before seeking a first directing job in film.',
     'Learned to plan a scene in a rehearsal room and brought those blocking notes to the screen.',
   ],
+  craft: [
+    'Learned set construction and scene changes in a local theatre workshop.',
+    'Started out repairing props for touring productions.',
+  ],
+  scientist: [
+    'Learned to keep precise notes while assisting in a laboratory.',
+    'Started in a workshop testing materials and recording the results.',
+  ],
   actor: [
     'Learned lines by reading opposite other actors at open auditions.',
     'Started out in an amateur theatre company that built its own sets and costumes.',
@@ -63,7 +106,7 @@ const crossoverBiographies: Record<string, string> = {
   stage: 'Moved into screen acting after performing on stage.',
 }
 
-function biography(talent: Talent, seed: string): string | null {
+function biography(talent: Talent, seed: string, firstRole = talent.role): string | null {
   const historical = historicalProspectProfile(talent.id)
   if (historical) return historical.biography
   const intake = /^intake-\d+-([a-z]+)$/.exec(talent.id)?.[1]
@@ -71,7 +114,7 @@ function biography(talent: Talent, seed: string): string | null {
   const kind = crossover ?? intake
   if (kind && crossoverBiographies[kind]) return crossoverBiographies[kind]!
   if (talent.authored) return null
-  const options = earlyCareers[kind ?? (talent.role === 'actor' ? 'actor' : '')]
+  const options = earlyCareers[kind ?? firstRole]
   if (!options) return null
   const draw = stream(seed, 'worldgen', 'early-career/v1:' + talent.id)
   return options[Math.floor(draw.uniform(0, options.length))]!
@@ -87,7 +130,9 @@ export function prospectArrivalWeeks(state: GameState): ReadonlyMap<string, numb
   if (cached) return cached
   const weeks = new Map<string, number>()
   for (const row of root.rows) {
-    if (row.kind === 'authored_exact_week' && /^(intake-\d+-|person-cohort-\d+-|era-prospect-\d+-)/.test(row.personId)) {
+    if (row.kind !== 'authored_exact_week') continue
+    const replacementTrade = supportJob({ id: row.personId }) && !/-0[12]$/.test(row.personId)
+    if (replacementTrade || /^(intake-\d+-|person-cohort-\d+-|era-prospect-\d+-)/.test(row.personId)) {
       weeks.set(row.personId, row.entryWeek)
     }
   }
@@ -102,10 +147,10 @@ export function skillLabel(key: string): string {
 
 /** Skills visible to scouts, weighted for each genre with the same base profile used in
  * production. Project-specific shape and role are unknown while hiring. */
-export function scoutingReport(talent: Talent, seed: string, arrivalWeek: number | null = null): StaffScoutingReport {
+export function scoutingReport(talent: Talent, seed: string, arrivalWeek: number | null = null, background?: CareerBackground): StaffScoutingReport {
   const trade = supportJob(talent)
   if (trade) return {
-    originLabel: null, biography: null, arrivalWeek, beauty: null, genres: [],
+    originLabel: null, biography: background?.note ?? null, arrivalWeek, beauty: null, genres: [],
     attributes: [{ key: 'setMaintenance', label: 'Set maintenance', rating: talent.skill }],
   }
   const discipline = ROLE_TO_DISCIPLINE[talent.role]
@@ -123,5 +168,7 @@ export function scoutingReport(talent: Talent, seed: string, arrivalWeek: number
   const beauty = talent.role === 'actor'
     ? Math.round(stream(seed, 'worldgen', 'appearance/v1:' + talent.id).truncatedNormal(55, 18, 0, 100))
     : null
-  return { originLabel: originLabel(talent), biography: biography(talent, seed), arrivalWeek, beauty, attributes, genres }
+  const story = biography(talent, seed, background?.firstRole)
+  return { originLabel: originLabel(talent) ?? (background?.opening ? 'Opening industry roster' : null),
+    biography: [story, background?.note].filter(Boolean).join(' ') || null, arrivalWeek, beauty, attributes, genres }
 }

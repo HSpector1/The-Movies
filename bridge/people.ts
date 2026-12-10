@@ -42,7 +42,7 @@ import {
   talentProfile,
 } from '../ui/src/engine/adapter.ts'
 import type { GameState, TalentProfile } from '../ui/src/engine/adapter.ts'
-import { constructionDuty } from '../src/core/constructionBuilders.ts'
+import { lotUpkeepForecast } from '../src/core/lotStaff.ts'
 import { studioPresence } from '../src/core/presence.ts'
 import { campaignDate } from '../src/core/calendar.ts'
 import { ordinaryRenewalWindow } from '../src/core/studioCalendar.ts'
@@ -680,8 +680,6 @@ function availabilityOf(status: EmploymentStatus, busy: boolean, ambiguous: bool
 function buildWork(state: GameState, talentId: string): BridgePersonWorkSnapshot {
   const other=rivalEmployment(state,talentId,state.market.tick)
   if(other)return {kind:'undisclosed',assignmentKind:null,assignmentId:null,label:null,reason:'Another studio’s current assignments are not disclosed. Open the public Industry record for announced films and credits.'}
-  const site = constructionDuty(state, talentId)
-  if (site) return { kind: 'assigned', assignmentKind: null, assignmentId: null, label: site, reason: null }
   const context = talentAssignmentContext(state, talentId)
   if (context.kind === 'assigned') {
     if (context.assignment.kind === 'training') {
@@ -707,7 +705,12 @@ function buildWork(state: GameState, talentId: string): BridgePersonWorkSnapshot
       reason: 'Current work could not be determined from the studio records.',
     }
   }
-  return { kind: 'available', assignmentKind: null, assignmentId: null, label: null, reason: 'No current assignment.' }
+  const shift = lotUpkeepForecast(state, talentId)
+  if (shift?.kind === 'upkeep' || shift?.kind === 'engaged') {
+    return { kind: 'assigned', assignmentKind: null, assignmentId: null, label: shift.label, reason: null }
+  }
+  return { kind: 'available', assignmentKind: null, assignmentId: null, label: null,
+    reason: shift?.label ?? 'No current assignment.' }
 }
 
 function buildPresence(input: ProfileInputs): BridgePersonPresenceSnapshot {

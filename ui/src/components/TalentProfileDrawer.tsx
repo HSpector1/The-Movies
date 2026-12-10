@@ -100,6 +100,7 @@ export function TalentProfileDrawer({
   }, [onClose])
 
   const primary = profile.disciplines.find((d) => d.isPrimary) ?? profile.disciplines[0]
+  const job = staffJobTitle(profile)
   const primaryGenres = profile.genreExperience[profile.primaryDiscipline] ?? []
   const pay = talentPay(profile.salary, employment)
 
@@ -134,7 +135,7 @@ export function TalentProfileDrawer({
               {profile.name} <StarTitle fame={profile.fame} />
             </strong>
             <div className="hint" data-testid="talent-profile-identity">
-              {staffJobTitle(profile)} · {primary?.label ?? ''}
+              {job}{primary?.label && primary.label !== job && ' · ' + primary.label}
             </div>
           </div>
           <button type="button" className="ghost" data-testid="talent-profile-close" onClick={onClose}>

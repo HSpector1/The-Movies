@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { applyActions, busyTalentIds, exportSave, freelancerMarketIds, hiringMarketView, importSave, makeSave,
-  migrateToLive, staffJobTitle, tick, weeklyPayroll } from '../src/core/index.js'
+  migrateToLive, prospectArrivalWeeks, staffJobTitle, tick, weeklyPayroll } from '../src/core/index.js'
 import { maintainStudioSets, openLotStaffPool } from '../src/core/lotStaff.js'
 import { syntheticRecord } from './helpers/p14c2a-fixtures.js'
 import { industryManagedStudio } from './helpers/p16-fixtures.js'
@@ -53,6 +53,25 @@ describe('studio labor market', () => {
     const followingWeek = tick(state)
     expect(followingWeek.ledger.filter(row => row.kind === 'payroll').at(-1)?.amount).toBe(-weeklyPayroll(state))
     expect(openLotStaffPool(followingWeek)).toBe(followingWeek)
+  })
+
+  it('brings each depleted trade back to two available candidates at the next annual intake', () => {
+    let state = industryManagedStudio('annual-studio-trades', {})
+    const sign = (talentId: string) => ({ kind: 'signContract' as const, talentId, termWeeks: 104 })
+    state = applyActions(state, [sign('lot-cleaner-01'), sign('lot-cleaner-02'), sign('lot-builder-01')])
+    const applicants = () => hiringMarketView(state).filter(row => ['Builder', 'Cleaner'].includes(row.professionLabel))
+    while (state.market.tick < 51) state = tick(state)
+    expect(applicants().map(row => row.talentId)).toEqual(['lot-builder-02'])
+    state = tick(state)
+    const newIds = ['lot-cleaner-03', 'lot-cleaner-04', 'lot-builder-03']
+    expect(applicants().map(row => row.talentId).sort()).toEqual(['lot-builder-02', ...newIds].sort())
+    for (const id of newIds) expect(prospectArrivalWeeks(state).get(id)).toBe(52)
+    expect(prospectArrivalWeeks(state).has('lot-builder-01')).toBe(false)
+    state = migrateToLive(importSave(exportSave(makeSave(state)))).state
+    expect(openLotStaffPool(state)).toBe(state)
+    expect(state.contracts.filter(c => c.talentId.startsWith('lot-'))).toHaveLength(3)
+    while (state.market.tick < 104) state = tick(state)
+    expect(state.talent.filter(person => person.id.startsWith('lot-'))).toHaveLength(7)
   })
 
   it('replaces a retired worker once, preserving the original identity and every occupied ID', () => {
