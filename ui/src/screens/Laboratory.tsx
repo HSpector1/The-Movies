@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { campaignDate, type GameState } from '../engine/adapter.ts'
 import { confirmLaboratoryDecision, readLaboratory, type LaboratoryDecision } from '../engine/laboratory.ts'
 import { moneyExact } from '../format.ts'
+import { TechnologyHistory } from '../components/TechnologyHistory.tsx'
 
 const groups = ['Staff and equipment', 'Research', 'Adoption and films'] as const
 type DecisionGroup = typeof groups[number]
@@ -89,11 +90,12 @@ export function Laboratory({ state, buildingId, onChange, onBack }: {
           <summary>Research requirements and commercial release dates</summary>
           {lab.forecast.map(row => <article key={row.technologyId} aria-label={row.name} className="fact-block">
             <h3>{row.name}</h3>
-            <p>{row.researchRequirementsLabel}</p>
+            {row.researchRequirementsLabel.split('\n').map(line => <p key={line}>{line}</p>)}
             <p>{row.kind === 'exact' ? `Commercial release · ${row.exactLabel}` :
               `Expected commercial window · ${row.windowFromLabel} – ${row.windowToLabel}`}</p>
           </article>)}
         </details>
+        <TechnologyHistory state={state} />
         <section className="card stack">
           <h2 ref={decisionHeading} tabIndex={-1}>Laboratory decisions</h2>
           <div className="btn-row" aria-label="Decision categories">

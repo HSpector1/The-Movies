@@ -16,6 +16,8 @@
 import { findConcept, standingChannels } from '../ui/src/engine/adapter.ts'
 import { HISTORY_ROUTINE_WINDOW_WEEKS, studioHistoryChronology } from '../src/core/studioHistory.ts'
 import { studioPresence } from '../src/core/presence.ts'
+import { technologyEntry } from '../src/core/technologyCatalogue.ts'
+import { technologyUseRule } from '../src/core/technologyTimeline.ts'
 import { campaignDate } from '../src/core/calendar.ts'
 import type {
   GameState,
@@ -276,16 +278,18 @@ export function historyProjection(state: GameState): BridgeHistoryProjection {
       buildingId: null as string | null,
     }
     switch (row.kind) {
-      case 'technologyMilestone':
+      case 'technologyMilestone': {
+        const entry = technologyEntry(row.technologyId)
         timeline.push({
           ...base,
-          headline: row.milestone === 'researchable' ? 'Synchronized-sound research opens' : 'Synchronized sound reaches commercial release',
+          headline: row.milestone === 'researchable' ? (entry.id === 'synchronized-sound' ? 'Synchronized-sound' : entry.name) + ' research opens' : entry.name + ' reaches commercial release',
           detail: row.milestone === 'researchable'
-            ? `${campaignDate(row.week).label}. An equipped Research Laboratory and a named Scientist can now begin this research.`
-            : `${campaignDate(row.week).label}. Studios may purchase access and arrange their stage, capture and Post installation.`,
+            ? `${campaignDate(row.week).label}. An equipped Research Laboratory with ${entry.minimumScientists === 1 ? 'a named Scientist' : entry.minimumScientists + ' named Scientists'} can now begin this research.`
+            : `${campaignDate(row.week).label}. Studios may now purchase access. ${technologyUseRule(entry)}`,
           subjectKind: 'studio', subjectId: null, subjectLabel: 'The studio', subjectLocation: 'none',
         })
         break
+      }
       case 'studioFounded':
         timeline.push({
           ...base,

@@ -41,6 +41,7 @@ import {
   crossRoleAssessment,
   shapeFitReasons,
   careerIdentityLabel,
+  screenCareerIdentityLabel,
   capableButUnprovenLabels,
   primaryPoolIds,
   isStudioSupportStaff,
@@ -232,19 +233,20 @@ function CareerIdentityLine({
     <div className="opt-desc" data-testid={testid} style={{ fontSize: compact ? 12 : undefined }}>
       {label ? (
         <span>
-          <span className="hint">Known for: </span>
+          <span className="hint">{profile.televisionCreditLabel ? 'Known for in film: ' : 'Known for: '}</span>
           <strong data-testid={`${testid}-credited`}>{label}</strong>
         </span>
       ) : credits.length > 0 ? (
-        <span data-testid={`${testid}-working`}>Credited roles · {credits.map(row => DISCIPLINE_LABEL[row.discipline]).join(', ')}</span>
-      ) : (
+        <span data-testid={`${testid}-working`}>{profile.televisionCreditLabel ? 'Credited film roles' : 'Credited roles'} · {credits.map(row => DISCIPLINE_LABEL[row.discipline]).join(', ')}</span>
+      ) : profile.televisionCreditLabel ? null : (
         <span className="hint" data-testid={`${testid}-none`}>
           No credited role yet — {DISCIPLINE_LABEL[profile.primaryDiscipline]} by training.
         </span>
       )}
+      {profile.televisionCreditLabel && <div data-testid={`${testid}-television`}>{profile.televisionCreditLabel}</div>}
       {capable.length > 0 && (
         <div className="hint" data-testid={`${testid}-capable`} style={{ fontSize: 11 }}>
-          Capable but Unproven: {capable.join(', ')}
+          {profile.televisionCreditLabel ? 'Capable but unproven in film' : 'Capable but Unproven'}: {capable.join(', ')}
         </div>
       )}
     </div>
@@ -259,9 +261,7 @@ function CareerIdentityPanel({ profile }: { profile: TalentProfile }) {
     <div className="card" data-testid="hub-career-identity">
       <h3 style={{ marginTop: 0 }}>Career identity</h3>
       <p className="hint" style={{ marginTop: 0 }}>
-        What they’re <em>known for</em> (a discipline with real credits at a usable level) is
-        distinct from what they’re merely <em>capable of</em> (a usable ability with no credits
-        yet). Capability is not a career — an unproven role carries more uncertainty.
+        Film standing uses released film credits and ability in each discipline. Television credits name the roles on delivered programs.
       </p>
       <CareerIdentityLine profile={profile} testid="hub-profile-identity" />
       <table className="data" style={{ marginTop: 8 }} data-testid="hub-identity-table">
@@ -269,7 +269,7 @@ function CareerIdentityPanel({ profile }: { profile: TalentProfile }) {
           <tr>
             <th>Discipline</th>
             <th className="num">OVR</th>
-            <th className="num">Credits</th>
+            <th className="num">Film credits</th>
             <th>Standing</th>
           </tr>
         </thead>
@@ -345,6 +345,7 @@ function ProfileView({
               : ` · Working on ${profile.engagedIn}`)}
         </div>
 
+        {profile.televisionCreditLabel && <div data-testid="hub-profile-career-summary">{screenCareerIdentityLabel(profile)}</div>}
         <StarBreakthroughLine breakthrough={breakthrough} />
 
         <div className="fact-block stack">
@@ -400,7 +401,7 @@ function ProfileView({
                 <td className="num">
                   {d.unproven ? (
                     <span className="reason" data-testid={`hub-unproven-${d.discipline}`}>
-                      Unproven in this role
+                      {profile.televisionCreditLabel ? 'Unproven in film' : 'Unproven in this role'}
                     </span>
                   ) : (
                     <span className="mono">

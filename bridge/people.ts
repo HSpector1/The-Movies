@@ -35,7 +35,7 @@ import type { BridgeActorTrainingBoard, BridgeCastingOutreachBoard, BridgeEmploy
 import { staffJobTitle } from '../src/core/staffJobs.ts'
 import {
   capableButUnprovenLabels,
-  careerIdentityLabel,
+  screenCareerIdentityLabel,
   employmentInfo,
   findConcept,
   talentAssignmentContext,
@@ -453,7 +453,7 @@ export function peopleProjection(state: GameState): BridgePeopleProjection {
   const profiles: BridgePersonProfileSnapshot[] = []
   const lastEmployers = latestEmployers(state)
   for (const talent of [...state.talent].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))) {
-    const profile = talentProfile(state, talent.id)
+    const profile = talentProfile(state, talent.id, televisionCredits.get(talent.id) ?? [])
     if (profile === undefined) continue
     profiles.push(
       buildProfile(state, talent, profile, {
@@ -543,7 +543,7 @@ function buildProfile(
     if (work.kind === 'available') work.reason = lifecycle.line
   }
   const career = buildCareer(input, state.television, talent.id)
-  const identityLabel = careerIdentityLabel(identity)
+  const identityLabel = screenCareerIdentityLabel(profile)
   const viewerStudioId = state.hollywood?.playerStudioId ?? ''
   const marketCase = marketCaseProjection(state, talent.id, viewerStudioId, input.week)
   const attention = decideAttention(employment, work, presence, input.week, lifecycle, marketCase)

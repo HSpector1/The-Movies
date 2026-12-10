@@ -109,6 +109,8 @@ A delivered television order also develops the credited actor, writer, director 
 
 ## Putting the Research Laboratory to work
 
+[Technology forecasts, competition and commercial purchases](TECHNOLOGY-COMPETITION.md)
+
 Open a placed **Research Laboratory**, compare scientists for the project, assign a seat and choose a budget. Synchronized sound rewards acoustics skill. Lighting control rewards engineering. After research, pay to equip the facility and use the equipment on a new picture. In two matched campaigns, early research brought sound and lighting into operation 126 weeks before commercial purchase. Lighting cut preparation for a ballroom reveal from four units to two. An ordinary interior still took one. [Research and purchase playthroughs in the simulation](../../tests/bridge-technology-acquisition-to-release.test.ts)
 
 Open **Research requirements and commercial release dates** in the Laboratory to compare every technology. From 1955, two employed scientists with electrical instruments and earlier Lighting control knowledge can research **Programmable lighting cues**. If one leaves, the team keeps its verified work. Refill the seat and resume. Once the controller is fitted to a wired stage, the same ballroom reveal takes one setup week. Studios that wait can buy the knowledge in 1960 for $125,000 and pay for stage work and equipment separately. [Requirements in Chrome](laboratory-lighting-requirements.png) · [Hedy and Leslie working in the Mac Laboratory](laboratory-lighting-team-mac.png)

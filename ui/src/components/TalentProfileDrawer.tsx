@@ -10,7 +10,7 @@ import type { NamedPartCredit } from '../engine/namedParts.ts'
 // control that opened it — preserving the player's prior workflow context.
 
 import { useEffect, useRef } from 'react'
-import { campaignDate, staffJobTitle, type EmploymentInfo, type TalentProfile } from '../engine/adapter.ts'
+import { campaignDate, screenCareerIdentityLabel, staffJobTitle, type EmploymentInfo, type TalentProfile } from '../engine/adapter.ts'
 import { NamedCharacterCredits } from './NamedCharacterCredits.tsx'
 import { ActorTrainingHistory } from './ActorTrainingHistory.tsx'
 import type { actorTrainingCourses } from '../engine/actorTraining.ts'
@@ -136,6 +136,7 @@ export function TalentProfileDrawer({
             </strong>
             <div className="hint" data-testid="talent-profile-identity">
               {job}{primary?.label && primary.label !== job && ' · ' + primary.label}
+              {profile.televisionCreditLabel && <div>{screenCareerIdentityLabel(profile)}</div>}
             </div>
           </div>
           <button type="button" className="ghost" data-testid="talent-profile-close" onClick={onClose}>
@@ -199,7 +200,7 @@ export function TalentProfileDrawer({
                     {d.isPrimary ? ' (primary)' : ''}
                   </td>
                   <td>{d.ovr}</td>
-                  <td className="hint">{d.unproven ? 'Unproven in this role' : d.tier}</td>
+                  <td className="hint">{d.unproven ? (profile.televisionCreditLabel ? 'Unproven in film' : 'Unproven in this role') : d.tier}</td>
                 </tr>
               ))}
             </tbody>

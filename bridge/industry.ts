@@ -1,3 +1,4 @@
+import { observedTechnologyAdoption as observedAdoption } from '../src/core/technologyTimeline.js'
 import { tvAudienceRecognition } from '../src/core/tvAiring.js'
 import { namedPartCredits } from '../src/core/namedParts.js'
 import { staffJobTitle } from '../src/core/staffJobs.ts'
@@ -42,13 +43,6 @@ type Activity=IndustryPage['activities'][number]
 const byText=(a:string,b:string)=>a<b?-1:a>b?1:0
 const laneLabels={audienceAwareness:'Audience Awareness',industryPrestige:'Industry Prestige',commercialConfidence:'Commercial Confidence',output:'Released Films'}
 const meanings={audienceAwareness:'How familiar audiences are with this studio.',industryPrestige:'The studio’s standing within the film industry.',commercialConfidence:'Confidence in the studio’s commercial record.',output:'Canonical released films, including separately labelled authored history.'}
-function observedAdoption(state:GameState,receipt:IndustryReceipt) {
-  if(receipt.kind!=='technologyAdopted'||receipt.week>state.market.tick)return null
-  const studio=state.hollywood?.identities.find(s=>s.studioId===receipt.studioId&&s.enteredWeek!==null&&s.enteredWeek<=receipt.week)
-  if(!studio)return null
-  return state.technology?.adoptions.find(a=>a.id===receipt.adoptionId&&a.studioId===receipt.studioId&&
-    a.operationalWeek!==null&&a.operationalWeek===receipt.week)??null
-}
 export function industrySummary(state:GameState):IndustrySummary {
   return {calendar:campaignDate(state.market.tick),available:state.hollywood!==null,playerStudioId:state.hollywood?.playerStudioId??null,
     activeStudioCount:state.hollywood?.identities.filter(s=>s.enteredWeek!==null).length??0,
@@ -148,8 +142,9 @@ function indexFor(state:GameState):Index {
       detail:'A recorded research Laboratory is now operational. Its seats, instruments, research projects and spending remain private.',filmId:null,talentId:null}]
     if(r.kind==='technologyAdopted') {
       const adoption=observedAdoption(state,r);if(!adoption)return []
-      return [{...base,group:'studios',headline:`${studio} now has operational synchronized sound`,
-        detail:adoption.route==='purchase'?'Synchronized sound became operational through the commercial purchase route on existing studio capacity. This records an actual adoption; future productions are not promised.':'Synchronized sound became operational following completed research and physical installation. This records an actual adoption; future productions are not promised.',filmId:null,talentId:null}]
+      const technology = technologyEntry(adoption.technologyId).name
+      return [{...base,group:'studios',headline:`${studio} now has operational ${technology.toLowerCase()}`,
+        detail:technology + (adoption.route==='purchase'?' became operational through the commercial purchase route on existing studio capacity. This records an actual adoption; future productions are not promised.':' became operational following completed research and physical installation. This records an actual adoption; future productions are not promised.'),filmId:null,talentId:null}]
     }
     return []
   })
@@ -434,7 +429,7 @@ export function industryPage(state:GameState,sessionId:string,stateRevision:numb
       result.tendencies=[{label:'Observed release genres',detail:observed.length<3?`${observed.length} recorded releases: too small a sample to describe a tendency.`:`${leading![1]} of ${observed.length} releases were ${leading![0]}. Other genres remain possible.`,sampleCount:observed.length,fromLabel:campaignDate(Math.max(studio.recordingNotice.includes('Earlier')?h.originWeek:0,state.market.tick-155)).label,throughLabel:calendar.label,basis:'Last 156 campaign weeks of released films. Authored starting films and unrevealed plans are excluded; this is observation, not a strategy forecast.'}]
       result.tendencies.push({label:'Observed release pace',detail:`${observed.length} recorded releases during this window. This is past output; future releases are not promised.`,sampleCount:observed.length,
         fromLabel:campaignDate(Math.max(h.originWeek,state.market.tick-155)).label,throughLabel:calendar.label,basis:'Actual released-film dates during the last 156 campaign weeks. No hidden production budgets or plans are inferred.'})
-      const soundReceipts=h.receipts.filter(r=>r.studioId===studio.studioId&&r.week>=Math.max(0,state.market.tick-155)&&observedAdoption(state,r)!==null)
+      const soundReceipts=h.receipts.filter(r=>r.studioId===studio.studioId&&r.week>=Math.max(0,state.market.tick-155)&&observedAdoption(state,r)?.technologyId==='synchronized-sound')
       if(soundReceipts.length) {
         const latest=soundReceipts[soundReceipts.length-1]!
         const adoption=observedAdoption(state,latest)!

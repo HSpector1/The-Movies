@@ -1,3 +1,4 @@
+import { deliveredTvCreditsByPerson, type DeliveredTvCredit } from '../../../src/core/tvReaders.js'
 import { contractEndRefusal } from '../../../src/core/careerLifecycle.ts'
 export { starRecognition, starTitle, recentStudioStarBreakthroughs } from '../../../src/core/starRecognition.js'
 import { staffCommutes } from '../../../src/core/staffCommutes.js'
@@ -4495,7 +4496,7 @@ function foundingRowOf(state: GameState, card: EmploymentCard, fundRemaining: nu
   if (multiHyphenate) strengths.push('Multi-hyphenate')
 
   let primaryConcern: string | null = null
-  if (primary.unproven) primaryConcern = 'Unproven — no credits yet'
+  if (primary.unproven) primaryConcern = p.televisionCreditLabel ? 'No film credits in this discipline' : 'Unproven — no credits yet'
   else if (p.fame < 10) primaryConcern = 'Little audience draw'
   else if (p.workEthic < 40) primaryConcern = 'Low work ethic'
   else if (POTENTIAL_RANK[pt] <= POTENTIAL_RANK.Limited) primaryConcern = 'Limited ceiling'
@@ -4787,6 +4788,7 @@ export type TalentProfile = {
   // Unproven" — never shown as an established "Actor / Writer". A discipline joins the
   // career-identity label only with a demonstrated credit. Both are shown truthfully; no
   // fabricated credits. From the engine's careerIdentity (OVR on perceived, no hidden data).
+  televisionCreditLabel?: string
   careerIdentity: CareerIdentity
 }
 
@@ -4817,6 +4819,7 @@ export function toTalentProfile(
   engaged: Map<string, TalentAssignmentView>,
   arrivalWeek: number | null = null,
   background?: Parameters<typeof scoutingReport>[3],
+  television: readonly DeliveredTvCredit[] = [],
 ): TalentProfile {
   const primary = ROLE_TO_DISCIPLINE[t.role]
   const assignment = engaged.get(t.id) ?? null
@@ -4846,6 +4849,7 @@ export function toTalentProfile(
     disciplines: (t.role === 'scientist' ? PERSON_DISCIPLINE_ORDER : DISCIPLINE_ORDER).map((d) => disciplineSummary(t, d, seed, primary)),
     scouting: scoutingReport(t, seed, arrivalWeek, background),
     genreExperience: genreExp,
+    ...(television.length ? { televisionCreditLabel: `${television.length} television credit${television.length === 1 ? '' : 's'} · ${[...new Set(television.map(credit => credit.roleLabel))].join(', ')}` } : {}),
     careerIdentity: careerIdentity(t), // RULING B: capability vs credited identity
   }
 }
@@ -4857,6 +4861,14 @@ export function toTalentProfile(
 // with a "not yet proven" qualifier — never a fabricated credit.
 export function careerIdentityLabel(ci: CareerIdentity): string {
   return ci.identityDisciplines.map((d) => DISCIPLINE_LABEL[d]).join(' / ')
+}
+
+// Qualify film and television separately when both have recorded work.
+export function screenCareerIdentityLabel(profile: Pick<TalentProfile, 'careerIdentity' | 'televisionCreditLabel'>): string {
+  const film = careerIdentityLabel(profile.careerIdentity)
+  if (!profile.televisionCreditLabel) return film
+  const filmRoles = profile.careerIdentity.disciplines.filter(row => row.workHistory > 0).map(row => DISCIPLINE_LABEL[row.discipline])
+  return [filmRoles.length ? 'Film · ' + filmRoles.join(', ') : '', profile.televisionCreditLabel].filter(Boolean).join(' / ')
 }
 
 // The "Capable but Unproven" disciplines as human labels (display only).
@@ -4876,15 +4888,17 @@ export function talentHubRoster(state: GameState): TalentProfile[] {
   const engaged = engagedTalentIds(state)
   const arrivals = prospectArrivalWeeks(state)
   const backgrounds = recordedTalentBackgrounds(state)
-  return state.talent.map((t) => toTalentProfile(t, state.seed, engaged, arrivals.get(t.id), backgrounds.get(t.id)))
+  const television = deliveredTvCreditsByPerson(state.television)
+  return state.talent.map((t) => toTalentProfile(t, state.seed, engaged, arrivals.get(t.id), backgrounds.get(t.id), television.get(t.id)))
 }
 
 // A single talent's profile, or undefined if the id is unknown.
-export function talentProfile(state: GameState, id: string): TalentProfile | undefined {
+export function talentProfile(state: GameState, id: string, television?: readonly DeliveredTvCredit[]): TalentProfile | undefined {
   const t = findTalent(state, id)
   if (!t) return undefined
   const engaged = engagedTalentIds(state)
-  return toTalentProfile(t, state.seed, engaged, prospectArrivalWeeks(state).get(t.id), recordedTalentBackgrounds(state).get(t.id))
+  return toTalentProfile(t, state.seed, engaged, prospectArrivalWeeks(state).get(t.id), recordedTalentBackgrounds(state).get(t.id),
+    television ?? deliveredTvCreditsByPerson(state.television).get(t.id))
 }
 
 // ── Cross-role assessment (D-9.9) ─────────────────────────────────────────────

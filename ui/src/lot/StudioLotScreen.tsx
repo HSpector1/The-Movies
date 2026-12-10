@@ -33,7 +33,7 @@ import type {
 import {
   campaignDate,
   castingCuePlanProjectId,
-  careerIdentityLabel,
+  screenCareerIdentityLabel,
   placementQuote,
   facilityDemolitionRefusal,
   scriptProjectsBoard,
@@ -1909,7 +1909,7 @@ export function StudioLotScreen({
         selectedPersonAssignment.assignment.label === selectedProductionWork.productionTitle))
   const selectedCareerLabel =
     selectedProfileMatches && selectedAssignmentIsExact
-      ? careerIdentityLabel(selectedPersonProfile.careerIdentity) ||
+      ? screenCareerIdentityLabel(selectedPersonProfile) ||
         `${selectedPersonProfile.disciplines.find((discipline) => discipline.isPrimary)?.label ?? 'Career'} · not yet proven`
       : null
   const selectedAssignmentLabel =

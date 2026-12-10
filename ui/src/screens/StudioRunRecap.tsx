@@ -1,3 +1,4 @@
+import { TechnologyHistory } from '../components/TechnologyHistory.tsx'
 // ── D-15 Studio Run Recap — read-only run explainer ───────────────────────────
 // A management summary (NOT a debug dump) that answers: what happened, where the money
 // went, which films helped or hurt, who is improving, how concentrated the strategy was,
@@ -260,6 +261,8 @@ export function StudioRunRecap({
           Back to studio
         </button>
       </div>
+
+      <TechnologyHistory state={state} />
 
       {/* ── A. Run summary ── */}
       <Section id="summary" title="What happened">

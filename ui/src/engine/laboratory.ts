@@ -3,6 +3,8 @@ import { laboratoryActionSpecs, laboratoryPage, type LaboratoryActionSpec } from
 import { applyActions } from '../../../src/core/actions.ts'
 import type { ActionOutcome, GameState } from './adapter.ts'
 
+export { technologyHistory } from '../../../src/core/technologyTimeline.ts'
+
 export type LaboratoryDecision = LaboratoryActionSpec
 
 export function hasPlacedLaboratory(state: GameState, buildingId: string) {

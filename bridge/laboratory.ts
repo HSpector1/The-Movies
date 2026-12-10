@@ -1,3 +1,4 @@
+import { announcementLabel, technologyUseRule } from '../src/core/technologyTimeline.js'
 /** P13A's private player Laboratory read side. Engine actions/quotes remain the authority. */
 import { applyActions } from '../src/core/actions.js'
 import { campaignDate } from '../src/core/calendar.js'
@@ -153,7 +154,8 @@ const forecastRow = (entry: (typeof TECHNOLOGY_CATALOGUE)[number], week: number)
   return {
     technologyId: entry.id, name: entry.name, kind: forecast.kind,
     researchRequirementsLabel: `Research opens ${campaignDate(entry.researchableWeek).label}. Assign at least ${team} to lab seats equipped with ${instrument}.` +
-      (prerequisites.length ? ` Requires ${prerequisites.join(' and ')}.` : ''),
+      (prerequisites.length ? ` Requires ${prerequisites.join(' and ')}.` : '') +
+      '\n' + announcementLabel(entry, week) + '\n' + technologyUseRule(entry),
     windowFromLabel: forecast.kind === 'window' ? campaignDate(forecast.fromWeek).label : null,
     windowToLabel: forecast.kind === 'window' ? campaignDate(forecast.toWeek).label : null,
     exactLabel: forecast.kind === 'exact' ? campaignDate(forecast.commercialWeek).label : null,

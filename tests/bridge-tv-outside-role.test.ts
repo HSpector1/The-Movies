@@ -42,6 +42,14 @@ it('publishes distinct casting decisions, binds the performer and fee and pays t
   const delivered = tickUntil(session.gameState, state => state.television!.seasons.at(-1)!.status === 'delivered', 15, 'outside pilot delivery')
   const reopened = BridgeSession.fromSaveJson(new BridgeSession(delivered, 'delivered').exportSaveJson())
   expect(pitch(reopened).outsideRole?.earnedPremium).toBe(6960)
+  const talent = reopened.snapshot().snapshot.talent.talent
+  const vera = talent.profiles.find(person => person.talentId === option.talentId)!
+  expect(vera.careerIdentityLabel).toBe('2 television credits · Supporting actor, Lead actor')
+  expect(vera.disciplines.find(row => row.discipline === 'acting')!.workHistory).toBe(0)
+  const craft = talent.profiles.find(person => person.name === 'Norma Hartwell')!
+  expect(craft.careerIdentityLabel).toContain('Film · Craft')
+  expect(craft.careerIdentityLabel).toMatch(/television credit.*Craft lead/)
+  expect(talent.profiles.some(person => !person.career.television && person.careerIdentityLabel === 'Career identity not yet established')).toBe(true)
   expect(reopened.gameState.television!.receipts.filter(row => row.kind === 'outsideRoleFee').map(row => row.amount)).toEqual([4640])
   expect(reopened.gameState.television!.seasons.at(-1)!.credits).toContainEqual(expect.objectContaining({ role: 'support', talentId: option.talentId }))
 })

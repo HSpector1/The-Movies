@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { historyProjection } from '../bridge/history.ts'
+import { technologyCompetitionCampaign } from './helpers/technology-competition.ts'
 import { applyActions } from '../src/core/actions.ts'
 import { initializeHollywood } from '../src/core/hollywood.ts'
 import { tick } from '../src/core/tick.ts'
@@ -17,5 +18,14 @@ describe('P13A dated technology history projection', () => {
     expect(rows.every(row => row.subjectKind === 'studio' && row.subjectLocation === 'none' && row.buildingId === null)).toBe(true)
     expect(state.technology.access.filter(row => row.studioId === state.hollywood!.playerStudioId)).toEqual([])
     expect(state.technology.adoptions.filter(row => row.studioId === state.hollywood!.playerStudioId)).toEqual([])
+  }, 30_000)
+
+  it('names the lighting milestone and its conventional fallback in a real 1938 studio', () => {
+    const state = technologyCompetitionCampaign(936)
+    const events = historyProjection(state).timeline.filter(row => row.kind === 'technologyMilestone')
+    const announcement = events.find(row => row.week === 936)
+    expect(announcement?.headline).toBe('Lighting control reaches commercial release')
+    expect(announcement?.detail).toContain('Conventional lighting remains available.')
+    expect(events.find(row => row.week === 780)?.headline).toBe('Lighting control research opens')
   }, 30_000)
 })

@@ -294,7 +294,7 @@ describe('P13B-S7-T3 item 2: Laboratory forecast rows — windowed before 884 (n
     const lighting = required(forecast.find(f => f.technologyId === 'lighting-control-01'), 'no lighting-control-01 forecast row')
     expect(lighting).toEqual({
       technologyId: 'lighting-control-01', name: 'Lighting control', kind: 'window',
-      researchRequirementsLabel: `Research opens ${campaignDate(780).label}. Assign at least 1 scientist to lab seats equipped with Electrical Control Instruments.`,
+      researchRequirementsLabel: `Research opens ${campaignDate(780).label}. Assign at least 1 scientist to lab seats equipped with Electrical Control Instruments.\nAwaiting the public announcement.\nOptional for film production. A fitted stage can shorten a supported lighting setup. Conventional lighting remains available.`,
       windowFromLabel: campaignDate(884).label, windowToLabel: campaignDate(988).label,
       exactLabel: null, announcedWeek: null, basis: BASIS,
     })
@@ -312,7 +312,7 @@ describe('P13B-S7-T3 item 2: Laboratory forecast rows — windowed before 884 (n
       const lighting = required(forecast.find(f => f.technologyId === 'lighting-control-01'), 'no lighting-control-01 forecast row')
       expect(lighting).toEqual({
         technologyId: 'lighting-control-01', name: 'Lighting control', kind: 'exact',
-        researchRequirementsLabel: `Research opens ${campaignDate(780).label}. Assign at least 1 scientist to lab seats equipped with Electrical Control Instruments.`,
+        researchRequirementsLabel: `Research opens ${campaignDate(780).label}. Assign at least 1 scientist to lab seats equipped with Electrical Control Instruments.\nAnnounced ${campaignDate(884).label}.\nOptional for film production. A fitted stage can shorten a supported lighting setup. Conventional lighting remains available.`,
         windowFromLabel: null, windowToLabel: null,
         exactLabel: campaignDate(936).label, announcedWeek: 884, basis: BASIS,
       })
@@ -328,7 +328,7 @@ describe('P13B-S7-T3 item 2: Laboratory forecast rows — windowed before 884 (n
       const sound = required(forecast.find(f => f.technologyId === 'synchronized-sound'), 'no synchronized-sound forecast row')
       expect(sound).toEqual({
         technologyId: 'synchronized-sound', name: 'Synchronized sound', kind: 'exact',
-        researchRequirementsLabel: `Research opens ${campaignDate(260).label}. Assign at least 1 scientist to lab seats equipped with Acoustic Instruments.`,
+        researchRequirementsLabel: `Research opens ${campaignDate(260).label}. Assign at least 1 scientist to lab seats equipped with Acoustic Instruments.\nCommercial date public from the start.\nSynchronized dialogue and commissioned television need an operational soundstage, capture equipment and Post chain. Films may still be made silent.`,
         windowFromLabel: null, windowToLabel: null,
         exactLabel: campaignDate(416).label, announcedWeek: 416, basis: BASIS,
       })
