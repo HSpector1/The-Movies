@@ -22,6 +22,8 @@ A studio head deciding between two hires needs to see who does the job, how well
 6. Put age, job rating, estimated potential, work ethic, star power and contract costs on the comparison board. Let the player compare perceived ability in the same two genres for every candidate. Use a separate Looks rating for on-camera casting. The original StarMaker treated looks as part of a star’s image. [The Movies manual](https://cdn.steamstatic.com/steam/apps/7900/manuals/manual_english.pdf#page=18)
 7. Add a crossover creation form for a player-named performer. Apply the chosen professional background to their starting skills, let the player choose starting fame, and put them in the market to negotiate an ordinary contract.
 
+A contracted newcomer can also take a named role in an owned screenplay. Add a character in Development, select an actor in Casting, and call the take in the reserved week. The film and performer show the completed credit at release. [Casting a named screenplay character](SCREENPLAY-CHARACTERS.md)
+
 ## Playtest question
 
 Starting from your studio, can you find the cheapest available person for a particular job, understand the commitment, sign them and find them on your roster without dragging anyone across the lot? Can you distinguish two 18-year-old actors with similar overall ratings by their comedy and drama ability?
