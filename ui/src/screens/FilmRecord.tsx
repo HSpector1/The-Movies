@@ -1,3 +1,4 @@
+import type { NamedPartCredit } from '../engine/namedParts.ts'
 // ── Film Chronicle V1 — durable released-film record ────────────────────────
 // The exact one-sheet/creative history comes from the pure Chronicle projection.
 // Result economics and Career Impact retain their existing authoritative sources.
@@ -23,10 +24,12 @@ export function FilmRecord({
   view,
   careerImpact,
   backgroundPerformers = [],
+  namedParts = [],
   onOpenProfile,
   onBack,
 }: {
   view: FilmRecordView
+  namedParts?: NamedPartCredit[]
   backgroundPerformers?: { id:string; name:string; week:number }[]
   careerImpact?: FilmCareerImpact
   onOpenProfile?: ((id: string) => void) | undefined
@@ -174,6 +177,8 @@ export function FilmRecord({
                 {credits.message}
               </p>
             )}
+            {namedParts.map(credit => <p key={credit.characterId}>{credit.characterName} · {onOpenProfile
+              ? <button type="button" className="linkish" onClick={() => onOpenProfile(credit.talentId)}>{credit.talentName}</button> : credit.talentName} · Filmed week {credit.workWeek}</p>)}
             {backgroundPerformers.map(p => <p key={p.id}>Background performer · {onOpenProfile
               ? <button className="linkish" onClick={() => onOpenProfile(p.id)}>{p.name}</button> : p.name} · Filmed week {p.week}</p>)}
           </section>

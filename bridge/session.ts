@@ -84,6 +84,8 @@ import { renameScreenplayAction } from '../ui/src/engine/screenplay.ts'
 import { copyLotRoadworkDraft, roadworkBoard, roadworkQuoteSnapshot } from './lot-roadwork.ts'
 import { submissionQuote } from './talent-submissions.ts'
 import type { TalentSubmissionAction } from '../src/core/talentSubmissions.js'
+import { namedPartQuote } from './named-parts.ts'
+import type { NamedPartAction } from '../src/core/namedParts.js'
 import { actorTrainingQuote } from './actor-training.ts'
 import type { ActorTrainingAction } from '../src/core/actorTraining.js'
 import { outreachQuoteSnapshot } from './casting-outreach.ts'
@@ -124,6 +126,7 @@ import type {
   BridgeQuoteLoanRequest,
   BridgeLoanQuoteSnapshot,
   BridgeScreenplayTitleDraftPayload, BridgeQuoteScreenplayTitleRequest, BridgeScreenplayTitleQuoteSnapshot,
+  BridgeNamedPartQuote, BridgeQuoteAuthorNamedPartRequest, BridgeQuoteChooseNamedPartRequest,
   BridgeActorTrainingQuote, BridgeQuoteActorTrainingRequest, BridgeQuoteCancelActorTrainingRequest,
   BridgeLotRoadworkDraft, BridgeLotRoadworkQuote, BridgeQuoteLotRoadworkRequest,
   BridgeQuoteTalentRecommendationRequest, BridgeQuoteDismissSubmissionRequest, BridgeTalentSubmissionQuote,
@@ -218,6 +221,7 @@ export type AcceptedQuoteResponseFor<TQuote> = Omit<BridgeQuoteResponse, 'quote'
  * clear-on-load stay generic over intentId regardless of which family minted it.
  */
 type PendingQuote =
+  | { family: 'namedPart'; action: NamedPartAction; stateDigest: string; kind: NamedPartAction['kind']; commitLabel: string }
   | { family: 'actorTraining'; action: ActorTrainingAction; stateDigest: string; kind: ActorTrainingAction['kind']; commitLabel: string }
   | { family: 'outreach'; action: OutreachAction | TalentSubmissionAction; stateDigest: string; kind: OutreachAction['kind'] | TalentSubmissionAction['kind']; commitLabel: string }
   | { family:'diligence'; draft:BridgeDiligenceDraftPayload; stateDigest:string; kind:'requestDueDiligence'; commitLabel:string }
@@ -1846,7 +1850,7 @@ export class BridgeSession {
           : pending.family==='diligence'?diligenceDraftApply(current,pending.draft)
             : absorptionDraftApply(current,pending.draft,pending.quotedAtWeek,pending.quoteAgePolicyVersion)}
     }
-    if (pending.family === 'outreach' || pending.family === 'actorTraining') {
+    if (pending.family === 'outreach' || pending.family === 'actorTraining' || pending.family === 'namedPart') {
       return { option: { intentId, kind: pending.kind, label: pending.commitLabel, detail: '',
         projectId: 'projectId' in pending.action ? pending.action.projectId : null,
         castingSessionId: null, productionId: null, confirmation: intentConfirmation(pending.kind) },
@@ -2066,6 +2070,7 @@ export class BridgeSession {
   quote(request: BridgeQuoteLoanRequest): AcceptedQuoteResponseFor<BridgeLoanQuoteSnapshot> | RejectedResponse
   quote(request: BridgeQuoteScreenplayTitleRequest): AcceptedQuoteResponseFor<BridgeScreenplayTitleQuoteSnapshot> | RejectedResponse
   quote(request: BridgeQuoteTalentRecommendationRequest | BridgeQuoteDismissSubmissionRequest): AcceptedQuoteResponseFor<BridgeTalentSubmissionQuote> | RejectedResponse
+  quote(request: BridgeQuoteAuthorNamedPartRequest | BridgeQuoteChooseNamedPartRequest): AcceptedQuoteResponseFor<BridgeNamedPartQuote> | RejectedResponse
   quote(request: BridgeQuoteActorTrainingRequest | BridgeQuoteCancelActorTrainingRequest): AcceptedQuoteResponseFor<BridgeActorTrainingQuote> | RejectedResponse
   quote(request: BridgeQuoteLotRoadworkRequest): AcceptedQuoteResponseFor<BridgeLotRoadworkQuote> | RejectedResponse
   quote(request: BridgeQuoteTvReturnRequest): AcceptedQuoteResponseFor<BridgeTvReturnQuoteSnapshot> | RejectedResponse
@@ -2107,6 +2112,14 @@ export class BridgeSession {
       const quote = submissionQuote(this.state, action, intentId)
       return this.mintQuoteResponse(request, started, stateDigest, quote, quote.ok
         ? { intentId, entry: { family: 'outreach', action, stateDigest, kind: action.kind, commitLabel: quote.commitLabel } }
+        : undefined)
+    }
+    if (request.type === 'quoteAuthorNamedPart' || request.type === 'quoteChooseNamedPart') {
+      const stateDigest = authoritativeDigest(this.state)
+      const intentId = opaqueIntentId(stateDigest, { type: request.type, draft: request.draft, sessionId: this.sessionId, revision: this.revision })
+      const { quote, action } = namedPartQuote(this.state, request, intentId)
+      return this.mintQuoteResponse(request, started, stateDigest, quote, quote.ok
+        ? { intentId, entry: { family: 'namedPart', action, stateDigest, kind: action.kind, commitLabel: quote.commitLabel } }
         : undefined)
     }
     if (request.type === 'quoteActorTraining' || request.type === 'quoteCancelActorTraining') {

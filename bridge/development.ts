@@ -35,6 +35,7 @@ import {
   type ScriptProjectCardView,
   type ScriptProjectsReadModel,
 } from '../src/core/index.ts'
+import { namedPartBoard } from '../src/core/namedParts.js'
 import { isOperatingStudio } from '../src/core/operatingState.ts'
 import { isOriginalScreenplay, normalizeScreenplayTitle } from '../src/core/screenplay.ts'
 import { PROMISE_CENTERS, PROMISE_WIDTHS, rangeFrom } from '../src/core/grid.ts'
@@ -224,12 +225,14 @@ function projectSnapshot(
   capacity: ReturnType<typeof capacitySnapshot>,
   readyPackage: ReadyScriptPackageView | undefined,
 ) {
+  const namedPart = namedPartBoard(state, card.projectId)
   const seat = projectSlot(capacity, card.projectId)
   const conceptId = card.conceptId
   const blueprint = blueprintForConcept(state.originalScreenplays, conceptId)
   const provenance = screenplayProvenance(blueprint, screenplayAuthorName(state, blueprint))
   return {
     projectId: card.projectId,
+    ...(namedPart.canAuthor || namedPart.part ? { namedPart } : {}),
     conceptId,
     generatedTitle: provenance.generatedTitle,
     screenplayCreditLabel: provenance.label,

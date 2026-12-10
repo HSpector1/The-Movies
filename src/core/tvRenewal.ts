@@ -1,5 +1,5 @@
 import { outsideWorkConflict } from './crossoverTalent.js'
-import { activeContract, assignmentBlockedTalentIds, seatingProduction, weeklySalary } from './employment.js'
+import { activeContract, assignmentBlockedTalentIds, reservedNamedPartActorIds, seatingProduction, weeklySalary } from './employment.js'
 import { assignmentRefusal } from './careerLifecycle.js'
 import { reservedCameoTalentIds } from './cameo.js'
 import { personReservationRefusal, publicPreferredOpportunity } from './talentMarket.js'
@@ -66,6 +66,8 @@ function dealRefusal(state: GameState, d: TvReturnDraft, ignoreDealId?: string):
   if (career) return career
   if (outsideWorkConflict(state, d.talentId, window.fromWeek, window.latestEndWeekExclusive))
     return 'The actor has disclosed outside work during the proposed service dates.'
+  if (reservedNamedPartActorIds(state, window.fromWeek, window.latestEndWeekExclusive).has(d.talentId))
+    return 'The actor has a named film part within the proposed service dates.'
   if (reservedCameoTalentIds(state.cameos, window.fromWeek, window.latestEndWeekExclusive).has(d.talentId))
     return 'The actor has a guest booking within the proposed service dates.'
   if (reservedTvReturnActors(state, window.fromWeek, window.latestEndWeekExclusive, d.firstSeasonId).has(d.talentId))

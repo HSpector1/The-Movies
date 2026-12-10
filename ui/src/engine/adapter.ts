@@ -2,6 +2,7 @@ import type { TalentSubmissionAction } from '../../../src/core/talentSubmissions
 export { talentSubmissionsBoard, type TalentSubmissionAction } from '../../../src/core/talentSubmissions.ts'
 import type { OutreachAction } from '../../../src/core/castingOutreach.ts'
 export { castingOutreachBoard, type OutreachAction } from '../../../src/core/castingOutreach.ts'
+import { namedPartCredits, type NamedPartCredit } from '../../../src/core/namedParts.js'
 import { lotFootpathRects } from '../../../src/core/lotRoadwork.ts'
 import { ownedLandRects } from '../../../src/core/landMarket.ts'
 import { buyerScriptConcepts, isStudioSupportStaff } from '../../../src/core/index.ts'
@@ -3844,12 +3845,14 @@ export function filmResultView(state: GameState, film: FilmResult): FilmResultVi
 // P07A W2 — wire-shaped per-film result snapshot (StudioFilmResultSnapshot). A pure map of
 // filmResultView + the film's concept title + weeks-since-release. Per-segment order follows the
 // canonical market-segment order for a deterministic wire.
-export function filmResultSnapshot(state: GameState, film: FilmResult, week: number): FilmResultCard {
+export function filmResultSnapshot(state: GameState, film: FilmResult, week: number, credits: readonly NamedPartCredit[] = namedPartCredits(state)): FilmResultCard {
+  const parts = credits.filter(credit => credit.productionId === film.productionId)
   const v = filmResultView(state, film)
   const title = findConcept(state, film.conceptId)?.title ?? film.conceptId
   return {
     id: v.productionId,
     title,
+    ...(parts.length ? { namedPartCredits: parts.map(credit => ({ ...credit })) } : {}),
     autopsy: {
       forecast: film.forecast ? { ...film.forecast } : null,
       criticMean: film.criticMean,
@@ -7868,6 +7871,7 @@ export function studioLotSnapshot(state: GameState): StudioLotSnapshotWithJourne
 
   // Releases → theater presence + marquee. criticScore is authoritative CRITICAL
   // reception (not box office). Presence never invents payment/revenue data.
+  const characterCredits = namedPartCredits(state)
   const released = state.studio.releasedFilms
   const releasePresence: ReleasePresence =
     released.length === 0 ? 'none' : fin.activeRuns > 0 ? 'now-showing' : 'released'
@@ -8234,7 +8238,7 @@ export function studioLotSnapshot(state: GameState): StudioLotSnapshotWithJourne
     activeProductions,
     releasedFilms,
     // P07A W2 — rich per-film results for the release-results projection (durable inspection).
-    results: released.map((f) => filmResultSnapshot(state, f, week)),
+    results: released.map((f) => filmResultSnapshot(state, f, week, characterCredits)),
     releasePresence,
     latestReleaseTitle,
     people: [...peopleById.values()],

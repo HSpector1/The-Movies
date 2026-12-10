@@ -48,6 +48,9 @@ export function backgroundCastingBoard(state: GameState, productionId: string) {
   else {
     const occupied = assignmentBlockedTalentIds(state, week, week + 1)
     const company = new Set([p.writerId, p.directorId, ...Object.values(p.cast), ...p.craftIds])
+    for (const part of state.namedParts ?? []) {
+      for (const booking of part.bookings) if (booking.productionId === productionId && booking.status !== 'cancelled') company.add(booking.talentId)
+    }
     for (const guest of state.cameos?.bookings ?? []) {
       if (guest.productionId === productionId && guest.status !== 'cancelled') company.add(guest.talentId)
     }

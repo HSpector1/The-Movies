@@ -122,6 +122,8 @@ import {
   type CameoBookingRequest,
 } from '../engine/continuation.ts'
 import { ContinuationChoicePanel, FeaturedGuestPanel } from '../components/P17Continuation.tsx'
+import { ScreenplayCharacter } from '../components/ScreenplayCharacter.tsx'
+import { hasScriptCharacter, namedPartBoard } from '../engine/namedParts.ts'
 
 type Step = 'concept' | 'shape' | 'promise' | 'talent' | 'budget' | 'review'
 export type AssemblySurface = 'standalone' | 'lot-workspace'
@@ -486,6 +488,14 @@ export function Assembly({
   const liveGuests = guestsBlocked !== null || guestPanel === null ? [] : guests.filter((g) =>
     guestPanel.eligible.some((r) => r.quote.ok && r.talentId === g.talentId && r.quote.fee === g.fee && r.quote.basis === g.basis && r.quote.workWeek === g.workWeek))
   const guestFees = liveGuests.reduce((sum, g) => sum + g.fee, 0)
+  const characterBoard = lockedScript && hasScriptCharacter(state, lockedScript.projectId)
+    ? namedPartBoard(state, lockedScript.projectId, [...Object.values(draft.cast).filter((id): id is string => !!id), ...draft.craftIds, ...(draft.directorId ? [draft.directorId] : []), ...liveGuests.map(guest => guest.talentId)])
+    : null
+  const character = characterBoard?.part
+  const characterFee = character?.status === 'selected' ? character.fee : 0
+  const characterBlocker = character?.status === 'open' ? 'Cast ' + character.characterName + ' or leave the character out before greenlight.'
+    : character?.refusal ?? (character?.status === 'selected' && willQueue ? 'This actor is quoted for a particular shooting week. A named role must start with the picture when capacity is free.' : null)
+
   // A chosen guest who stops counting (now a principal, refused, re-quoted) is announced with the reason.
   const droppedGuests = guestsBlocked !== null || guestPanel === null || creditedKey === null ? [] : guests
     .filter((g) => !liveGuests.includes(g))
@@ -536,7 +546,7 @@ export function Assembly({
   // and runway. `null` until the package is complete. The greenlight is BLOCKED when the gate
   // fails (D-12.11) — a voluntary commitment may not overdraw.
   // P17: a featured fee is charged at greenlight, so the solvency gate reads it too.
-  const commitment = pkg ? totalCommittedCost(state, pkg) + guestFees : null
+  const commitment = pkg ? totalCommittedCost(state, pkg) + guestFees + characterFee : null
   const preview: CommitmentPreview | null = commitment !== null ? commitmentPreview(state, commitment) : null
   const blockedByGate = preview !== null && !preview.affordable
   const scriptAvailabilityBlockers = lockedScript?.availability.blockers ?? []
@@ -627,6 +637,7 @@ export function Assembly({
       setError('The film is not fully assembled yet.')
       return
     }
+    if (characterBlocker) { setError(characterBlocker); return }
     if (blockedByScriptAvailability) {
       setError(null)
       return
@@ -817,6 +828,7 @@ export function Assembly({
             patch={patch}
             discovery={discovery}
             featuredFees={guestFees}
+            characterFee={characterFee}
             {...(lockedScript ? { scriptProjectId: lockedScript.projectId } : {})}
           />
         )}
@@ -833,6 +845,7 @@ export function Assembly({
             cycleFixedCost={cycleFixedCost}
             discovery={discovery}
             featuredFees={guestFees}
+            characterFee={characterFee}
             conceptId={concept.id}
             {...(lockedScript ? { scriptProjectId: lockedScript.projectId } : {})}
           />
@@ -853,6 +866,7 @@ export function Assembly({
             refuse for the same reason.
           </div>
         )}
+        {(step === 'talent' || step === 'review') && characterBoard && <ScreenplayCharacter key={characterBoard.projectId} state={state} board={characterBoard} onChange={onStateChange} />}
         {step === 'review' && guestPanel && (
           <div style={{ marginTop: 16 }}>
             <FeaturedGuestPanel
@@ -919,13 +933,14 @@ export function Assembly({
           <button
             className="accent"
             onClick={handleGreenlight}
-            disabled={!pkg || blockedByGate || blockedByScriptAvailability}
+            disabled={!pkg || blockedByGate || blockedByScriptAvailability || !!characterBlocker}
             data-testid="greenlight"
           >
             {greenlightWillQueue ? 'Queue this greenlight' : 'Greenlight this film'}
           </button>
         )}
       </div>
+      {step === 'review' && characterBlocker && <p role="status">{characterBlocker}</p>}
       {step === 'review' && blockedByGate && preview && (
         <div style={{ marginTop: 12 }}>
           <ErrorBox message={preview.reason ?? 'This commitment would overdraw the studio.'} />
@@ -1653,6 +1668,7 @@ function BudgetStep({
   patch,
   discovery,
   featuredFees,
+  characterFee,
   scriptProjectId,
 }: {
   state: GameState
@@ -1663,6 +1679,7 @@ function BudgetStep({
   discovery: DiscoveryExposureView | null
   /** P17: the chosen featured guests' fees, charged at greenlight with the rest of the commitment. */
   featuredFees: number
+  characterFee: number
   scriptProjectId?: string
 }) {
   const req = requiredNegative(concept, draft.shape, state)
@@ -1676,7 +1693,7 @@ function BudgetStep({
     cast: draft.cast as Record<CastSlot, string>,
     craftIds: draft.craftIds, // include the Crew/Craft hire in the committed salary sum
   })
-  const committed = negative + marketing + salaries + featuredFees
+  const committed = negative + marketing + salaries + featuredFees + characterFee
   const cash = selectCash(state)
   const goesNegative = cash - committed < 0
 
@@ -1859,6 +1876,7 @@ function BudgetStep({
               {moneyExact(salaries)}
             </span>
           </div>
+          {characterFee > 0 && <div className="spread"><span>Named character fee</span><span className="mono">{moneyExact(characterFee)}</span></div>}
           {featuredFees > 0 && (
             <div className="spread">
               <span>Featured appearance fees</span>
@@ -1979,6 +1997,7 @@ function ReviewStep({
   cycleFixedCost,
   discovery,
   featuredFees,
+  characterFee,
   scriptProjectId,
   conceptId,
 }: {
@@ -1994,11 +2013,12 @@ function ReviewStep({
   discovery: DiscoveryExposureView | null
   /** P17: the chosen featured guests' fees, charged at greenlight with the rest of the commitment. */
   featuredFees: number
+  characterFee: number
   scriptProjectId?: string
   /** C2a-M3: the picture's own premise id, so the package can say who wrote it. */
   conceptId: string
 }) {
-  const committed = totalCommittedCost(state, pkg) + featuredFees
+  const committed = totalCommittedCost(state, pkg) + featuredFees + characterFee
   const exposure = capitalExposure(state, committed) // C1: solvency and exposure are separate
   // D-17A/T2: the same cycle-inclusive headline the Budget step shows, for the closing hint.
   const be = cycleInclusiveBreakEvenGross(state, committed)
@@ -2031,7 +2051,7 @@ function ReviewStep({
           <div className="spread">
             <span>
               Total immediate commitment (Production Budget + Marketing + Freelancer Fees
-              {featuredFees > 0 ? ', incl. featured fees' : ''})
+              {featuredFees > 0 ? ', incl. featured fees' : ''}{characterFee > 0 ? ', plus named character fee ' + moneyExact(characterFee) : ''})
             </span>
             <strong className="mono" data-testid="release-commitment">
               {moneyExact(committed)}

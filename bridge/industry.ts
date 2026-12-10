@@ -1,3 +1,4 @@
+import { namedPartCredits } from '../src/core/namedParts.js'
 import { staffJobTitle } from '../src/core/staffJobs.ts'
 import { buyerScriptConcepts } from '../src/core/continuedScripts.ts'
 import {paidReportsPage} from './paidReports.ts'
@@ -83,6 +84,9 @@ function indexFor(state:GameState):Index {
     const concept=concepts.get(f.conceptId),run=state.theatricalRuns.find(r=>r.productionId===f.productionId)
     credits.set(f.productionId,f.participants?flattenParticipants(f.participants).map(toCredit):[])
     films.push({filmId:f.productionId,studioId:h.playerStudioId,studioName:names.get(h.playerStudioId)!,title:concept?.title??f.productionId,genre:concept?.genre??'Unknown',dateLabel:campaignDate(f.releaseTick).label,releaseWeek:f.releaseTick,historicalYear:null,provenance:'player-record',criticScore:f.criticScore,audienceScore:filmAudienceScore(state,f),openingGross:f.boxOffice.opening,totalGross:run?.status==='active'?run.cumulativeGrossPaid:f.boxOffice.total,runStatus:run?.status==='active'?'inRun':run?'settled':'recorded',businessNotice:run?.status==='active'?'The run is active; total shows public gross earned so far. Open your film result for private finances.':'Recorded public gross. Open your film result for its full business record.'})
+  }
+  for (const credit of namedPartCredits(state)) {
+    credits.get(credit.productionId)?.push(toCredit({ talentId: credit.talentId, name: credit.talentName, role: credit.characterName }))
   }
   for (const call of state.backgroundCalls ?? []) {
     if (!call.credit) continue

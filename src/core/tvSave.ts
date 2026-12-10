@@ -31,7 +31,7 @@ import type { GameState } from './types.js'
 /** Cancellations the tick writes at boundary T, whose settlement rows are dated the advance week T − 1. */
 const TICK_CANCELLATION_CAUSES: ReadonlySet<unknown> = new Set(['deadline', 'rights', 'participant'])
 
-export const P18_ROOT_KEYS = ['television', 'backgroundCalls', 'castingOutreach', 'talentSubmissions', 'lotRoadwork', 'actorTraining'] as const
+export const P18_ROOT_KEYS = ['television', 'backgroundCalls', 'castingOutreach', 'talentSubmissions', 'lotRoadwork', 'actorTraining', 'namedParts'] as const
 const ROOT_KEYS = ['agreements', 'nextId', 'receipts', 'seasons', 'series', 'version']
 const SERIES_KEYS = ['createdWeek', 'producerStudioId', 'propertyId', 'seasonIds', 'seriesId', 'title']
 const SEASON_KEYS = ['adoptionId', 'agreementId', 'commissionerId', 'commitWeek', 'credits', 'distributionLicenceId', 'dueWeek', 'episodes', 'finalWeek',
@@ -65,6 +65,7 @@ export function stripP18Roots(raw: object): Record<string, unknown> {
 
 /** Recorded P18 authority refuses a downgrade, by name: the root, a television money row or a counterparty licence. */
 export function p18DowngradeRefusal(state: Record<string, unknown>): string | null {
+  if (Object.hasOwn(state, 'namedParts')) return 'cannot discard authored named screenplay characters or their bookings'
   if (Object.hasOwn(state, 'actorTraining') || (state.ledger as {kind: string}[] | undefined)?.some(row => row.kind === 'actorTraining')) return 'cannot discard recorded adult actor training'
   if (Object.hasOwn(state, 'castingOutreach')) return 'cannot discard recorded crossover casting outreach'
   if (Object.hasOwn(state, 'backgroundCalls') || (state.ledger as { note?: string }[] | undefined)?.some(row => isBackgroundCost(row.note))) return 'cannot discard recorded background calls or day fees'

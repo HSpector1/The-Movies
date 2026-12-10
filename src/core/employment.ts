@@ -176,6 +176,16 @@ export function creditedWriterIds(state: GameState): Set<string> {
   return ids
 }
 
+export function reservedNamedPartActorIds(state: GameState, fromWeek: number, untilWeekExclusive: number): Set<string> {
+  const people = new Set<string>()
+  for (const part of state.namedParts ?? []) {
+    for (const booking of part.bookings) {
+      if (booking.status === 'booked' && fromWeek <= booking.workWeek && booking.workWeek < untilWeekExclusive) people.add(booking.talentId)
+    }
+  }
+  return people
+}
+
 // Ids engaged in real work — a seat in an active production company, or an
 // active screenplay task. ONE authoritative availability set for actions,
 // roster, markets, and player UI. A writer credit alone never appears here.
@@ -202,6 +212,7 @@ export function busyTalentIds(state: GameState, week = state.market.tick): Set<s
   for (const booking of state.placement?.builderBookings ?? []) {
     if (isBuilderWorking(booking, state.market.tick)) busy.add(booking.talentId)
   }
+  for (const id of reservedNamedPartActorIds(state, week, week + 1)) busy.add(id)
   for (const call of state.backgroundCalls ?? []) {
     if (call.status === 'reserved' && call.week === week) busy.add(call.talentId)
   }
@@ -217,6 +228,7 @@ export function busyTalentIds(state: GameState, week = state.market.tick): Set<s
  */
 export function assignmentBlockedTalentIds(state: GameState, week: number = state.market.tick, untilWeekExclusive = Number.POSITIVE_INFINITY, exceptTvFirstSeasonId?: string): Set<string> {
   const blocked = busyTalentIds(state, week)
+  for (const id of reservedNamedPartActorIds(state, week, untilWeekExclusive)) blocked.add(id)
   for (const row of state.castingOutreach ?? []) {
     if (row.responseWeek !== null && week <= row.outsideThroughWeek && row.openedWeek < untilWeekExclusive) blocked.add(row.talentId)
   }

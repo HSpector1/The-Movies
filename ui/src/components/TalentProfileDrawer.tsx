@@ -1,3 +1,4 @@
+import type { NamedPartCredit } from '../engine/namedParts.ts'
 // ── D-14 Phase 2 — the ONE reusable Talent Profile (drawer) ───────────────────
 //
 // A single canonical profile opened identically from the Studio Roster, Assemble a
@@ -8,6 +9,7 @@
 
 import { useEffect, useRef } from 'react'
 import { staffJobTitle, type TalentProfile } from '../engine/adapter.ts'
+import { NamedCharacterCredits } from './NamedCharacterCredits.tsx'
 import { ActorTrainingHistory } from './ActorTrainingHistory.tsx'
 import type { actorTrainingCourses } from '../engine/actorTraining.ts'
 import type { CareerImpactRow } from '../engine/careerImpact.ts'
@@ -24,6 +26,7 @@ export function TalentProfileDrawer({
   history,
   preV5Credits,
   backgroundCredits = [],
+  namedParts = [],
   trainingCourses = [],
   televisionCredits = [],
   onClose,
@@ -31,6 +34,7 @@ export function TalentProfileDrawer({
   profile: TalentProfile
   history: CareerImpactRow[]
   trainingCourses?: ReturnType<typeof actorTrainingCourses>
+  namedParts?: NamedPartCredit[]
   backgroundCredits?: BackgroundCredit[]
   televisionCredits?: TvCareerCredit[]
   preV5Credits: number
@@ -225,11 +229,12 @@ export function TalentProfileDrawer({
             <p>{credit.roleLabel} · Delivered week {credit.deliveredWeek}</p>
             {tvPracticeLines(credit.practice).map(line => <p key={line}>{line}</p>)}
           </article>)}
+          <NamedCharacterCredits credits={namedParts} />
           {backgroundCredits.map(c => <article className="card" key={c.releaseWeek + ':' + c.filmTitle}>
             <strong>{c.filmTitle}</strong> · Background performer · Released week {c.releaseWeek}
             <p>Acting {c.actingBefore} → {c.actingAfter} · {c.genre} experience {c.genreExperienceBefore.toFixed(1)} → {c.genreExperienceAfter.toFixed(1)} · Star Power {c.starPowerBefore.toFixed(1)} → {c.starPowerAfter.toFixed(1)}</p>
           </article>)}
-          {history.length === 0 && !backgroundCredits.length && !televisionCredits.length ? (
+          {history.length === 0 && !namedParts.length && !backgroundCredits.length && !televisionCredits.length ? (
             <div className="card" data-testid="talent-profile-history-empty">
               <p>No recorded career events yet.</p>
             </div>

@@ -4,6 +4,8 @@
 // narrow core read model; this screen never inspects mutable screenplay state.
 
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { WritersRoomCharacter } from '../components/ScreenplayCharacter.tsx'
+import { hasScriptCharacter } from '../engine/namedParts.ts'
 import {
   PROMISE_CENTERS,
   PROMISE_WIDTHS,
@@ -1141,6 +1143,8 @@ export function WritersRoom({
                       </div>
                     )}
 
+                    {(hasScriptCharacter(state, card.projectId) || (card.status !== 'inProduction' && card.status !== 'produced')) &&
+                      <WritersRoomCharacter state={state} projectId={card.projectId} onChange={onChange} exists={hasScriptCharacter(state, card.projectId)} />}
                     <p className="hint">{card.consequence}</p>
                     <Blockers blockers={card.blockers} testId={`script-blockers-${card.projectId}`} />
 

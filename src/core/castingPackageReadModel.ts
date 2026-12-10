@@ -218,6 +218,7 @@ const SCRIPT_BLOCKER_ROLE: Record<ScriptPlayerBlockerKind, PackageBlockerView['r
   'writer-contract': 'project',
   'writer-assignment': 'project',
   'package-staffing': 'project',
+  'named-part': 'project',
   'casting-session': 'screenTest',
   'greenlight-queued': 'project',
   'carried-action': 'project',
@@ -268,6 +269,10 @@ function poolAvailability(
   }
   if (talentId === writerId) {
     return { available: false, label: 'Locked screenplay writer' }
+  }
+  for (const part of state.namedParts ?? []) {
+    const call = part.bookings.find(row => row.status === 'booked' && row.talentId === talentId)
+    if (call) return { available: false, label: `Booked as ${part.characterName} in week ${call.workWeek}` }
   }
   if (busyTalentIds(state).has(talentId)) {
     const course = activeTrainingAssignment(state, talentId)
@@ -656,9 +661,14 @@ function buildProjectView(state: GameState, pkg: ReadyScriptPackageView): Castin
   const writerId = pkg.writer.id
   const session = castingSessionForProject(state.castingSessions, pkg.projectId)
 
-  const pools = ROLE_POOL_ORDER.map((role) =>
-    buildPool(state, role, writerId, concept, pkg.lockedShape, pkg.lockedPromise, session),
-  )
+  const part = state.namedParts?.find(row => row.projectId === pkg.projectId)
+  const partActorId = part?.decision?.kind === 'cast' ? part.decision.talentId : null
+  const pools = ROLE_POOL_ORDER.map(role => {
+    const pool = buildPool(state, role, writerId, concept, pkg.lockedShape, pkg.lockedPromise, session)
+    if (!partActorId) return pool
+    return { ...pool, candidates: pool.candidates.map(person => person.talentId === partActorId
+      ? { ...person, available: false, availabilityLabel: `Selected as ${part!.characterName} on this picture` } : person) }
+  })
 
   const mappedBlockers: PackageBlockerView[] = pkg.availability.blockers
     .map((b) => ({

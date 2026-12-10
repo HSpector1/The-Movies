@@ -331,6 +331,7 @@ export type ReleasedCard = {
  * distinct from the locked full-run totals. All values are DERIVED from persisted state.
  */
 export type FilmResultCard = {
+  namedPartCredits?: import('../../../../src/core/namedParts.js').NamedPartCredit[]
   autopsy: {
     forecast: { expectedCriticScore: number; expectedOpening: number; expectedTotal: number } | null
     criticMean: number

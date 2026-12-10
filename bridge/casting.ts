@@ -26,6 +26,7 @@
 // from this module's outputs. P11's authorized financial envelope adds only
 // current recurring costs and conditional current-pacing runway.
 
+import { namedPartBoard } from '../src/core/namedParts.js'
 import { financialConsequence } from './finance-consequence.ts'
 import {
   assignmentProjectCost,
@@ -246,10 +247,12 @@ function projectSnapshot(
   queuedGreenlightProjectIds: ReadonlySet<string>,
   queuedSlate: CastingSlate | undefined,
 ): BridgeCastingProjectSnapshot {
+  const namedPart = namedPartBoard(state, view.projectId)
   const queued = queuedAuditionProjectIds.has(view.projectId)
   const sessionStatus = sessionStatusFor(sessionView?.status ?? null, queued)
   return {
     projectId: view.projectId,
+    ...(namedPart.canAuthor || namedPart.part ? { namedPart } : {}),
     title: view.title,
     genre: view.genre,
     writerId: view.writerId,
@@ -740,6 +743,8 @@ function greenlightQuoteSnapshot(
     ? successor.studio.activeProductions[successor.studio.activeProductions.length - 1]
     : undefined
 
+  const selectedPart = state.namedParts?.find(part => part.projectId === draft.projectId)?.decision
+  const namedPartFee = selectedPart?.kind === 'cast' ? selectedPart.fee : 0
   let negative: number
   let marketing: number
   let freelancerFees: number
@@ -752,13 +757,13 @@ function greenlightQuoteSnapshot(
     cashBefore = state.studio.cash
     cashAfter = successor.studio.cash
     totalImmediate = cashBefore - cashAfter
-    freelancerFees = totalImmediate - negative - marketing
+    freelancerFees = totalImmediate - negative - marketing - namedPartFee
   } else {
     negative = draft.budgetNegative!
     marketing = draft.budgetMarketing!
     const selectedIds = [draft.directorId!, draft.castLead!, draft.castAntagonist!, draft.castSupport!, draft.craftLeadId!]
     freelancerFees = selectedIds.reduce((sum, id) => sum + assignmentProjectCost(state, id), 0)
-    totalImmediate = negative + marketing + freelancerFees
+    totalImmediate = negative + marketing + freelancerFees + namedPartFee
     cashBefore = state.studio.cash
     cashAfter = null
   }
@@ -801,6 +806,7 @@ function greenlightQuoteSnapshot(
     uniquePeople: null,
     negative,
     marketing,
+    ...(namedPartFee ? { namedPartFee } : {}),
     freelancerFees: Math.round(freelancerFees),
     totalImmediate: Math.round(totalImmediate),
     cashBefore: Math.round(cashBefore),

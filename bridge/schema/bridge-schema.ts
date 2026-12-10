@@ -331,7 +331,7 @@ export const PROTOCOL_VERSION = 4 as const
 // T03 publishes programmable lighting cues and the public research requirements for every technology.
 // Projection 82 adds outside pilot offers, pilot and first-season quotes, and distinct television credits.
 // 88 adds the paid adult actor training board and quote-bound start and cancel actions.
-export const PROJECTION_VERSION = 88 as const
+export const PROJECTION_VERSION = 89 as const
 
 const nonEmptyText = () => text({ minLength: 1 })
 const nonNegativeInteger = () => integer({ minimum: 0 })
@@ -435,7 +435,29 @@ const StudioProductionAutopsy = object('StudioProductionAutopsy', {
   cohesion: number(),
   credits: array(reference('StudioFilmCredit', StudioFilmCredit)),
 })
+const StudioNamedPartCredit = object('StudioNamedPartCredit', {
+  projectId: nonEmptyText(), characterId: nonEmptyText(), characterName: nonEmptyText(),
+  productionId: nonEmptyText(), filmTitle: nonEmptyText(), talentId: nonEmptyText(), talentName: nonEmptyText(),
+  workWeek: nonNegativeInteger(), releaseWeek: nonNegativeInteger(), fee: nonNegativeInteger(),
+  actingBefore: nonNegativeInteger(), actingAfter: nonNegativeInteger(),
+})
+const StudioNamedPartCandidate = object('StudioNamedPartCandidate', {
+  talentId: nonEmptyText(), name: nonEmptyText(), acting: nonNegativeInteger(), workWeek: nonNegativeInteger(),
+  fee: nonNegativeInteger(), retained: nonNegativeInteger(), refundable: nonNegativeInteger(), refusal: nullable(text()),
+})
+const StudioNamedPart = object('StudioNamedPart', {
+  characterId: nonEmptyText(), characterName: nonEmptyText(),
+  status: enumeration(['open', 'selected', 'omitted', 'booked', 'performed', 'cancelled', 'credited']),
+  talentId: nullable(nonEmptyText()), talentName: nullable(text()), workWeek: nullable(nonNegativeInteger()),
+  fee: nonNegativeInteger(), retained: nonNegativeInteger(), refundable: nonNegativeInteger(), productionId: nullable(nonEmptyText()),
+  credit: nullable(reference('StudioNamedPartCredit', StudioNamedPartCredit)), refusal: nullable(text()),
+})
+const StudioNamedPartBoard = object('StudioNamedPartBoard', {
+  projectId: nonEmptyText(), canAuthor: bool(), canChoose: bool(), reason: nullable(text()),
+  part: nullable(reference('StudioNamedPart', StudioNamedPart)), candidates: array(reference('StudioNamedPartCandidate', StudioNamedPartCandidate)),
+})
 const StudioFilmResultSnapshot = object('StudioFilmResultSnapshot', {
+  namedPartCredits: optional(array(reference('StudioNamedPartCredit', StudioNamedPartCredit))),
   autopsy: reference('StudioProductionAutopsy', StudioProductionAutopsy),
   id: nonEmptyText(),
   title: nonEmptyText(),
@@ -1219,6 +1241,7 @@ const developmentBlockerKind = () =>
     'writer-contract',
     'writer-assignment',
     'package-staffing',
+    'named-part',
     'casting-session',
     'greenlight-queued',
     'carried-action',
@@ -1274,6 +1297,7 @@ const StudioDevelopmentCapacitySnapshot = object('StudioDevelopmentCapacitySnaps
 })
 
 const StudioDevelopmentProjectSnapshot = object('StudioDevelopmentProjectSnapshot', {
+  namedPart: optional(reference('StudioNamedPartBoard', StudioNamedPartBoard)),
   projectId: nonEmptyText(),
   conceptId: nonEmptyText(),
   canRetitle: bool(),
@@ -1584,6 +1608,7 @@ const StudioCastingActiveSlateSnapshot = object('StudioCastingActiveSlateSnapsho
 })
 
 const StudioCastingProjectSnapshot = object('StudioCastingProjectSnapshot', {
+  namedPart: optional(reference('StudioNamedPartBoard', StudioNamedPartBoard)),
   projectId: nonEmptyText(),
   title: nonEmptyText(),
   genre: developmentGenre(),
@@ -2089,6 +2114,28 @@ const StudioTvRosterPayload = object('StudioTvRosterPayload', {
 const StudioTvCommissionDraftPayload = object('StudioTvCommissionDraftPayload', {
   seriesTitle: text(), propertyId: nonEmptyText(), roster: reference('StudioTvRosterPayload', StudioTvRosterPayload), adoptionId: nonEmptyText(),
 })
+const StudioAuthorNamedPartDraft = object('StudioAuthorNamedPartDraft', {
+  projectId: nonEmptyText(), characterName: text(),
+})
+const StudioChooseNamedPartDraft = object('StudioChooseNamedPartDraft', {
+  projectId: nonEmptyText(), characterId: nonEmptyText(), talentId: nullable(nonEmptyText()), expectedFee: nonNegativeInteger(),
+})
+const StudioQuoteAuthorNamedPartRequest = object('StudioQuoteAuthorNamedPartRequest', {
+  protocolVersion: literal(PROTOCOL_VERSION), schemaId: nonEmptyText(), sessionId: nonEmptyText(), commandId: nonEmptyText(),
+  expectedStateRevision: nonNegativeInteger(), type: literal('quoteAuthorNamedPart'), draft: reference('StudioAuthorNamedPartDraft', StudioAuthorNamedPartDraft),
+})
+const StudioQuoteChooseNamedPartRequest = object('StudioQuoteChooseNamedPartRequest', {
+  protocolVersion: literal(PROTOCOL_VERSION), schemaId: nonEmptyText(), sessionId: nonEmptyText(), commandId: nonEmptyText(),
+  expectedStateRevision: nonNegativeInteger(), type: literal('quoteChooseNamedPart'), draft: reference('StudioChooseNamedPartDraft', StudioChooseNamedPartDraft),
+})
+const StudioNamedPartQuote = object('StudioNamedPartQuote', {
+  intentId: nonEmptyText(), kind: enumeration(['authorNamedPart', 'chooseNamedPart']), commitLabel: nonEmptyText(),
+  ok: bool(), refusalReason: nullable(text()), startsNow: bool(), queues: bool(), queueNote: nullable(text()),
+  projectId: nonEmptyText(), title: nullable(text()), characterId: nullable(nonEmptyText()), characterName: nullable(text()),
+  talentId: nullable(nonEmptyText()), talentName: nullable(text()), fee: nonNegativeInteger(), retained: nonNegativeInteger(),
+  refundable: nonNegativeInteger(), workWeek: nullable(nonNegativeInteger()),
+})
+
 const actorTrainingSkill = () => enumeration(['actingTechnique', 'emotionalRange', 'dialogueDelivery', 'comicTiming', 'physicalPerformance', 'screenPresence'])
 const StudioActorTrainingDraft = object('StudioActorTrainingDraft', {
   talentId: nonEmptyText(), facilityId: nonEmptyText(), skill: actorTrainingSkill(),
@@ -2246,6 +2293,8 @@ const StudioQuoteRightsOfferRequest = object('StudioQuoteRightsOfferRequest', {
 })
 
 const StudioBridgeQuoteRequest = union('StudioBridgeQuoteRequest', [
+  reference('StudioQuoteAuthorNamedPartRequest', StudioQuoteAuthorNamedPartRequest),
+  reference('StudioQuoteChooseNamedPartRequest', StudioQuoteChooseNamedPartRequest),
   reference('StudioQuoteActorTrainingRequest', StudioQuoteActorTrainingRequest),
   reference('StudioQuoteCancelActorTrainingRequest', StudioQuoteCancelActorTrainingRequest),
   reference('StudioQuoteLotRoadworkRequest', StudioQuoteLotRoadworkRequest),
@@ -2372,6 +2421,7 @@ const StudioCastingQuoteSnapshot = object('StudioCastingQuoteSnapshot', {
   // discarded successor, including zero current debit when Greenlight queues.
   negative: nullable(nonNegativeInteger()),
   marketing: nullable(nonNegativeInteger()),
+  namedPartFee: optional(nonNegativeInteger()),
   freelancerFees: nullable(nonNegativeInteger()),
   totalImmediate: nullable(nonNegativeInteger()),
   // 18A (projection 62): studio cash is a double everywhere else on the wire; an int32 here made a studio holding
@@ -2767,6 +2817,7 @@ const StudioRightsOfferQuoteSnapshot = object('StudioRightsOfferQuoteSnapshot', 
 })
 
 const StudioQuoteSnapshot = union('StudioQuoteSnapshot', [
+  reference('StudioNamedPartQuote', StudioNamedPartQuote),
   reference('StudioActorTrainingQuote', StudioActorTrainingQuote),
   reference('StudioLotRoadworkQuote', StudioLotRoadworkQuote),
   reference('StudioTalentSubmissionQuote', StudioTalentSubmissionQuote),
@@ -2985,6 +3036,7 @@ const StudioPersonTvCareerCredit = object('StudioPersonTvCareerCredit', {
   practice: nullable(reference('StudioTvCreditPractice', StudioTvCreditPractice)),
 })
 const StudioPersonCareerSnapshot = object('StudioPersonCareerSnapshot', {
+  namedPartCredits: optional(array(reference('StudioNamedPartCredit', StudioNamedPartCredit))),
   television: optional(array(reference('StudioPersonTvCareerCredit', StudioPersonTvCareerCredit))),
   rows: array(reference('StudioPersonCareerRowSnapshot', StudioPersonCareerRowSnapshot)),
   creditsWithoutEvents: nonNegativeInteger(),
@@ -4292,6 +4344,8 @@ const definitions = {
   StudioLotRoadworkDraft, StudioQuoteLotRoadworkRequest, StudioLotAccessChange, StudioLotRoadworkQuote, StudioLotWorksiteAccess, StudioLotRoadworkBoard,
   StudioRecommendationBriefDraft, StudioDismissSubmissionDraft, StudioQuoteTalentRecommendationRequest, StudioQuoteDismissSubmissionRequest,
   StudioTalentSubmissionQuote, StudioTalentSubmission, StudioTalentRecommendation, StudioAvailableRecommendationBrief, StudioTalentSubmissionsBoard,
+  StudioNamedPartCredit, StudioNamedPartCandidate, StudioNamedPart, StudioNamedPartBoard, StudioAuthorNamedPartDraft, StudioChooseNamedPartDraft,
+  StudioQuoteAuthorNamedPartRequest, StudioQuoteChooseNamedPartRequest, StudioNamedPartQuote,
   StudioActorTrainingDraft, StudioActorTrainingCancellationDraft, StudioQuoteActorTrainingRequest, StudioQuoteCancelActorTrainingRequest, StudioActorTrainingQuote,
   StudioActorTrainingFocus, StudioActorTrainingActor, StudioActorTrainingSlot, StudioActorTrainingFacility, StudioActorTrainingCourse, StudioActorTrainingBoard,
   StudioCrossoverInvitationDraft, StudioCrossoverContactDraft, StudioQuoteCrossoverInvitationRequest,
@@ -4648,6 +4702,9 @@ export type BridgeAbsorptionQuoteSnapshot = InferSchema<typeof StudioAbsorptionQ
 
 export type BridgeEmployeeDevelopmentSnapshot = InferSchema<typeof StudioEmployeeDevelopmentSnapshot>
 
+export type BridgeQuoteAuthorNamedPartRequest = InferSchema<typeof StudioQuoteAuthorNamedPartRequest>
+export type BridgeQuoteChooseNamedPartRequest = InferSchema<typeof StudioQuoteChooseNamedPartRequest>
+export type BridgeNamedPartQuote = InferSchema<typeof StudioNamedPartQuote>
 export type BridgeActorTrainingBoard = InferSchema<typeof StudioActorTrainingBoard>
 export type BridgeActorTrainingQuote = InferSchema<typeof StudioActorTrainingQuote>
 export type BridgeQuoteActorTrainingRequest = InferSchema<typeof StudioQuoteActorTrainingRequest>

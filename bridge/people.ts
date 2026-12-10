@@ -27,6 +27,7 @@ import { tvCareerCreditsByPerson, type TvCareerCredit } from '../src/core/tvCare
 import { employeeDevelopment, EMPLOYEE_DEVELOPMENT_WEEKS } from '../src/core/employeeDevelopment.js'
 import { submissionRosterSnapshot } from './talent-submissions.ts'
 import { outreachRosterSnapshot } from './casting-outreach.ts'
+import { namedPartCredits, type NamedPartCredit } from '../src/core/namedParts.js'
 import { trainingRosterSnapshot } from './actor-training.ts'
 import type { BridgeActorTrainingBoard, BridgeCastingOutreachBoard, BridgeEmployeeDevelopmentSnapshot } from './schema/bridge-schema.ts'
 import { staffJobTitle } from '../src/core/staffJobs.ts'
@@ -188,6 +189,7 @@ export type BridgePersonCareerRowSnapshot = {
 }
 
 export type BridgePersonCareerSnapshot = {
+  namedPartCredits?: NamedPartCredit[]
   television?: TvCareerCredit[]
   rows: BridgePersonCareerRowSnapshot[]
   /** Credits captured on released films (P07 participants) but without a frozen career event. */
@@ -405,6 +407,13 @@ export function peopleProjection(state: GameState): BridgePeopleProjection {
     bump(participants.cast.support.talentId)
     for (const craft of participants.craft) bump(craft.talentId)
   }
+  const namedPartsByPerson = new Map<string, NamedPartCredit[]>()
+  for (const credit of namedPartCredits(state).sort((a, b) => b.releaseWeek - a.releaseWeek || a.characterId.localeCompare(b.characterId))) {
+    const rows = namedPartsByPerson.get(credit.talentId) ?? []
+    rows.push(credit)
+    namedPartsByPerson.set(credit.talentId, rows)
+    creditsById.set(credit.talentId, (creditsById.get(credit.talentId) ?? 0) + 1)
+  }
   const backgroundByPerson = new Map<string, BridgePersonCareerRowSnapshot[]>()
   for (const call of state.backgroundCalls ?? []) {
     const c = call.credit
@@ -451,6 +460,7 @@ export function peopleProjection(state: GameState): BridgePeopleProjection {
         facilityNameById,
         resultIds,
         titleOf,
+        namedPartCredits: namedPartsByPerson.get(talent.id) ?? [],
         television: televisionCredits.get(talent.id) ?? [],
         background: backgroundByPerson.get(talent.id) ?? [],
         credits: creditsById.get(talent.id) ?? 0,
@@ -467,6 +477,7 @@ export function peopleProjection(state: GameState): BridgePeopleProjection {
 }
 
 type ProfileInputs = {
+  namedPartCredits: NamedPartCredit[]
   television: TvCareerCredit[]
   background: BridgePersonCareerRowSnapshot[]
   week: number
@@ -757,7 +768,7 @@ function buildCareer(input: ProfileInputs): BridgePersonCareerSnapshot {
     }))
   const rows = input.background.length ? [...principalRows, ...input.background]
     .sort((a,b) => b.releaseWeek-a.releaseWeek || (a.eventId < b.eventId ? -1 : 1)).slice(0,24) : principalRows
-  const eventCount = input.events.length + input.background.length
+  const eventCount = input.events.length + input.background.length + input.namedPartCredits.length
   const creditsWithoutEvents = Math.max(0, input.credits - eventCount)
   let provenance: BridgePersonCareerSnapshot['provenance']
   let notice: string | null
@@ -783,7 +794,8 @@ function buildCareer(input: ProfileInputs): BridgePersonCareerSnapshot {
     : null
   const coverage=[televisionNotice,notice,eventCount>24?`Showing the latest 24 of ${eventCount} recorded career changes. Open the Industry record for the complete filmography.`:null,
     input.authoredCredits>0?`${input.authoredCredits} separately labelled authored starting credits are in the Industry record; they did not replay career growth in this campaign.`:null].filter(Boolean).join(' ')
-  return { rows, ...(input.television.length ? { television: input.television.slice(0,24) } : {}), creditsWithoutEvents, uncapturedFilms: input.uncapturedFilms, provenance, provenanceNotice: coverage||null }
+  return { rows, ...(input.namedPartCredits.length ? { namedPartCredits: input.namedPartCredits.slice(0,24) } : {}),
+    ...(input.television.length ? { television: input.television.slice(0,24) } : {}), creditsWithoutEvents, uncapturedFilms: input.uncapturedFilms, provenance, provenanceNotice: coverage||null }
 }
 
 function decideAttention(

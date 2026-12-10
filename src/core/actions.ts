@@ -1,3 +1,4 @@
+import { applyNamedPart, cancelNamedParts, prepareNamedPart } from './namedParts.js'
 import { startActorTraining, cancelActorTraining, trainingHeldSlots } from './actorTraining.js'
 import { assignConstructionBuilder, unassignConstructionBuilder } from './constructionBuilders.js'
 import { CROSSOVER_BACKGROUNDS } from './crossoverTalent.js'
@@ -380,6 +381,8 @@ function applyGreenlight(
   if (staffing.engagedIds.some(id => tvReturnHolds.has(id))) throw new Error('A performer has a signed television return on the planned shooting dates.')
   // P17 Shape A (cameo contract §4): a seat holds from greenlight through release, so it may not consume any reserved
   // guest week; a long assignment never silently swallows a previously reserved appearance.
+  if (state.namedParts?.some(part => part.bookings.some(booking => booking.status === 'booked' && staffing.engagedIds.includes(booking.talentId))))
+    throw new Error('A performer is reserved for a named character on another picture.')
   const reservedGuests = reservedCameoTalentIds(state.cameos, currentTick)
   for (const talentId of staffing.engagedIds) {
     if (reservedGuests.has(talentId)) {
@@ -427,6 +430,7 @@ function applyGreenlight(
   })
   // P17 Shape A: the featured bookings' law (capability, the per-person matrix on the real employment, availability and
   // lifecycle owners, the accepted fee) runs here too, before any write. Absent ⇒ the predecessor path, byte for byte.
+  const namedPart = prepareNamedPart(state, scriptProject?.id, id, [p.writerId, p.directorId, ...Object.values(p.cast), ...p.craftIds, ...(prod.cameos ?? []).map(guest => guest.talentId)])
   const cameoPrep = prepareCameoBookings(state, prod.cameos, {
     productionId: id,
     creditedIds: new Set([p.writerId, p.directorId, ...CAST_SLOTS.map((slot) => p.cast[slot]), ...p.craftIds]),
@@ -539,13 +543,15 @@ function applyGreenlight(
     ledgerAdds.push(...cameoFeeRows(cameoPrep, currentTick))
     // D-12 solvency gate — a voluntary greenlight (production + marketing + freelancer fees)
     // may not leave cash below zero. Unavoidable weekly costs may still go negative later.
-    const aff = canAfford(state, productionCost + freelancerFees + cameoPrep.fees)
+    if (namedPart) ledgerAdds.push(namedPart.row)
+    const aff = canAfford(state, productionCost + freelancerFees + cameoPrep.fees + (namedPart?.booking.fee ?? 0))
     if (!aff.ok) {
       throw new Error(`applyActions: greenlight rejected — ${aff.reason} (D-12 solvency gate)`)
     }
     cash = state.studio.cash - productionCost - freelancerFees
     // the fee rows fold after the freelancer rows, one subtraction each (L-03)
     for (const fact of cameoPrep.facts) cash -= fact.fee
+    if (namedPart) cash -= namedPart.booking.fee
     ledgerAdds.unshift({
       week: currentTick,
       kind: 'production',
@@ -602,6 +608,8 @@ function applyGreenlight(
 
   const withProduction: GameState = {
     ...state,
+    ...(namedPart ? { namedParts: state.namedParts!.map(row => row.characterId === namedPart.characterId
+      ? { ...row, bookings: [...row.bookings, namedPart.booking] } : row) } : {}),
     studio: {
       ...state.studio,
       cash,
@@ -741,7 +749,8 @@ function applyCancel(state: GameState, action: Action & { kind: 'cancel' }): Gam
   }
   // P17 Shape A (cameo contract §4): every UNPERFORMED booking on the picture closes once with its linked refund of
   // fee − retained; completed work and its earned fee are preserved.
-  const settledBackground = cancelMatchingBackgroundCalls(withoutProduction, call => call.productionId === action.productionId, 'productionCancelled')
+  const settledParts = cancelNamedParts(withoutProduction, booking => booking.productionId === action.productionId ? 'The production was cancelled.' : null)
+  const settledBackground = cancelMatchingBackgroundCalls(settledParts, call => call.productionId === action.productionId, 'productionCancelled')
   const settledCameos = settleCameoCancellation(settledBackground, (b) => b.productionId === action.productionId, state.market.tick, 'productionCancelled')
   // P14B.1 (6) / companion §4.4 / plan :243-252 / record 26 §2: BROKEN is recorded
   // IMMEDIATELY iff the SEPARATE target-specific physical proof finds no path for the
@@ -2573,7 +2582,8 @@ function applyGreenlightScriptProject(
   }
   // P17: a continuation request is quoted against THIS week's grant, and a featured booking against this week's quote,
   // so either starts now or refuses; it never waits in the queue, whose frozen payload leaf carries no P17 field.
-  const continuationBearing = action.continuation !== undefined || (action.cameos?.length ?? 0) > 0
+  const namedPackage = state.namedParts?.some(row => row.projectId === project.id && row.decision?.kind !== 'omit') === true
+  const continuationBearing = action.continuation !== undefined || (action.cameos?.length ?? 0) > 0 || namedPackage
   try {
     return admitOrQueue(
       state,
@@ -2585,7 +2595,7 @@ function applyGreenlightScriptProject(
   } catch (error) {
     if (continuationBearing && allowQueue && error instanceof QueueableCapacityRefusal && queueingActive(state.operations)) {
       throw new Error(
-        `applyActions: greenlightScriptProject rejected — ${error.message}; a continuation or featured-guest greenlight cannot wait in the queue (its quote is bound to week ${week}): greenlight it when capacity is free`,
+        `applyActions: greenlightScriptProject rejected — ${error.message}; ${namedPackage ? 'a named-character greenlight' : 'a continuation or featured-guest greenlight'} cannot wait in the queue (its quote is bound to week ${week}): greenlight it when capacity is free`,
       )
     }
     throw error
@@ -3275,6 +3285,10 @@ export function applyActions(state: GameState, actions: Action[]): GameState {
       case 'editLotRoute':
         next = editLotRoute(next, action, action.expectedCost)
         break
+      case 'authorNamedPart':
+      case 'chooseNamedPart':
+        next = applyNamedPart(next, action)
+        break
       case 'startActorTraining':
         next = startActorTraining(next, action)
         break
@@ -3418,6 +3432,7 @@ export function applyActions(state: GameState, actions: Action[]): GameState {
   // P17 Shape A (cameo contract §4 employment exit): an own-employee appearance whose employment this batch ended or
   // transferred is cancelled once with the standard refund. No booking, no work.
   next = cancelExitedEmployeeBookings(next, next.market.tick)
+  next = cancelNamedParts(next, booking => next.contracts.some(row => row.talentId === booking.talentId) ? null : 'The performer left studio employment.')
 
   // FAIL-CLOSED at the action boundary (charter §3.2), the twin of the tick
   // boundary's check. Greenlight, commission, and startCastingSession each

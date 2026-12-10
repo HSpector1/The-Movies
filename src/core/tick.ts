@@ -1,3 +1,4 @@
+import { workNamedParts, releaseNamedParts } from './namedParts.js'
 import { advanceActorTraining } from './actorTraining.js'
 import { advanceTalentSubmissions } from './talentSubmissions.js'
 import { advanceCastingOutreach } from './castingOutreach.js'
@@ -627,7 +628,8 @@ export function tick(state: GameState, options?: TickOptions): GameState {
   // else (no shooting work, a stalled or held picture, a picture no longer on the slate) cancels with the retained
   // charge and one linked refund, booked row by row. No booking, no root, no step.
   const backgroundShoot = settleBackgroundShoot(state, advanced, rightsHolds)
-  for (const row of backgroundShoot.refunds) {
+  const namedShoot = workNamedParts(state, advanced, rightsHolds)
+  for (const row of [...backgroundShoot.refunds, ...namedShoot.refunds]) {
     cash += row.amount
     ledger.push(row)
   }
@@ -1085,7 +1087,8 @@ export function tick(state: GameState, options?: TickOptions): GameState {
     : {talent:industry.talent,careerEvents:[],cameoCareerEvents:[]}
   // P17 Shape A: the careers step's one cameo record per completed, released guest lands on its booking.
   if (cameos !== undefined) cameos = attachCameoCareerEvents(cameos, growth.cameoCareerEvents)
-  const { talent: filmTalent, calls: backgroundCalls } = awardBackgroundCredits(state.seed, growth.talent, backgroundShoot.calls, records)
+  const { talent: afterBackground, calls: backgroundCalls } = awardBackgroundCredits(state.seed, growth.talent, backgroundShoot.calls, records)
+  const { talent: filmTalent, parts: namedParts } = releaseNamedParts(state.seed, namedShoot.parts, afterBackground, records)
   const industryFilmIds = new Set([...continuedReception.growth,...industry.growth].map(r=>r.filmResult.productionId))
   const newCareerEvents = growth.careerEvents.filter(e=>!industryFilmIds.has(e.filmId))
   const industryCareerEvents = growth.careerEvents.filter(e=>industryFilmIds.has(e.filmId))
@@ -1252,6 +1255,7 @@ export function tick(state: GameState, options?: TickOptions): GameState {
     // P17 Shape A: the bookings after this week's work and releases (absent while no booking exists).
     ...(cameos === undefined ? {} : { cameos }),
     ...(backgroundCalls === undefined ? {} : { backgroundCalls }),
+    ...(namedParts === undefined ? {} : { namedParts }),
     // P18: the season after this week's sweep and paid work (absent while no season was ever commissioned).
     ...(television === undefined ? {} : { television }),
     technology: industry.technology,

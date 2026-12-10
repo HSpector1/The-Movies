@@ -1,3 +1,4 @@
+import { namedPartCredits } from './engine/namedParts.ts'
 import { commitLotRoute } from './engine/lotRoadwork.ts'
 import { buyStudioLand } from './engine/land.ts'
 // ── App root ─────────────────────────────────────────────────────────────────
@@ -4688,6 +4689,7 @@ export function App() {
           preV5Credits={preV5CreditCount(state, openProfile.id)}
           trainingCourses={actorTrainingCourses(state).filter(course => course.talentId === openProfile.id)}
           televisionCredits={tvCareerCreditsByPerson(state.television).get(openProfile.id) ?? []}
+          namedParts={namedPartCredits(state).filter(credit => credit.talentId === openProfile.id)}
           backgroundCredits={state.backgroundCalls?.filter(c => c.talentId === openProfile.id).flatMap(c => c.credit ? [c.credit] : []) ?? []}
           onClose={closeTalentProfile}
         />
@@ -5005,6 +5007,7 @@ export function App() {
       {screen.kind === 'filmRecord' && (
         <FilmRecord
           view={screen.view}
+          namedParts={namedPartCredits(state).filter(credit => credit.productionId === screen.view.productionId)}
           backgroundPerformers={state.backgroundCalls?.filter(c => c.productionId === screen.view.productionId && c.credit)
             .map(c => ({ id:c.talentId, name:state.talent.find(t => t.id === c.talentId)!.name, week:c.week })) ?? []}
           careerImpact={filmCareerImpact(state, screen.view.productionId)}

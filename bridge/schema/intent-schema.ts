@@ -99,6 +99,8 @@ export const AVAILABLE_INTENT_KINDS = [
   'closeCrossoverContact',
   'purchaseLandParcel',
   'editLotRoute',
+  'authorNamedPart',
+  'chooseNamedPart',
   'startActorTraining',
   'cancelActorTraining',
 ] as const

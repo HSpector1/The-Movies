@@ -1470,6 +1470,24 @@
       "type": "object",
       "x-csharp-name": "StudioAssignShootingDirectorCommand"
     },
+    "StudioAuthorNamedPartDraft": {
+      "additionalProperties": false,
+      "properties": {
+        "characterName": {
+          "type": "string"
+        },
+        "projectId": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "characterName",
+        "projectId"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioAuthorNamedPartDraft"
+    },
     "StudioAvailableRecommendationBrief": {
       "additionalProperties": false,
       "properties": {
@@ -1659,7 +1677,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 88,
+          "const": 89,
           "type": "integer"
         },
         "stateDigest": {
@@ -1776,7 +1794,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 88,
+          "const": 89,
           "type": "integer"
         },
         "stateDigest": {
@@ -1892,6 +1910,8 @@
             "closeCrossoverContact",
             "purchaseLandParcel",
             "editLotRoute",
+            "authorNamedPart",
+            "chooseNamedPart",
             "startActorTraining",
             "cancelActorTraining"
           ],
@@ -2018,6 +2038,12 @@
     },
     "StudioBridgeQuoteRequest": {
       "anyOf": [
+        {
+          "$ref": "#/$defs/StudioQuoteAuthorNamedPartRequest"
+        },
+        {
+          "$ref": "#/$defs/StudioQuoteChooseNamedPartRequest"
+        },
         {
           "$ref": "#/$defs/StudioQuoteActorTrainingRequest"
         },
@@ -2396,7 +2422,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 88,
+          "const": 89,
           "type": "integer"
         },
         "stateDigest": {
@@ -2475,7 +2501,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 88,
+          "const": 89,
           "type": "integer"
         },
         "stateDigest": {
@@ -2819,7 +2845,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 88,
+          "const": 89,
           "type": "integer"
         },
         "stateDigest": {
@@ -3815,6 +3841,9 @@
           },
           "type": "array"
         },
+        "namedPart": {
+          "$ref": "#/$defs/StudioNamedPartBoard"
+        },
         "negativeOptions": {
           "items": {
             "$ref": "#/$defs/StudioBudgetOptionSnapshot"
@@ -4068,6 +4097,11 @@
               "type": "null"
             }
           ]
+        },
+        "namedPartFee": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
         },
         "negative": {
           "anyOf": [
@@ -4414,6 +4448,43 @@
       ],
       "type": "object",
       "x-csharp-name": "StudioCastingSnapshot"
+    },
+    "StudioChooseNamedPartDraft": {
+      "additionalProperties": false,
+      "properties": {
+        "characterId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "expectedFee": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "projectId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "talentId": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "characterId",
+        "expectedFee",
+        "projectId",
+        "talentId"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioChooseNamedPartDraft"
     },
     "StudioClearSceneryLoadInCommand": {
       "additionalProperties": false,
@@ -5928,6 +5999,7 @@
             "writer-contract",
             "writer-assignment",
             "package-staffing",
+            "named-part",
             "casting-session",
             "greenlight-queued",
             "carried-action",
@@ -6216,6 +6288,9 @@
             "adventure"
           ],
           "type": "string"
+        },
+        "namedPart": {
+          "$ref": "#/$defs/StudioNamedPartBoard"
         },
         "projectId": {
           "minLength": 1,
@@ -7758,6 +7833,12 @@
         "id": {
           "minLength": 1,
           "type": "string"
+        },
+        "namedPartCredits": {
+          "items": {
+            "$ref": "#/$defs/StudioNamedPartCredit"
+          },
+          "type": "array"
         },
         "projected": {
           "type": "boolean"
@@ -14623,6 +14704,465 @@
       "type": "object",
       "x-csharp-name": "StudioMarketUndisclosedProposalSnapshot"
     },
+    "StudioNamedPart": {
+      "additionalProperties": false,
+      "properties": {
+        "characterId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "characterName": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "credit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StudioNamedPartCredit"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fee": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "productionId": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "refundable": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "refusal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "retained": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "open",
+            "selected",
+            "omitted",
+            "booked",
+            "performed",
+            "cancelled",
+            "credited"
+          ],
+          "type": "string"
+        },
+        "talentId": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "talentName": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "workWeek": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "characterId",
+        "characterName",
+        "credit",
+        "fee",
+        "productionId",
+        "refundable",
+        "refusal",
+        "retained",
+        "status",
+        "talentId",
+        "talentName",
+        "workWeek"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioNamedPart"
+    },
+    "StudioNamedPartBoard": {
+      "additionalProperties": false,
+      "properties": {
+        "canAuthor": {
+          "type": "boolean"
+        },
+        "canChoose": {
+          "type": "boolean"
+        },
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/StudioNamedPartCandidate"
+          },
+          "type": "array"
+        },
+        "part": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StudioNamedPart"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "projectId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "canAuthor",
+        "canChoose",
+        "candidates",
+        "part",
+        "projectId",
+        "reason"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioNamedPartBoard"
+    },
+    "StudioNamedPartCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "acting": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "fee": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "refundable": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "refusal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "retained": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "talentId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "workWeek": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "acting",
+        "fee",
+        "name",
+        "refundable",
+        "refusal",
+        "retained",
+        "talentId",
+        "workWeek"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioNamedPartCandidate"
+    },
+    "StudioNamedPartCredit": {
+      "additionalProperties": false,
+      "properties": {
+        "actingAfter": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "actingBefore": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "characterId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "characterName": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "fee": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "filmTitle": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "productionId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "projectId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "releaseWeek": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "talentId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "talentName": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "workWeek": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "actingAfter",
+        "actingBefore",
+        "characterId",
+        "characterName",
+        "fee",
+        "filmTitle",
+        "productionId",
+        "projectId",
+        "releaseWeek",
+        "talentId",
+        "talentName",
+        "workWeek"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioNamedPartCredit"
+    },
+    "StudioNamedPartQuote": {
+      "additionalProperties": false,
+      "properties": {
+        "characterId": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "characterName": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "commitLabel": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "fee": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "intentId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "authorNamedPart",
+            "chooseNamedPart"
+          ],
+          "type": "string"
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "projectId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "queueNote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "queues": {
+          "type": "boolean"
+        },
+        "refundable": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "refusalReason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "retained": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "startsNow": {
+          "type": "boolean"
+        },
+        "talentId": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "talentName": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "workWeek": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "characterId",
+        "characterName",
+        "commitLabel",
+        "fee",
+        "intentId",
+        "kind",
+        "ok",
+        "projectId",
+        "queueNote",
+        "queues",
+        "refundable",
+        "refusalReason",
+        "retained",
+        "startsNow",
+        "talentId",
+        "talentName",
+        "title",
+        "workWeek"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioNamedPartQuote"
+    },
     "StudioOfficeConversionRow": {
       "additionalProperties": false,
       "properties": {
@@ -16190,6 +16730,12 @@
           "maximum": 2147483647,
           "minimum": 0,
           "type": "integer"
+        },
+        "namedPartCredits": {
+          "items": {
+            "$ref": "#/$defs/StudioNamedPartCredit"
+          },
+          "type": "array"
         },
         "provenance": {
           "enum": [
@@ -20300,6 +20846,50 @@
       "type": "object",
       "x-csharp-name": "StudioQuoteActorTrainingRequest"
     },
+    "StudioQuoteAuthorNamedPartRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "commandId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "draft": {
+          "$ref": "#/$defs/StudioAuthorNamedPartDraft"
+        },
+        "expectedStateRevision": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "protocolVersion": {
+          "const": 4,
+          "type": "integer"
+        },
+        "schemaId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sessionId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": {
+          "const": "quoteAuthorNamedPart",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "draft",
+        "expectedStateRevision",
+        "protocolVersion",
+        "schemaId",
+        "sessionId",
+        "type"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioQuoteAuthorNamedPartRequest"
+    },
     "StudioQuoteCancelActorTrainingRequest": {
       "additionalProperties": false,
       "properties": {
@@ -20387,6 +20977,50 @@
       ],
       "type": "object",
       "x-csharp-name": "StudioQuoteCastingRequest"
+    },
+    "StudioQuoteChooseNamedPartRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "commandId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "draft": {
+          "$ref": "#/$defs/StudioChooseNamedPartDraft"
+        },
+        "expectedStateRevision": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "protocolVersion": {
+          "const": 4,
+          "type": "integer"
+        },
+        "schemaId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sessionId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": {
+          "const": "quoteChooseNamedPart",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "draft",
+        "expectedStateRevision",
+        "protocolVersion",
+        "schemaId",
+        "sessionId",
+        "type"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioQuoteChooseNamedPartRequest"
     },
     "StudioQuoteCommissionRequest": {
       "additionalProperties": false,
@@ -21094,6 +21728,9 @@
     },
     "StudioQuoteSnapshot": {
       "anyOf": [
+        {
+          "$ref": "#/$defs/StudioNamedPartQuote"
+        },
         {
           "$ref": "#/$defs/StudioActorTrainingQuote"
         },
@@ -27689,7 +28326,7 @@
       "x-csharp-name": "StudioWrapReceiptSnapshot"
     }
   },
-  "$id": "urn:project-studio:bridge:protocol-4:projection-88",
+  "$id": "urn:project-studio:bridge:protocol-4:projection-89",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Canonical wire contract owned by the authoritative TypeScript runtime.",
   "oneOf": [
@@ -27748,7 +28385,7 @@
   "title": "Project Studio TypeScript to Unity Bridge",
   "x-project-studio": {
     "contractId": "project-studio-current-game-unity-bridge",
-    "projectionVersion": 88,
+    "projectionVersion": 89,
     "protocolVersion": 4,
     "routes": {
       "campaignExport": "GET /campaigns/export",

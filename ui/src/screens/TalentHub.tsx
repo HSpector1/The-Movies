@@ -16,6 +16,8 @@
 // Information integrity is the governing rule (see the adapter's Hub section and the
 // mutation-grade test hub-integrity.test.tsx).
 
+import { NamedCharacterCredits } from '../components/NamedCharacterCredits.tsx'
+import { namedPartCredits } from '../engine/namedParts.ts'
 import { useMemo, useState } from 'react'
 import { ActorTrainingHistory } from '../components/ActorTrainingHistory.tsx'
 import { actorTrainingCourses } from '../engine/actorTraining.ts'
@@ -222,6 +224,7 @@ function CareerIdentityLine({
   compact?: boolean
 }) {
   const label = careerIdentityLabel(profile.careerIdentity)
+  const credits = profile.careerIdentity.disciplines.filter(row => row.workHistory > 0)
   const capable = capableButUnprovenLabels(profile.careerIdentity)
   return (
     <div className="opt-desc" data-testid={testid} style={{ fontSize: compact ? 12 : undefined }}>
@@ -230,6 +233,8 @@ function CareerIdentityLine({
           <span className="hint">Known for: </span>
           <strong data-testid={`${testid}-credited`}>{label}</strong>
         </span>
+      ) : credits.length > 0 ? (
+        <span data-testid={`${testid}-working`}>Credited work in {credits.map(row => DISCIPLINE_LABEL[row.discipline]).join(', ')}</span>
       ) : (
         <span className="hint" data-testid={`${testid}-none`}>
           No credited role yet — {DISCIPLINE_LABEL[profile.primaryDiscipline]} by training.
@@ -286,6 +291,8 @@ function CareerIdentityPanel({ profile }: { profile: TalentProfile }) {
                   <span className="tag estimate" data-testid={`hub-identity-capable-${d.discipline}`}>
                     Capable but Unproven
                   </span>
+                ) : d.workHistory > 0 ? (
+                  <span>Credited</span>
                 ) : (
                   <span className="hint">Not a strength</span>
                 )}
@@ -407,6 +414,7 @@ function ProfileView({
 
       {/* RULING B: career identity (credited) vs capability. */}
       <CareerIdentityPanel profile={profile} />
+      <NamedCharacterCredits credits={namedPartCredits(state).filter(credit => credit.talentId === profile.id)} />
       <ActorTrainingHistory courses={actorTrainingCourses(state).filter(course => course.talentId === profile.id)} />
 
       {/* Perceived genre experience for the primary discipline (all four available). */}

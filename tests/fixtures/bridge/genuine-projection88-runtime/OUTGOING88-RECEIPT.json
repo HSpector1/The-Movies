@@ -1,0 +1,30 @@
+{
+  "source": "Signed Mac player after booking Vera on Soundstage 7, accepting the writer\u2019s draft and working two weeks. The original named print predates the booking.",
+  "sourceEngine": "3d2dd8f6f09aed8f9826c9c60370f72aa4b1af36",
+  "projection": 88,
+  "sourceLibrarySha256": "3f97a4342f865e9e0e4816cc6c8cdae80a1e815780968f0cf8462e95c47ad3cf",
+  "gzipSha256": "c63c7683e80a54580cf25d42eed92f3bd3fd2a0444a037c7e7b1655d64091f22",
+  "catalogueReceipts": 1,
+  "namedLabel": "Actors at work",
+  "schemaId": "sha256:86acb8cf9932b306287355d3ec908fa00ad2622c550806aa9670a11d4b1a3c5b",
+  "named": {
+    "checkpointSha256": "9a276378eef8aa419515d7666a395c20ab381b72e6e70f5c9bf96d8537c03fec",
+    "week": 6295,
+    "cash": 230872648.94628206,
+    "journalEntries": 0,
+    "fees": [],
+    "workedWeeks": []
+  },
+  "working": {
+    "checkpointSha256": "05c74d5f8f5b84269aaf874dc6c5257b2ae1056efb473570a28ddb7b9e8964d7",
+    "week": 6297,
+    "cash": 230657482.94628206,
+    "journalEntries": 4,
+    "fees": [
+      -4000
+    ],
+    "workedWeeks": [
+      2
+    ]
+  }
+}

@@ -1,3 +1,4 @@
+import { namedPartBoard } from './namedParts.js'
 import { isStudioSupportStaff } from './staffJobs.js'
 import { closedWeekOf } from './operatingState.js'
 import { buyerScriptDevelopment, buyerScriptConcepts, continuedScriptOwner, carriedRewriteHistorySupported } from './continuedScripts.js'
@@ -58,6 +59,7 @@ export type ScriptProjectSection =
   | 'productionHistory'
 
 export type ScriptPlayerBlockerKind =
+  | 'named-part'
   | 'script-mode'
   | 'operations-mode'
   | 'studio-founding'
@@ -789,6 +791,15 @@ function packageAvailability(
   capacity: ScriptCapacityView,
 ): ScriptPackageAvailabilityView {
   const blockers = writerBlockers(state, project, 'package')
+  const part = state.namedParts?.some(row => row.projectId === project.id)
+    ? namedPartBoard(state, project.id).part : null
+  if (part && (part.status === 'open' || part.refusal || (part.status === 'selected' && !capacity.available))) {
+    const headline = part.refusal ?? (part.status === 'open' ? `Cast or omit ${part.characterName} before greenlighting.`
+      : `${part.characterName} has a dated call. Its package cannot wait in the production queue.`)
+    blockers.push({ kind: 'named-part', headline, detail: headline,
+      remedy: 'Review the named character when the studio can start the picture this week.' })
+  }
+
   const greenlightQueued = hasQueuedGreenlightScriptProject(
     state.productionQueue,
     project.id,
@@ -806,7 +817,7 @@ function packageAvailability(
   ]
   const availableByRole = new Map<CreativeRole, number>()
   for (const talent of state.talent) {
-    if (isStudioSupportStaff(talent) || talent.id === project.writerId || busy.has(talent.id)) continue
+    if (isStudioSupportStaff(talent) || talent.id === project.writerId || talent.id === part?.talentId || busy.has(talent.id)) continue
     if (activeContract(state, talent.id) === undefined && !freelancerMarket.has(talent.id)) continue
     availableByRole.set(talent.role, (availableByRole.get(talent.role) ?? 0) + 1)
   }

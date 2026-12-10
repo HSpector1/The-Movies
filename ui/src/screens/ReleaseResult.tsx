@@ -4,6 +4,8 @@
 // profit/loss, standing changes, forecast-vs-result — clearly marked as RESULTS.
 // From here the player can open the full autopsy for any released film.
 
+import { NamedCharacterCredits } from '../components/NamedCharacterCredits.tsx'
+import { namedPartCredits } from '../engine/namedParts.ts'
 import { useLayoutEffect, useRef } from 'react'
 import type {
   GameState,
@@ -194,6 +196,7 @@ export function ReleaseResult({
               {postTick && <ReleaseContinuationOutcome preTick={preTick} postTick={postTick} productionId={f.productionId} coReleased={released.map((r) => r.productionId)} />}
 
               <div className="sep" />
+              {postTick && <NamedCharacterCredits credits={namedPartCredits(postTick).filter(credit => credit.productionId === f.productionId)} />}
               <CareerImpact impact={careerImpactFor(f.productionId)} />
 
               <div className="btn-row" style={{ marginTop: 16 }}>
