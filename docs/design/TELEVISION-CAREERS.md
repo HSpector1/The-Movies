@@ -49,12 +49,16 @@ Open a performer in **People** on Mac or **Talent Hub** in the browser. Vera Fen
 
 On the browser Dashboard, open your six-episode season under **Television** and choose **Schedule six episodes**. Each episode can take the following week or share its predecessor’s date in a double bill. The order runs from episode 1 to 6. A week holds at most two episodes. The preview shows how many weeks the broadcaster will carry new episodes and when the finale will air.
 
+On Mac, open **Industry → Television → Your seasons**. Select **Schedule six episodes**, choose the pairs and press **Review broadcast dates**. The review lists every episode before you file. [Six-episode Mac review](television-episode-review-mac.png)
+
 Choose **File episode schedule** to keep the dates with this season. You may revise the running order during production or in the week the broadcaster accepts the delivered master. Dates are relative to delivery until the master arrives. After a licensed service week closes, the episode rows on those dates change to **Aired**. Cancelling an unfinished season records zero airings. Older completed programs keep the history the studio actually recorded. [Filed season and $600,000 contract](television-episode-running-order-chrome.png)
 
 In the funded *After the Last Reel Television* campaign, the outlet accepted Season 1 in week 6324. Episodes 1 and 2 aired together in week 6324, episode 3 in week 6325, episodes 4 and 5 in week 6326, and the finale in week 6327. The same season on a weekly schedule finished in week 6329. Both earned the signed $600,000 fee, carried six participant credits, and held the same exclusive service window through week 6375. The broadcaster’s first-program survey remains its only observed audience measurement. [All six dates after reopening](television-episode-calendar-reopened-chrome.png)
+
+On the signed Mac player, a cold restart after the premiere recovered the first two airings and the upcoming dates. In week 6328 the calendar showed all six episodes aired, including the finale in week 6327. The last save retained $600,000 earned and received and all six credited people. [Completed Mac calendar](television-episode-aired-mac.png)
 
 The week-6328 browser download and an independent simulation produced identical save bytes. Decompress the archive and use **Import** to reopen this season. [Named studio save](../../tests/fixtures/television/after-last-reel-episode-calendar.save.json.gz) · [Dates and contract receipt](../../tests/fixtures/television/episode-calendar-receipt.json)
 
 A studio that sold the underlying property for $12,058 during production lost its production permission. The season was cancelled in week 6313 with zero episodes aired. Selling the title after the premiere left the outlet’s already-signed distribution permission in force. Reopening after that licence expired in week 6383 still showed the six original air dates.
 
-The showrunner and renewal audience measures remain separate design decisions. The native Television desk requires a paired wire and player integration for this episode calendar.
+Showrunner responsibilities and the audience measures outlets use to offer a renewal are tracked separately. [Television expansion plan](OWNER-ROLLOUT.md#television-and-the-family-studio)

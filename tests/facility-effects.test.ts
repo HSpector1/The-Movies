@@ -14,6 +14,8 @@ import {migrateToCurrentControl} from './_historicalCurrent.js'
 // Everything here is seeded and pure: no wall clock, no unseeded randomness.
 
 import { describe, expect, it } from 'vitest'
+import { fundedStarTrailerStudio } from './helpers/star-trailer-market.js'
+import { starTrailerBoard } from '../src/core/starTrailers.js'
 import {
   FOUNDING_MINIMUMS,
   applyActions,
@@ -47,6 +49,7 @@ import {
   FREELANCER_FEE_CRAFT_ANNEX_DISCOUNT,
   SCRIPT_DEVELOPMENT_OFFICE_TIER_2_EST_UPLIFT,
   SCRIPT_DEVELOPMENT_OFFICE_TIER_3_EST_UPLIFT,
+  STAR_DRESSING_TRAILER,
 } from '../src/core/tuning.js'
 import type {
   CommissionScriptPayload,
@@ -163,13 +166,14 @@ function draftEst(state: GameState, conceptIndex = 0): { state: GameState; est: 
 // ── the catalog itself ───────────────────────────────────────────────────────
 
 describe('C1-M4 — the widened catalog', () => {
-  it('ships the C1 five and the C2a four, each with authored numbers in their stated ranges', () => {
+  it('preserves the authored order and terms of construction, fit-outs and restoration jobs', () => {
     expect(FACILITY_BLUEPRINTS.map((blueprint) => blueprint.id)).toEqual([
       'development-casting-annex',
       'development-casting-hall',
       'development-office-2',
       'development-office-3',
       'craft-annex',
+      'star-dressing-trailer',
       // C2a-M2 — the §3.4 slate. Their own bounded-term pins live in
       // tests/c2a-m2-blueprint-slate.test.ts; this list is the one place the
       // catalog's authored ORDER is written down.
@@ -183,6 +187,7 @@ describe('C1-M4 — the widened catalog', () => {
       // P13B-S2 — the lighting-control-01 module and stage package (plan §S2 T1).
       'electrical-control-instruments',
       'lighting-control-stage',
+      'programmable-lighting-stage',
       'synchronized-sound-post',
       // P13B-S4 — the Office standard conversions (plan §S4 T1), APPENDED so no
       // existing entry's authored position moves.
@@ -201,6 +206,7 @@ describe('C1-M4 — the widened catalog', () => {
       [DEVELOPMENT_OFFICE_2_BLUEPRINT, 600_000, 8, 2_500, 0, 3, 2],
       [DEVELOPMENT_OFFICE_3_BLUEPRINT, 1_200_000, 12, 4_000, 0, 3, 2],
       [CRAFT_ANNEX_BLUEPRINT, 400_000, 6, 2_000, 0, 3, 2],
+      [STAR_DRESSING_TRAILER, 250_000, 4, 1_200, 0, 2, 2],
     ] as const
     for (const [blueprint, capex, weeks, opex, capacity, width, depth] of pinned) {
       expect(blueprint.capex).toBe(capex)
@@ -210,6 +216,27 @@ describe('C1-M4 — the widened catalog', () => {
       expect(blueprint.footprint).toEqual({ width, depth })
       expect(blueprint.requiresRoadAccess).toBe(true)
     }
+  })
+
+  it('opens the paid trailer as private contract accommodation with no shared production slot', () => {
+    const { state: building, placement, talentIds: [starId] } = fundedStarTrailerStudio()
+    const standing = advance(building, 4)
+    const afterFirstOperatingWeek = tick(standing)
+    const capital = afterFirstOperatingWeek.ledger.filter(entry =>
+      entry.kind === 'constructionCapex' && entry.constructionProjectId === placement.projectId)
+    expect(capital.map(entry => [entry.week, entry.amount])).toEqual([[0, -250_000]])
+
+    expect(studioPlacementView(building).weeklyOperatingCost).toBe(0)
+    expect(starTrailerBoard(building, starId!, 52, 52)).toEqual([
+      expect.objectContaining({ placementId: placement.id, available: false, opensWeek: 4 }),
+    ])
+    expect(studioPlacementView(standing).weeklyOperatingCost).toBe(1_200)
+    expect(starTrailerBoard(standing, starId!, 52, 52)).toEqual([
+      expect.objectContaining({ placementId: placement.id, available: true, occupantName: null }),
+    ])
+    expect(standing.operations.facilities.map(facility => facility.id)).not.toContain(placement.facilityId)
+    const operating = afterFirstOperatingWeek.ledger.filter(entry => entry.kind === 'facilityOpex')
+    expect(operating.map(entry => [entry.week, entry.amount])).toEqual([[4, -1_200]])
   })
 
   it('gives every entry a player sentence, and no two share an identity', () => {
@@ -558,7 +585,11 @@ describe('C1-M4 — the whole catalog standing at once', () => {
 
   it('shows the whole catalog in the build read model, with its unlock state', () => {
     const view = studioPlacementView(withCash(managedStudio('m4-catalog-view'), 50_000_000))
-    expect(view.catalog).toHaveLength(10)
+    expect(view.catalog.map(entry => entry.blueprintId)).toEqual([
+      'development-casting-annex', 'development-casting-hall', 'development-office-2', 'development-office-3',
+      'craft-annex', 'star-dressing-trailer', 'stage-standard', 'post-building', 'scenery-shop',
+      'development-casting-office', 'research-laboratory',
+    ])
     const office3 = view.catalog.find((entry) => entry.blueprintId === 'development-office-3')!
     expect(office3.available).toBe(false)
     expect(office3.unmet[0]!.reason).toBe('Requires an operational Development Office II.')
