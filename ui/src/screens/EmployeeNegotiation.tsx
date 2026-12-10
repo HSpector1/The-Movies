@@ -8,9 +8,9 @@ export function EmployeeNegotiation({ state, id, onChange }: { state: GameState;
   const own = market.proposals.find(row => row.disclosure === 'own')
   const existing = own?.promise
   const extension = market.retirementExtension
-  const terms = extension ? [extension.requiredTermWeeks] : negotiationTerms
+  const terms = market.termWeeksOptions ?? (extension ? [extension.requiredTermWeeks] : negotiationTerms)
   const [termChoice, setTerm] = useState(own?.termWeeks ?? market.preferences.preferredTermWeeks)
-  const term = terms.includes(termChoice) ? termChoice : terms[0]!
+  const term = terms.includes(termChoice) ? termChoice : terms[0] ?? market.preferences.preferredTermWeeks
   const [tier, setTier] = useState(own?.premiumTier ?? 1)
   const [work, setWork] = useState(existing ? 'existing' : 'none')
   const [receipt, setReceipt] = useState('')
@@ -19,14 +19,28 @@ export function EmployeeNegotiation({ state, id, onChange }: { state: GameState;
   const trailers = market.trailerOffers?.filter(row => row.termWeeks === term) ?? []
   const trailer = trailers.find(row => row.placementId === selectedTrailer)
   const person = state.talent.find(t => t.id === id)!
+  if (!terms.length || extension?.viewerCanOffer === false) {
+    const studioName = state.hollywood?.identities.find(studio => studio.studioId === market.soleIssuerStudioId)?.name
+    return <fieldset aria-label="Contract decision" className="stack">
+      <legend>{market.variant === 'retirementExtension' ? 'Final contract extension' : 'Contract decision'}</legend>
+      <p>{person.name} decides on {market.decisionWeekLabel} (week {market.decisionWeek}).</p>
+      <p>{market.variant === 'retirementExtension'
+        ? 'Only the current employer' + (studioName ? ', ' + studioName + ',' : '') + ' can offer this extension.'
+        : 'Your studio cannot submit a proposal in this case.'}</p>
+      {market.variant === 'retirementExtension' && <p>{market.proposals.some(proposal => proposal.issuerStudioId === market.soleIssuerStudioId)
+        ? 'An extension offer is on file.' : 'No extension offer is on file.'}</p>}
+    </fieldset>
+  }
+  const keepingWorkWithTrailer = trailerChoice !== undefined && work === 'existing' && !!existing
   const promiseTerm = { count: 1, windowStartWeek: market.decisionWeek, dueWeekExclusive: market.decisionWeek + term }
   const promise = extension ? null : work === 'existing' && existing ? keepOfferedPromise(existing)
     : work === 'appearance' ? { family: 'APPEARANCE_COUNT' as const, ...promiseTerm }
     : work === 'direct' ? { family: 'DIRECTING_COUNT' as const, ...promiseTerm } : null
   const verb = own ? 'revise' : 'propose'
-  const preview = employeeProposal(state, { verb, talentId: id, termWeeks: term, premiumTier: tier, promise: promise ?? null,
+  const preview = employeeProposal(state, { verb, talentId: id, termWeeks: term, premiumTier: tier,
+    ...(keepingWorkWithTrailer ? {} : {promise: promise ?? null}),
     ...(trailerChoice === undefined ? {} : {trailerPlacementId: trailerChoice}) })
-  const reason = promise === undefined ? 'These historical work terms can be kept on the standing offer. Select a replacement commitment to revise it.'
+  const reason = promise === undefined && !keepingWorkWithTrailer ? 'These historical work terms can be kept on the standing offer. Select a replacement commitment to revise it.'
     : !preview.ok ? preview.error : preview.refusal ? preview.refusal.reason + ' ' + preview.refusal.remedy
     : preview.promise?.ok === false ? preview.promise.message : null
 
@@ -35,7 +49,7 @@ export function EmployeeNegotiation({ state, id, onChange }: { state: GameState;
     if (!review.ok || review.refusal || (!withdraw && reason)) return
     const result = review.apply(state)
     if (!result.ok) { setReceipt(result.error); return }
-    setWork(!withdraw && promise ? 'existing' : 'none')
+    setWork(!withdraw && (promise || keepingWorkWithTrailer) ? 'existing' : 'none')
     setTrailerChoice(undefined)
     setReceipt(withdraw ? 'Proposal withdrawn.' : 'Your proposal is on file for ' + market.decisionWeekLabel + '.')
     onChange(result.next)
@@ -58,7 +72,7 @@ export function EmployeeNegotiation({ state, id, onChange }: { state: GameState;
       <label>Contract length <select value={term} onChange={e => setTerm(Number(e.target.value))}>
         {terms.map(n => <option value={n} key={n}>{n} weeks</option>)}</select></label>
       <label>Compensation <select value={tier} onChange={e => setTier(Number(e.target.value))}>
-        {compensationTiers.map(n => <option value={n} key={n}>{Math.round(n * 100)}% of ask</option>)}</select></label>
+        {(market.premiumTierOptions ?? compensationTiers).map(n => <option value={n} key={n}>{Math.round(n * 100)}% of ask</option>)}</select></label>
       {!extension && <label>Work commitment <select value={work === 'existing' && !existing ? 'none' : work} onChange={e => setWork(e.target.value)}>
         {existing && <option value="existing">Keep the current commitment</option>}
         <option value="none">{existing ? 'Replace with pay only' : 'Pay only'}</option>

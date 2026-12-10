@@ -421,6 +421,7 @@ describe('P14B4 existing own/private/public carriers', () => {
       expect(own).toMatchObject({ disclosure: 'own', promise: { family: 'LEAD_OR_SIGNIFICANT_ROLE_COUNT',
         count: 1, seatClass: viewer === player(two) ? 'lead' : 'leadOrAntagonist', windowStartWeek: 52, dueWeekExclusive: 92 } })
       expect(foreign).toEqual({ disclosure: 'undisclosed', issuerStudioId: foreign.issuerStudioId,
+        issuerStudioName: two.hollywood!.identities.find(studio => studio.studioId === foreign.issuerStudioId)!.name,
         submittedWeek: foreign.submittedWeek, termWeeks: foreign.termWeeks, effectiveWeek: foreign.effectiveWeek,
         premiumTier: 'UNKNOWN', annualSalary: 'UNKNOWN', signingBonus: 'UNKNOWN', promise: 'UNKNOWN' })
       expect(parseWireValue(BRIDGE_SCHEMA.$defs.StudioMarketProposalSnapshot, foreign)).toEqual(foreign)

@@ -6,6 +6,11 @@ import { hiringMarketIds } from '../../../src/core/employment.ts'
 import { caseDisclosure, currentProposals, submitProposal } from '../../../src/core/talentMarket.ts'
 import { advanceTo, p13aGeneratedStudio } from '../../../src/harness/p13a/fixtures.ts'
 import { c2bLiveFixture } from '../../../tests/helpers/p14c2b-fixtures.ts'
+import { attachPromise } from '../../../src/core/promises.ts'
+import { exportCurrentState, importSave, migrateToLive } from '../../../src/core/save.ts'
+import { AXES, extensionWorld } from '../../../tests/helpers/p14c2rm-fixtures.ts'
+import { fundedStarTrailerStudio } from '../../../tests/helpers/star-trailer-market.ts'
+import { EmployeeNegotiation } from './EmployeeNegotiation.tsx'
 import { StudioRoster } from './StudioRoster.tsx'
 
 afterEach(cleanup)
@@ -64,4 +69,54 @@ it('offers the historical final extension with its one fixed term and pay-only o
   expect(desk.queryByLabelText('Work commitment')).toBeNull()
   fireEvent.change(desk.getByLabelText('Compensation'), { target: { value: '1.1' } })
   expect(desk.getByRole('button', { name: 'Submit proposal' })).toBeEnabled()
+})
+
+
+it('shows the named rival’s exclusive retirement decision without editable offer terms', () => {
+  const state = extensionWorld('rival')
+  const issuer = state.hollywood!.identities.find(studio => studio.studioId === AXES.rival.issuer)!.name
+  const view = render(<EmployeeNegotiation state={state} id={AXES.rival.personId} onChange={() => {throw new Error('Read-only decision changed')}} />)
+  const decision = within(view.getByRole('group', {name:'Contract decision'}))
+  expect(decision.getByText(/Only the current employer/)).toHaveTextContent(issuer)
+  expect(decision.getByText(/decides on/)).toHaveTextContent('week 2704')
+  expect(decision.getByText(/extension offer is on file/i)).toBeVisible()
+  expect(decision.queryByRole('combobox')).toBeNull()
+  expect(decision.queryByRole('button')).toBeNull()
+})
+
+it.each(['APPEARANCE_COUNT', 'LEAD_OR_SIGNIFICANT_ROLE_COUNT'] as const)(
+  'retains the existing %s attachment and its dates when a trailer changes, or explains the eligibility refusal', family => {
+    const {state: funded, talentIds, placement, player} = fundedStarTrailerStudio()
+    const id = talentIds[0]!
+    const open = advanceTo(funded, 40)
+    const plain = submitProposal(open, {issuerStudioId:player, talentId:id, termWeeks:52, premiumTier:1.25})
+    // The classless P2 shape remains readable on legacy saves. Today's work editor never authors it.
+    const withPromise = attachPromise(plain, id, player, {family, predicate:{count:1}, windowStartWeek:52, dueWeekExclusive:104})
+    let state = migrateToLive(importSave(exportCurrentState(withPromise))).state
+    const own = () => currentProposals(state,id).find(row => row.issuerStudioId === player)!
+    const ids = own().promises
+    const originalWork = state.promises.find(row => row.promiseId === ids[0])
+    function Harness() {
+      const [current, setCurrent] = useState(state)
+      return <EmployeeNegotiation state={current} id={id} onChange={next => { state = next; setCurrent(next) }} />
+    }
+    const view = render(<Harness/>)
+    const desk = within(view.getByRole('group', {name:'Contract proposals'}))
+    fireEvent.change(desk.getByLabelText('Private dressing trailer'), {target:{value:String(placement.id)}})
+    const revise = desk.getByRole('button', {name:'Revise proposal'})
+    if (family === 'LEAD_OR_SIGNIFICANT_ROLE_COUNT') {
+      expect(revise).toBeDisabled()
+      expect(desk.getByRole('status')).toHaveTextContent('needs its seat class selected')
+      expect(own().trailerPlacementId).toBeUndefined()
+    } else {
+      expect(revise).toBeEnabled()
+      fireEvent.click(revise)
+      expect(own().trailerPlacementId).toBe(placement.id)
+    }
+    expect(own().promises).toEqual(ids)
+    expect(state.promises.find(row => row.promiseId === ids[0])).toEqual(originalWork)
+    fireEvent.change(desk.getByLabelText('Work commitment'), {target:{value:'none'}})
+    fireEvent.click(revise)
+    expect(own().promises).toEqual([])
+    expect(own().trailerPlacementId).toBe(placement.id)
 })

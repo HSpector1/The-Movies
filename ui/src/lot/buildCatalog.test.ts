@@ -42,7 +42,7 @@ const COUNTS: Record<CreativeRole, number> = { actor: 3, director: 1, writer: 3,
  * count is widened rather than the assertion loosened: the whole point of this test
  * is that the catalog is EXACTLY the engine's list in EXACTLY the engine's order, so
  * a blueprint appearing, vanishing or moving must break it. P13 adds the tenth,
- * the Research Laboratory; target installations are not new building bodies.
+ * the Research Laboratory. The eleventh is a Star Dressing Trailer with one contract slot.
  */
 const CATALOG_IDS = [
   'development-casting-annex',
@@ -50,6 +50,7 @@ const CATALOG_IDS = [
   'development-office-2',
   'development-office-3',
   'craft-annex',
+  'star-dressing-trailer',
   'stage-standard',
   'post-building',
   'scenery-shop',
@@ -161,6 +162,7 @@ describe('C1-M5 — the catalog lists every blueprint, in the studio’s own wor
       'development-casting-hall',
       'development-office-2',
       'craft-annex',
+      'star-dressing-trailer',
       'stage-standard',
       'post-building',
       'scenery-shop',
