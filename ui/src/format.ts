@@ -1,3 +1,4 @@
+import type { EmploymentInfo } from './engine/adapter.ts'
 import { starTitle, STAR_POWER_THRESHOLD } from '../../src/core/starRecognition.js'
 // Pure formatting helpers for the UI (no simulation logic; display only).
 
@@ -12,6 +13,17 @@ export function money(n: number): string {
 export function moneyExact(n: number): string {
   const sign = n < 0 ? '-' : ''
   return `${sign}$${Math.abs(Math.round(n)).toLocaleString('en-US')}`
+}
+
+export function talentPay(filmRate: number, employment?: EmploymentInfo) {
+  if (!employment) return { label: 'Film rate', value: money(filmRate) + ' / film' }
+  const { contract, offerOptions, freelancerFee } = employment
+  if (contract) return { label: 'Studio contract', value: moneyExact(contract.weeklySalary) + ' / week · ' +
+    moneyExact(contract.annualSalary) + ' / year · ' + contract.remainingWeeks + ' weeks left' }
+  const offer = offerOptions.find(option => option.termWeeks === 52)
+  if (offer) return { label: 'One-year ask', value: moneyExact(offer.annualSalary) + ' / year · ' +
+    moneyExact(offer.signingBonus) + ' signing bonus' }
+  return freelancerFee === null ? null : { label: 'One-film fee', value: moneyExact(freelancerFee) }
 }
 
 export function score(n: number, digits = 1): string {

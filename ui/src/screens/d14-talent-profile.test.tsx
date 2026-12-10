@@ -6,7 +6,7 @@ import { applyActions, beginFounding, generateWorld, tick, TUNING } from '../../
 import type { CastSlot, CreativeRole, GameState } from '../../../src/core/index.ts'
 import { talentCareerHistory, preV5CreditCount } from '../engine/careerImpact.ts'
 import { TalentProfileDrawer, STAR_POWER_DESCRIPTION } from '../components/TalentProfileDrawer.tsx'
-import { explainRelease, autopsyCompare, talentProfile } from '../engine/adapter.ts'
+import { employmentInfo, explainRelease, autopsyCompare, talentProfile } from '../engine/adapter.ts'
 import { StudioRoster } from './StudioRoster.tsx'
 import { Autopsy } from './Autopsy.tsx'
 
@@ -85,6 +85,17 @@ describe('D-14 Talent Profile drawer', () => {
       />,
     )
   }
+
+  it('shows the signed employee salary and remaining term on a paid profile', () => {
+    const state = foundEngaged('profile-pay')
+    const contract = state.contracts[0]!
+    const employment = employmentInfo(state, contract.talentId)
+    render(<TalentProfileDrawer profile={talentProfile(state, contract.talentId)!} employment={employment}
+      history={[]} preV5Credits={0} onClose={() => {}} />)
+    const terms = screen.getByRole('row', { name: /Studio contract/ })
+    expect(terms).toHaveTextContent('$' + employment.contract!.weeklySalary.toLocaleString('en-US') + ' / week')
+    expect(terms).toHaveTextContent('$' + contract.annualSalary.toLocaleString('en-US') + ' / year')
+  })
 
   it('20. shows current OVR, Star Power (approved definition), skills, genres, role proficiencies', () => {
     const { s } = releaseOneFilm(foundEngaged('tp-fields'))

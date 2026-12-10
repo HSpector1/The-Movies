@@ -22,7 +22,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { applyActions } from '../src/core/actions.js'
-import { beginFounding, beginFoundingHistoricalControl, FOUNDING_MINIMUMS } from '../src/core/employment.js'
+import { beginFounding, beginFoundingHistoricalControl, FOUNDING_MINIMUMS, foundingGaps, isContracted } from '../src/core/employment.js'
 import { initializeHollywood } from '../src/core/hollywood.js'
 import { contractOfferOptions, hiringMarketView } from '../src/core/index.js'
 import * as saveModule from '../src/core/save.js'
@@ -139,12 +139,13 @@ function imported(name: string): GameState {
 function signMinimum(start: GameState): { state: GameState; signed: { talentId: string; bonus: number; contractId: string }[] } {
   let state = start
   const signed: { talentId: string; bonus: number; contractId: string }[] = []
+  const gaps = foundingGaps(start)
   for (const role of ['actor', 'director', 'writer', 'craft'] as const) {
     let count = 0
     for (const id of start.founding!.applicantIds) {
-      if (count === FOUNDING_MINIMUMS[role]) break
+      if (count === gaps[role]) break
       const person = state.talent.find((t) => t.id === id)!
-      if (person.role !== role) continue
+      if (person.role !== role || isContracted(state, id)) continue
       const offer = contractOfferOptions(state, id)[0]
       if (offer === undefined) continue
       const before = state.hollywood?.employment.length ?? 0
@@ -153,10 +154,21 @@ function signMinimum(start: GameState): { state: GameState; signed: { talentId: 
       signed.push({ talentId: id, bonus: state.contracts[state.contracts.length - 1]!.signingBonus, contractId: row?.contractId ?? `headless:${id}` })
       count++
     }
-    if (count !== FOUNDING_MINIMUMS[role]) throw new Error(`premise: the draft offers no ${count === 0 ? '' : 'further '}lawful ${role}`)
+    if (count !== gaps[role]) throw new Error(`premise: the draft offers no ${count === 0 ? '' : 'further '}lawful ${role}`)
   }
   return { state, signed }
 }
+// A real branch without a self-submission: employ this intake's available actors
+// before their first letter. Existing mail is never removed to manufacture an older save.
+function signIntakeActors(state: GameState): GameState {
+  const year = Math.floor(state.market.tick / 52)
+  const ids = new Set(state.talent.filter(person => person.role === 'actor' &&
+    person.id.startsWith(`intake-${year}-`)).map(person => person.id))
+  const actors = hiringMarketView(state).filter(candidate => ids.has(candidate.talentId))
+  expect(actors.length).toBeGreaterThan(0)
+  return applyActions(state, actors.map(({ talentId }) => ({ kind: 'signContract', talentId, termWeeks: 52 })))
+}
+const SUBMISSION_DOWNGRADE = /^migrateToV50: cannot discard recorded talent submissions or recommendation requests$/
 const signingRows = (state: GameState): LedgerEntry[] => state.ledger.filter((row) => row.kind === 'signingBonus')
 const playerRows = (state: GameState) => state.hollywood!.employment.filter((e) => e.studioId === state.hollywood!.playerStudioId)
 
@@ -479,16 +491,11 @@ describe('1364 refusals: unsupported historical input and malformed funding fail
 
   it('founding-technology-invalid-draft: an open late draft carrying a rival method lock keeps the predecessor\'s technology refusal at its reader and at import, input untouched and every lock kept; an accepted import never deletes rival locks (1364-A §5 case 6)', () => {
     const draft = imported('late-draft-week26-unsigned')
-    // The 1356-X state: rivals lock a production method while the player's draft stays open. The engine
-    // no longer ticks an open draft (invariant B), so the locks are made by the live engine with the draft
-    // closed in memory (no founding, a null fund), and the draft is re-opened at the lock week.
-    let locked = withRoot({ ...draft, founding: null } as GameState, { version: 1, recordedFromWeek: draft.market.tick, fund: null })
-    while (locked.technology.productions.length === 0 && locked.market.tick < draft.market.tick + 60) locked = tick(locked)
-    const locks = locked.technology.productions.length
-    expect(locks, 'premise: a rival locks a production method within 60 weeks').toBeGreaterThan(0)
-    // Explicit historical control, not a lossless downgrade of evaluated P15B facts.
-    // Project while still valid, admit V47 then convert/admit V46 BEFORE reopening the draft.
-    const baseline = saveFn(`convertV${FOUNDING_STEP}ToV${FOUNDING_STEP - 1}`)(predecessorSave(locked))
+    // The genuine V45 week-53 capture has live rival methods. Step that intact
+    // history to V46, then change only the founding draft for the negative case.
+    const baseline = saveModule.convertV45ToV46(recoveryPredecessor45(53))
+    const locks = baseline.state.technology.productions.length
+    expect(locks).toBeGreaterThan(0)
     expect(() => saveFn(`validateSaveV${FOUNDING_STEP - 1}`)(baseline)).not.toThrow()
     const state = { ...detached(baseline.state), founding: detached(draft.founding) }
     const text = stableStringify({ ...baseline, state })
@@ -778,13 +785,14 @@ describe('1364 R-B: a founded campaign never opens a second founding draft or re
       expect(canon(parsed), `${title}: the parsed input is not mutated`).toBe(canon(JSON.parse(text)))
     }
     // The fund is the only thing that exempted the signature from cash: Save46 refuses it as the old law does.
-    // P16 rebase round 7: the week-30 world has no predecessor envelope (its market history holds nondefault Save49
-    // table-3 assessments, which `rightsStripped` refuses to relabel), so the same second grant is injected two weeks
-    // after the week-0 founding. No assessment exists before week 8 (fresh rivals start with no productions, and a
-    // production runs TUNING.PRODUCTION_TICKS = 8), and founding-downgrade-null-fund-lossless projects the same
-    // construction (another seed) after two ticks.
-    expect(() => predecessorSave(week30)).toThrow(NONDEFAULT_MARKET_PROJECTION)
-    const early = ticksTo(founded, 2)
+    // The live branch retains its letter. In the paid-intake branch the next
+    // historical guard refuses the actual market assessments recorded by week 30.
+    // Week 2 predates the first rival release, so V46 can check its cash record.
+    expect(week30.talentSubmissions?.submissions.length).toBeGreaterThan(0)
+    expect(() => predecessorSave(week30)).toThrow(SUBMISSION_DOWNGRADE)
+    const hiredIntake = signIntakeActors(founded)
+    expect(() => predecessorSave(ticksTo(hiredIntake, 30))).toThrow(NONDEFAULT_MARKET_PROJECTION)
+    const early = ticksTo(hiredIntake, 2)
     {
       const { closed } = injectSecondGrant(early) // the same injection, two weeks after the founding
       // Admit the valid pre-forgery own-era baseline first. Never send the forged grant through
@@ -1108,8 +1116,7 @@ describe('1364 persistence: the step, its downgrade and the frozen reader', () =
   it('founding-downgrade-null-fund-lossless: a null fund strips and round-trips; the empty root is added back at the save\'s own week', () => {
     const outcome = foundManagedStudioAction(signMinimum(newGame('p1364-step-02')).state)
     if (!outcome.ok) throw new Error(outcome.error)
-    let state = outcome.next
-    for (let i = 0; i < 2; i++) state = tick(state)
+    const state = ticksTo(signIntakeActors(outcome.next), 2)
     expect(fundingRoot(state).fund).toBeNull()
     // 1370-ar r2: the two ticks evaluated the condition, which the P15B step refuses to discard; the founding step's
     // own round trip starts from the predecessor envelope the test helper builds (tests/helpers/p15-roots.ts).
@@ -1140,8 +1147,11 @@ describe('1364 persistence: the step, its downgrade and the frozen reader', () =
     // or discard a recorded Power Ranking quarter' appended. A quarter recorded by a live tick carries table 3, and
     // the 14 ticks also wrote nondefault table-3 market assessments, which `rightsStripped` refuses to relabel; no
     // Save48-era world holds a fund and a recorded quarter. The fund refusal itself is asserted above (founded, draft).
-    expect(() => saveModule.migrateToV44(makeSave(ticked) as never)).toThrow(LIVE_DOWNGRADE_REFUSAL)
-    expect(() => down(predecessorSave(ticked))).toThrow(NONDEFAULT_MARKET_PROJECTION)
+    expect(ticked.talentSubmissions?.submissions.length).toBeGreaterThan(0)
+    expect(() => saveModule.migrateToV44(makeSave(ticked) as never)).toThrow(SUBMISSION_DOWNGRADE)
+    const withoutMail = ticksTo(signIntakeActors(founded), ticked.market.tick)
+    expect(() => saveModule.migrateToV44(makeSave(withoutMail) as never)).toThrow(LIVE_DOWNGRADE_REFUSAL)
+    expect(() => down(predecessorSave(withoutMail))).toThrow(NONDEFAULT_MARKET_PROJECTION)
   }, HEAVY)
 
 })

@@ -10,21 +10,21 @@ import type { NamedPartCredit } from '../engine/namedParts.ts'
 // control that opened it — preserving the player's prior workflow context.
 
 import { useEffect, useRef } from 'react'
-import { staffJobTitle, type TalentProfile } from '../engine/adapter.ts'
+import { staffJobTitle, type EmploymentInfo, type TalentProfile } from '../engine/adapter.ts'
 import { NamedCharacterCredits } from './NamedCharacterCredits.tsx'
 import { ActorTrainingHistory } from './ActorTrainingHistory.tsx'
 import type { actorTrainingCourses } from '../engine/actorTraining.ts'
 import type { CareerImpactRow } from '../engine/careerImpact.ts'
 import { CareerImpactCard } from './CareerImpact.tsx'
 import { tvPracticeLines, type TvCareerCredit } from '../engine/television.ts'
-import { money } from '../format.ts'
+import { talentPay } from '../format.ts'
 
 export const STAR_POWER_DESCRIPTION = 'Commercial recognition and demonstrated audience drawing power.'
 
 import type { BackgroundCredit } from '../engine/adapter.ts'
 
 export function TalentProfileDrawer({
-  profile,
+  profile, employment,
   history, breakthrough = null,
   preV5Credits,
   backgroundCredits = [],
@@ -34,6 +34,7 @@ export function TalentProfileDrawer({
   onClose,
 }: {
   profile: TalentProfile
+  employment?: EmploymentInfo | undefined
   breakthrough?: StarBreakthrough | null
   history: CareerImpactRow[]
   trainingCourses?: ReturnType<typeof actorTrainingCourses>
@@ -100,6 +101,7 @@ export function TalentProfileDrawer({
 
   const primary = profile.disciplines.find((d) => d.isPrimary) ?? profile.disciplines[0]
   const primaryGenres = profile.genreExperience[profile.primaryDiscipline] ?? []
+  const pay = talentPay(profile.salary, employment)
 
   return (
     <div
@@ -161,10 +163,7 @@ export function TalentProfileDrawer({
                 <td>Work ethic</td>
                 <td colSpan={2}>{profile.workEthicLabel}</td>
               </tr>
-              <tr>
-                <td>Salary</td>
-                <td colSpan={2}>{money(profile.salary)} / film</td>
-              </tr>
+              {pay && <tr><td>{pay.label}</td><td colSpan={2}>{pay.value}</td></tr>}
               <tr>
                 <td>Status</td>
                 <td colSpan={2} data-testid="talent-profile-status">
@@ -215,7 +214,7 @@ export function TalentProfileDrawer({
                 {primaryGenres.map((g) => (
                   <tr key={g.genre}>
                     <td>{g.genre.charAt(0).toUpperCase() + g.genre.slice(1)}</td>
-                    <td>{g.perceived}</td>
+                    <td>{Math.round(g.perceived)}</td>
                   </tr>
                 ))}
               </tbody>

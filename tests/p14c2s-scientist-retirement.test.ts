@@ -13,7 +13,6 @@ import type { GameState } from '../src/core/types.js'
 import { advanceTo, exhaustedScientistPool, labId, owner, project, saveRoundTrip, SCI, SCI_END,
   scientistAt, scientistFilm, scientistSupply, scientistWorld } from './helpers/p14c2s-fixtures.js'
 import { scientistRaw } from './helpers/p14c3-fixtures.js'
-import { ESTATE_OBSERVATION_REFUSAL } from './helpers/p16-era.js'
 
 const record = (state: GameState) => retirementRecordFor(state, SCI)
 const bytes = (state: GameState) => JSON.stringify(makeSave(state))
@@ -286,14 +285,15 @@ describe('Scientist retirement persistence has an explicit semantic version boun
     expect(live.state.hollywood!.businesses.some(business => business.account.periods.some(
       period => period.movements.facilityDemolitionRefund !== 0))).toBe(true)
     expect(live.state.hollywood!.receipts.some(receipt => receipt.kind === 'facilityDisposed')).toBe(true)
-    // P16 rebase: the live Save49 step refuses first, naming the estate a closure in this route opened. This world's
-    // P15B composed refusal (condition records, then R8's recovery reasons) is unasserted: an estate is a rights
-    // instrument `rightsStripped` refuses to drop, so it has no Save48 envelope. The same composition law is asserted
-    // on the week-133 Save48 control in p15b2-corporate-condition-save and p15a2-power-ranking-archive.
-    expect(() => migrateToV36(live)).toThrow(ESTATE_OBSERVATION_REFUSAL)
+    // A later-era applicant wrote to this actual studio. Downgrading must stop
+    // at that first incompatible record and retain the estate and Scientist, too.
+    expect(live.state.talentSubmissions?.submissions.length).toBeGreaterThan(0)
+    expect(live.state.rights.estates.length).toBeGreaterThan(0)
+    const submissionBoundary = /^migrateToV50: cannot discard recorded talent submissions or recommendation requests$/
+    expect(() => migrateToV36(live)).toThrow(submissionBoundary)
     expect(JSON.stringify(live)).toBe(before)
     expect(bytes(state)).toBe(before)
-    expect(() => migrateToV35(live)).toThrow(ESTATE_OBSERVATION_REFUSAL)
+    expect(() => migrateToV35(live)).toThrow(submissionBoundary)
     expect(JSON.stringify(live)).toBe(before)
     expect(bytes(state)).toBe(before)
     // Reach the Scientist boundary on the genuine V37 capture, preserving it too.

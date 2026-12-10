@@ -1,14 +1,16 @@
 // Replays one scouted actor's career from founding through her first release above 60
-// Star Power. Every number in SLATE is a producer decision, never a simulated outcome.
+// Star Power and an alternate studio's first Star title above 70. The slates contain producer decisions.
 // Run npm run proof:background-career from the repository root.
 import assert from 'node:assert/strict'
+import { writeFileSync } from 'node:fs'
 import { applyActions, exportSave, importSave, makeSave, migrateToLive, tick } from '../src/core/index.js'
 import { activeContract, contractOffer, renewalWindowOpen } from '../src/core/employment.js'
 import { openMarketCaseFor, proposalDraft, submitProposal } from '../src/core/talentMarket.js'
 import { sameSubject } from '../src/core/rights.js'
 import { rightsDeskView, saleOfferRefusal } from '../src/core/rightsDesk.js'
 import { roleOVR } from '../src/core/talentSummary.js'
-import type { Action, GameState } from '../src/core/types.js'
+import { starRecognition, recentStudioStarBreakthroughs } from '../src/core/starRecognition.js'
+import type { Action, GameState, Genre } from '../src/core/types.js'
 import { backgroundProspect, releaseFilm, shootingWeek } from '../tests/helpers/background-film.js'
 import { greenlightPayload } from '../tests/helpers/p16-fixtures.js'
 
@@ -23,7 +25,8 @@ const shape = { opening: 'mysteryHook', midpoint: 'revelation', ending: 'bitters
 // marketing spend. The studio picked these from its script board and package forecasts.
 // Later originals join the film library in order. The final package uses a less costly
 // ready-to-commission premise while the studio waits for its previous theatrical run.
-const SLATE: ReadonlyArray<readonly [number, string | null, number, number]> = [
+type FilmDecision = readonly [week: number, concept: string | null, production: number, marketing: number, originalGenre?: Genre]
+const SLATE: readonly FilmDecision[] = [
   [104, 'c-09', 4_121_907, 1_196_605],
   [114, 'c-25', 1_814_883, 539_671],
   [124, 'c-04', 3_166_318, 568_597],
@@ -110,20 +113,21 @@ function advanceProductionWeek(state: GameState): GameState {
 }
 
 function produce(
-  state: GameState, [week, conceptId, negative, marketing]: (typeof SLATE)[number],
+  state: GameState, [week, conceptId, negative, marketing, originalGenre = 'comedy']: FilmDecision,
+  writer = writerId, craft = craftIds,
 ): GameState {
   while (state.market.tick < week) state = advanceProductionWeek(state)
   assert.equal(state.market.tick, week)
   const concept = conceptId === null ? null : state.concepts.find(c => c.id === conceptId)
   if (conceptId !== null) assert.ok(concept)
-  const genre = concept?.genre ?? 'comedy'
+  const genre = concept?.genre ?? originalGenre
   const promise = { genre, intendedSegments: ['adult' as const], ranges: {
     intimacy: [-0.35, 0.65] as [number, number], tonalWeight: [-0.3, 0.7] as [number, number],
     kineticEnergy: [-0.65, 0.35] as [number, number],
   } }
   const commission: Action = conceptId === null
-    ? { kind: 'commissionOriginalScreenplay', screenplay: { writerId, genre, shape, promise } }
-    : { kind: 'commissionScript', project: { conceptId, writerId, shape, promise } }
+    ? { kind: 'commissionOriginalScreenplay', screenplay: { writerId: writer, genre, shape, promise } }
+    : { kind: 'commissionScript', project: { conceptId, writerId: writer, shape, promise } }
   state = applyActions(state, [commission])
   const projectId = state.scriptDevelopment.projects.at(-1)!.id
   while (state.scriptDevelopment.projects.at(-1)!.status !== 'review') {
@@ -132,7 +136,7 @@ function produce(
   }
   state = applyActions(state, [
     { kind: 'acceptScript', projectId },
-    { kind: 'greenlightScriptProject', production: { projectId, directorId, craftIds, cast, budget: { negative, marketing } } },
+    { kind: 'greenlightScriptProject', production: { projectId, directorId, craftIds: craft, cast, budget: { negative, marketing } } },
   ])
   const productionId = state.studio.activeProductions[0]!.id
   while (state.studio.activeProductions[0]!.remainingTicks !== 1) {
@@ -192,7 +196,12 @@ game = applyActions(game, [{ kind: 'activateStudioOperations' }, { kind: 'activa
 for (const talentId of [cast.antagonist, cast.support, writerId, directorId, ...craftIds]) {
   game = applyActions(game, [{ kind: 'signContract', talentId, termWeeks: 208 }])
 }
-for (const choices of SLATE) game = produce(game, choices)
+// Both histories share the same first 15 films, including the normal background call and renewal.
+const studioChange = SLATE.findIndex(([week]) => week === 228)
+assert.notEqual(studioChange, -1)
+for (const choices of SLATE.slice(0, studioChange)) game = produce(game, choices)
+const sharedStudio = game
+for (const choices of SLATE.slice(studioChange)) game = produce(game, choices)
 game = reload(game)
 const current = observe(game)
 const leadCredits = game.careerEvents.filter(e => e.talentId === actor && e.role === 'lead')
@@ -214,7 +223,72 @@ assert.deepEqual(contractHistory.map(c => c.startWeek), [0, 104, 156, 364])
 assert.deepEqual(contractHistory.map(c => c.annualSalary), [149_891, 231_439, 304_856, 843_798])
 assert.equal(game.originalScreenplays.nextOrdinal, 17)
 const sales = game.rights.transactions.filter(t => t.kind === 'titleSale' && t.payeeId === owner)
+// A second producer keeps Alma and the director, hires a new writer and craft lead,
+// and commissions a different slate. Earlier jobs, cash, bids and contractual terms carry forward.
+const starSlate: readonly FilmDecision[] = [
+  [228, null, 4_680_000, 1_820_000, 'drama'],
+  [240, null, 4_680_000, 1_820_000, 'drama'],
+  [252, null, 4_680_000, 1_820_000, 'drama'],
+  [264, null, 4_680_000, 1_820_000, 'crime'],
+  [276, null, 4_680_000, 1_820_000, 'drama'],
+  [291, null, 4_680_000, 1_820_000, 'drama'],
+  [303, 'c-18', 4_680_000, 1_820_000],
+  [313, 'c-12', 4_680_000, 1_820_000],
+  [323, null, 4_680_000, 1_820_000, 'drama'],
+  [335, 'c-17', 4_680_000, 1_820_000],
+  [345, null, 4_680_000, 1_820_000, 'drama'],
+  [357, null, 4_607_303, 1_791_728, 'drama'],
+  [369, 'c-14', 3_904_776, 1_518_524],
+  [379, null, 2_999_951, 846_140, 'drama'],
+  [391, 'c-19', 3_516_374, 1_367_478],
+  [401, 'c-15', 3_454_437, 1_343_392],
+  [411, 'c-13', 1_580_870, 814_388],
+  [421, 'c-03', 3_320_485, 1_291_300],
+  [431, null, 734_152, 510_174, 'drama'],
+  [443, null, 1_367_244, 704_337, 'drama'],
+  [455, 'c-21', 807_705, 561_286],
+  [468, null, 725_027, 503_832, 'drama'],
+  [480, null, 669_032, 464_920, 'drama'],
+  [492, 'c-28', 632_622, 439_618],
+  [502, 'c-22', 561_504, 390_198],
+  [512, null, 494_807, 343_848, 'drama'],
+  [524, null, 628_972, 324_015, 'drama'],
+  [536, 'c-29', 273_446, 190_021],
+  [546, 'c-05', 399_058, 205_575],
+  [556, 'c-26', 268_381, 138_257],
+]
+let starStudio = sharedStudio
+const newWriter = 'intake-1-writer'
+const newCraftLead = 't-cra-03'
+for (const [incoming, outgoing] of [[newWriter, writerId], [newCraftLead, craftIds[0]!]] as const) {
+  starStudio = applyActions(starStudio, [
+    { kind: 'signContract', talentId: incoming, termWeeks: 208 },
+    { kind: 'releaseTalent', talentId: outgoing },
+  ])
+}
+for (const decision of starSlate) starStudio = produce(starStudio, decision, newWriter, [newCraftLead])
+starStudio = reload(starStudio)
+const starCareer = observe(starStudio)
+const title = starRecognition(starStudio, actor)
+const first = title.firstBreakthrough
+assert.equal(title.title, 'Star')
+assert.ok(first)
+assert.equal(first.filmTitle, 'Return to Regiment')
+assert.equal(first.week, 565)
+assert.equal(first.starPower, starCareer.starPower)
+assert.equal(starCareer.credits, 45)
+assert.equal(starCareer.age, 28)
+assert.equal(starCareer.acting, 72)
+assert.equal(starCareer.oneYearAsk, 1_178_278)
+assert.ok(starStudio.studio.cash > 0)
+assert.ok(recentStudioStarBreakthroughs(starStudio).some(row => row.talentId === actor && row.breakthrough.filmId === first.filmId))
+assert.equal(starStudio.backgroundCalls?.find(row => row.talentId === actor)?.credit?.filmTitle, background.filmTitle)
+
+const savePath = process.env.ALMA_STAR_SAVE_PATH
+if (savePath) writeFileSync(savePath, exportSave(makeSave(starStudio)))
+
 console.log(JSON.stringify({
+  starCareer: { ...starCareer, breakthrough: first, treasury: starStudio.studio.cash },
   performer: game.talent.find(person => person.id === actor)!.name,
   seed: game.seed, initial, background: { film: background.filmTitle, ...extra }, firstLead,
   renewal: { submittedWeek: submitted, quotedAnnual: proposal.annualSalary, signed: renewal },

@@ -1,5 +1,5 @@
 import { StarTitle, StarBreakthroughLine } from '../components/StarRecognition.tsx'
-import { starRecognition } from '../engine/adapter.ts'
+import { employmentInfo, isEconomyEngaged, starRecognition } from '../engine/adapter.ts'
 // ── Talent Hub (Phase 5.1) ───────────────────────────────────────────────────
 // A browsable roster over the studio's talent. Every number shown is a read-only
 // engine SUMMARY (roleOVR / roleTier / temperamentSummary / expectedPotential* /
@@ -51,7 +51,7 @@ import {
   selectConcepts,
 } from '../engine/adapter.ts'
 import type { ShapeReason } from '../engine/adapter.ts'
-import { money, score, starPower, ageYears } from '../format.ts'
+import { talentPay, score, starPower, ageYears } from '../format.ts'
 import { genreLabel } from '../content.ts'
 
 // A neutral assignment context the Hub uses to make Fit/Expected-Performance
@@ -317,6 +317,7 @@ function ProfileView({
   profile: TalentProfile
   onBackToRoster: () => void
 }) {
+  const pay = talentPay(profile.salary, isEconomyEngaged(state) ? employmentInfo(state, profile.id) : undefined)
   const breakthrough = starRecognition(state, profile.id).firstBreakthrough
   return (
     <div className="stack" data-testid="hub-profile" style={{ gap: 16 }}>
@@ -337,7 +338,7 @@ function ProfileView({
 
         <div className="opt-desc mono">
           Primary {DISCIPLINE_LABEL[profile.primaryDiscipline]} · Age {ageYears(profile.age)} · Star Power{' '}
-          {starPower(profile.fame)} · Salary {money(profile.salary)}
+          {starPower(profile.fame)}{pay && ` · ${pay.label} ${pay.value}`}
           {!profile.available &&
             (profile.assignmentKind === 'script'
               ? ` · ${profile.engagedIn}`

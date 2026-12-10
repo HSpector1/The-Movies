@@ -1,4 +1,4 @@
-import { starRecognition } from './engine/adapter.ts'
+import { employmentInfo, isEconomyEngaged, starRecognition } from './engine/adapter.ts'
 import { namedPartCredits } from './engine/namedParts.ts'
 import { commitLotRoute, commitStaffWalk } from './engine/lotRoadwork.ts'
 import { buyStudioLand } from './engine/land.ts'
@@ -4686,6 +4686,7 @@ export function App() {
       {openProfile && (
         <TalentProfileDrawer
           profile={openProfile}
+          employment={isEconomyEngaged(state) ? employmentInfo(state, openProfile.id) : undefined}
           breakthrough={starRecognition(state, openProfile.id).firstBreakthrough}
           history={talentCareerHistory(state, openProfile.id)}
           preV5Credits={preV5CreditCount(state, openProfile.id)}

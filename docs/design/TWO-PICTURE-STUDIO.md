@@ -34,4 +34,4 @@ Each production scheduled its director and completed the take on its own soundst
 
 The Mac studio signed Loretta for two years instead. Its offer was $268,333 a year, with a $48,300 signing bonus. Weekly payroll rose to $70,743. Her shooting call also cost $250. After reopening the named studio, each actor’s Career showed the matching picture, the background role and the 2041 release date. [Loretta’s one-year contract in Chrome](two-extra-calls-contract-chrome.png) · [Loretta’s released film credit on Mac](two-extra-calls-credit-mac.png)
 
-Run `npm run proof:two-extra-calls` from the repository root to repeat both branches from the archived playable campaign and verify the saved credits. [Reproducible playthrough](../../scripts/prove-two-extra-calls.ts)
+Run `npx --no-install vite-node scripts/prove-two-extra-calls.ts` from the repository root to repeat both branches from the archived playable campaign and verify the saved credits. [Reproducible playthrough](../../scripts/prove-two-extra-calls.ts)

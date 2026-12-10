@@ -14,8 +14,16 @@ In a Chrome studio, Arden Hale arrived from the stage with 70 Star Power. Nora F
 
 When a film first takes a contracted performer across the line, a notice appears on the lot for four campaign weeks. Open it to see the person, the film and the release date. Their career keeps that first milestone through later changes in reputation or employer. Someone who arrives famous through the crossover creator has the title immediately. Their profile can show a dated film breakthrough when a recorded performance actually took them across the threshold.
 
-Inez Mercer entered with 70 Star Power and signed for $1,236,920 a year plus a $222,646 bonus. She played the lead in *The Crimson Archipelago*. Its release lifted her Star Power to 70.2969. Her profile shows the film and the tenth week of 1920. [Inez’s profile after reopening Chrome](star-earned-film-chrome.png) · [Playable release regression](../../tests/bridge-star-recognition.test.ts) · [Threshold and career history](../../tests/star-recognition.test.ts)
+Inez Mercer entered with 70 Star Power and signed for $1,236,920 a year plus a $222,646 bonus. She played the lead in *The Crimson Archipelago*. Its release lifted her Star Power to 70.2969. Her profile shows the film and the tenth week of 1920. [Inez’s profile after reopening Chrome](star-earned-film-chrome.png) · [Dated career after restarting the signed Mac player](star-earned-film-mac.png) · [Playable release regression](../../tests/bridge-star-recognition.test.ts) · [Threshold and career history](../../tests/star-recognition.test.ts)
 
-Run `npm run proof:star-breakthrough` to replay Inez’s release.
+### An extra’s 45-credit career
+
+Alma Nakamura was 18 and had 3 Star Power when the studio booked her for a $250 background call on *Song of the Meridian*. The studio moved her into supporting and leading roles, renewed her, and hired a new writer and craft lead for its later slate. Her 44th acting credit left her at 69.9700 Star Power. Her 45th, playing the lead in *Return to Regiment*, took her to **70.1030** at age 28. Her acting rating was 72. She was earning $951,361 a year and asked $1,178,278 for her next one-year deal. The studio had $563,444 left. Reopening her studio in Chrome showed the original background credit, her Star breakthrough, and her signed $18,295 weekly salary with six weeks left. [Alma’s reopened career](star-alma-career-chrome.png)
+
+Run `npm run proof:background-career` to play through the two studio slates that started with Alma’s first 15 films. To open the Star campaign yourself, run `ALMA_STAR_SAVE_PATH=alma-star.save.json npm run proof:background-career`, then import that save in the browser. [Reproducible studio decisions, credits and salaries](../../scripts/prove-background-career.ts)
+
+Run `npx --no-install vite-node scripts/prove-star-breakthrough.ts` to replay Inez’s release.
+
+In the signed Mac player, the studio also selected Nell Aldermere and Tomas Fenwick from separate searches. Signing Nell removed her from the Free Agents comparison. My Studio showed the $41,912 cost to release her. Cancelling preserved the treasury. Confirming charged it once and removed her from the employee comparison.
 
 Earlier saves use the film career records they already contain. A film credit with no recorded before-and-after reputation can still appear in a filmography. Only a recorded crossing supplies the name and date of a breakthrough. The rollout tracks contractual perks and industry honours separately. [Expansion plan](OWNER-ROLLOUT.md)
