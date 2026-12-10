@@ -1,0 +1,55 @@
+{
+  "source": "Signed Mac player after Ramon Pemberton confirmed one eastward grid step to his paid Research Laboratory assignment. Its named opening still has the Builder at the gate.",
+  "sourceEngine": "2f490cc58d14bfed279d761cc8c00e9946a64508",
+  "sourceNative": "95dc3b8d38e70276ab7b24959c1078cbab42e7e5",
+  "projection": 90,
+  "sourceLibrarySha256": "1ff6808da86627b13c7f9cf267ce58755c7bf6ed145d6b240d300e401a6119f3",
+  "gzipSha256": "6b2fc7f1ecbfbc9f5efa909fa2bbadd0e43dbd6d95414d2cdab24ebb69d8367c",
+  "catalogueReceipts": 1,
+  "namedLabel": "On the way to work",
+  "schemaId": "sha256:62af383c5f6bff1a820c1ea305d12ba8a513b19066198cdf3b159b1fb973df63",
+  "working": {
+    "checkpointSha256": "a22ba1721128f47a6c9f5b06e9fffc3b13665a73cb398200619c3b6fca61b574",
+    "saveSha256": "6a0c1cd9ed31eae597f09c75682ed2d7d8d6378edc5a67d5fc9c1db32eafbdf1",
+    "week": 0,
+    "cash": 18066427,
+    "journalEntries": 1,
+    "staffPositions": [
+      {
+        "contractStartWeek": 0,
+        "lastWalk": {
+          "assignmentId": "construction-research-laboratory",
+          "facilityId": "facility-research-laboratory",
+          "from": {
+            "gx": 9,
+            "gy": 23
+          },
+          "path": [
+            {
+              "gx": 9,
+              "gy": 23
+            },
+            {
+              "gx": 10,
+              "gy": 23
+            }
+          ],
+          "to": {
+            "gx": 10,
+            "gy": 23
+          },
+          "week": 0
+        },
+        "talentId": "lot-builder-01"
+      }
+    ]
+  },
+  "named": {
+    "checkpointSha256": "ba092fa08d346c59105bf2a04451df107826ed12459cbee36d9b211279f4dc2c",
+    "saveSha256": "b2564c348142a64388e4843cd3881ba8086ff7836a3cb0cced9275d848bb4256",
+    "week": 0,
+    "cash": 18066427,
+    "journalEntries": 0,
+    "staffPositions": []
+  }
+}

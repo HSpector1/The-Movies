@@ -55,6 +55,7 @@ import { corePredicateOf, promiseQuoteSnapshot } from './promises.ts'
 import type { WirePromiseDraft } from './promises.ts'
 import { attachPromise } from '../src/core/promises.ts'
 import { latestCaseIsExtension, releaseDisclosure } from '../src/core/talentMarket.ts'
+import { contractEndRefusal, lateCareerHiringRefusal } from '../src/core/careerLifecycle.ts'
 import { retirementExtensionFields } from './retirement-extension.ts'
 import { TUNING } from '../src/core/tuning.ts'
 import type { ActionOutcome } from '../ui/src/engine/adapter.ts'
@@ -126,6 +127,9 @@ export function renewalRefusal(state: GameState, talent: Talent, contract: Contr
       remedy: 'Only a contracted person can be renewed.',
     }
   }
+  const missedWindow = lateCareerHiringRefusal(state, talent.id)
+  if (missedWindow) return { code: 'unpublishedTerm', reason: missedWindow,
+    remedy: 'View the existing contract and its agreed end date on this profile.' }
   if (!renewalWindowOpen(contract, week)) {
     const opensWeek = contract.endWeekExclusive - TUNING.HIRING_RENEWAL_WINDOW_WEEKS
     const opensIn = opensWeek - week
@@ -159,6 +163,8 @@ export function renewalRefusal(state: GameState, talent: Talent, contract: Contr
       remedy: 'Review and submit your proposal for the decision week instead.',
     }
   }
+  const cap = contractEndRefusal(state, talent.id, week + TUNING.CONTRACT_MIN_WEEKS)
+  if (cap) return { code: 'unpublishedTerm', reason: cap, remedy: 'The current contract retains its recorded end date.' }
   return null
 }
 
@@ -258,6 +264,8 @@ function liveRefusal(state: GameState, draft: BridgeContractDraftPayload, talent
   if (draft.verb === 'release') return releaseRefusal(state, talent, contract)
   const window = renewalRefusal(state, talent, contract)
   if (window !== null) return window
+  const ended = contractEndRefusal(state, talent.id, state.market.tick + (draft.termWeeks ?? 0))
+  if (ended) return { code: 'unpublishedTerm', reason: ended, remedy: 'Review the remaining terms on the employee profile.' }
   const offer = playerOffer(state, talent.id, draft.termWeeks ?? 0)
   const affordability = canAfford(state, offer.signingBonus)
   if (!affordability.ok) {
@@ -358,7 +366,8 @@ export function contractQuoteSnapshot(
     talentName: talent.name,
     currentEndWeekExclusive: contract?.endWeekExclusive ?? null,
     currentRemainingWeeks: remaining,
-    renewalOpen: contract !== undefined && renewalWindowOpen(contract, week),
+    renewalOpen: contract !== undefined && renewalWindowOpen(contract, week) &&
+      contractEndRefusal(state, talent.id, week + TUNING.CONTRACT_MIN_WEEKS) === null,
     termWeeks: renew && offer !== null ? offer.termWeeks : null,
     termLabel: renew && offer !== null ? contractTermLabel(offer.termWeeks) : null,
     annualSalary: renew && offer !== null ? offer.annualSalary : null,

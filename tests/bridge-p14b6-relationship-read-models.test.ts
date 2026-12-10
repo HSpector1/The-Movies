@@ -139,7 +139,8 @@ const OUTGOING_86 = 'sha256:f737781beed3a4240f08c36b3b9adac70319f5a8f30ca3a0c5d1
 const OUTGOING_87 = 'sha256:7b8f54dd9f99a65b49ba43196ad52e5f349a618bac66f13950a748b55d8a944d'
 const OUTGOING_88 = 'sha256:86acb8cf9932b306287355d3ec908fa00ad2622c550806aa9670a11d4b1a3c5b'
 const OUTGOING_89 = 'sha256:118bb59b60a3d1abbe7bf8fd63d50b1b07b667139b710505d247026cad1146ba'
-const INCOMING_PROJECTION = 90 // Assigned staff walk to work.
+const OUTGOING_90 = 'sha256:62af383c5f6bff1a820c1ea305d12ba8a513b19066198cdf3b159b1fb973df63'
+const INCOMING_PROJECTION = 91 // Industry recognition.
 // The 36 accepted prior literals as they stand today (tests/bridge-p14b4-runtime47-compatibility.test.ts
 // :40-80, exact-count pin at :162). B.6 took this roster to 37 by adding OUTGOING_48;
 // B.8 takes it to 38 by adding OUTGOING_49.
@@ -832,10 +833,10 @@ describe('family 8 — the WIRE (RED BY VALUE: version literals and a registry c
     expect(SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS.get(OUTGOING_46)).toBe('projection-v46')
     expect(SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS.has(SCHEMA_ID)).toBe(false)
     expect(EXPECTED_36_PRIOR_IDS).toHaveLength(36)
-    expect([...SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS.keys()].sort()).toEqual([...EXPECTED_36_PRIOR_IDS, OUTGOING_48, OUTGOING_49, OUTGOING_50, OUTGOING_51, OUTGOING_52, OUTGOING_53, OUTGOING_54, OUTGOING_55, OUTGOING_56, OUTGOING_57, OUTGOING_58, OUTGOING_59, OUTGOING_60, OUTGOING_61, OUTGOING_62, OUTGOING_63, OUTGOING_64, OUTGOING_65, OUTGOING_66, OUTGOING_67, OUTGOING_68, OUTGOING_69, OUTGOING_70, OUTGOING_71, OUTGOING_72, OUTGOING_73, OUTGOING_74, OUTGOING_75, OUTGOING_76, OUTGOING_77, OUTGOING_78, OUTGOING_79, OUTGOING_80, OUTGOING_81, OUTGOING_82, OUTGOING_83, OUTGOING_84, OUTGOING_85, OUTGOING_86, OUTGOING_87, OUTGOING_88, OUTGOING_89].sort())
+    expect([...SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS.keys()].sort()).toEqual([...EXPECTED_36_PRIOR_IDS, OUTGOING_48, OUTGOING_49, OUTGOING_50, OUTGOING_51, OUTGOING_52, OUTGOING_53, OUTGOING_54, OUTGOING_55, OUTGOING_56, OUTGOING_57, OUTGOING_58, OUTGOING_59, OUTGOING_60, OUTGOING_61, OUTGOING_62, OUTGOING_63, OUTGOING_64, OUTGOING_65, OUTGOING_66, OUTGOING_67, OUTGOING_68, OUTGOING_69, OUTGOING_70, OUTGOING_71, OUTGOING_72, OUTGOING_73, OUTGOING_74, OUTGOING_75, OUTGOING_76, OUTGOING_77, OUTGOING_78, OUTGOING_79, OUTGOING_80, OUTGOING_81, OUTGOING_82, OUTGOING_83, OUTGOING_84, OUTGOING_85, OUTGOING_86, OUTGOING_87, OUTGOING_88, OUTGOING_89, OUTGOING_90].sort())
     expect(SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS.get(OUTGOING_51)).toBe('projection-v51')
     expect(SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS.get(OUTGOING_52)).toBe('projection-v52')
-    expect(SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS.size).toBe(78) // P16: + outgoing58-63; Sprint 11: + outgoing64, outgoing65; P18 Sprint 12: + outgoing66; Sprint 13 slice B: + outgoing67; projection69: + outgoing68; projection70: + outgoing69; projection71: + outgoing70; projection72: + outgoing71; projection73: + outgoing72; projection74: + outgoing73
+    expect(SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS.size).toBe(79) // P16: + outgoing58-63; Sprint 11: + outgoing64, outgoing65; P18 Sprint 12: + outgoing66; Sprint 13 slice B: + outgoing67; projection69: + outgoing68; projection70: + outgoing69; projection71: + outgoing70; projection72: + outgoing71; projection73: + outgoing72; projection74: + outgoing73
   })
 
   it('the checked-in generator artifacts equal the running identity (`--check` clean), and priorityOrder keeps its seven members and its line', () => {

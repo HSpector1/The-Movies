@@ -28,6 +28,7 @@ import { employeeDevelopment, EMPLOYEE_DEVELOPMENT_WEEKS } from '../src/core/emp
 import { submissionRosterSnapshot } from './talent-submissions.ts'
 import { outreachRosterSnapshot } from './casting-outreach.ts'
 import { namedPartCredits, type NamedPartCredit } from '../src/core/namedParts.js'
+import { recentStudioStarBreakthroughs, starRecognition, type StarRecognition } from '../src/core/starRecognition.js'
 import { trainingRosterSnapshot } from './actor-training.ts'
 import type { BridgeActorTrainingBoard, BridgeCastingOutreachBoard, BridgeEmployeeDevelopmentSnapshot } from './schema/bridge-schema.ts'
 import { staffJobTitle } from '../src/core/staffJobs.ts'
@@ -227,6 +228,7 @@ export type BridgePersonProfileSnapshot = {
   workEthicEffect: string
   temperament: string
   starPower: number
+  starRecognition: StarRecognition
   starPowerDefinition: string
   potentialNotice: string
   employment: BridgePersonEmploymentSnapshot
@@ -268,6 +270,7 @@ export type BridgeRosterRowSnapshot = {
   /** Every discipline's OVR for a discipline-labelled sort. */
   ovrByDiscipline: BridgeRosterOvrSnapshot[]
   starPower: number
+  starRecognition: StarRecognition
   specialtyLine: string
   currentWork: string
   availability: string
@@ -288,6 +291,7 @@ export type BridgeRosterOvrSnapshot = { discipline: Discipline; label: string; o
 
 export type BridgeRosterSnapshot = {
   training: BridgeActorTrainingBoard
+  recentStarBreakthroughs: ReturnType<typeof recentStudioStarBreakthroughs>
   outreach: BridgeCastingOutreachBoard
   development: BridgeEmployeeDevelopmentSnapshot
   rows: BridgeRosterRowSnapshot[]
@@ -577,6 +581,7 @@ function buildProfile(
     workEthicEffect: WORK_ETHIC_EFFECT,
     temperament: profile.temperament,
     starPower: talent.fame,
+    starRecognition: starRecognition(state, talent.id),
     starPowerDefinition: STAR_POWER_DEFINITION,
     potentialNotice: POTENTIAL_NOTICE,
     employment,
@@ -872,6 +877,7 @@ function buildRoster(state: GameState, profiles: BridgePersonProfileSnapshot[]):
       ovrTier: primary.tier,
       ovrByDiscipline: p.disciplines.map((d) => ({ discipline: d.discipline, label: d.label, ovr: d.ovr })),
       starPower: p.starPower,
+      starRecognition: p.starRecognition,
       specialtyLine: p.specialtyLine,
       currentWork: p.work.kind === 'assigned' ? (p.work.label ?? '') : p.work.kind === 'ambiguous' ? 'Unknown' : p.lifecycle.status === 'finishing_commitments' ? 'Finishing existing commitments' : 'Available',
       availability: p.employment.availability,
@@ -893,6 +899,7 @@ function buildRoster(state: GameState, profiles: BridgePersonProfileSnapshot[]):
     ...submissionRosterSnapshot(state),
     outreach: outreachRosterSnapshot(state),
     training: trainingRosterSnapshot(state),
+    recentStarBreakthroughs: recentStudioStarBreakthroughs(state),
     development: {
       fromWeek: Math.max(0, throughWeek - EMPLOYEE_DEVELOPMENT_WEEKS + 1), throughWeek,
       rows: [...employeeIds].map(talentId => ({ talentId, ...reports.get(talentId)! })),

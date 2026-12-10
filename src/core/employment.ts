@@ -4,7 +4,7 @@ import { isStudioSupportStaff } from './staffJobs.js'
 import { buyerScriptDevelopment, buyerScriptConcepts } from './continuedScripts.js'
 import { productionCompanyTalentIds } from './productionPeople.js'
 import { reservedCameoTalentIds } from './cameo.js'
-import { initializeHollywood, industryBusyTalentIds, rivalEmployment } from './hollywood.js'
+import { uniqueIdentity, initializeHollywood, industryBusyTalentIds, rivalEmployment } from './hollywood.js'
 import { buyerContinuedProductions, buyerOperatedProductions } from './continuedWork.js'
 import { terminalWeekOf } from './operatingState.js'
 import { campaignHasFounded, campaignRecordsFounding, ENGAGED_FOUNDING_REFUSAL, recordFoundingFund, recordsFoundingFund, SECOND_FOUNDING_REFUSAL } from './foundingFunding.js'
@@ -24,7 +24,7 @@ import { stream } from './rng.js'
 import { activeScriptWriterAssignments } from './scriptDevelopment.js'
 import { SCIENTIST_ANNUAL_SALARY, TUNING } from './tuning.js'
 import { freelancerFeeMultiplier } from './facilityEffects.js'
-import { contractEndRefusal, lifecycleStatus, withdrawnPersonIds } from './careerLifecycle.js'
+import { contractEndRefusal, lifecycleStatus, missedCareerWindow, retirementRecordFor, withdrawnPersonIds } from './careerLifecycle.js'
 import { tvEngagedTalentIds, reservedTvReturnActors } from './tvReaders.js'
 import type {
   GameStateV3,
@@ -36,7 +36,8 @@ import type {
   Production,
   Talent,
 } from './types.js'
-import { salaryCurve } from './worldgen.js'
+import { generateIndustryTalent, salaryCurve } from './worldgen.js'
+import { withTalentProvenance } from './aging.js'
 
 type CashState = Pick<GameStateV3, 'studio'>
 type EmploymentState = Pick<GameStateV3, 'founding' | 'contracts'>
@@ -606,9 +607,46 @@ function beginFoundingDraft(state: GameState): GameState {
   }
 }
 
+/** Keep a late draft playable whether it was opened now or saved by an earlier version.
+ * Every previously signed name and payment stays on the draft. Fill only unavailable unsigned
+ * places, first from the existing local industry, then with people entering this week. */
+export function refreshLateFoundingApplicants(state: GameState): GameState {
+  const draft = state.founding
+  if (!draft || state.market.tick === 0) return state
+  const byId = new Map(state.talent.map(person => [person.id, person]))
+  const available = (person: Talent) =>
+    !missedCareerWindow(person, retirementRecordFor(state, person.id, person.role)) &&
+    contractEndRefusal(state, person.id, state.market.tick + TUNING.CONTRACT_MIN_WEEKS) === null &&
+    rivalEmployment(state, person.id, state.market.tick) === null
+  const replace = draft.applicantIds.filter(id => !isContracted(state, id) && !available(byId.get(id)!))
+  if (!replace.length) return state
+  const used = new Set(draft.applicantIds)
+  const replacements = new Map<string, string>()
+  let next = state
+  const taken = new Set(byId.keys())
+  for (const { role } of DRAFT_ROLES) {
+    const vacancies = replace.filter(id => byId.get(id)!.role === role)
+    if (!vacancies.length) continue
+    const local = state.talent.filter(person => person.role === role && !used.has(person.id) &&
+      !isStudioSupportStaff(person) && !isContracted(state, person.id) && available(person))
+    const choices = sampleIds(local, vacancies.length, stream(state.seed, 'hiring', 'late-draft-' + role + '-' + state.market.tick))
+    for (const [index, prior] of vacancies.entries()) {
+      let id = choices[index]
+      if (id === undefined) {
+        id = uniqueIdentity(`founding-${state.market.tick}-${role}-${index + 1}`, taken)
+        const entrant = generateIndustryTalent(state.seed, id, role)
+        const person = { ...entrant, age: Math.floor(entrant.age) }
+        next = withTalentProvenance({ ...next, talent: [...next.talent, person], freeAgents: [...next.freeAgents, id] }, entrant)
+      }
+      replacements.set(prior, id)
+    }
+  }
+  return { ...next, founding: { ...draft, applicantIds: draft.applicantIds.map(id => replacements.get(id) ?? id) } }
+}
+
 export function beginFounding(state: GameState): GameState {
   const alreadyOpen = state.founding !== null
-  const next = initializeHollywood(beginFoundingDraft(state),state.market.tick===0?'fresh':'migration')
+  const next = initializeHollywood(refreshLateFoundingApplicants(beginFoundingDraft(state)),state.market.tick===0?'fresh':'migration')
   // 1364: a draft open after week 0 over the living industry records its fund once the industry
   // exists: `opened` when this call opened the draft, `observed-open-draft` when it was already open
   // (the historical control's headless draft). A week-0 draft keeps the ordinary cash path and a null

@@ -90,7 +90,7 @@ import { ageAt, anchorOf, buildTalentProvenance, recomputeDue } from './aging.js
 import { COHORT_PROFESSIONS, deriveCohortRequest, isCohortWeek, retirementWindow, initialCareerLifecycle } from './careerLifecycle.js'
 import type { ProfessionValidationContext } from './professionHistory.js'
 import { assertProfessionHistoryDowngrade, scheduleProfessionReconciliation, stripProfessionHistory, TRANSITION_ROOT_FIELDS, validateProfessionHistory } from './professionHistory.js'
-import { PRE_V28_TERMINATION_LAW } from './employment.js'
+import { PRE_V28_TERMINATION_LAW, refreshLateFoundingApplicants } from './employment.js'
 import type { TerminationLaw } from './employment.js'
 import type {
   BroadcastItem,
@@ -10714,7 +10714,10 @@ export function migrateToV35(save: SaveFile | { saveVersion: number }): SaveFile
  * stamps. Callers whose meaning is "the live state" call this, never a numbered
  * step, so the next save bump moves this one definition. */
 export function migrateToLive(save: SaveFile | { saveVersion: number }): LiveSaveFile {
-  return migrateToP18(save);
+  const live = migrateToP18(save);
+  if (!live.state.hollywood || !live.state.founding) return live;
+  const state = refreshLateFoundingApplicants(live.state);
+  return state === live.state ? live : { ...live, state };
 }
 
 export function convertV19ToV20(save: SaveFileV19): SaveFileV20 {

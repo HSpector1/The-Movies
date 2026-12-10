@@ -72,14 +72,50 @@ export function lifecycleStatus(state: Pick<GameState, 'careerLifecycle' | 'tale
   return retirementRecordFor(state, personId)?.status ?? 'active'
 }
 
+/** A dormant pre-studio campaign ages people, but the industry cannot issue notices until it opens.
+ * A normal career can run through the hard birthday, its longest existing contract and a final
+ * one-year extension. Someone first observed beyond that entire span can finish commitments,
+ * but a missed notice cannot reopen their professional market. Historical notices stay dated. */
+export function missedCareerWindow(person: Pick<Talent, 'role' | 'age'>, record?: RetirementRecord): boolean {
+  const window = retirementWindow(person.role)
+  if (!window) return false
+  const lastOrdinaryAge = window.hard + (TUNING.CONTRACT_MAX_WEEKS + TUNING.RETIREMENT_NOTICE_WEEKS) / TUNING.TICKS_PER_YEAR
+  return (record?.ageAtAnnouncement ?? person.age) > lastOrdinaryAge
+}
+
+type EmploymentPopulation = Pick<GameState, 'careerLifecycle' | 'talent' | 'hollywood'>
+const lateCareerByState = new WeakMap<EmploymentPopulation, ReadonlyMap<string, string>>()
+
+function missedCareerWindows(state: EmploymentPopulation): ReadonlyMap<string, string> {
+  const cached = lateCareerByState.get(state)
+  if (cached) return cached
+  const reasons = new Map<string, string>()
+  if (state.hollywood && state.careerLifecycle) {
+    const current = new Map(state.talent.map(person => [person.id, person.role]))
+    const records = new Map(state.careerLifecycle.records.filter(record => current.get(record.personId) === record.profession)
+      .map(record => [record.personId, record]))
+    for (const person of state.talent) {
+      if (missedCareerWindow(person, records.get(person.id))) reasons.set(person.id,
+        `${person.name} is no longer taking new employment in this profession. Their profession’s normal retirement window has passed.`)
+    }
+  }
+  lateCareerByState.set(state, reasons)
+  return reasons
+}
+
+export function lateCareerHiringRefusal(state: EmploymentPopulation, personId: string): string | null {
+  return missedCareerWindows(state).get(personId) ?? null
+}
+
 /** The ids a listing must drop (773 D11): finishing and retired people. Built once
  * per listing so a whole-population filter stays one pass. */
-export function withdrawnPersonIds(state: Pick<GameState, 'careerLifecycle' | 'talent'>): Set<string> {
+export function withdrawnPersonIds(state: Pick<GameState, 'careerLifecycle' | 'talent' | 'hollywood'>): Set<string> {
   const ids = new Set<string>()
   const current = new Map(state.talent.map(person => [person.id, person.role]))
   for (const record of state.careerLifecycle?.records ?? []) {
     if (record.profession === current.get(record.personId) && record.status !== 'announced') ids.add(record.personId)
   }
+  for (const id of missedCareerWindows(state).keys()) ids.add(id)
   return ids
 }
 
@@ -101,10 +137,13 @@ export function lifecycleRefusal(record: RetirementRecord, announcedClause: stri
 /** `null` when a contract ending at `endWeekExclusive` may bind this person; else a
  * reason carrying `retirementAnnounced`, `finishingCommitments` or
  * `retiredFromProfession` (777 §3). A term ending exactly AT the effective week binds. */
-export function contractEndRefusal(state: Pick<GameState, 'careerLifecycle' | 'talent'>, personId: string, endWeekExclusive: number): string | null {
+export function contractEndRefusal(state: Pick<GameState, 'careerLifecycle' | 'talent' | 'hollywood'>, personId: string, endWeekExclusive: number): string | null {
   const record = retirementRecordFor(state, personId)
-  if (record === undefined) return null
-  if (record.status === 'announced' && endWeekExclusive <= record.effectiveWeek) return null
+  if (record === undefined || record.status === 'announced') {
+    const missed = lateCareerHiringRefusal(state, personId)
+    if (missed) return missed
+    if (!record || endWeekExclusive <= record.effectiveWeek) return null
+  }
   return lifecycleRefusal(record, `a contract ending at week ${endWeekExclusive} would bind them past it`)
 }
 
@@ -419,6 +458,7 @@ export function readExtensionUsed(record: RetirementRecordV36): boolean {
 /** The subject studio of this person's OPEN `retirementExtension` case at `week`, else
  * `null` (806 §4): the single issuer the market's one carve-out admits. */
 export function extensionIssuer(state: GameState, personId: string, week: number): string | null {
+  if (lateCareerHiringRefusal(state, personId)) return null
   const kase = openMarketCaseFor(state, personId, week)
   return kase?.variant === 'retirementExtension' ? kase.subjectStudioId : null
 }
@@ -434,6 +474,8 @@ export function commitRetirementExtension(state: GameState, personId: string, we
   const record = root.records[index]
   if (record === undefined) throw new Error(`careerLifecycle: ${personId} holds no retirement record to extend`)
   if (record.status !== 'announced') throw new Error(`careerLifecycle: ${personId} is ${record.status}, and only an announced retirement can be extended`)
+  const missedWindow = lateCareerHiringRefusal(state, personId)
+  if (missedWindow) throw new Error(missedWindow)
   if (readExtensionUsed(record)) {
     throw new Error(`careerLifecycle: ${personId} already took the one final extension (from week ${String(record.extendedFromWeek)}) — there is no second`)
   }

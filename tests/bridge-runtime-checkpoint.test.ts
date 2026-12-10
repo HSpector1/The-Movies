@@ -1072,6 +1072,7 @@ describe('prior protocol-4 acceptance boundary pins', () => {
       'sha256:60af24c58bc4bea8f04e7fc818f8401daeadd87da91252e60cfcf3ee028d8e1b',
       'sha256:625377a2804a681da3be209da02850e221ae33ac5f58b727f6395736ad607ad1',
       // P16 (candidate current200): outgoing59, the F40 manifest identity bridge-contract-generator.test.ts pins.
+      'sha256:62af383c5f6bff1a820c1ea305d12ba8a513b19066198cdf3b159b1fb973df63', // Outgoing 90, employee walks.
       'sha256:6347433150a8ed3988573840bfa22621d5f5aa35b3d053b25ff5e6700ad02dcd',
       'sha256:6a2c01feaf02c931a8c41bbf2090f8af003b89a492d77135d7aab2b42a8d3dc9',
       // Projection70 (ASTRA Sprint 20): outgoing69 (the edb1cee4 snapshot's identity), prior beneath current70 (its genuine capture below).
@@ -2165,7 +2166,7 @@ it('preserves the signed historical prospect and the separate named pre-hire stu
     expect(after.savedSaveJson).toBe(before.savedSaveJson)
     expect(after.journal).toEqual([])
     const restored = BridgeSession.fromRuntimeCheckpoint(decoded)
-    expect(restored.snapshot().snapshotVersion).toBe(90)
+    expect(restored.snapshot().snapshotVersion).toBe(91)
     const state = restored.gameState
     expect(state.studio.cash).toBe(hired ? 19_980_204 : 20_000_000)
     expect(state.contracts.filter(row => row.talentId === talentId)).toHaveLength(hired ? 1 : 0)
@@ -2195,7 +2196,7 @@ it('recovers the Mac 87 delivered TV performance and its separate named pre-deli
     expect(decoded.checkpoint).toMatchObject({ schemaId: SCHEMA_ID, currentSaveJson: before.currentSaveJson,
       savedSaveJson: before.savedSaveJson, journal: [] })
     const restored = BridgeSession.fromRuntimeCheckpoint(decoded)
-    expect(restored.snapshot().snapshotVersion).toBe(90)
+    expect(restored.snapshot().snapshotVersion).toBe(91)
     expect(restored.gameState.market.tick).toBe(delivered ? 6301 : 6300)
     const pilot = restored.gameState.television!.seasons[0]!
     expect(pilot).toMatchObject({ seasonId: 'tv-season-3', status: delivered ? 'delivered' : 'live' })
@@ -2239,7 +2240,7 @@ it('upgrades the paid Mac 88 course and its separate earlier named print without
     expect(original.journal).toHaveLength(worked ? 4 : 0)
     expect(upgraded.checkpoint).toMatchObject({ schemaId: SCHEMA_ID, currentSaveJson: original.currentSaveJson, savedSaveJson: original.savedSaveJson, journal: [] })
     const restored = BridgeSession.fromRuntimeCheckpoint(upgraded)
-    expect(restored.snapshot().snapshotVersion).toBe(90)
+    expect(restored.snapshot().snapshotVersion).toBe(91)
     expect(restored.gameState.market.tick).toBe(worked ? 6297 : 6295)
     expect(restored.gameState.ledger.filter(row => row.kind === 'actorTraining').map(row => row.amount)).toEqual(worked ? [-4_000] : [])
     expect(restored.gameState.actorTraining ?? []).toMatchObject(worked
@@ -2306,4 +2307,40 @@ it('keeps the paid Mac 89 performance separate from its earlier named print and 
   const reopened = BridgeSession.fromSaveJson(current.exportSaveJson()).gameState
   expect(staffCommutes(reopened).find(worker => worker.talentId === talentId)?.current).toEqual(route[1])
   expect(reopened.namedParts).toEqual(session.gameState.namedParts)
+})
+
+it('restores the paid Mac 90 walk and its gate-position named print independently before publishing Star recognition', () => {
+  const file = new URL('./fixtures/bridge/genuine-projection90-runtime/outgoing90.library.json.gz', import.meta.url)
+  const raw = gunzipSync(readFileSync(file)).toString('utf8')
+  expect(sha256(raw)).toBe('1ff6808da86627b13c7f9cf267ce58755c7bf6ed145d6b240d300e401a6119f3')
+  const limits = DEFAULT_BRIDGE_RUNTIME_CHECKPOINT_LIMITS
+  const original = decodeCampaignStorage(JSON.parse(raw), limits.maxCheckpointBytes, CAMPAIGN_LIBRARY_MAX_RECORDS) as CampaignLibrary
+  const { library, session, changed } = loadCampaignLibrary(raw, limits)
+  expect(changed).toBe(true)
+  expect(campaignDirty(library, session)).toBe(true)
+  expect(library.receipts).toEqual(original.receipts)
+  expect(library.records[0]!.label).toBe('On the way to work')
+  for (const [source, migrated, walked] of [
+    [original.workingCheckpointJson, library.workingCheckpointJson, true],
+    [original.records[0]!.checkpointJson, library.records[0]!.checkpointJson, false],
+  ] as const) {
+    const before = JSON.parse(source) as BridgeRuntimeCheckpointV1
+    const loaded = decodeBridgeRuntimeCheckpoint(migrated, limits)
+    expect(before.schemaId).toBe('sha256:62af383c5f6bff1a820c1ea305d12ba8a513b19066198cdf3b159b1fb973df63')
+    expect(before.journal).toHaveLength(walked ? 1 : 0)
+    expect(loaded.checkpoint).toMatchObject({
+      schemaId: SCHEMA_ID, currentSaveJson: before.currentSaveJson, savedSaveJson: before.savedSaveJson,
+      currentStateDigest: before.currentStateDigest, savedStateDigest: before.savedStateDigest, journal: [],
+    })
+    const recovered = BridgeSession.fromRuntimeCheckpoint(loaded)
+    expect(recovered.gameState.studio.cash).toBe(18_066_427)
+    const snap = recovered.snapshot().snapshot
+    const ramon = snap.construction.staffCommutes!.find(row => row.talentId === 'lot-builder-01')!
+    expect(ramon.current).toEqual({ gx: walked ? 10 : 9, gy: 23 })
+    expect(ramon.lastWalk?.path ?? []).toEqual(walked ? [{ gx: 9, gy: 23 }, { gx: 10, gy: 23 }] : [])
+    const profile = snap.talent.talent.profiles.find(person => person.talentId === ramon.talentId)!
+    expect(profile.starRecognition).toEqual({ title: null, firstBreakthrough: null })
+    expect(snap.talent.talent.roster.recentStarBreakthroughs).toEqual([])
+    expect(BridgeSession.fromSaveJson(recovered.exportSaveJson()).gameState.staffPositions).toEqual(recovered.gameState.staffPositions)
+  }
 })

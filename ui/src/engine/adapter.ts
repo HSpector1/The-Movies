@@ -1,3 +1,5 @@
+import { contractEndRefusal } from '../../../src/core/careerLifecycle.ts'
+export { starRecognition, starTitle, recentStudioStarBreakthroughs } from '../../../src/core/starRecognition.js'
 import { staffCommutes } from '../../../src/core/staffCommutes.js'
 import type { TalentSubmissionAction } from '../../../src/core/talentSubmissions.ts'
 export { talentSubmissionsBoard, type TalentSubmissionAction } from '../../../src/core/talentSubmissions.ts'
@@ -175,7 +177,6 @@ import {
   isContracted,
   busyTalentIds,
   activeContract,
-  playerOffer,
   playerOfferOptions,
   freelancerFee,
   freelancerMarketIds,
@@ -4208,7 +4209,7 @@ export function employmentInfo(state: GameState, talentId: string): EmploymentIn
         termWeeks: c.termWeeks,
         remainingWeeks: Math.max(0, c.endWeekExclusive - week),
         terminationCost: terminationCost(c, week),
-        renewalOpen: renewalWindowOpen(c, week),
+        renewalOpen: renewalWindowOpen(c, week) && contractEndRefusal(state, talentId, week + TUNING.CONTRACT_MIN_WEEKS) === null,
       }
     : null
   const t = findTalent(state, talentId)
@@ -4269,9 +4270,7 @@ export function signOfferTruth(state: GameState, offer: ContractOffer): OfferTru
 export function renewOfferTruths(state: GameState, talentId: string): OfferTruth[] {
   const current = activeContract(state, talentId)
   if (current === undefined) return []
-  return TUNING.CONTRACT_TERM_OPTIONS.map((term) =>
-    offerTruthOf(state, playerOffer(state, talentId, term), current),
-  )
+  return playerOfferOptions(state, talentId).map(offer => offerTruthOf(state, offer, current))
 }
 
 // ── employment cards (a rich TalentProfile + employment info) ──

@@ -331,7 +331,7 @@ export const PROTOCOL_VERSION = 4 as const
 // T03 publishes programmable lighting cues and the public research requirements for every technology.
 // Projection 82 adds outside pilot offers, pilot and first-season quotes, and distinct television credits.
 // 88 adds the paid adult actor training board and quote-bound start and cancel actions.
-export const PROJECTION_VERSION = 90 as const
+export const PROJECTION_VERSION = 91 as const
 
 const nonEmptyText = () => text({ minLength: 1 })
 const nonNegativeInteger = () => integer({ minimum: 0 })
@@ -3498,6 +3498,21 @@ const StudioStaffScoutingSnapshot = object('StudioStaffScoutingSnapshot', {
   attributes: array(reference('StudioScoutedAttribute', StudioScoutedAttribute)),
   genres: array(reference('StudioScoutedGenre', StudioScoutedGenre)),
 })
+const StudioStarBreakthrough = object('StudioStarBreakthrough', {
+  filmId: nonEmptyText(),
+  filmTitle: nonEmptyText(),
+  week: nonNegativeInteger(),
+  starPower: number({ minimum: 0, maximum: 100 }),
+})
+const StudioStarRecognition = object('StudioStarRecognition', {
+  title: nullable(literal('Star')),
+  firstBreakthrough: nullable(reference('StudioStarBreakthrough', StudioStarBreakthrough)),
+})
+const StudioRecentStarBreakthrough = object('StudioRecentStarBreakthrough', {
+  talentId: nonEmptyText(),
+  name: nonEmptyText(),
+  breakthrough: reference('StudioStarBreakthrough', StudioStarBreakthrough),
+})
 const StudioPersonProfileSnapshot = object('StudioPersonProfileSnapshot', {
   scouting: reference('StudioStaffScoutingSnapshot', StudioStaffScoutingSnapshot),
   lifecycle: reference('StudioPersonLifecycle', StudioPersonLifecycle),
@@ -3522,6 +3537,7 @@ const StudioPersonProfileSnapshot = object('StudioPersonProfileSnapshot', {
   workEthicEffect: nonEmptyText(),
   temperament: nonEmptyText(),
   starPower: number({ minimum: 0, maximum: 100 }),
+  starRecognition: optional(reference('StudioStarRecognition', StudioStarRecognition)),
   starPowerDefinition: nonEmptyText(),
   potentialNotice: nonEmptyText(),
   employment: reference('StudioPersonEmploymentSnapshot', StudioPersonEmploymentSnapshot),
@@ -3560,6 +3576,7 @@ const StudioRosterRowSnapshot = object('StudioRosterRowSnapshot', {
   ovrTier: nonEmptyText(),
   ovrByDiscipline: array(reference('StudioRosterOvrSnapshot', StudioRosterOvrSnapshot)),
   starPower: number({ minimum: 0, maximum: 100 }),
+  starRecognition: optional(reference('StudioStarRecognition', StudioStarRecognition)),
   specialtyLine: nonEmptyText(),
   currentWork: nonEmptyText(),
   availability: nonEmptyText(),
@@ -3629,6 +3646,7 @@ const StudioTalentSubmissionsBoard = object('StudioTalentSubmissionsBoard', {
   briefs: array(reference('StudioAvailableRecommendationBrief', StudioAvailableRecommendationBrief)),
 })
 const StudioRosterSnapshot = object('StudioRosterSnapshot', {
+  recentStarBreakthroughs: optional(array(reference('StudioRecentStarBreakthrough', StudioRecentStarBreakthrough))),
   submissions: optional(reference('StudioTalentSubmissionsBoard', StudioTalentSubmissionsBoard)),
   training: reference('StudioActorTrainingBoard', StudioActorTrainingBoard),
   outreach: reference('StudioCastingOutreachBoard', StudioCastingOutreachBoard),
@@ -4499,6 +4517,7 @@ const definitions = {
   StudioScoutedAttribute,
   StudioScoutedGenre,
   StudioStaffScoutingSnapshot,
+  StudioStarBreakthrough, StudioStarRecognition, StudioRecentStarBreakthrough,
   StudioPersonProfileSnapshot,
   StudioRosterOvrSnapshot,
   StudioRosterRowSnapshot,

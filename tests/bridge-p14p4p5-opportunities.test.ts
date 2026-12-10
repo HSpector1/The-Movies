@@ -513,8 +513,8 @@ describe('P4/P5 closed Bridge material and outgoing runtime authority', () => {
     const old = prior54(), preimage = canonicalJson(old.value), factory = vi.fn(() => '1236-prior54')
     const loaded = loadBridgeRuntimeCheckpoint(old.raw, undefined, factory)
     expect(loaded.migratedFromProtocolVersion).toBe(4); expect(factory).toHaveBeenCalledTimes(1)
-    expect(PROTOCOL_VERSION).toBe(4); expect(PROJECTION_VERSION).toBe(90)
-    expect(BRIDGE_SCHEMA.$id).toBe('urn:project-studio:bridge:protocol-4:projection-90')
+    expect(PROTOCOL_VERSION).toBe(4); expect(PROJECTION_VERSION).toBe(91)
+    expect(BRIDGE_SCHEMA.$id).toBe('urn:project-studio:bridge:protocol-4:projection-91')
     expect([...SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS].filter(([id]) => id === OLD_SCHEMA)).toEqual([[OLD_SCHEMA, 'projection-v54']])
     expect(SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS.has(SCHEMA_ID)).toBe(false)
     const older = [...SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS].filter(([id]) => id !== OLD_SCHEMA)
@@ -549,13 +549,15 @@ describe('P4/P5 closed Bridge material and outgoing runtime authority', () => {
     // M7 adds the registered outgoing72 identity; excluding it reproduces the M5.1 pin.
     // Registering outgoing projection 74 retains the previously certified 61 identities.
     // Preserve the released projection-87 registry independently of the newly accepted identity.
-    const through88 = older.filter(([id]) => id !== 'sha256:118bb59b60a3d1abbe7bf8fd63d50b1b07b667139b710505d247026cad1146ba')
+    const through89 = older.filter(([id]) => id !== 'sha256:62af383c5f6bff1a820c1ea305d12ba8a513b19066198cdf3b159b1fb973df63')
+    const through88 = through89.filter(([id]) => id !== 'sha256:118bb59b60a3d1abbe7bf8fd63d50b1b07b667139b710505d247026cad1146ba')
     const through87 = through88.filter(([id]) => id !== 'sha256:86acb8cf9932b306287355d3ec908fa00ad2622c550806aa9670a11d4b1a3c5b')
     expect(sha(canonicalJson(through87.filter(([id]) => id !== 'sha256:7b8f54dd9f99a65b49ba43196ad52e5f349a618bac66f13950a748b55d8a944d')))).toBe('058e5203c3d92dab6a07aa6791ce83c4b31ff37dfc49766bcd7480dc68416376')
-    expect(older).toHaveLength(77)
+    expect(older).toHaveLength(78)
     expect(sha(canonicalJson(through87))).toBe('ec5c521d8a2bb1311bca9749ab198d94aa7cb67a198d39f7377ff86d4b0cb2ad')
     expect(sha(canonicalJson(through88))).toBe('89288bc870f358566356f29ab195cffdc930b20f5d46180ccbf9c78f3a445adc')
-    expect(sha(canonicalJson(older))).toBe('5551dd9434ec991fed79ff55e0c85b90886ed1a1e16ef2d428871a989fd15a45')
+    expect(sha(canonicalJson(through89))).toBe('5551dd9434ec991fed79ff55e0c85b90886ed1a1e16ef2d428871a989fd15a45')
+    expect(sha(canonicalJson(older))).toBe('10964b20da13143298ce1be9911a94bdde9366ab8ba6fba6c63072a38f8a66e5')
     const current = loaded.hydrated.checkpoint
     expect(current).toMatchObject({ schemaId: SCHEMA_ID, sessionId: '1236-prior54', stateRevision: 0, journal: [], journalDigest: sha('[]') })
     expect(current.sessionId).not.toBe(old.value.sessionId)

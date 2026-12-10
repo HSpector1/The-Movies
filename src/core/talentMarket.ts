@@ -33,7 +33,7 @@ import { rivalEmployment, rivalWeeklyOperatingCost, moveRivalMoney } from './hol
 import { RIVAL_TEAM_ROLES } from './hollywoodStartingData.js'
 import { recordPlayerEmployment } from './industryEmployment.js'
 import {
-  commitRetirementExtension, contractEndRefusal, extensionIssuer, lifecycleRefusal, readExtensionUsed, retirementRecordFor,
+  commitRetirementExtension, contractEndRefusal, extensionIssuer, lateCareerHiringRefusal, lifecycleRefusal, readExtensionUsed, retirementRecordFor,
 } from './careerLifecycle.js'
 import { activeContract, canAfford, contractOffer, guaranteedComp, renewalWindowOpen, terminationCost } from './employment.js'
 import type { ContractOffer, TerminationLaw } from './employment.js'
@@ -97,7 +97,7 @@ export function marketEligibility(
     return { status: 'retirement_announced', proposers: issuer === null ? [] : [issuer] }
   }
   if (lifecycle === 'finishing_commitments') return { status: 'finishing_commitments', proposers: [] }
-  if (lifecycle === 'retired') return { status: 'retired_or_ineligible', proposers: [] }
+  if (lifecycle === 'retired' || lateCareerHiringRefusal(state, talentId)) return { status: 'retired_or_ineligible', proposers: [] }
   const entered = enteredStudioIds(state.hollywood)
   const terms = subjectTerms(state, talentId, week)
   // Free agents (expired, released early, never employed) stay INSTANT-SIGN in
@@ -1433,7 +1433,7 @@ export function advanceTalentMarketWeek(state: GameState): GameState {
     // P14C.2b (806 §7.2): dedupe on (contractId, variant).
     if (next.talentMarket.cases.some((c) => c.contractId === row.contractId && !isExtensionCase(c))) continue
     // P14C.2a (773 D8): no case opens for anyone holding a retirement record.
-    if (retirementRecordFor(next, row.terms.talentId) !== undefined) continue
+    if (retirementRecordFor(next, row.terms.talentId) !== undefined || lateCareerHiringRefusal(next, row.terms.talentId)) continue
     next = discover(next, row, 'expiry', week)
   }
   // 2b. P14C.2b (806 §4): the extension discovery, a SEPARATE pass because the one above
@@ -1442,6 +1442,7 @@ export function advanceTalentMarketWeek(state: GameState): GameState {
   // invalidated the row's `expiry` case at the announcement; that must not block this.
   for (const record of next.careerLifecycle.records) {
     if (record.status !== 'announced' || readExtensionUsed(record)) continue
+    if (lateCareerHiringRefusal(next, record.personId)) continue
     if (week !== record.effectiveWeek - TUNING.RETIREMENT_EXTENSION_WINDOW_WEEKS) continue
     const row = next.hollywood!.employment.find((e) => e.terms.talentId === record.personId &&
       e.terms.startWeek <= week && week < (e.endedWeek ?? e.terms.endWeekExclusive))
