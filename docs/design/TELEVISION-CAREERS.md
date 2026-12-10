@@ -16,3 +16,9 @@ A pilot gives fewer opportunities to practise than a full season. The amount eac
 In the 2041 studio, Vera Fenwick played the lead in the pilot of *After the Last Reel Television*. Her acting technique rose from 56 to 57, screen presence from 64 to 65 and acting overall from 39 to 40. Her next two-year contract quote increased from $134,034 to $137,212 **per year**. Her current contract kept its signed terms. Star Power stayed at 6. The broadcaster’s delivery payment records the sale of the program. Audience recognition from actual exhibition is a separate outstanding rollout item. [Pilot career in Chrome](tv-pilot-career-chrome.png)
 
 Buster Underwood returned as craft lead for Season 1. His technical coordination rose from 38 to 39 and editing from 62 to 63. The scouted craft overall rose from 23 to 24. His profile kept both jobs and identified his return. [Returning craft lead](tv-return-career-chrome.png) · [Expansion tracker](OWNER-ROLLOUT.md)
+
+## Checking a saved career
+
+Open **People**, find the performer by name, then select **Profile**. On the signed Mac player, Vera’s week-6301 pilot and Buster’s week-6324 first season each reopened with its practised skills, overall ratings and delivery credit. Typing a name containing B or H keeps keyboard focus in People and Pictures. [Vera’s pilot on Mac](tv-pilot-career-mac.png) · [Buster’s returning role on Mac](tv-return-career-mac.png)
+
+A returning week-6396 studio already had credits for a pilot and two seasons. Its career profile names the earlier roles and indicates when skill development was never recorded. New training evidence starts with the first TV order placed under these rules. [Archived career on Mac](tv-archived-career-mac.png)

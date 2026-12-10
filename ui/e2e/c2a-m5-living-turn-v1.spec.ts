@@ -449,7 +449,9 @@ test.describe('C2a-M5 — Living Turn V1 in the browser', () => {
 // ── §12-M5's gate, whole, on one studio and one press ────────────────────────
 
 test.describe('C2a-M5 §12-M5 — the hands-off proof', () => {
-  test('two pictures in flight, ONE press, and the studio runs itself', async ({ page }) => {
+  test('two pictures in flight, ONE press, and the studio runs itself', async ({ page }, testInfo) => {
+    // This checks unattended weeks and booking gates. The independent pace test compares speeds.
+    test.setTimeout(660_000)
     const runtime = watchRuntime(page)
 
     // THE STUDIO, BEFORE ANYONE TOUCHES IT. Two pictures in flight and a third
@@ -469,6 +471,7 @@ test.describe('C2a-M5 §12-M5 — the hands-off proof', () => {
 
     // ── ONE press. Nothing else is touched for the rest of this test. ────────
     await page.getByTestId('lot-transport-speed-4').click()
+    const started = Date.now()
     await page.getByTestId('lot-transport-toggle').click()
     await expect(transport(page)).toHaveAttribute('data-mode', 'running')
 
@@ -479,9 +482,13 @@ test.describe('C2a-M5 §12-M5 — the hands-off proof', () => {
     await expect(transport(page)).toHaveAttribute(
       'data-week',
       String(GATE_WEEK + CHARTER_HANDS_OFF_FLOOR),
-      { timeout: 120_000 },
+      { timeout: 300_000 },
     )
     await expect(transport(page)).toHaveAttribute('data-mode', 'running')
+    await testInfo.attach('twelve-unattended-weeks', {
+      body: JSON.stringify({ weeks: CHARTER_HANDS_OFF_FLOOR, elapsedMs: Date.now() - started }),
+      contentType: 'application/json',
+    })
     await expect(transport(page)).toHaveAttribute('data-paused-by', 'none')
 
     // ── THE QUEUE DRAINED INTO FREED CAPACITY, WHILE IT RAN ──────────────────

@@ -87,6 +87,8 @@ Open **Industry → Television → Series renewals**. During Season 1, you can o
 
 In both played campaigns, Loretta Cortland signed a $2,574 option for the supporting role. Vera Fenwick declined the lead fee, and Gary Fairbanks took the part for $7,935. Gary Vance countered at $5,060 for the antagonist. Season 2 delivered six episodes in week 6396. Opening the three credit lists after restarting showed Vera on the pilot and first season, and Gary Fairbanks on Season 2. [Negotiations](outside-season-return-counter-chrome.png) · [Chrome credits](outside-three-season-credits-chrome.png) · [Loretta’s three credits on Mac](outside-second-season-mac.png) · [Mac distribution and receipts](outside-season-distribution-mac.png)
 
+A delivered television order also develops the credited actor, writer, director or craft lead. Open the person’s profile to see which skills changed, or compare employee development in **My Studio**. [Television careers](TELEVISION-CAREERS.md)
+
 ## Putting the Research Laboratory to work
 
 Open a placed **Research Laboratory**, compare scientists for the project, assign a seat and choose a budget. Synchronized sound rewards acoustics skill. Lighting control rewards engineering. After research, pay to equip the facility and use the equipment on a new picture. In two matched campaigns, early research brought sound and lighting into operation 126 weeks before commercial purchase. Lighting cut preparation for a ballroom reveal from four units to two. An ordinary interior still took one. [Research and purchase playthroughs in the simulation](../../tests/bridge-technology-acquisition-to-release.test.ts)
