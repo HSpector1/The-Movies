@@ -1,5 +1,5 @@
 import { Roadwork } from './Roadwork.tsx'
-import type { CommitLotRoute } from '../engine/lotRoadwork.ts'
+import type { CommitLotRoute, CommitStaffWalk } from '../engine/lotRoadwork.ts'
 import { LandMarket } from './LandMarket.tsx'
 import type { BuyStudioLand } from '../engine/land.ts'
 // ── StudioLotScreen — React host for the Studio Lot overview (Gate D1) ─────────
@@ -653,6 +653,7 @@ type Props = {
    * legality, price and refund are the Engine's, re-derived inside the action.
    */
   onMoveFacility?: (move: FacilityMoveRequest) => ActionOutcome
+  onWalkEmployee?: CommitStaffWalk
   onCommitLotRoute?: CommitLotRoute
   onBuyStudioLand?: BuyStudioLand
   onConstructionStaff?: CommitConstructionStaff
@@ -1026,6 +1027,7 @@ export function StudioLotScreen({
   onDemolishFacility,
   onConstructionStaff,
   onCommitLotRoute,
+  onWalkEmployee,
   onBuyStudioLand,
   onOpenAnnexWorkDetails,
   onOpenStage7ProductionDetails,
@@ -6909,6 +6911,11 @@ export function StudioLotScreen({
           </h3>
           <p className="hollywood-building-inspector-role">{parcelInspector.role}</p>
           <p data-testid="lot-parcel-inspector-status">{parcelInspector.statusLine}</p>
+          {parcelInspector.placements.filter(site => site.status === 'underConstruction').map(site =>
+            <div key={site.id}>
+              {parcelInspector.placements.length > 1 && <h4>{site.name}</h4>}
+              {renderConstructionStaff(site.id)}
+            </div>)}
           <dl className="hollywood-person-facts" data-testid="lot-parcel-inspector-facts">
             {parcelInspector.facts.map((fact) => (
               <div key={fact.key} data-fact-key={fact.key}>
@@ -8384,7 +8391,7 @@ export function StudioLotScreen({
           {roadworkOpen && onCommitLotRoute && <dialog ref={routeDialog} className="roadwork-dialog" aria-label="Build paths and roads"
             onClose={() => setRoadworkOpen(false)} onCancel={() => setRoadworkOpen(false)}>
             <button type="button" className="roadwork-close" onClick={() => { routeDialog.current?.close?.(); setRoadworkOpen(false) }}>Close route editor</button>
-            <Roadwork state={state} buildings={snapshot.property?.buildings ?? []} commit={onCommitLotRoute} suspended={worldInputSuspended} />
+            <Roadwork state={state} buildings={snapshot.property?.buildings ?? []} commit={onCommitLotRoute} walk={onWalkEmployee} suspended={worldInputSuspended} />
           </dialog>}
       <div
         className="visually-hidden"

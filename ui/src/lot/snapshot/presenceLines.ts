@@ -46,7 +46,7 @@ export function presenceCreditLabel(credit: LotPresenceCredit): string | null {
 }
 
 export type LotPresenceLine = {
-  kind: 'at-site' | 'waiting' | 'roster'
+  kind: 'at-site' | 'waiting' | 'walking' | 'roster'
   /** The one sentence the panel prints. */
   line: string
   creditLabel: string | null
@@ -110,7 +110,22 @@ export function lotPersonPresenceLine(
   snapshot: StudioLotSnapshot,
   talentId: string,
 ): LotPresenceLine | null {
+  const commute = snapshot.staffCommutes?.find(row => row.talentId === talentId)
   const matches = presenceRecords(snapshot, talentId)
+  if (commute) {
+    const details = matches.length === 1 && matches[0]?.facilityId === commute.facilityId ? matches[0] : null
+    const working = details && details.engagement !== 'roster' && details.beats[staticBeatOf(snapshot)] === 'at-site'
+    if (commute.status !== 'arrived' || !working) {
+      const position = commute.current ? ` Current cell (${commute.current.gx}, ${commute.current.gy}).` : ''
+      const line = commute.status === 'arrived' ? `At work at ${commute.facilityLabel}.`
+        : commute.status === 'blocked' ? `Route to ${commute.facilityLabel} is blocked.${position} ${commute.reason ?? ''}`.trim()
+        : `Walking to ${commute.facilityLabel}.${position} ${commute.route.length - 1} steps remaining.`
+      return { kind: commute.status === 'arrived' ? 'at-site' : commute.status === 'blocked' ? 'waiting' : 'walking',
+        line, creditLabel: presenceCreditLabel(details?.credit ?? null) ?? commute.job,
+        activityLabel: null, workTitle: details?.workTitle ?? null, facilityName: commute.facilityLabel,
+        slotNumber: null, blockedReason: commute.reason }
+    }
+  }
   if (matches.length !== 1) return null
   const person = matches[0]!
   const beats = Array.isArray(person.beats) ? person.beats : []
@@ -206,14 +221,15 @@ export function lotFacilityPresenceOccupants(
   facilityIds: readonly string[],
 ): LotPresenceOccupant[] {
   const presence = snapshot.presence
-  if (presence === undefined || presence === null || !Array.isArray(presence.people)) return []
+  const people = Array.isArray(presence?.people) ? presence.people : []
   const wanted = new Set(facilityIds)
   const beat = staticBeatOf(snapshot)
   const occupants: LotPresenceOccupant[] = []
-  const duplicated = duplicatedTalentIds(presence.people)
-  for (const person of presence.people) {
+  const commutes = new Map(snapshot.staffCommutes?.map(row => [row.talentId, row]))
+  const duplicated = duplicatedTalentIds(people)
+  for (const person of people) {
     if (typeof person !== 'object' || person === null) continue
-    if (person.facilityId === null || !wanted.has(person.facilityId)) continue
+    if (commutes.has(person.talentId) || person.facilityId === null || !wanted.has(person.facilityId)) continue
     if (!isText(person.talentId) || !isText(person.name)) continue
     // A duplicated id in the projection is contradictory truth: the copies can disagree
     // about site, credit or stance and nothing here can adjudicate them. Claim NEITHER
@@ -229,6 +245,12 @@ export function lotFacilityPresenceOccupants(
       waiting: stance === 'waiting',
       workTitle: isText(person.workTitle) ? person.workTitle : null,
     })
+  }
+  for (const row of commutes.values()) {
+    if (row.status !== 'arrived' || !wanted.has(row.facilityId)) continue
+    const record = duplicated.has(row.talentId) ? null : people.find(p => p.talentId === row.talentId && p.facilityId === row.facilityId)
+    occupants.push({ talentId: row.talentId, name: row.name, creditLabel: presenceCreditLabel(record?.credit ?? null) ?? row.job,
+      waiting: false, workTitle: record?.workTitle ?? null })
   }
   return occupants
 }

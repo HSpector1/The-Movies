@@ -21,6 +21,8 @@ import type {
   CreativeRole,
   GameState,
 } from '../../../src/core/index.ts'
+import { connectEastYard } from '../../../tests/helpers/staff-walks.ts'
+import { staffCommutes } from '../../../src/core/staffCommutes.ts'
 import { studioLotSnapshot } from '../engine/adapter.ts'
 import { lotBuildingInspectorContext } from './buildingInspector.ts'
 import { lotPersonPresenceLine } from './snapshot/presenceLines.ts'
@@ -87,6 +89,10 @@ function commission(state: GameState): GameState {
 
 const DRAFTING = commission(foundManagedScriptStudio(SEED))
 const IDLE = foundManagedScriptStudio(SEED)
+const CONNECTED = connectEastYard(DRAFTING)
+const writerRoute = staffCommutes(CONNECTED).find(row => row.talentId === writerId(CONNECTED))!
+const ARRIVED = applyActions(CONNECTED, [{ kind: 'walkToWork', talentId: writerRoute.talentId,
+  from: writerRoute.current!, to: writerRoute.destination! }])
 
 describe('presence reaches the lot from real engine state', () => {
   it('carries the engine projection onto the snapshot, week for week', () => {
@@ -204,15 +210,32 @@ describe('presence reaches the lot from real engine state', () => {
     ).toBeGreaterThan(0)
   })
 
+  it('keeps the commissioned writer off the building sign until the road connects and they reach work', () => {
+    const id = writerId(DRAFTING)
+    const blocked = studioLotSnapshot(DRAFTING)
+    const walking = studioLotSnapshot(CONNECTED)
+    expect(lotPersonPresenceLine(blocked, id)?.line).toContain('Route to Development & Casting is blocked')
+    expect(lotPersonPresenceLine(walking, id)?.kind).toBe('walking')
+    for (const snapshot of [blocked, walking]) {
+      const panel = lotBuildingInspectorContext(snapshot, 'writers', null, null)
+      expect(panel.occupantFacts.some(person => person.key === 'presence:' + id)).toBe(false)
+    }
+    const count = (state: GameState) => {
+      const snapshot = studioLotSnapshot(state)
+      return presenceOccupantCounts(snapshot.presence, snapshot.placement?.placements ?? [], undefined, snapshot.staffCommutes).byBuilding.get('writers') ?? 0
+    }
+    expect(count(ARRIVED)).toBe(count(CONNECTED) + 1)
+  })
+
   it('quotes the drafting sentence in the person panel', () => {
-    const snapshot = studioLotSnapshot(DRAFTING)
+    const snapshot = studioLotSnapshot(ARRIVED)
     const line = lotPersonPresenceLine(snapshot, writerId(DRAFTING))
     expect(line?.kind).toBe('at-site')
     expect(line?.line).toMatch(/^Drafting .+ at Development & Casting, slot 1$/)
   })
 
   it('lists that writer under "Who’s here this week" on Development', () => {
-    const snapshot = studioLotSnapshot(DRAFTING)
+    const snapshot = studioLotSnapshot(ARRIVED)
     const writer = snapshot.people.find((person) => person.id === writerId(DRAFTING))!
     const context = lotBuildingInspectorContext(snapshot, 'writers', null, null)
     // M-B prints the people group ahead of the verbs, so it is now `occupantFacts`.

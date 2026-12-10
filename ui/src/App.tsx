@@ -1,5 +1,5 @@
 import { namedPartCredits } from './engine/namedParts.ts'
-import { commitLotRoute } from './engine/lotRoadwork.ts'
+import { commitLotRoute, commitStaffWalk } from './engine/lotRoadwork.ts'
 import { buyStudioLand } from './engine/land.ts'
 // ── App root ─────────────────────────────────────────────────────────────────
 // One authoritative GameState in React state at the root. Draft (ungreenlit)
@@ -5248,6 +5248,13 @@ export function App() {
                     if (!currentLotWorldInputOwner() || latestStateRef.current !== before)
                       return { ok: false, error: 'The studio changed. Review the current route.' }
                     const result = commitLotRoute(before, draft, cost)
+                    if (result.ok) replaceAuthoritativeState(result.next)
+                    return result
+                  }}
+                  onWalkEmployee={(before, talentId, from, to) => {
+                    if (!currentLotWorldInputOwner() || latestStateRef.current !== before)
+                      return { ok: false, error: 'The assignment or route changed. Check the current position.' }
+                    const result = commitStaffWalk(before, talentId, from, to)
                     if (result.ok) replaceAuthoritativeState(result.next)
                     return result
                   }}

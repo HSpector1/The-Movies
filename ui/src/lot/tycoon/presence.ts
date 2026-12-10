@@ -27,6 +27,7 @@ import type {
   LotPresenceBeat,
   LotPresencePerson,
   LotPresenceProjection,
+  StudioLotSnapshot,
 } from '../snapshot/StudioLotSnapshot.ts'
 import {
   LOT_D,
@@ -320,17 +321,18 @@ export function presenceOccupantCounts(
   presence: LotPresenceProjection | null | undefined,
   placements: readonly LotPlacedFacilityState[],
   buildings: readonly WorldBuilding[] = INITIAL_WORLD_BUILDINGS,
+  commutes: StudioLotSnapshot['staffCommutes'] = [],
 ): { byBuilding: Map<BuildingId, number>; byPlacement: Map<number, number> } {
   const byBuilding = new Map<BuildingId, number>()
   const byPlacement = new Map<number, number>()
-  if (presence === null || presence === undefined || !Array.isArray(presence.people)) {
-    return { byBuilding, byPlacement }
+  const assigned = new Set(commutes.map(row => row.talentId))
+  const sites = commutes.filter(row => row.status === 'arrived').map(row => row.facilityId)
+  const beat = presence?.staticBeat ?? 0
+  for (const person of presence?.people ?? []) {
+    if (!assigned.has(person.talentId) && person.facilityId && stanceForBeat(person.beats?.[beat]) === 'at-site') sites.push(person.facilityId)
   }
-  const beat = Number.isInteger(presence.staticBeat) ? presence.staticBeat : 0
-  for (const person of presence.people) {
-    if (person.facilityId === null) continue
-    if (stanceForBeat(person.beats?.[beat]) !== 'at-site') continue
-    const site = resolvePresenceSite(person.facilityId, placements, buildings)
+  for (const facilityId of sites) {
+    const site = resolvePresenceSite(facilityId, placements, buildings)
     if (site === null) continue
     if (site.kind === 'place') {
       byBuilding.set(site.buildingId, (byBuilding.get(site.buildingId) ?? 0) + 1)

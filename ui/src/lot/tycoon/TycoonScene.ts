@@ -19,6 +19,7 @@
 // canvas (shift law 7), so over-canvas React chrome always wins its own clicks.
 
 import Phaser from 'phaser'
+import { confirmedStaffPath, staffWalkFrame } from './staffWalk.ts'
 import type {
   BuildingId,
   LotCellPoint,
@@ -348,6 +349,13 @@ type BuildingView = {
   signature: string
 }
 
+type StaffCommute = NonNullable<StudioLotSnapshot['staffCommutes']>[number]
+type EmployeeMovement = { path: LotCellPoint[]; elapsed: number }
+
+function cellCentre(cell: LotCellPoint): GridPoint {
+  return { gx: cell.gx + 0.5, gy: cell.gy + 0.5 }
+}
+
 type RuntimePerson = {
   fact: LotPersonState
   sprite: Phaser.GameObjects.Sprite
@@ -476,6 +484,8 @@ export class TycoonScene extends Phaser.Scene {
   /** Latest presence truth, delivered on the snapshot. Never authored here. */
   private presence: LotPresenceProjection | null = null
   /** This week's stands, recomputed only when a snapshot arrives — never per frame. */
+  private staffLocations = new Map<string, StaffCommute>()
+  private walkingStaff = new Map<string, EmployeeMovement>()
   private presenceStandsById = new Map<string, PresenceStand>()
   /** How many people the engine says are at each authored place this week. */
   private presenceOccupants = new Map<BuildingId, number>()
@@ -3277,6 +3287,8 @@ export class TycoonScene extends Phaser.Scene {
     const previousStage7 = this.authoritativeStage7Operation(this.snapshot)
     const previousScenery = sceneryLoadInContext(this.snapshot)
     const oldProperty = this.snapshot.property
+    const elapsedWeeks = snapshot.week - this.snapshot.week
+    this.syncStaffCommutes(snapshot.staffCommutes ?? [], elapsedWeeks)
     this.snapshot = snapshot
     const ground = this.children?.getByName?.('tier:ground')
     if (ground && oldProperty !== snapshot.property && (oldProperty?.footpaths || snapshot.property?.footpaths) &&
@@ -3309,7 +3321,7 @@ export class TycoonScene extends Phaser.Scene {
 
     if (
       this.cosmeticRoute !== null &&
-      (nextStage7 === null ||
+      (this.staffLocations.has(this.cosmeticRoute.personId) || nextStage7 === null ||
         nextStage7.productionId !== this.cosmeticRoute.productionId ||
         nextStage7.directorId !== this.cosmeticRoute.personId ||
         nextStage7.taskStatus !== 'blocked')
@@ -3335,7 +3347,7 @@ export class TycoonScene extends Phaser.Scene {
       previousStage7.productionId === nextStage7.productionId &&
       previousStage7.taskStatus === 'unassigned' &&
       nextStage7.taskStatus === 'blocked'
-    if (acceptedDirectorDispatch && nextStage7 !== null) this.beginDirectorRoute(nextStage7)
+    if (acceptedDirectorDispatch && nextStage7 !== null && !this.staffLocations.has(nextStage7.directorId)) this.beginDirectorRoute(nextStage7)
 
     const acceptedSceneryClear =
       previousScenery?.state === 'blocked' &&
@@ -3430,7 +3442,7 @@ export class TycoonScene extends Phaser.Scene {
         stand,
       ]),
     )
-    const counts = presenceOccupantCounts(this.presence, placements, this.worldBuildings)
+    const counts = presenceOccupantCounts(this.presence, placements, this.worldBuildings, this.snapshot.staffCommutes)
     this.presenceOccupants = counts.byBuilding
     this.presencePlacementOccupants = counts.byPlacement
   }
@@ -3442,11 +3454,44 @@ export class TycoonScene extends Phaser.Scene {
    * M1.5 home-zone parked slot. This is the lot's resting truth — the frame a playback
    * settles onto, and the only frame a fresh load or a multi-week sim ever shows.
    */
+  private syncStaffCommutes(commutes: StaffCommute[], elapsedWeeks: number): void {
+    const previous = this.staffLocations
+    this.staffLocations = new Map(commutes.map(person => [person.talentId, person]))
+    for (const id of this.walkingStaff.keys()) if (!this.staffLocations.has(id)) this.walkingStaff.delete(id)
+    for (const person of commutes) {
+      const before = previous.get(person.talentId)
+      const path = confirmedStaffPath(before?.current, person.current, person.lastWalk)
+      if (this.reducedMotion || this.collapsesWitnessedBeats() || elapsedWeeks < 0 || elapsedWeeks > 1) {
+        this.walkingStaff.delete(person.talentId)
+      } else if (path) {
+        this.walkingStaff.set(person.talentId, { path, elapsed: 0 })
+      } else if (before?.current?.gx !== person.current?.gx || before?.current?.gy !== person.current?.gy) {
+        this.walkingStaff.delete(person.talentId)
+      }
+    }
+  }
+
+  /** A confirmed segment advances the picture of the employee. Simulation stays at its saved cell. */
+  private paintWalkingStaff(delta: number): void {
+    for (const [id, movement] of this.walkingStaff) {
+      const runtime = this.runtimePeople.get(id)
+      if (!runtime) { this.walkingStaff.delete(id); continue }
+      movement.elapsed += delta * this.playbackSpeed
+      const frame = staffWalkFrame(movement.path, movement.elapsed)
+      this.placePerson(runtime, frame, directionFromDelta(frame.dx - frame.dy, frame.dx + frame.dy, runtime.direction))
+      if (frame.arrived) this.walkingStaff.delete(id)
+    }
+  }
+
   private syncPeopleToSnapshot(stage7: ProductionOperationsState | null): void {
     for (const runtime of this.runtimePeople.values()) {
       if (runtime.fact.id === this.cosmeticRoute?.personId) continue
       const stand = this.presenceStandsById.get(runtime.fact.id)
-      if (stand?.destination != null) {
+      const employee = this.staffLocations.get(runtime.fact.id)
+      if (employee?.current) {
+        const movement = this.walkingStaff.get(runtime.fact.id)
+        this.placePerson(runtime, movement ? staffWalkFrame(movement.path, movement.elapsed) : cellCentre(employee.current))
+      } else if (stand?.destination != null) {
         // A queued person faces the door they cannot get through; a working one faces
         // the camera. Distinct stance, no new art and no new display object.
         this.placePerson(runtime, stand.destination, stand.stance === 'waiting' ? 'north' : 'south')
@@ -3462,7 +3507,7 @@ export class TycoonScene extends Phaser.Scene {
     // immediately: no transient walk has to replay before the world is truthful. This
     // retained accepted override stands the dispatched director at the Stage 7 doors,
     // which is the same body of ground presence claims for a shooting company.
-    if (director && destination) this.placePerson(director, destination)
+    if (director && destination && !this.staffLocations.has(director.fact.id)) this.placePerson(director, destination)
   }
 
   // ── Studio Week Theater V1 — the plant, drawn (C2a-M5, §4.2) ───────────────
@@ -3772,7 +3817,7 @@ export class TycoonScene extends Phaser.Scene {
     g.clear()
     if (this.presencePlayback !== null) return
     for (const stand of this.presenceStandsById.values()) {
-      if (stand.stance !== 'waiting' || stand.destination === null || stand.site === null) continue
+      if (this.staffLocations.has(stand.talentId) || stand.stance !== 'waiting' || stand.destination === null || stand.site === null) continue
       const at = this.world(stand.destination.gx, stand.destination.gy)
       const door = this.world(stand.site.work.gx, stand.site.work.gy)
       const dx = door.x - at.x
@@ -4240,6 +4285,10 @@ export class TycoonScene extends Phaser.Scene {
     const next = Number.isFinite(speed) && speed > 0 ? speed : 1
     if (this.playbackSpeed === next) return false
     this.playbackSpeed = next
+    if (this.collapsesWitnessedBeats() && this.walkingStaff.size) {
+      this.walkingStaff.clear()
+      this.syncPeopleToSnapshot(this.authoritativeStage7Operation(this.snapshot))
+    }
     if (this.collapsesWitnessedBeats() && this.presencePlayback !== null) {
       this.skipPresencePlayback()
     }
@@ -4284,7 +4333,7 @@ export class TycoonScene extends Phaser.Scene {
   /** Position every person for one instant of the played week. */
   private applyPresenceFrame(elapsed: number): void {
     for (const runtime of this.runtimePeople.values()) {
-      if (runtime.fact.id === this.cosmeticRoute?.personId) continue
+      if (runtime.fact.id === this.cosmeticRoute?.personId || this.staffLocations.get(runtime.fact.id)?.current) continue
       const stand = this.presenceStandsById.get(runtime.fact.id)
       if (stand === undefined) continue
       const position = personPositionAt(stand.beats, stand.path, elapsed)
@@ -4673,6 +4722,10 @@ export class TycoonScene extends Phaser.Scene {
     // Reduced motion is instant FINAL positions: a running week playback stops where the
     // settled week says everybody is, not part-way down a road.
     this.skipPresencePlayback()
+    if (this.walkingStaff.size) {
+      this.walkingStaff.clear()
+      this.syncPeopleToSnapshot(this.authoritativeStage7Operation(this.snapshot))
+    }
   }
 
   // ── frame ───────────────────────────────────────────────────────────────────
@@ -4727,6 +4780,7 @@ export class TycoonScene extends Phaser.Scene {
     }
 
     this.updatePresencePlayback(delta)
+    if (this.walkingStaff.size) this.paintWalkingStaff(delta)
     if (this.cosmeticRoute) this.updateDirectorRoute(delta)
     if (this.cosmeticSceneryLoadIn) {
       this.cosmeticSceneryLoadIn.elapsed += delta
