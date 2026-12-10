@@ -10,14 +10,14 @@ import type { NamedPartCredit } from '../engine/namedParts.ts'
 // control that opened it — preserving the player's prior workflow context.
 
 import { useEffect, useRef } from 'react'
-import { staffJobTitle, type EmploymentInfo, type TalentProfile } from '../engine/adapter.ts'
+import { campaignDate, staffJobTitle, type EmploymentInfo, type TalentProfile } from '../engine/adapter.ts'
 import { NamedCharacterCredits } from './NamedCharacterCredits.tsx'
 import { ActorTrainingHistory } from './ActorTrainingHistory.tsx'
 import type { actorTrainingCourses } from '../engine/actorTraining.ts'
 import type { CareerImpactRow } from '../engine/careerImpact.ts'
 import { CareerImpactCard } from './CareerImpact.tsx'
-import { tvPracticeLines, type TvCareerCredit } from '../engine/television.ts'
-import { talentPay } from '../format.ts'
+import { tvPracticeLines, type TvCareerCredit, type TvAudienceRecognition } from '../engine/television.ts'
+import { talentPay, segmentLabel } from '../format.ts'
 
 export const STAR_POWER_DESCRIPTION = 'Commercial recognition and demonstrated audience drawing power.'
 
@@ -40,7 +40,7 @@ export function TalentProfileDrawer({
   trainingCourses?: ReturnType<typeof actorTrainingCourses>
   namedParts?: NamedPartCredit[]
   backgroundCredits?: BackgroundCredit[]
-  televisionCredits?: TvCareerCredit[]
+  televisionCredits?: (TvCareerCredit & { audience?: TvAudienceRecognition | null })[]
   preV5Credits: number
   onClose: () => void
 }) {
@@ -231,6 +231,15 @@ export function TalentProfileDrawer({
             <strong>{credit.seriesTitle}</strong> · Television, {credit.workLabel.toLowerCase()}
             <p>{credit.roleLabel} · Delivered week {credit.deliveredWeek}</p>
             {tvPracticeLines(credit.practice).map(line => <p key={line}>{line}</p>)}
+            {credit.audience && <details>
+              <summary>Who recognized {profile.name} · {campaignDate(credit.audience.week).label}</summary>
+              <table className="data"><caption>First broadcast audience survey</caption>
+                <thead><tr><th scope="col">Audience</th><th scope="col">Watched</th><th scope="col">Recognized this performer</th></tr></thead>
+                <tbody>{credit.audience.segments.map(segment => <tr key={segment.segmentId}>
+                  <th scope="row">{segmentLabel(segment.segmentId)}</th><td>{segment.watched}</td><td>{segment.recognized}</td>
+                </tr>)}</tbody>
+              </table>
+            </details>}
           </article>)}
           <NamedCharacterCredits credits={namedParts} />
           {backgroundCredits.map(c => <article className="card" key={c.releaseWeek + ':' + c.filmTitle}>

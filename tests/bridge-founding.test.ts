@@ -27,15 +27,15 @@ function submit(
 }
 
 function roleOfFirstOffer(session: BridgeSession): string {
-  const option = session.snapshot().availableIntents[0]
+  const snapshot = session.snapshot()
+  const option = snapshot.availableIntents[0]
   if (option === undefined || option.kind !== 'signFoundingContract') {
     throw new Error('Fresh founding state omitted its contract offer.')
   }
-  const row = foundingApplicantRows(session.gameState).find(
-    (candidate) => option.label.startsWith(`Offer ${candidate.name} `),
-  )
-  if (row === undefined) throw new Error(`Could not identify founding option ${option.label}.`)
-  return row.role
+  const arrival = snapshot.founding?.arrivals.find(candidate => candidate.intentId === option.intentId)
+  const person = session.gameState.talent.find(candidate => candidate.id === arrival?.talentId)
+  if (!person) throw new Error(`Could not identify founding option ${option.intentId}.`)
+  return person.role
 }
 
 describe('Bridge production founding v1', () => {

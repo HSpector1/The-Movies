@@ -18,6 +18,8 @@ import {
   type TvSeasonView,
 } from '../../../src/core/index.ts'
 import { tvPilotPreview, firstTvSeasonPreview, tvPilotOffers, tvPilotPickupLabel } from '../../../src/core/tvPilot.ts'
+import { tvAudienceRecognition } from '../../../src/core/tvAiring.js'
+import { tvCareerCreditsByPerson } from '../../../src/core/tvCareerCredits.js'
 import type { TvRenewalAction } from '../../../src/core/tvRenewal.ts'
 export { secondTvSeasonPreview, tvRenewalBoard, tvRenewalConditionLabel, tvReturnChoices, tvReturnPreview, type TvRenewalAction, type TvReturnDraft } from '../../../src/core/tvRenewal.ts'
 import type { ActionOutcome } from './adapter.ts'
@@ -95,6 +97,12 @@ export const cancelTvSeasonAction = (state: GameState, seasonId: string): Action
 export const settleTvObligationsAction = (state: GameState, agreementId: string, expectedRemaining: number, amount: number): ActionOutcome =>
   run(state, { kind: 'settleTvObligations', agreementId, expectedRemaining, amount })
 
+export { tvFirstAiring } from '../../../src/core/tvAiring.js'
+export type TvAudienceRecognition = NonNullable<ReturnType<typeof tvAudienceRecognition>>
+export function televisionProfileCredits(state: GameState, talentId: string) {
+  const credits = tvCareerCreditsByPerson(state.television).get(talentId) ?? []
+  return credits.map(credit => ({ ...credit, audience: tvAudienceRecognition(state.television, credit.seasonId, talentId) }))
+}
 export { tvCareerCreditsByPerson, tvPracticeLines, type TvCareerCredit } from '../../../src/core/tvCareerCredits.js'
 export { deliveredTvCreditsByPerson, type DeliveredTvCredit } from '../../../src/core/tvReaders.js'
 

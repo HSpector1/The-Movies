@@ -4,7 +4,7 @@
 // (the P17 pattern), and the commit stays disabled.
 
 import { useState } from 'react'
-import type { ActionOutcome, GameState } from '../engine/adapter.ts'
+import { campaignDate, type ActionOutcome, type GameState } from '../engine/adapter.ts'
 import {
   seasonChoices,
   seasonQuote,
@@ -19,13 +19,14 @@ import {
   type TvCommissionPreview,
   seasonRefusalVoice,
   seasonRows,
+  tvFirstAiring,
   TV_BLOCK_LABEL,
   TV_CANCELLATION_LABEL,
   TV_MILESTONE_LABEL,
   type CommissionTvSeasonRequest,
   type TvSeasonView,
 } from '../engine/television.ts'
-import { moneyExact } from '../format.ts'
+import { moneyExact, segmentLabel } from '../format.ts'
 
 /** The refusal voiced in the player's words, with the core's own sentence behind a disclosure (P17Continuation's Refusal). */
 export function SeasonRefusal({ state, message, testid }: { state: GameState; message: string; testid: string }) {
@@ -317,6 +318,20 @@ function SeasonStatus({ state, row }: { state: GameState; row: TvSeasonView }) {
   return <span data-testid={`season-state-${row.seasonId}`}>{seasonStatusText(state, row)}</span>
 }
 
+function FirstBroadcastAudience({ state, seasonId }: { state: GameState; seasonId: string }) {
+  const airing = tvFirstAiring(state.television, seasonId)
+  if (!airing) return null
+  return <details>
+    <summary>First broadcast audience · {campaignDate(airing.week).label}</summary>
+    <table className="data"><caption>Broadcaster’s audience survey</caption>
+      <thead><tr><th scope="col">Audience</th><th scope="col">Panel members</th><th scope="col">Watched</th><th scope="col">Liked the show</th></tr></thead>
+      <tbody>{airing.segments.map(segment => <tr key={segment.segmentId}>
+        <th scope="row">{segmentLabel(segment.segmentId)}</th><td>{segment.panel}</td><td>{segment.watched}</td><td>{segment.liked}</td>
+      </tr>)}</tbody>
+    </table>
+  </details>
+}
+
 function DeliveredSeasonCredits({ state, seasonId }: { state: GameState; seasonId: string }) {
   const [open, setOpen] = useState(false)
   const signed = open ? state.television?.seasons.find(season => season.seasonId === seasonId) : undefined
@@ -358,7 +373,10 @@ export function SeasonCard({
       {rows.map((row) => (
         <div className="inset stack" key={row.seasonId} data-testid={`season-row-${row.seasonId}`} style={{ gap: 4 }}>
           <span><strong>{row.seriesTitle}</strong> · {row.workLabel} · <SeasonStatus state={state} row={row} /></span>
-          {row.status === 'delivered' && <DeliveredSeasonCredits state={state} seasonId={row.seasonId} />}
+          {row.status === 'delivered' && <>
+            <FirstBroadcastAudience state={state} seasonId={row.seasonId} />
+            <DeliveredSeasonCredits state={state} seasonId={row.seasonId} />
+          </>}
           {row.status === 'live' && (
             <>
               <span data-testid={`season-progress-${row.seasonId}`}>
