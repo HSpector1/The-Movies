@@ -1677,7 +1677,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 94,
+          "const": 95,
           "type": "integer"
         },
         "stateDigest": {
@@ -1794,7 +1794,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 94,
+          "const": 95,
           "type": "integer"
         },
         "stateDigest": {
@@ -1897,6 +1897,7 @@
             "waiveTvReturn",
             "declineTvRenewal",
             "orderSecondTvSeason",
+            "fileTvEpisodeSchedule",
             "cancelTvSeason",
             "settleTvObligations",
             "makeRightsOffer",
@@ -2082,6 +2083,9 @@
         },
         {
           "$ref": "#/$defs/StudioQuoteSecondTvSeasonRequest"
+        },
+        {
+          "$ref": "#/$defs/StudioQuoteTvEpisodeScheduleRequest"
         },
         {
           "$ref": "#/$defs/StudioQuoteTvReturnRequest"
@@ -2428,7 +2432,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 94,
+          "const": 95,
           "type": "integer"
         },
         "stateDigest": {
@@ -2507,7 +2511,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 94,
+          "const": 95,
           "type": "integer"
         },
         "stateDigest": {
@@ -2851,7 +2855,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 94,
+          "const": 95,
           "type": "integer"
         },
         "stateDigest": {
@@ -21816,6 +21820,9 @@
           "$ref": "#/$defs/StudioScreenplayTitleQuoteSnapshot"
         },
         {
+          "$ref": "#/$defs/StudioTvEpisodeScheduleQuote"
+        },
+        {
           "$ref": "#/$defs/StudioTvReturnQuoteSnapshot"
         },
         {
@@ -21991,6 +21998,50 @@
       ],
       "type": "object",
       "x-csharp-name": "StudioQuoteTvCommissionRequest"
+    },
+    "StudioQuoteTvEpisodeScheduleRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "commandId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "draft": {
+          "$ref": "#/$defs/StudioTvEpisodeScheduleDraft"
+        },
+        "expectedStateRevision": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "protocolVersion": {
+          "const": 4,
+          "type": "integer"
+        },
+        "schemaId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sessionId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": {
+          "const": "quoteTvEpisodeSchedule",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "draft",
+        "expectedStateRevision",
+        "protocolVersion",
+        "schemaId",
+        "sessionId",
+        "type"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioQuoteTvEpisodeScheduleRequest"
     },
     "StudioQuoteTvPilotRequest": {
       "additionalProperties": false,
@@ -27313,6 +27364,9 @@
           "minimum": 0,
           "type": "integer"
         },
+        "episodeSchedule": {
+          "$ref": "#/$defs/StudioTvEpisodeBoard"
+        },
         "finalWeek": {
           "maximum": 2147483647,
           "minimum": 0,
@@ -28308,6 +28362,197 @@
       ],
       "type": "object",
       "x-csharp-name": "StudioTvCreditPractice"
+    },
+    "StudioTvEpisodeBoard": {
+      "additionalProperties": false,
+      "properties": {
+        "canFile": {
+          "type": "boolean"
+        },
+        "dates": {
+          "items": {
+            "$ref": "#/$defs/StudioTvEpisodeDate"
+          },
+          "type": "array"
+        },
+        "doubleBills": {
+          "items": {
+            "maximum": 6,
+            "minimum": 2,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "filedWeek": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "canFile",
+        "dates",
+        "doubleBills",
+        "filedWeek"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioTvEpisodeBoard"
+    },
+    "StudioTvEpisodeDate": {
+      "additionalProperties": false,
+      "properties": {
+        "episode": {
+          "maximum": 6,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "offset": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "awaitingDelivery",
+            "scheduled",
+            "aired",
+            "unaired",
+            "cancelled"
+          ],
+          "type": "string"
+        },
+        "week": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "episode",
+        "offset",
+        "status",
+        "week"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioTvEpisodeDate"
+    },
+    "StudioTvEpisodeScheduleDraft": {
+      "additionalProperties": false,
+      "properties": {
+        "doubleBills": {
+          "items": {
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "seasonId": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "doubleBills",
+        "seasonId"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioTvEpisodeScheduleDraft"
+    },
+    "StudioTvEpisodeScheduleQuote": {
+      "additionalProperties": false,
+      "properties": {
+        "commitLabel": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "dates": {
+          "items": {
+            "$ref": "#/$defs/StudioTvEpisodeDate"
+          },
+          "type": "array"
+        },
+        "draft": {
+          "$ref": "#/$defs/StudioTvEpisodeScheduleDraft"
+        },
+        "intentId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "const": "fileTvEpisodeSchedule",
+          "type": "string"
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "queueNote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "queues": {
+          "type": "boolean"
+        },
+        "refusalReason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "seriesTitle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "startsNow": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "commitLabel",
+        "dates",
+        "draft",
+        "intentId",
+        "kind",
+        "ok",
+        "queueNote",
+        "queues",
+        "refusalReason",
+        "seriesTitle",
+        "startsNow"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioTvEpisodeScheduleQuote"
     },
     "StudioTvFirstAiring": {
       "additionalProperties": false,
@@ -29336,7 +29581,7 @@
       "x-csharp-name": "StudioWrapReceiptSnapshot"
     }
   },
-  "$id": "urn:project-studio:bridge:protocol-4:projection-94",
+  "$id": "urn:project-studio:bridge:protocol-4:projection-95",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Canonical wire contract owned by the authoritative TypeScript runtime.",
   "oneOf": [
@@ -29395,7 +29640,7 @@
   "title": "Project Studio TypeScript to Unity Bridge",
   "x-project-studio": {
     "contractId": "project-studio-current-game-unity-bridge",
-    "projectionVersion": 94,
+    "projectionVersion": 95,
     "protocolVersion": 4,
     "routes": {
       "campaignExport": "GET /campaigns/export",

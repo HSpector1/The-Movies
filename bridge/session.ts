@@ -92,6 +92,7 @@ import { actorTrainingQuote } from './actor-training.ts'
 import type { ActorTrainingAction } from '../src/core/actorTraining.js'
 import { outreachQuoteSnapshot } from './casting-outreach.ts'
 import type { OutreachAction } from '../src/core/castingOutreach.js'
+import { episodeScheduleQuote, type FileEpisodeSchedule } from './television-episode-schedule.ts'
 import {tvReturnQuote} from './tv-return-quote.ts'
 import {firstSeasonDraftCopy,secondSeasonDraftCopy,tvCommissionDraftCopy,tvQuoteApply,tvQuoteSnapshot,tvIntentSpecs,type TvIntent,type TvQuoteAction} from './television.ts'
 import {estateBidDraftApply,estateBidDraftCopy,estateBidQuoteSnapshot,rightsIntentSpecs,rightsOfferDraftApply,rightsOfferDraftCopy,rightsOfferQuoteSnapshot,type RightsIntent} from './rightsDesk.ts'
@@ -224,6 +225,7 @@ export type AcceptedQuoteResponseFor<TQuote> = Omit<BridgeQuoteResponse, 'quote'
  * clear-on-load stay generic over intentId regardless of which family minted it.
  */
 type PendingQuote =
+  | { family: 'episodeSchedule'; action: FileEpisodeSchedule; stateDigest: string; kind: FileEpisodeSchedule['kind']; commitLabel: string }
   | { family: 'namedPart'; action: NamedPartAction; stateDigest: string; kind: NamedPartAction['kind']; commitLabel: string }
   | { family: 'actorTraining'; action: ActorTrainingAction; stateDigest: string; kind: ActorTrainingAction['kind']; commitLabel: string }
   | { family: 'outreach'; action: OutreachAction | TalentSubmissionAction; stateDigest: string; kind: OutreachAction['kind'] | TalentSubmissionAction['kind']; commitLabel: string }
@@ -1854,7 +1856,7 @@ export class BridgeSession {
           : pending.family==='diligence'?diligenceDraftApply(current,pending.draft)
             : absorptionDraftApply(current,pending.draft,pending.quotedAtWeek,pending.quoteAgePolicyVersion)}
     }
-    if (pending.family === 'outreach' || pending.family === 'actorTraining' || pending.family === 'namedPart' || pending.family === 'staffWalk') {
+    if (pending.family === 'outreach' || pending.family === 'actorTraining' || pending.family === 'namedPart' || pending.family === 'staffWalk' || pending.family === 'episodeSchedule') {
       return { option: { intentId, kind: pending.kind, label: pending.commitLabel, detail: '',
         projectId: 'projectId' in pending.action ? pending.action.projectId : null,
         castingSessionId: null, productionId: null, confirmation: intentConfirmation(pending.kind) },
@@ -2171,6 +2173,15 @@ export class BridgeSession {
       const quote = roadworkQuoteSnapshot(this.state, draft, intentId)
       return this.mintQuoteResponse(request, started, stateDigest, quote, quote.ok
         ? { intentId, entry: { family: 'lotRoadwork', draft, expectedCost: quote.cost, stateDigest, kind: quote.kind, commitLabel: quote.commitLabel } }
+        : undefined)
+    }
+    if (request.type === 'quoteTvEpisodeSchedule') {
+      const draft = { seasonId: request.draft.seasonId, doubleBills: [...request.draft.doubleBills] }
+      const stateDigest = authoritativeDigest(this.state)
+      const intentId = opaqueIntentId(stateDigest, { type: request.type, draft, sessionId: this.sessionId, revision: this.revision })
+      const quote = episodeScheduleQuote(this.state, draft, intentId)
+      return this.mintQuoteResponse(request, started, stateDigest, quote, quote.ok
+        ? { intentId, entry: { family: 'episodeSchedule', action: { kind: quote.kind, ...draft }, stateDigest, kind: quote.kind, commitLabel: quote.commitLabel } }
         : undefined)
     }
     if (request.type === 'quoteTvReturn') {

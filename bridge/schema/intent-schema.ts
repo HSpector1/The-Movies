@@ -81,6 +81,7 @@ export const AVAILABLE_INTENT_KINDS = [
   'waiveTvReturn',
   'declineTvRenewal',
   'orderSecondTvSeason',
+  'fileTvEpisodeSchedule',
   'cancelTvSeason',
   'settleTvObligations',
   // ASTRA Sprint 27 (projection 71): the Rights desk and estate verbs the native client could not reach (Sprint 25 route

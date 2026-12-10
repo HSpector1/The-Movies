@@ -138,10 +138,10 @@ describe('P14B.2 group1 — projection46, unchanged Save29/intents, closed wire 
   it('pins the exact version, old-five-plus-two attention enum and unchanged intent vocabulary', () => {
     const state = p13aGeneratedStudio()
     readModels(state, state.talent[0]!.id)
-    expect(PROJECTION_VERSION).toBe(94)
+    expect(PROJECTION_VERSION).toBe(95)
     expect(LIVE_SAVE_VERSION).toBe(EXPECTED_LIVE_SAVE_VERSION)
-    expect(BRIDGE_SCHEMA.$id).toBe(`urn:project-studio:bridge:protocol-${PROTOCOL_VERSION}:projection-94`)
-    expect(BRIDGE_SCHEMA['x-project-studio'].projectionVersion).toBe(94)
+    expect(BRIDGE_SCHEMA.$id).toBe(`urn:project-studio:bridge:protocol-${PROTOCOL_VERSION}:projection-95`)
+    expect(BRIDGE_SCHEMA['x-project-studio'].projectionVersion).toBe(95)
     const attentionSchema = schemaDefinition('StudioMarketAttentionRowSnapshot') as unknown as { properties: { cause: { enum: string[] } } }
     // Schema enum order is not gameplay row order; copies retain exact membership/count without mutating the schema.
     expect([...attentionSchema.properties.cause.enum].sort()).toEqual(['decisionWeekNear', 'newCompetingProposal', 'termsRevised',
@@ -161,7 +161,7 @@ describe('P14B.2 group1 — projection46, unchanged Save29/intents, closed wire 
       // P17 Sprint 11 slice B (projection 66): the featured-booking cancellation verb (bridge/schema/intent-schema.ts).
       'cancelFeaturedBooking', 'backgroundCallAction',
       // P18 Sprint 13 slice B (projection 68): the season verbs; commissionTvSeason is minted only by quoteTvCommission.
-      'commissionTvSeason', 'pitchTvPilot', 'acceptTvPilot', 'acceptTvOutsideRole', 'declineTvOutsideRole', 'orderFirstTvSeason', 'offerTvReturn', 'acceptTvReturnCounter', 'waiveTvReturn', 'declineTvRenewal', 'orderSecondTvSeason', 'cancelTvSeason', 'settleTvObligations',
+      'commissionTvSeason', 'pitchTvPilot', 'acceptTvPilot', 'acceptTvOutsideRole', 'declineTvOutsideRole', 'orderFirstTvSeason', 'offerTvReturn', 'acceptTvReturnCounter', 'waiveTvReturn', 'declineTvRenewal', 'orderSecondTvSeason', 'fileTvEpisodeSchedule', 'cancelTvSeason', 'settleTvObligations',
       // ASTRA Sprint 27 (projection 71): the Rights desk and estate verbs (bridge/schema/intent-schema.ts).
       'makeRightsOffer', 'acceptRightsOffer', 'rejectRightsOffer', 'withdrawRightsOffer', 'submitEstateBid', 'createCrossoverTalent', 'inviteCrossover', 'requestCrossoverAudition', 'requestTalentRecommendation', 'dismissTalentSubmission', 'closeCrossoverContact', 'purchaseLandParcel', 'walkToWork', 'editLotRoute', 'authorNamedPart', 'chooseNamedPart', 'startActorTraining', 'cancelActorTraining'])
   })

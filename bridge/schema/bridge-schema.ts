@@ -17,7 +17,7 @@ import {
 import { CROSSOVER_BACKGROUNDS } from '../../src/core/crossoverTalent.js'
 import {StudioBridgeIntentOption} from './intent-schema.ts'
 export {AVAILABLE_INTENT_KINDS} from './intent-schema.ts'
-import {industryDefinitions,StudioTvAudienceRecognition,StudioIndustryProjection,StudioRightSubject,StudioRightsInstrument,StudioRightsSubjectLicence,StudioTelevisionCancellation,StudioTelevisionSettlement} from './industry-schema.ts'
+import {industryDefinitions,StudioTvEpisodeDate,StudioTvAudienceRecognition,StudioIndustryProjection,StudioRightSubject,StudioRightsInstrument,StudioRightsSubjectLicence,StudioTelevisionCancellation,StudioTelevisionSettlement} from './industry-schema.ts'
 
 export const PROTOCOL_VERSION = 4 as const
 // P05A W2: the closed Production projection (fourteen operational states,
@@ -332,7 +332,8 @@ export const PROTOCOL_VERSION = 4 as const
 // Projection 82 adds outside pilot offers, pilot and first-season quotes, and distinct television credits.
 // 88 adds the paid adult actor training board and quote-bound start and cancel actions.
 // Projection 93 adds paid supporting-role options based on a measured first airing.
-export const PROJECTION_VERSION = 94 as const
+// Projection 95 adds six-episode running orders and the reviewed filing intent.
+export const PROJECTION_VERSION = 95 as const
 
 const nonEmptyText = () => text({ minLength: 1 })
 const nonNegativeInteger = () => integer({ minimum: 0 })
@@ -2294,6 +2295,20 @@ const StudioQuoteFirstTvSeasonRequest = object('StudioQuoteFirstTvSeasonRequest'
 const StudioSecondTvSeasonDraftPayload = object('StudioSecondTvSeasonDraftPayload', {
   firstSeasonId: nonEmptyText(), roster: reference('StudioTvRosterPayload', StudioTvRosterPayload),
 })
+const StudioTvEpisodeScheduleDraft = object('StudioTvEpisodeScheduleDraft', {
+  seasonId: nonEmptyText(), doubleBills: array(integer()),
+})
+const StudioQuoteTvEpisodeScheduleRequest = object('StudioQuoteTvEpisodeScheduleRequest', {
+  protocolVersion: literal(PROTOCOL_VERSION), schemaId: nonEmptyText(), sessionId: nonEmptyText(), commandId: nonEmptyText(),
+  expectedStateRevision: nonNegativeInteger(), type: literal('quoteTvEpisodeSchedule'),
+  draft: reference('StudioTvEpisodeScheduleDraft', StudioTvEpisodeScheduleDraft),
+})
+const StudioTvEpisodeScheduleQuote = object('StudioTvEpisodeScheduleQuote', {
+  intentId: nonEmptyText(), kind: literal('fileTvEpisodeSchedule'), commitLabel: nonEmptyText(),
+  startsNow: bool(), queues: bool(), queueNote: nullable(text()), ok: bool(), refusalReason: nullable(text()),
+  draft: reference('StudioTvEpisodeScheduleDraft', StudioTvEpisodeScheduleDraft), seriesTitle: nullable(text()),
+  dates: array(reference('StudioTvEpisodeDate', StudioTvEpisodeDate)),
+})
 const StudioTvReturnDraft = object('StudioTvReturnDraft', {
   firstSeasonId: nonEmptyText(), slot: enumeration(['lead', 'antagonist', 'support']),
   talentId: nonEmptyText(), form: enumeration(['option', 'fresh']), fee: nonNegativeInteger(),
@@ -2347,6 +2362,7 @@ const StudioBridgeQuoteRequest = union('StudioBridgeQuoteRequest', [
   reference('StudioQuoteTvCommissionRequest', StudioQuoteTvCommissionRequest),
   reference('StudioQuoteTvPilotRequest', StudioQuoteTvPilotRequest),
   reference('StudioQuoteSecondTvSeasonRequest', StudioQuoteSecondTvSeasonRequest),
+  reference('StudioQuoteTvEpisodeScheduleRequest', StudioQuoteTvEpisodeScheduleRequest),
   reference('StudioQuoteTvReturnRequest', StudioQuoteTvReturnRequest),
   reference('StudioQuoteFirstTvSeasonRequest', StudioQuoteFirstTvSeasonRequest),
   reference('StudioQuoteEstateBidRequest', StudioQuoteEstateBidRequest),
@@ -2866,6 +2882,7 @@ const StudioQuoteSnapshot = union('StudioQuoteSnapshot', [
   reference('StudioTalentSubmissionQuote', StudioTalentSubmissionQuote),
   reference('StudioCrossoverOutreachQuote', StudioCrossoverOutreachQuote),
   reference('StudioScreenplayTitleQuoteSnapshot', StudioScreenplayTitleQuoteSnapshot),
+  reference('StudioTvEpisodeScheduleQuote', StudioTvEpisodeScheduleQuote),
   reference('StudioTvReturnQuoteSnapshot', StudioTvReturnQuoteSnapshot),
   reference('StudioTvCommissionQuoteSnapshot', StudioTvCommissionQuoteSnapshot),
   reference('StudioEstateBidQuoteSnapshot', StudioEstateBidQuoteSnapshot),
@@ -4423,6 +4440,7 @@ const definitions = {
   StudioQuoteCrossoverContactRequest, StudioCrossoverOutreachQuote,
   StudioScreenplayTitleDraftPayload, StudioQuoteScreenplayTitleRequest, StudioScreenplayTitleQuoteSnapshot,
   StudioTvCastPayload, StudioTvRosterPayload, StudioTvCommissionDraftPayload, StudioQuoteTvCommissionRequest,
+  StudioTvEpisodeScheduleDraft, StudioQuoteTvEpisodeScheduleRequest, StudioTvEpisodeScheduleQuote,
   StudioSecondTvSeasonDraftPayload, StudioQuoteSecondTvSeasonRequest, StudioTvReturnDraft, StudioQuoteTvReturnRequest, StudioTvReturnQuoteSnapshot,
   StudioQuoteTvPilotRequest, StudioFirstTvSeasonDraftPayload, StudioQuoteFirstTvSeasonRequest,
   StudioTvAdmissionQuote, StudioTvMilestoneTerms, StudioTvAgreementTerms, StudioTvCommissionQuoteSnapshot,
@@ -4749,6 +4767,8 @@ export type BridgeScreenplayTitleQuoteSnapshot = InferSchema<typeof StudioScreen
 export type BridgeTvCommissionDraftPayload = InferSchema<typeof StudioTvCommissionDraftPayload>
 export type BridgeSecondTvSeasonDraftPayload = InferSchema<typeof StudioSecondTvSeasonDraftPayload>
 export type BridgeQuoteSecondTvSeasonRequest = InferSchema<typeof StudioQuoteSecondTvSeasonRequest>
+export type BridgeTvEpisodeScheduleDraft = InferSchema<typeof StudioTvEpisodeScheduleDraft>
+export type BridgeTvEpisodeScheduleQuote = InferSchema<typeof StudioTvEpisodeScheduleQuote>
 export type BridgeTvReturnDraft = InferSchema<typeof StudioTvReturnDraft>
 export type BridgeQuoteTvReturnRequest = InferSchema<typeof StudioQuoteTvReturnRequest>
 export type BridgeTvReturnQuoteSnapshot = InferSchema<typeof StudioTvReturnQuoteSnapshot>

@@ -1,4 +1,5 @@
 import { tvOutsideRolePreview } from '../src/core/tvOutsideRole.js'
+import { episodeScheduleBoard } from './television-episode-schedule.ts'
 import { tvFirstAiring } from '../src/core/tvAiring.js'
 /** P18 Sprint 13 slice B (projection 68): the limited-series season on the Bridge. Every figure, refusal and verdict is
  * the core's own: the quote is `tvCommissionPreview` (the same admission the action runs), the view is `tvView`, and the
@@ -149,8 +150,10 @@ export function televisionPage(state: GameState, targetId: string | null, page: 
   const option = (targetId: string, kind: TvIntentSpec['kind']): AvailableIntent | null =>
     intents.find((intent) => intent.spec.targetId === targetId && intent.spec.kind === kind)?.option ?? null
   const seasons = view.seasons.slice(start, end).map((row) => {
+    const episodeSchedule = episodeScheduleBoard(state, row.seasonId)
     const airing = tvFirstAiring(state.television, row.seasonId)
     return {
+      ...(episodeSchedule ? { episodeSchedule } : {}),
       ...(airing ? { firstAiring: {
         week: airing.week, workId: airing.workId, licenceId: airing.licenceId,
         segments: airing.segments.map(({ segmentId, panel, watched, liked }) => ({ segmentId, panel, watched, liked })),

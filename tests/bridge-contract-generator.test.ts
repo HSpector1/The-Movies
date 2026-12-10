@@ -557,6 +557,7 @@ describe('CF-08 sound union-to-C# generation', () => {
         // P18 Sprint 13 slice B (projection 68): the season commission quote family joins the same envelope.
         ['StudioQuoteTalentRecommendationRequest', ['quoteTalentRecommendation'], ['draft', 'type']],
         ['StudioQuoteTvCommissionRequest', ['quoteTvCommission'], ['draft', 'type']],
+        ['StudioQuoteTvEpisodeScheduleRequest', ['quoteTvEpisodeSchedule'], ['draft', 'type']],
         ['StudioQuoteTvPilotRequest', ['quoteTvPilot'], ['draft', 'type']],
         ['StudioQuoteTvReturnRequest', ['quoteTvReturn'], ['draft', 'type']],
         // P14B.8: the waiver quote family joins the same envelope.
@@ -589,6 +590,9 @@ describe('CF-08 sound union-to-C# generation', () => {
       const submission = response.cases.find(member => member.className === 'StudioTalentSubmissionQuote')!
       expect(submission.discriminatorValues).toEqual(['requestTalentRecommendation', 'dismissTalentSubmission'])
       expect(submission.properties.map(property => property.wireName)).toEqual(expect.arrayContaining(['projectId', 'slot', 'submissionId', 'talentId', 'expectedReplyWeek']))
+      const calendar = response.cases.find(member => member.className === 'StudioTvEpisodeScheduleQuote')!
+      expect(calendar.discriminatorValues).toEqual(['fileTvEpisodeSchedule'])
+      expect(calendar.properties.map(p => p.wireName)).toEqual(expect.arrayContaining(['draft', 'seriesTitle', 'dates']))
       const performer = response.cases.find((member) => member.className === 'StudioTvReturnQuoteSnapshot')!
       expect(performer.discriminatorValues).toEqual(['offerTvReturn'])
       expect(performer.properties.map((property) => property.wireName)).toEqual(expect.arrayContaining(['draft', 'ask', 'optionFee', 'fromWeek', 'throughWeekExclusive', 'expiresWeekExclusive']))
@@ -635,10 +639,10 @@ describe('CF-08 sound union-to-C# generation', () => {
       // Projection 90 includes employee routes and their signed walk quotes.
       const generated = generateCsharpContract({ schema, protocolVersion: 4, projectionVersion: 59 })
       expect(generated).toContain(
-        '// Schema identity: sha256:2f7bef62894772d05bcf5c7e11a7922c851d4a8050771e2e8bb58474da692581',
+        '// Schema identity: sha256:b9ee8b76b3029d00addc4fa0d4a55d397692f1be21ce211dd7cefd54170b5711',
       )
       expect(schemaIdentity(schema)).toBe(
-        'sha256:2f7bef62894772d05bcf5c7e11a7922c851d4a8050771e2e8bb58474da692581',
+        'sha256:b9ee8b76b3029d00addc4fa0d4a55d397692f1be21ce211dd7cefd54170b5711',
       )
       expect(generated).toContain('public sealed partial class StudioQuoteCastingRequest : StudioBridgeQuoteRequest')
       expect(generated).toContain('public StudioCastingDraftPayload draft;')
@@ -828,9 +832,9 @@ describe('CF-08 sound union-to-C# generation', () => {
         // quote's `instrument` and closed the licence `use` enumeration); measured on the FIX-1 tree by a standalone vite-node run
         // of the same pure function over the same fixture schema before this pin was written (F10 and F11 the same body by
         // construction); F12 unchanged.
-        // Projection 94 includes exclusive Star dressing trailers. Both fixtures independently emitted 708,516 bytes.
-        F10_CURRENT_QUOTE_UNIONS: 'b1e907fba0ea150ea434ae73bddb0ff6069fbd132cd7ba9c2bb77c7dabf04eea',
-        F11_CURRENT_COMMAND_UNION: 'b1e907fba0ea150ea434ae73bddb0ff6069fbd132cd7ba9c2bb77c7dabf04eea',
+        // Projection 95 includes television episode schedules. Both fixtures independently emitted 715,047 bytes.
+        F10_CURRENT_QUOTE_UNIONS: '32c079dae507e4580c7c280538e17632c5225636e2111d1deb66301737fde12c',
+        F11_CURRENT_COMMAND_UNION: '32c079dae507e4580c7c280538e17632c5225636e2111d1deb66301737fde12c',
         F12_P05_PRODUCTION_SENTINEL: '78d68a2d7670585946f79ebbfc449c85c8ad98ac381b422a8a9abea66702bde6',
       } as const
       for (const [name, expectedHash] of Object.entries(expected)) {

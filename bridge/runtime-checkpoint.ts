@@ -58,6 +58,7 @@ const R05_NATIVE_FOUNDING_SCHEMA_ID =
 // that window would carry the earlier hash, and this map is keyed on the
 // hash, not the label.
 export const SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS: ReadonlyMap<string, string> = new Map<string, string>([
+  ['sha256:2f7bef62894772d05bcf5c7e11a7922c851d4a8050771e2e8bb58474da692581', 'projection-v94'],
   ['sha256:a96a5735fc40d62f2c44ae826f664c267fb1f5d0749c556573090230bac5650c', 'projection-v93'],
   ['sha256:c1c7eadbc78fee78b38915dda6e3b2c8bc3206da728bb6115b7313456ccea2ed', 'projection-v92'],
   ['sha256:afdce47a4cfe3bc4b6b68803a55926569e8ef681f716e0b382dc13579f15f2c4', 'projection-v91'],
