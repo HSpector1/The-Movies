@@ -85,8 +85,8 @@ test('two paid pictures share the studio and reopen with different leading actor
   await expect(page.getByTestId('dash-week')).toContainText('6304')
   await page.reload({ waitUntil: 'domcontentloaded' })
   await page.getByTestId('recovery-dismiss').press('Enter')
-  await dashboard(page)
   for (const film of films) {
+    await dashboard(page)
     await expect(page.getByTestId('release-' + film.id)).toContainText(film.title)
     await page.getByTestId('chronicle-' + film.id).press('Enter')
     await expect(page.getByTestId('record-participant-' + film.lead)).toContainText(film.leadName)
