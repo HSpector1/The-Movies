@@ -283,7 +283,7 @@ export function multiRoleAlumnus(): MultiRole {
 type FrozenTies = { retired: GameState; later: GameState; hidden: GameState; rehired: GameState;
   personId: string; counterpartId: string; retiredTier: ReturnType<typeof currentTier> }
 let tiesCache: FrozenTies | undefined
-/** Natural work twice, cancellation twice, birthday retirement, real renewal and drift. */
+/** Natural work twice, cancellation twice, birthday retirement, new employment and drift. */
 export function frozenTies(): FrozenTies {
   if (tiesCache === undefined) {
     const f = c2cFixture()
@@ -304,7 +304,12 @@ export function frozenTies(): FrozenTies {
     state = advanceTo(retired, 196)
     state = submitProposal(state, { talentId: f.directorId, issuerStudioId: owner(state), termWeeks: 208, premiumTier: 1.25 })
     state = advanceTo(state, 208)
-    expect(activeContract(state, f.directorId), 'freeze premise: counterpart stays lawfully disclosed').toMatchObject({ endWeekExclusive: 416 })
+    const outcome = state.talentMarket.cases.find(row => row.talentId === f.directorId && row.closedWeek === 208)
+    expect(outcome?.outcome).toBe('declined')
+    // The two cancelled pictures damaged the studio's record. The director's renewal
+    // fell through; after expiry the player can make a new offer through Free Agents.
+    state = applyActions(state, [{ kind: 'signContract', talentId: f.directorId, termWeeks: 208 }])
+    expect(activeContract(state, f.directorId), 'the counterpart signed a new studio contract').toMatchObject({ startWeek: 208, endWeekExclusive: 416 })
     const later = admitted(advanceTo(state, 400))
     expect(later.relationships.filter(row => row.a === f.actorId || row.b === f.actorId)).toEqual(incident)
     expect(currentTier(edge!, 400), 'freeze control MUST cross a real tier boundary').not.toBe(retiredTier)

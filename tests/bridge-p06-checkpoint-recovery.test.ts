@@ -19,6 +19,7 @@ import { buildTalentProvenance } from '../src/core/aging.js'
 import { initialTechnology } from '../src/core/technology.js'
 import { initialPhysicalPlans } from '../src/core/physicalPlans.js'
 import { initialTalentMarket } from '../src/core/talentMarket.js'
+import { assertEmptyLaterCheckpointRoots } from './helpers/legacy-checkpoint-cutover.js'
 import { withResearchFoundation } from '../src/core/researchPeople.js'
 
 // Independent historical authority, not taken from the implementation allowlist:
@@ -70,7 +71,7 @@ function expectPreservedGameplay(beforeJson: string, after: LiveSaveFile): void 
   // below, so the expected object widens that leaf explicitly.
   // Comparing with migrateToV31's own output would not prove preservation.
   const oldIds=new Set(before.state.talent.map(t=>t.id))
-  const {hollywood,technology,physicalPlans,talentMarket,firstTakes,promises,relationships,talentProvenance,careerLifecycle,...afterState}=after.state
+  const {hollywood,technology,physicalPlans,talentMarket,firstTakes,promises,relationships,talentProvenance,careerLifecycle,...afterState}=assertEmptyLaterCheckpointRoots(after.state)
   expect(hollywood).toMatchObject({origin:'migration',originWeek:before.state.market.tick,films:[]})
   expect(technology).toEqual(initialTechnology(before.state.market.tick))
   // P13B-S3: V23 adds the physical-plan root, EMPTY — a migrated save planned nothing.

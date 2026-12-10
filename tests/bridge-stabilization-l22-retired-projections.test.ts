@@ -28,7 +28,8 @@ import { exportSave, makeSaveV14 } from '../src/core/index.js'
 // "Schema identity" header, never derived from the registry under test.
 const PROJECTION_38 = 'sha256:baecd21e5fbfd4f13bd08b7af132d4b05fe24a40f1b38cd19d2782d9e2d0851e' // 06f05cf5
 const LOWEST_REGISTERED = 'sha256:ba9cd199704f66d375585d0bec2128c950618a3ba6a8cf0845a5550fde41659f' // projection-v4-early, 720826bd
-const HIGHEST_REGISTERED = 'sha256:401e3978d88fc8722cdd5f087e92ac7072197ba855203e53c5b08d64535c657a' // outgoing projection 74
+const PROJECTION_74 = 'sha256:401e3978d88fc8722cdd5f087e92ac7072197ba855203e53c5b08d64535c657a' // outgoing projection 74
+const HIGHEST_REGISTERED = 'sha256:7b8f54dd9f99a65b49ba43196ad52e5f349a618bac66f13950a748b55d8a944d' // projection 87, bc8d6526
 const RETIRED_LABELS = Array.from({ length: 13 }, (_, i) => `projection-v${String(32 + i)}`)
 
 const sha256 = (value: string): string => createHash('sha256').update(value, 'utf8').digest('hex')
@@ -97,9 +98,9 @@ describe('L-22: projections 32–44 are retired by name, and the registered rang
     expect(unknown.message).toBe('checkpoint.schemaId: does not match the running TypeScript bridge schema')
   })
 
-  function resolves(schemaId: string, label: string, extreme: (...values: number[]) => number): void {
+  function resolves(schemaId: string, label: string, extreme?: (...values: number[]) => number): void {
     expect(SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS.get(schemaId)).toBe(label)
-    expect(extreme(...[...SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS.values()].map(projectionOf))).toBe(projectionOf(label))
+    if (extreme) expect(extreme(...[...SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS.values()].map(projectionOf))).toBe(projectionOf(label))
     const loaded = loadBridgeRuntimeCheckpoint(syntheticCheckpoint(schemaId, `l22-${label}`), undefined, () => `l22-${label}-fresh`)
     expect(loaded.migratedFromProtocolVersion).toBe(PROTOCOL_VERSION)
     expect(loaded.hydrated.checkpoint).toMatchObject({ schemaId: SCHEMA_ID, sessionId: `l22-${label}-fresh`, stateRevision: 0, journal: [] })
@@ -109,7 +110,11 @@ describe('L-22: projections 32–44 are retired by name, and the registered rang
     resolves(LOWEST_REGISTERED, 'projection-v4-early', Math.min)
   })
 
-  it('the highest registered projection (74) still resolves and takes the governed prior path', () => {
-    resolves(HIGHEST_REGISTERED, 'projection-v74', Math.max)
+  it('the former upper boundary (74) still resolves and takes the governed prior path', () => {
+    resolves(PROJECTION_74, 'projection-v74')
+  })
+
+  it('the highest registered projection (87) resolves and takes the governed prior path', () => {
+    resolves(HIGHEST_REGISTERED, 'projection-v87', Math.max)
   })
 })

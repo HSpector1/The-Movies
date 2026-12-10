@@ -1,8 +1,7 @@
 // UNRUN genuine public48 pre162→current49 paid-report reads; no edited finance/history/body.
 // Bridge-prefixed file is compiled by tsconfig.bridge, not core tsconfig. Default5s/allsetupinside.
 import {describe,it,expect} from 'vitest'
-import {readFileSync} from 'node:fs'
-import {createHash} from 'node:crypto'
+import {originalPreClosure48} from './helpers/p16-original48.js'
 import * as saves from '../src/core/save.js'
 import {requestDiligence,diligenceRefusal} from '../src/core/dueDiligence.js'
 import {conditionRecord,outstandingLoan} from '../src/core/corporateConditionLive.js'
@@ -14,8 +13,7 @@ import {parseWireValue} from '../bridge/schema/runtime.ts'
 import type {IndustryQuery} from '../bridge/schema/industry-schema.ts'
 const TARGET='studio-aca408ec-r03',R01='studio-aca408ec-r01'
 function initial() {
- const path=process.env.P16_JOIN_PREC48_PATH;expect(path).toBeTruthy()
- const bytes=readFileSync(path!);expect(createHash('sha256').update(bytes).digest('hex')).toBe('cd11f369558e09f1d65d8e848374ea028f4c5f666c168b5527e48c098cfdfb19')
+ const bytes=originalPreClosure48()
  const raw=JSON.parse(bytes.toString()),before=JSON.stringify(raw),old=saves.validateSaveP15B(raw)
  expect(old.saveVersion).toBe(48);const state=saves.convertV48ToV49(old).state
  expect(state.market.tick).toBe(162);expect(JSON.stringify(raw)).toBe(before)

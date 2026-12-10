@@ -1,16 +1,12 @@
 // Round 8 draft: original captured48 input and ordinary current49 closure. No fabricated closure facts.
 import { expect, vi } from 'vitest'
-import { readFileSync } from 'node:fs'
-import { createHash } from 'node:crypto'
+import { originalPreClosure48 } from './p16-original48.js'
 import { convertV48ToV49, makeSave, stableStringify, validateSaveP15B } from '../../src/core/save.js'
 import { tick } from '../../src/core/tick.js'
 import { buildEstateHandoff } from '../../src/core/estate.js'
 import * as estateApi from '../../src/core/estate.js'
 export function actualEstatePrior() {
-  const path = process.env.P16_JOIN_PREC48_PATH
-  expect(path, 'original publicSave48 pre-C162 capture binding').toBeTruthy()
-  const bytes = readFileSync(path!)
-  expect(createHash('sha256').update(bytes).digest('hex')).toBe('cd11f369558e09f1d65d8e848374ea028f4c5f666c168b5527e48c098cfdfb19')
+  const bytes = originalPreClosure48()
   const raw = JSON.parse(bytes.toString()), before = stableStringify(raw)
   const predecessor = validateSaveP15B(raw)
   expect(predecessor.saveVersion).toBe(48)

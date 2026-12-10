@@ -2,8 +2,7 @@
 // Exact accepted R04-pre162 capture; R03 unchanged. All setup inside each default5s leaf.
 // No natural campaign, body-splicing, guessed report, mock adapter or timeout override.
 import {describe,it,expect,vi} from 'vitest'
-import {readFileSync} from 'node:fs'
-import {createHash} from 'node:crypto'
+import {originalPreClosure48} from './helpers/p16-original48.js'
 import * as saves from '../src/core/save.js'
 import * as acquisition from '../src/core/acquisition.js'
 import {requestDiligence} from '../src/core/dueDiligence.js'
@@ -33,12 +32,9 @@ import {absorptionQuoteSnapshot} from '../bridge/rights.ts'
 import {promiseHistoryFor,promiseWaiverDraftToEngine} from '../bridge/promises.ts'
 import {promiseRowsForPerson} from '../bridge/trust.ts'
 const TARGET='studio-aca408ec-r03'
-const PIN='cd11f369558e09f1d65d8e848374ea028f4c5f666c168b5527e48c098cfdfb19'
 
 function prepared() {
- const root=process.env.P16_ORIGINAL48_CAPTURE_ROOT;expect(root).toBeTruthy()
- const bytes=readFileSync(root+'/r04-pre162.save48.json')
- expect(createHash('sha256').update(bytes).digest('hex')).toBe(PIN)
+ const bytes=originalPreClosure48()
  const raw=JSON.parse(bytes.toString()),rawBefore=JSON.stringify(raw)
  const old=saves.validateSaveP15B(raw);expect(old.saveVersion).toBe(48)
  const oldBefore=JSON.stringify(old)

@@ -5,7 +5,8 @@ import { AVAILABLE_INTENT_KINDS, INTENT_CONFIRMATION_KINDS } from '../bridge/sch
 import { BRIDGE_SCHEMA } from '../bridge/protocol.ts'
 import { BridgeSession, createBridgeInitialState, intentConfirmation } from '../bridge/session.ts'
 
-const REQUIRED_KINDS = ['cancellationAction', 'cancelFeaturedBooking', 'cancelTvSeason', 'settleTvObligations'] as const
+const REQUIRED_KINDS = ['cancellationAction', 'cancelFeaturedBooking', 'backgroundCallAction', 'cancelTvSeason', 'settleTvObligations',
+  'acceptTvPilot', 'acceptTvReturnCounter', 'waiveTvReturn', 'declineTvRenewal'] as const
 
 describe('intent confirmation (projection 70)', () => {
   it('the contract carries the field as a closed enumeration on every option', () => {
@@ -49,13 +50,11 @@ describe('intent confirmation (projection 70)', () => {
     expect(intents.length).toBeGreaterThan(0)
     for (const intent of intents) {
       expect(INTENT_CONFIRMATION_KINDS).toContain(intent.confirmation)
-      if ((REQUIRED_KINDS as readonly string[]).includes(intent.kind)) expect(intent.confirmation, intent.kind).toBe('required')
-      if (intent.kind === 'physicalPlanAction' && intent.label.startsWith('Cancel plan:')) expect(intent.confirmation).toBe('required')
-      // Sprint 22: the loan shortcut and the release commit are required by their verb (neither exists on the founding world).
-      if (intent.kind === 'takeLoan' || intent.kind === 'commitPictureToRelease') expect(intent.confirmation, intent.kind).toBe('required')
-      // Sprint 27: a listed acceptRightsOffer option is always the one-gesture purchase or grant (the quoted sale is never listed).
-      if (intent.kind === 'acceptRightsOffer') expect(intent.confirmation, intent.kind).toBe('required')
-      else if (intent.kind !== 'physicalPlanAction' && !(REQUIRED_KINDS as readonly string[]).includes(intent.kind)) expect(intent.confirmation, intent.kind).toBe('none')
+      const paidShortcut = ['takeLoan', 'commitPictureToRelease', 'acceptRightsOffer', 'assignConstructionBuilder',
+        'unassignConstructionBuilder', 'purchaseLandParcel'].some(kind => kind === intent.kind)
+      const cancellingPlan = intent.kind === 'physicalPlanAction' && intent.label.startsWith('Cancel plan:')
+      const required = paidShortcut || cancellingPlan || (REQUIRED_KINDS as readonly string[]).includes(intent.kind)
+      expect(intent.confirmation, intent.kind).toBe(required ? 'required' : 'none')
     }
   })
 })

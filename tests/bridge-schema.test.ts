@@ -310,9 +310,10 @@ describe('canonical Unity bridge schema', () => {
       casting: BRIDGE_SCHEMA.$defs.StudioCastingProjection.properties as Record<string, unknown>,
     }
     // Land acquisition is a revision-bound addition to construction, beyond the legacy broad lot snapshot.
-    const { landOffers, ownedLandRects, ...legacyConstruction } = ownership.construction!
+    const { landOffers, ownedLandRects, roadwork, ...legacyConstruction } = ownership.construction!
     expect(landOffers).toBeDefined()
     expect(ownedLandRects).toBeDefined()
+    expect(roadwork).toBeDefined()
     ownership.construction = legacyConstruction
     const fields = Object.values(ownership).flatMap((properties) => Object.keys(properties))
     const legacyFields = Object.keys(StudioLotSnapshotSchema.properties as Record<string, unknown>)
@@ -363,7 +364,7 @@ describe('canonical Unity bridge schema', () => {
 
     const oldProjection = { ...clone(envelope), snapshotVersion: 24 }
     expect(PROJECTION_VERSION).toBe(88)
-    expect(() => parseWireValue(definition, oldProjection)).toThrow(/expected literal 85/)
+    expect(() => parseWireValue(definition, oldProjection)).toThrow(`expected literal ${PROJECTION_VERSION}`)
 
     const missingSection = clone(envelope)
     delete (missingSection.snapshot as Partial<typeof missingSection.snapshot>).releaseResults
@@ -598,7 +599,7 @@ describe('canonical Unity bridge schema', () => {
     expect(checkedInSchema).toBe(canonicalJsonPretty(BRIDGE_SCHEMA))
     expect(generatedCsharp).toContain(`public const string SchemaId = "${SCHEMA_ID}";`)
     expect(generatedCsharp).toContain('public const int ProtocolVersion = 4;')
-    expect(generatedCsharp).toContain('public const int ProjectionVersion = 85;')
+    expect(generatedCsharp).toContain(`public const int ProjectionVersion = ${PROJECTION_VERSION};`)
     expect(generatedCsharp).toContain('public int protocolVersion;')
     expect(generatedCsharp).toContain('public int snapshotVersion;')
     expect(generatedCsharp.match(/public string runtimeInstanceId;/g)).toHaveLength(2)

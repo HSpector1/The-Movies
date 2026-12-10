@@ -155,26 +155,15 @@ type Cast = { writer: string; director: string; craft: string; antagonist: strin
 const MEASURED_MAPPING = { writer: 't-wri-05', craft: 't-cra-09', director: 't-dir-04', antagonist: 't-act-24', support: 't-act-08', bystander: 't-act-20', lead: 't-act-12' } as const
 
 function deriveCast(s: GameState): Cast {
-  const market = hiringMarketIds(s, 0)
-  const byRole = (role: string) => market.filter((id) => s.talent.find((t) => t.id === id)?.role === role)
-  const writer = byRole('writer')[0]
-  const director = byRole('director')[0]
-  const craft = byRole('craft')[0]
-  const actors = byRole('actor')
-  if (writer === undefined || director === undefined || craft === undefined || actors.length < 4) {
-    throw new Error(`route premise failed: seed "${SEED}" week-0 hiring market does not hold a writer, director, craft and 4 actors (1314-P measured exactly this) — got ${JSON.stringify({ writer, director, craft, actors })}`)
+  // Keep this historical cast's identities, terms and signing order. The current contract
+  // directory includes everyone eligible, so the first person listed need not be a fixture actor.
+  const available = new Set(hiringMarketIds(s, 0))
+  for (const [seat, id] of Object.entries(MEASURED_MAPPING)) {
+    const profession = ['writer', 'director', 'craft'].includes(seat) ? seat : 'actor'
+    expect(available.has(id), 'Measured cast member is in the open market: ' + id).toBe(true)
+    expect(s.talent.find(person => person.id === id)?.role).toBe(profession)
   }
-  // Ids are still DERIVED from the week-0 market (never hardcoded as the signing targets below),
-  // but asserted equal to 1315-P2's measured mapping so a market drift on this seed fails loudly
-  // here, as a named route premise, rather than as a confusing mid-signing D-11.14 refusal.
-  const [antagonist, support, bystander, lead] = actors as [string, string, string, string]
-  const cast: Cast = { writer, director, craft, antagonist, support, lead, bystander }
-  const mismatch = (Object.keys(MEASURED_MAPPING) as (keyof typeof MEASURED_MAPPING)[])
-    .find((role) => cast[role] !== MEASURED_MAPPING[role])
-  if (mismatch !== undefined) {
-    throw new Error(`route premise failed: seed "${SEED}" week-0 market mapping drifted from 1315-P2's measured mapping at "${mismatch}" — expected ${JSON.stringify(MEASURED_MAPPING)}, got ${JSON.stringify(cast)}`)
-  }
-  return cast
+  return { ...MEASURED_MAPPING }
 }
 
 /** Clearly labelled SYNTHETIC variant of a REAL edge (withPromiseVariant precedent): only

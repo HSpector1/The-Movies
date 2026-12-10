@@ -1,0 +1,21 @@
+{
+  "source": {
+    "HEAD": "67077b722e3bd477f57a5b03220e63497dc9957a",
+    "sourceTree": "476b387d65a4c427dc0f6120724e946cf22d7969",
+    "files": {
+      "tests/helpers/p15b-live.ts": "921a8e1e69f07dfc3e9d6bcaeef63e0493772adac6f3c3b3deebaa1cb0e8a060",
+      "tests/p14d1-rival-shelving-fixtures.ts": "d356f28bda30816a27457ef54627ea8b38953b542fc8872c93e6d25dc339c0fe",
+      "src/core/save.ts": "c7fbe216d86a1cf2acf971dd50d999c5797b431f24d4169b7ce7fcb3746706f7",
+      "src/core/studioClosure.ts": "f9385a431108150bb28362608992107c0b5e9468a2b144409554cfea0ad91f82"
+    }
+  },
+  "scope": "R04 finance and condition were prepared for a transaction test. The archive retains the exact public Save48 bytes before the week 163 closure.",
+  "file": {
+    "name": "r04-pre162.save48.json",
+    "sha256": "cd11f369558e09f1d65d8e848374ea028f4c5f666c168b5527e48c098cfdfb19",
+    "bytes": 1124940,
+    "week": 162,
+    "compressedFile": "r04-pre162.save48.json.gz",
+    "compressedSha256": "224b6e9f09f72ed0617bf0a514380485b19b2b5c29f913e52f7b7bcbe6bed484"
+  }
+}

@@ -35,7 +35,7 @@ function project(state: GameState) {
 it('seats the real published candidate, spends the quoted budget, preserves the credited grade and rejects fabricated output', () => {
   let state = assignedFromLaboratory(ready)
   const available = laboratoryActionSpecs(ready).find(spec => spec.action.kind === 'recruitScientist')
-  expect(available?.detail).toMatch(/Lighting control \d+\/99 · Synchronized sound \d+\/99 · Work ethic \d+\/99/)
+  expect(available?.detail).toMatch(/Lighting control \d+\/99 · Programmable lighting cues \d+\/99 · Synchronized sound \d+\/99 · Work ethic \d+\/99/)
   const initial = project(state)
   const person = state.talent.find(p => p.id === scientistId)!
   const grade = scientistResearchRating(person, initial.technologyId, 'actual')
