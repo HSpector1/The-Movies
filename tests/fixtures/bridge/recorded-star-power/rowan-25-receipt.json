@@ -1,0 +1,307 @@
+{
+  "origin": {
+    "week": 6295,
+    "saveSha256": "e5ab432930b7add6f7c2de11bb5d18eedd80adc0b819b82138af52b48043c9bd"
+  },
+  "ask": {
+    "talentId": "authored-crossover-wrestling-0000",
+    "annualSalary": 1726050,
+    "signingBonus": 310689,
+    "termWeeks": 208,
+    "startWeek": 6295,
+    "endWeekExclusive": 6503
+  },
+  "id": "authored-crossover-wrestling-0000",
+  "week": 6523,
+  "peak": {
+    "value": 100,
+    "observation": {
+      "filmId": "prod-6295",
+      "filmTitle": "The Iron Insurgent",
+      "week": 6303,
+      "before": 100,
+      "after": 100,
+      "timing": "at"
+    },
+    "hasReleaseRatings": true
+  },
+  "current": 100,
+  "decisions": [
+    {
+      "week": 6303,
+      "film": "The Iron Insurgent",
+      "filmId": "prod-6295",
+      "starPowerBefore": 100,
+      "starPowerAfter": 100,
+      "cost": {
+        "negative": 4577683,
+        "marketing": 0
+      }
+    },
+    {
+      "week": 6312,
+      "film": "The Last Wilderness",
+      "filmId": "prod-6304",
+      "starPowerBefore": 100,
+      "starPowerAfter": 100,
+      "cost": {
+        "negative": 4330758,
+        "marketing": 0
+      }
+    },
+    {
+      "week": 6321,
+      "film": "Dust and Undertow",
+      "filmId": "prod-6313",
+      "starPowerBefore": 100,
+      "starPowerAfter": 100,
+      "cost": {
+        "negative": 4599352,
+        "marketing": 0
+      }
+    },
+    {
+      "week": 6330,
+      "film": "The Restless Automaton",
+      "filmId": "prod-6322",
+      "starPowerBefore": 100,
+      "starPowerAfter": 100,
+      "cost": {
+        "negative": 6463928,
+        "marketing": 0
+      }
+    },
+    {
+      "week": 6339,
+      "film": "Empire of Locomotive",
+      "filmId": "prod-6331",
+      "starPowerBefore": 100,
+      "starPowerAfter": 100,
+      "cost": {
+        "negative": 5119806,
+        "marketing": 0
+      }
+    },
+    {
+      "week": 6348,
+      "film": "Shadow of the Debt",
+      "filmId": "prod-6340",
+      "starPowerBefore": 100,
+      "starPowerAfter": 100,
+      "cost": {
+        "negative": 5229024,
+        "marketing": 0
+      }
+    },
+    {
+      "week": 6357,
+      "film": "The Iron Debt",
+      "filmId": "prod-6349",
+      "starPowerBefore": 100,
+      "starPowerAfter": 100,
+      "cost": {
+        "negative": 4346717,
+        "marketing": 0
+      }
+    },
+    {
+      "week": 6366,
+      "film": "The Vanished Regiment",
+      "filmId": "prod-6358",
+      "starPowerBefore": 100,
+      "starPowerAfter": 100,
+      "cost": {
+        "negative": 3125282,
+        "marketing": 0
+      }
+    },
+    {
+      "week": 6375,
+      "film": "The Broken Ballroom",
+      "filmId": "prod-6367",
+      "starPowerBefore": 100,
+      "starPowerAfter": 100,
+      "cost": {
+        "negative": 3850629,
+        "marketing": 0
+      }
+    },
+    {
+      "week": 6384,
+      "film": "Return to Tribunal",
+      "filmId": "prod-6376",
+      "starPowerBefore": 100,
+      "starPowerAfter": 100,
+      "cost": {
+        "negative": 5308746,
+        "marketing": 0
+      }
+    },
+    {
+      "week": 6393,
+      "film": "Legend of the Serpent",
+      "filmId": "prod-6385",
+      "starPowerBefore": 100,
+      "starPowerAfter": 100,
+      "cost": {
+        "negative": 3218126,
+        "marketing": 0
+      }
+    },
+    {
+      "week": 6402,
+      "film": "The Sudden Frontier",
+      "filmId": "prod-6394",
+      "starPowerBefore": 100,
+      "starPowerAfter": 100,
+      "cost": {
+        "negative": 3238047,
+        "marketing": 0
+      }
+    },
+    {
+      "week": 6411,
+      "film": "The Endless Wilderness",
+      "filmId": "prod-6403",
+      "starPowerBefore": 100,
+      "starPowerAfter": 100,
+      "cost": {
+        "negative": 5369388,
+        "marketing": 0
+      }
+    },
+    {
+      "week": 6420,
+      "film": "Portrait of a Migration",
+      "filmId": "prod-6412",
+      "starPowerBefore": 100,
+      "starPowerAfter": 100,
+      "cost": {
+        "negative": 4422892,
+        "marketing": 0
+      }
+    },
+    {
+      "week": 6429,
+      "film": "Return to Provocation",
+      "filmId": "prod-6421",
+      "starPowerBefore": 100,
+      "starPowerAfter": 100,
+      "cost": {
+        "negative": 6815402,
+        "marketing": 0
+      }
+    },
+    {
+      "week": 6441,
+      "film": "The Wandering Cartel",
+      "filmId": "prod-6430",
+      "starPowerBefore": 100,
+      "starPowerAfter": 100,
+      "cost": {
+        "negative": 5856131,
+        "marketing": 0
+      }
+    },
+    {
+      "week": 6450,
+      "film": "Storm over Reckoning",
+      "filmId": "prod-6442",
+      "starPowerBefore": 100,
+      "starPowerAfter": 100,
+      "cost": {
+        "negative": 4280408,
+        "marketing": 0
+      }
+    },
+    {
+      "week": 6459,
+      "film": "The Painted Undertow",
+      "filmId": "prod-6451",
+      "starPowerBefore": 100,
+      "starPowerAfter": 100,
+      "cost": {
+        "negative": 3296915,
+        "marketing": 0
+      }
+    },
+    {
+      "week": 6468,
+      "film": "Shadow of the Sanctuary",
+      "filmId": "prod-6460",
+      "starPowerBefore": 100,
+      "starPowerAfter": 100,
+      "cost": {
+        "negative": 5294210,
+        "marketing": 0
+      }
+    },
+    {
+      "week": 6477,
+      "film": "The Vanished Verdict",
+      "filmId": "prod-6469",
+      "starPowerBefore": 100,
+      "starPowerAfter": 100,
+      "cost": {
+        "negative": 4916331,
+        "marketing": 0
+      }
+    },
+    {
+      "week": 6486,
+      "film": "A Study in Frontier",
+      "filmId": "prod-6478",
+      "starPowerBefore": 100,
+      "starPowerAfter": 100,
+      "cost": {
+        "negative": 3973071,
+        "marketing": 0
+      }
+    },
+    {
+      "week": 6495,
+      "film": "Return to Smuggler",
+      "filmId": "prod-6487",
+      "starPowerBefore": 100,
+      "starPowerAfter": 100,
+      "cost": {
+        "negative": 4669216,
+        "marketing": 0
+      }
+    },
+    {
+      "week": 6504,
+      "film": "Fires of Watchtower",
+      "filmId": "prod-6496",
+      "starPowerBefore": 100,
+      "starPowerAfter": 100,
+      "cost": {
+        "negative": 4660050,
+        "marketing": 0
+      }
+    },
+    {
+      "week": 6513,
+      "film": "The Wayward Sanctuary",
+      "filmId": "prod-6505",
+      "starPowerBefore": 100,
+      "starPowerAfter": 100,
+      "cost": {
+        "negative": 3444897,
+        "marketing": 0
+      }
+    },
+    {
+      "week": 6522,
+      "film": "House of Alchemist",
+      "filmId": "prod-6514",
+      "starPowerBefore": 100,
+      "starPowerAfter": 100,
+      "cost": {
+        "negative": 5289122,
+        "marketing": 0
+      }
+    }
+  ],
+  "saveSha256": "c57dee3ca597fc256e1df2c2cb2ee0cad7872f02d36b581154efeca215c308aa"
+}

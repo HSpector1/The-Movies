@@ -4,6 +4,8 @@ import { describe, expect, it, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import * as saves from '../src/core/save.js'
+import { stripP18Roots } from '../src/core/tvSave.js'
+import { stripP17Roots } from '../src/core/continuationSave.js'
 import { tick } from '../src/core/tick.js'
 import { applyActions } from '../src/core/actions.js'
 import { conditionRecord, outstandingLoan } from '../src/core/corporateConditionLive.js'
@@ -12,6 +14,13 @@ import { spendableCash, postPurchaseReserve } from '../src/core/rightsFinance.js
 import type { GameState } from '../src/core/types.js'
 const R04='studio-aca408ec-r04',FILM='studio-aca408ec-r04:film:0',BID=13_000_000
 let cached:{beforeD:GameState;final:GameState;closureId:string;txId:string}|undefined
+// Exercise the historical estate reader on its own state's shape. The live reader still
+// receives the complete campaign, including authority added by later weeks and eras.
+function estateReaderInputs(state: GameState) {
+ const live = {saveVersion: saves.LIVE_SAVE_VERSION, seed: state.seed, state, broadcastCache: state.broadcastItems}
+ const historical = {...live, saveVersion: saves.P16_SAVE_VERSION, state: stripP17Roots(stripP18Roots(state))}
+ return {live, historical}
+}
 function admitted(state:GameState) {
  const before=JSON.stringify(state),saved=saves.makeSave(state)
  expect(saved.saveVersion).toBe(saves.LIVE_SAVE_VERSION)
@@ -45,6 +54,9 @@ function route() {
   const beforeTick=JSON.stringify(beforeD),final=tick(beforeD);admitted(final)
   expect(JSON.stringify(beforeD)).toBe(beforeTick);expect(JSON.stringify(raw)).toBe(original)
   expect(final.market.tick).toBe(176)
+  const {live, historical} = estateReaderInputs(final)
+  expect(saves.validateSaveV49(historical)).toBe(historical)
+  expect(saves.loadSave(live)).toBe(live)
   const txs=final.rights.transactions.filter(t=>t.estateId===estate.estateId&&t.kind==='estateSale')
   expect(txs).toHaveLength(1);expect(txs[0]).toMatchObject({week:176,amount:BID,payerId:player,payeeId:null})
   const receipts=final.studioClosure.estateEvents.filter(e=>e.closureId===closure.closureId&&String(e.kind)==='saleReceipt')
@@ -56,23 +68,38 @@ function route() {
  }
  return structuredClone(cached)
 }
-function rejectPure(label:string,state:GameState) {
- const bytes=JSON.stringify(state),envelope={saveVersion:saves.P16_SAVE_VERSION,seed:state.seed,state,broadcastCache:state.broadcastItems}
- const observe=(run:()=>unknown):string=>{
-  let caught:unknown
-  try {run()} catch(error) {caught=error}
-  expect(caught,label+' must actually refuse after admitted positiveD baseline').toBeInstanceOf(Error)
-  const message=(caught as Error).message
-  expect(message.trim().length,label+' refusal message').toBeGreaterThan(0)
-  return message
+const proceedsMismatch = /estateSaleProceeds period \d+ does not match its actual intake receipts/
+const refusalByCorruption = {
+ 'missing-saleReceipt': proceedsMismatch,
+ 'duplicate-saleReceipt': /estate event estate-event-\d+ is out of append order/,
+ 'amount-saleReceipt': proceedsMismatch,
+ 'foreign-saleReceipt': /sale intake differs from actual estate transaction/,
+ 'extra-estateSaleProceeds': proceedsMismatch,
+ 'extra-buyer-rights-debit': /rightsConsideration -13000001 does not reconcile with its rights transactions \(-13000000\)/,
+}
+function rejectPure(label: keyof typeof refusalByCorruption, state: GameState) {
+ const {historical, live} = estateReaderInputs(state)
+ function refusal(entry: string, run: () => unknown): string {
+  const liveBefore = JSON.stringify(live), historicalBefore = JSON.stringify(historical)
+  try {
+   run()
+  } catch (error) {
+   expect(error, label + ' through ' + entry).toBeInstanceOf(Error)
+   const message = (error as Error).message
+   expect(message, label + ' through ' + entry).toMatch(refusalByCorruption[label])
+   return message
+  } finally {
+   expect(JSON.stringify(live)).toBe(liveBefore)
+   expect(JSON.stringify(historical)).toBe(historicalBefore)
+  }
+  throw new Error(entry + ' admitted ' + label)
  }
- try {
-  const strict49=observe(()=>saves.validateSaveV49(envelope))
-  const writer=observe(()=>saves.makeSave(state))
-  // Same full-reader category through its direct and writer entry, with measured first cause retained.
-  expect(writer,label+' writer/direct refusal identity').toBe(strict49)
-  console.info(JSON.stringify({proof:'p16-D-hostile-first-refusal',label,strict49,writer}))
- } finally {expect(JSON.stringify(state)).toBe(bytes)}
+ const strict49 = refusal('Save49 estate reader', () => saves.validateSaveV49(historical))
+ const reader = refusal('live reader', () => saves.loadSave(live))
+ const writer = refusal('live writer', () => saves.makeSave(state))
+ expect(reader).toBe(strict49)
+ expect(writer).toBe(strict49)
+ console.info(JSON.stringify({proof: 'p16-D-hostile-first-refusal', label, strict49, reader, writer}))
 }
 describe('P16 joinedD strict-save corruption and actual publication rollback',()=>{
  it('refuses missing duplicate amount and foreign saleReceipt without mutating the admitted source',()=>{
@@ -98,7 +125,7 @@ describe('P16 joinedD strict-save corruption and actual publication rollback',()
   debit.ledger.push({...actual,amount:-1});debit.studio.cash-=1;rejectPure('extra-buyer-rights-debit',debit)
   expect(JSON.stringify(final)).toBe(before)
  })
- it('a real strict49 D publication refusal cannot publish partial sale cash claims or archival',()=>{
+ it('a live D publication refusal cannot publish partial sale cash claims or archival',()=>{
   const {beforeD,final,closureId,txId}=route();admitted(beforeD);admitted(final)
   const before=JSON.stringify(beforeD),real=saves.validateSaveP18,marker='P16_REAL_D_PUBLICATION_REFUSAL' // P18: the live publication reader
   const spy=vi.spyOn(saves,'validateSaveP18').mockImplementation(envelope=>{

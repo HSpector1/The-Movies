@@ -610,7 +610,8 @@ describe('World-First Lot-Native Casting Review Intervention V1 — App/Lot inte
     expect(screen.queryByTestId('studio-lot-screen')).not.toBeInTheDocument()
     expect(lot).not.toBeInTheDocument()
     expect(canvas).not.toBeInTheDocument()
-    expect(view.destroyed).toBe(true)
+    // Assembly's DOM can commit before the lot renderer's passive effect cleans up.
+    await waitFor(() => expect(view.destroyed).toBe(true))
     expect(activeSessionBytes()).toBe(exportSaveJson(direct.next))
 
     fireEvent.click(screen.getByTestId('assembly-back-dashboard'))

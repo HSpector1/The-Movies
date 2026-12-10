@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { expect, it } from 'vitest'
@@ -56,4 +57,23 @@ it('separates a later high from a Star’s first crossing and preserves an alum�
   const retired = profiles.find(person => person.talentId === 'authored-0000')!
   expect(retired.career.creditsWithoutEvents).toBe(3)
   expect(retired.recordedStarPowerPeak).toEqual({ current: 25, value: 25, hasReleaseRatings: false, observation: null })
+})
+
+it('keeps Rowan’s first dated high after 25 paid films push its source outside the latest 24 credit rows', () => {
+  const file = new URL('./fixtures/bridge/recorded-star-power/rowan-25.save.json.gz', import.meta.url)
+  const save = gunzipSync(readFileSync(file)).toString('utf8')
+  expect(createHash('sha256').update(save).digest('hex')).toBe('c57dee3ca597fc256e1df2c2cb2ee0cad7872f02d36b581154efeca215c308aa')
+  const state = migrateToLive(importSave(save)).state
+  const talentId = 'authored-crossover-wrestling-0000'
+  expect(state.market.tick).toBe(6523)
+  expect(state.careerEvents.filter(event => event.talentId === talentId)).toHaveLength(25)
+  const rowan = recordedProfiles(state).find(person => person.talentId === talentId)!
+  expect(rowan.name).toBe('Rowan Vail')
+  expect(rowan.career.rows).toHaveLength(24)
+  expect(rowan.career.rows[0]).toMatchObject({ filmId: 'prod-6514', filmTitle: 'House of Alchemist', releaseWeek: 6522 })
+  expect(rowan.career.rows.at(-1)).toMatchObject({ filmId: 'prod-6304', filmTitle: 'The Last Wilderness', releaseWeek: 6312 })
+  expect(rowan.career.rows.some(row => row.filmId === 'prod-6295')).toBe(false)
+  expect(rowan.recordedStarPowerPeak).toEqual({ current: 100, value: 100, hasReleaseRatings: true,
+    observation: { filmId: 'prod-6295', filmTitle: 'The Iron Insurgent', week: 6303, timing: 'at', before: 100, after: 100 } })
+  expect(rowan.starRecognition).toEqual({ title: 'Star', firstBreakthrough: null })
 })
