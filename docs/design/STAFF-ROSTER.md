@@ -50,6 +50,10 @@ Comic timing and emotional range describe individual acting skills. The Comedy a
 
 In this campaign Alma Vasquez is the stronger drama prospect (67), while Gloria Merrick leads in comedy (69). Both are 18. Gloria asks $90 less per week and has a higher estimated ceiling. Alma has the higher current job rating and work ethic.
 
+### Keeping selected people on one screen
+
+Tick a person, change the search and tick another person. Choose **Compare selected** to keep both in view. On Mac, the heading shows how many people you selected. The two skill selectors and table headers still work, and the saved search returns when you choose **Back to filtered list**. In the 2043 class, Myrna Sunderland asked $861 a week plus an $8,055 bonus. Vivien Marchetti asked $1,157 a week plus a $10,831 bonus. Both 52-week offers fit on the same screen. My Studio uses the same controls for current pay, progress and upcoming work. [Free agents](staff-selected-arrivals-mac.png) · [Current employees](staff-selected-shifts-mac.png)
+
 ## Reading someone’s earliest career record
 
 In **My Studio**, open the employee’s profile. In **Free Agents**, choose **Review terms** to read the candidate’s background alongside their contract. Barbara Salazar revised dialogue at rehearsals before bringing an original screenplay to the studio. Her opening register lists her as a writer, age 30 in the first week of 1920. A year later, Victor Thorne entered the same studio’s market as an 18-year-old background performer with experience making a live audience laugh. His starting Star Power was 1. [Barbara’s employee profile](career-register-writer-chrome.png) · [Victor’s free-agent terms](career-register-prospect-chrome.png)
