@@ -31,6 +31,18 @@ it('quotes an exact employee and stage, reserves and refunds once, and preserves
   const employee = session.snapshot().snapshot.talent.talent.roster.rows.find(row => row.talentId === draft.talentId)!
   expect(employee.currentWork).toContain(stage.name)
   expect(employee.currentWork).toContain('Returns week ' + initial.quote.throughWeekExclusive)
+  const contractActions = () => session.snapshot().snapshot.talent.talent.profiles
+    .find(row => row.talentId === draft.talentId)!.employment.contract!.actions
+  expect(contractActions().releaseAvailable).toBe(false)
+  const releaseReason = contractActions().releaseReason
+  expect(releaseReason).toContain('Comic timing')
+  expect(releaseReason).toContain(stage.name)
+  expect(releaseReason).toContain('week ' + initial.quote.throughWeekExclusive)
+  const release = session.quote({ ...envelope('release-during-training'), type: 'quoteContract',
+    draft: { verb: 'release', talentId: draft.talentId, termWeeks: null } })
+  if (!release.accepted || release.quote.kind !== 'releaseTalent') throw new Error('Expected a release review')
+  expect(release.quote).toMatchObject({ ok: false, refusalReason: releaseReason, refusalRemedy: expect.stringContaining('Cancel') })
+  expect(submit(release.quote.intentId, 'refused-release').accepted).toBe(false)
   const courseId = board().courses[0]!.courseId
   session = new BridgeSession(tick(tick(session.gameState)), 'training-week-two')
   const before = session.exportSaveJson()
@@ -47,10 +59,12 @@ it('quotes an exact employee and stage, reserves and refunds once, and preserves
   session = BridgeSession.fromSaveJson(session.exportSaveJson(), 'cancelled-course-return')
   expect(board().courses[0]).toMatchObject({status:'cancelled', refundPaid:2000, scoutedBefore:null})
   expect(board().facilities.find(s => s.facilityId === stage.facilityId)?.freeSlots).toBe(stage.freeSlots)
+  expect(contractActions().releaseAvailable).toBe(true)
   session = BridgeSession.fromSaveJson(before, 'finish-training')
   session = new BridgeSession(tick(tick(session.gameState)), 'course-completed')
   expect(board().courses[0]).toMatchObject({status:'completed', workedWeeks:4, scoutedBefore:expect.any(Number), ovrAfter:expect.any(Number)})
   expect(board().courses[0]).not.toHaveProperty('craftGain')
+  expect(contractActions().releaseAvailable).toBe(true)
   expect(board().actors.find(a => a.talentId === draft.talentId)?.focusOptions).toHaveLength(6)
   expect(parseWireValue(BRIDGE_SCHEMA.$defs.StudioActorTrainingBoard, board())).toEqual(board())
 })

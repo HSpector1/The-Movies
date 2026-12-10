@@ -340,6 +340,7 @@ button.danger {
 }
 
 /* ── Form controls ──────────────────────────────────────────────────────── */
+.staff-controls input[type='search'],
 input[type='text'],
 input[type='number'],
 select {
@@ -2209,6 +2210,7 @@ th.num {
 .staff-freelancers > p { margin: .6em 0; }
 .staff-market { max-width: 1500px; }
 .staff-controls input[type=number] { width: 5.2em; }
+.staff-controls input[type=search] { width: min(31ch, 100%); max-width: 100%; }
 .scouting-controls { border-top: 1px solid var(--border); padding-top: 10px; }
 .staff-origin { display: block; color: var(--text-dim); font-size: 11px; font-weight: 450; }
 .staff-table .audition-invite { min-width: 10em; max-width: 17em; white-space: normal; }

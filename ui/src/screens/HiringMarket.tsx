@@ -252,7 +252,7 @@ export function HiringMarket({
         <div className="spread">
           <h2 ref={contractHeadingRef} tabIndex={-1} data-testid="hiring-contract-heading">
             Free agents <span className="staff-count" data-testid="hiring-count">
-              {outreach ? `${contractCards.length} of ${candidates.size} crossover performers` : directory.job === 'all' && !directory.maxAge && !directory.minStar && !arrivalFilter && !(inbox && submittedOnly) ? market.length : `${contractCards.length} of ${market.length}`}
+              {outreach ? `${contractCards.length} of ${candidates.size} crossover performers` : directory.job === 'all' && !directory.searching && !directory.maxAge && !directory.minStar && !arrivalFilter && !(inbox && submittedOnly) ? market.length : `${contractCards.length} of ${market.length}`}
             </span>
           </h2>
           {onSubmission && <button type="button" aria-expanded={submissionsOpen} onClick={() => {

@@ -17,6 +17,8 @@
 // mutation-grade test hub-integrity.test.tsx).
 
 import { useMemo, useState } from 'react'
+import { ActorTrainingHistory } from '../components/ActorTrainingHistory.tsx'
+import { actorTrainingCourses } from '../engine/actorTraining.ts'
 import type {
   GameState,
   Discipline,
@@ -405,6 +407,7 @@ function ProfileView({
 
       {/* RULING B: career identity (credited) vs capability. */}
       <CareerIdentityPanel profile={profile} />
+      <ActorTrainingHistory courses={actorTrainingCourses(state).filter(course => course.talentId === profile.id)} />
 
       {/* Perceived genre experience for the primary discipline (all four available). */}
       <GenreExperiencePanel profile={profile} />

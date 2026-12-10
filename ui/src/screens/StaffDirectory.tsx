@@ -106,8 +106,8 @@ export function useStaffDirectory(kind: 'roster' | 'market', initialJob: JobFilt
   const [ascending, setAscending] = useState(kind === 'roster')
   const listId = kind === 'roster' ? 'roster' : 'hiring'
 
+  const names = search.toLowerCase().split(',').map(name => name.trim()).filter(Boolean)
   function list(cards: EmploymentCard[], listKind: ListKind = kind) {
-    const names = search.toLowerCase().split(',').map(name => name.trim()).filter(Boolean)
     const filtered = cards.filter(({ profile }) =>
       (!names.length || names.some(name => profile.name.toLowerCase().includes(name))) &&
       (job === 'all' || staffJobTitle(profile) === job) && (!maxAge || Math.floor(profile.age) <= Number(maxAge)) &&
@@ -170,7 +170,7 @@ export function useStaffDirectory(kind: 'roster' | 'market', initialJob: JobFilt
     setMaxAge('')
     setMinStar('')
   }
-  return { job, maxAge, minStar, controls, list, sort, ascending, orderBy, resetFilters }
+  return { job, maxAge, minStar, searching: names.length > 0, controls, list, sort, ascending, orderBy, resetFilters }
 }
 
 export function StaffDuties({ card }: { card: EmploymentCard }) {

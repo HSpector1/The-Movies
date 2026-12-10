@@ -21,6 +21,7 @@
 // (`ok:false`) carrying the engine's reason in player words; only a legal preview mints
 // the ONE digest-bound commit intent, and the commit re-asks the same authorities.
 import { reservedTvReturnActors, tvSeasonEngaging } from '../src/core/tvReaders.ts'
+import { activeTrainingAssignment } from '../src/core/actorTraining.ts'
 import {
   activeContract,
   activeScriptWriterAssignments,
@@ -176,6 +177,14 @@ export function releaseRefusal(state: GameState, talent: Talent, contract: Contr
       code: 'foundingDraft',
       reason: `${talent.name} was signed in the founding draft, which is still open.`,
       remedy: 'Found the studio first; release opens once the founding draft closes.',
+    }
+  }
+  const training = activeTrainingAssignment(state, talent.id)
+  if (training) {
+    return {
+      code: 'seatedOnActiveProduction',
+      reason: `${talent.name} is booked for ${training.label} until week ${training.expectedReturnWeek}.`,
+      remedy: 'Cancel the course in My Studio or wait for training to finish before releasing this actor.',
     }
   }
   const seated = seatingProduction(state, talent.id)
