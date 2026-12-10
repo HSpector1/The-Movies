@@ -1291,6 +1291,7 @@ export type PlacedFacility = {
 
 /** Where an engagement on a facility comes from. One per persisted holder. */
 export type FacilityEngagementKind =
+  | 'starTrailer'
   | 'actorTraining'
   | 'installation'
   | 'research'
@@ -2126,6 +2127,7 @@ export type TalentMarketCase = {
  * it never copies a contract. A material-term change mints a new digest, which
  * invalidates the prior version. */
 export type TalentMarketProposal = {
+  trailerPlacementId?: number
   talentId: string
   issuerStudioId: string
   termWeeks: number
@@ -2167,6 +2169,7 @@ export type TalentMarketReceiptKind =
 
 /** Reasons are ORDERING ONLY (companion §2.1.5): never an amount, never a formula. */
 export type TalentMarketReceipt = {
+  trailerPlacementId?: number
   eventId: string
   kind: TalentMarketReceiptKind
   week: number
@@ -2971,7 +2974,7 @@ export type GameStateP17 = GameStateV49 & P17StepRoots
 export type GameStateV50 = GameStateP17
 // P18 (Save51; tvSave.ts): the `television` root is absent until the first commission and never empties (no row is
 // deleted), so absence is the one encoding of "no season" and a Save50 world migrates by version alone.
-export type P18StepRoots = { staffPositions?: import('./staffCommutes.js').StaffPosition[]; namedParts?: import('./namedParts.js').ScriptNamedPart[]; actorTraining?: import('./actorTraining.js').ActorTrainingCourse[]; lotRoadwork?: import('./lotRouteGrid.js').LotRoadwork[]; talentSubmissions?: import('./talentSubmissions.js').TalentSubmissions; castingOutreach?: import('./castingOutreach.js').OutreachContact[]; television?: import('./tvTypes.js').TelevisionRoot; backgroundCalls?: import('./backgroundCalls.js').BackgroundCall[] }
+export type P18StepRoots = { starTrailerAwards?: import('./starTrailers.js').StarTrailerAward[]; staffPositions?: import('./staffCommutes.js').StaffPosition[]; namedParts?: import('./namedParts.js').ScriptNamedPart[]; actorTraining?: import('./actorTraining.js').ActorTrainingCourse[]; lotRoadwork?: import('./lotRouteGrid.js').LotRoadwork[]; talentSubmissions?: import('./talentSubmissions.js').TalentSubmissions; castingOutreach?: import('./castingOutreach.js').OutreachContact[]; television?: import('./tvTypes.js').TelevisionRoot; backgroundCalls?: import('./backgroundCalls.js').BackgroundCall[] }
 export type GameStateP18 = GameStateP17 & P18StepRoots
 export type GameStateV51 = GameStateP18
 

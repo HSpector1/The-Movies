@@ -1,3 +1,5 @@
+import { signedStarTrailer, starTrailerBoard, TRAILER_PREFERENCE } from '../src/core/starTrailers.js'
+import { TUNING } from '../src/core/tuning.js'
 import { tvAudienceRecognition } from '../src/core/tvAiring.js'
 // P10A W0 — the player-safe PEOPLE projection (projection 18).
 //
@@ -29,7 +31,7 @@ import { employeeDevelopment, EMPLOYEE_DEVELOPMENT_WEEKS } from '../src/core/emp
 import { submissionRosterSnapshot } from './talent-submissions.ts'
 import { outreachRosterSnapshot } from './casting-outreach.ts'
 import { namedPartCredits, type NamedPartCredit } from '../src/core/namedParts.js'
-import { recentStudioStarBreakthroughs, starRecognition, type StarRecognition } from '../src/core/starRecognition.js'
+import { recentStudioStarBreakthroughs, starRecognition, starTitle, type StarRecognition } from '../src/core/starRecognition.js'
 import { trainingRosterSnapshot } from './actor-training.ts'
 import type { BridgeActorTrainingBoard, BridgeCastingOutreachBoard, BridgeEmployeeDevelopmentSnapshot } from './schema/bridge-schema.ts'
 import { staffJobTitle } from '../src/core/staffJobs.ts'
@@ -53,7 +55,7 @@ import { DISCIPLINE_ORDER, PERSON_DISCIPLINE_ORDER, ROLE_TO_DISCIPLINE } from '.
 import { guaranteedComp, activeContract, busyTalentIds, renewalWindowOpen } from '../src/core/employment.ts'
 import {
   caseDisclosure, caseForTalent, caseOpenForTalent, currentProposals, latestCaseIsExtension,
-  publicPreferredOpportunity, publicPreferredTerm, publicPriorityOrder, submitProposal, UNKNOWN,
+  marketEligibility, publicPreferredOpportunity, publicPreferredTerm, publicPriorityOrder, submitProposal, UNKNOWN,
 } from '../src/core/talentMarket.ts'
 import type { Disclosed, MarketCaseView } from '../src/core/talentMarket.ts'
 import { extensionTerminalReceipt, retirementExtensionFields } from './retirement-extension.ts'
@@ -247,6 +249,7 @@ export type BridgePersonProfileSnapshot = {
   /** Only bound promises issued by the player studio, newest first. */
   promises: BridgeMarketPromiseHistoryRow[]
   /** P14A.1: the contested-expiry case block, present only while the engine holds a case. */
+  signedStarTrailer?: NonNullable<ReturnType<typeof signedStarTrailer>>
   marketCase: BridgeMarketCaseSnapshot | null
   /** P14A.3: the world route facts — the open-case status line, the reference that
    * opens that exact case, and whether this person is reached on the player's own lot
@@ -547,6 +550,7 @@ function buildProfile(
   const viewerStudioId = state.hollywood?.playerStudioId ?? ''
   const marketCase = marketCaseProjection(state, talent.id, viewerStudioId, input.week)
   const attention = decideAttention(employment, work, presence, input.week, lifecycle, marketCase)
+  const privateTrailer = viewerStudioId === state.hollywood?.playerStudioId ? signedStarTrailer(state, talent.id) : null
   return {
     lifecycle,
     professionCareer: personCareer(state, talent),
@@ -594,6 +598,7 @@ function buildProfile(
     collaborators: relationshipBlockFor(state, talent.id, viewerStudioId, input.week),
     promises: promiseRowsForPerson(state, talent.id, viewerStudioId, input.week),
     marketCase,
+    ...(privateTrailer ? { signedStarTrailer: privateTrailer } : {}),
     // The world route reuses the presence answer this profile already holds, so the
     // player-only Presence Projection is built ONCE per projection, not once per person.
     worldRoute: personWorldRoute(state, talent.id, input.presence !== null),
@@ -1083,6 +1088,11 @@ export function marketAttentionRows(
  * industry, and every state a migration lifted — the V27→V28 lift never fabricates a
  * case, so a converted save reads null here until discovery runs).
  */
+function ownTrailerForProposal(state: GameState, issuer: string, talentId: string) {
+  const placementId = currentProposals(state, talentId).find(row => row.issuerStudioId === issuer)?.trailerPlacementId
+  return placementId === undefined ? {} : { trailerPlacementId: placementId }
+}
+
 export function marketCaseProjection(
   state: GameState,
   talentId: string,
@@ -1093,9 +1103,11 @@ export function marketCaseProjection(
   const view = caseForTalent(state, talentId, week)
   if (view === null) return null
   const disclosure = caseDisclosure(state, talentId, viewerStudioId, week)
+  const studios = state.hollywood.identities
   const proposals: BridgeMarketProposalSnapshot[] = disclosure.proposals.map((row) => {
     const common = {
       issuerStudioId: row.issuerStudioId,
+      issuerStudioName: studios.find(studio => studio.studioId === row.issuerStudioId)?.name ?? row.issuerStudioId,
       submittedWeek: row.submittedWeek,
       termWeeks: row.termWeeks,
       effectiveWeek: row.effectiveWeek,
@@ -1107,13 +1119,23 @@ export function marketCaseProjection(
     // engine set both from one issuer check, so a competing row can only say UNKNOWN.
     return premiumTier === null || annualSalary === null || signingBonus === null
       ? { disclosure: 'undisclosed' as const, ...common, premiumTier: UNKNOWN, annualSalary: UNKNOWN, signingBonus: UNKNOWN, promise: UNKNOWN }
-      : { disclosure: 'own' as const, ...common, premiumTier, annualSalary, signingBonus, promise: unboxPromise(row.promise) }
+      : { disclosure: 'own' as const, ...common, premiumTier, annualSalary, signingBonus, promise: unboxPromise(row.promise),
+          ...ownTrailerForProposal(state, row.issuerStudioId, talentId) }
   })
+  const person = state.talent.find(target => target.id === talentId)
+  const lifecycle = retirementExtensionFields(state, talentId, viewerStudioId, week)
+  const mayPropose = caseOpenForTalent(state, talentId, week) && marketEligibility(state, talentId, week).proposers.includes(viewerStudioId)
+  const canOfferTrailer = mayPropose && viewerStudioId === state.hollywood.playerStudioId && person && starTitle(person.fame) && !lifecycle.retirementExtension
+  const trailerOffers = canOfferTrailer ? TUNING.CONTRACT_TERM_OPTIONS.flatMap(termWeeks =>
+    starTrailerBoard(state, talentId, view.decisionWeek, termWeeks).map(({status, ...option}) => ({...option, termWeeks}))) : []
   const priorityOrder = [...publicPriorityOrder(state, talentId)]
   const preferredTermWeeks = publicPreferredTerm(state, talentId)
   return {
     talentId: view.talentId,
-    ...retirementExtensionFields(state, talentId, viewerStudioId, week),
+    ...(canOfferTrailer ? { trailerOffers, trailerPreference: TRAILER_PREFERENCE } : {}),
+    ...lifecycle,
+    termWeeksOptions: !mayPropose ? [] : lifecycle.retirementExtension ? [lifecycle.retirementExtension.requiredTermWeeks] : [...TUNING.CONTRACT_TERM_OPTIONS],
+    premiumTierOptions: mayPropose ? [...TUNING.MARKET_PREMIUM_TIERS] : [],
     subjectStudioId: view.subjectStudioId,
     status: view.status,
     decisionWeek: view.decisionWeek,

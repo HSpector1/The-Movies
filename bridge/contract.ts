@@ -1,3 +1,4 @@
+import { starTrailerBoard, trailerOfferRefusal, TRAILER_PREFERENCE } from '../src/core/starTrailers.js'
 // ── P10-R1 — the contract quote family: renewal / early release → consequence → commit ──
 //
 // The accepted D-11 employment law already carries both material contract actions
@@ -405,6 +406,7 @@ export function contractQuoteSnapshot(
 export type MarketPromiseDraft = WirePromiseDraft
 
 export type MarketProposalDraft = {
+  trailerPlacementId?: number | null
   verb: 'propose' | 'revise' | 'withdraw'
   talentId: string
   issuerStudioId: string
@@ -451,6 +453,13 @@ export type MarketProposalConversionOk = {
 export type MarketProposalConversion = MarketProposalConversionOk | { ok: false; error: string }
 
 /** The proposal refusal on THIS state, or null when the verb is legal. */
+function selectedTrailerId(state: GameState, draft: MarketProposalDraft): number | null {
+  if (draft.verb === 'withdraw') return null
+  return draft.trailerPlacementId === undefined
+    ? currentProposals(state, draft.talentId).find(row => row.issuerStudioId === draft.issuerStudioId)?.trailerPlacementId ?? null
+    : draft.trailerPlacementId
+}
+
 function liveMarketRefusal(state: GameState, draft: MarketProposalDraft, talent: Talent): MarketProposalRefusal | null {
   const week = state.market.tick
   if (!caseOpenForTalent(state, talent.id, week)) {
@@ -474,6 +483,13 @@ function liveMarketRefusal(state: GameState, draft: MarketProposalDraft, talent:
       reason: `This studio may not propose for ${talent.name} this week.`,
       remedy: 'Only an entered studio may propose, and only while the person is in an approved window.',
     }
+  }
+  const trailerId = selectedTrailerId(state, draft)
+  if (trailerId !== null) {
+    const reason = latestCaseIsExtension(state, talent.id)
+      ? 'The final retirement extension has fixed terms and cannot include a trailer.'
+      : trailerOfferRefusal(state, draft.issuerStudioId, talent.id, trailerId, caseForTalent(state, talent.id)!.decisionWeek, draft.termWeeks ?? 0)
+    if (reason) return {code: 'trailerUnavailable', reason, remedy: 'Choose another available trailer or remove the trailer benefit.'}
   }
   const priced = proposalDraft(state, draft.issuerStudioId, talent.id, draft.termWeeks ?? 0, draft.premiumTier ?? 0, week)
   // The D-12 gate is the PLAYER's; a rival issuer answers to its own P12 reserve rule
@@ -519,6 +535,7 @@ function prepareMarketProposal(state: GameState, draft: MarketProposalDraft): Ma
       issuerStudioId: draft.issuerStudioId,
       termWeeks: draft.termWeeks ?? 0,
       premiumTier: draft.premiumTier ?? 0,
+      ...(draft.trailerPlacementId === undefined ? {} : { trailerPlacementId: draft.trailerPlacementId, replaceAttachedWork: draft.promise !== undefined }),
     })
     if (draft.promise === undefined || draft.promise === null) return { outcome: { ok: true, next: proposed }, promise }
     const proposal = currentProposals(proposed, draft.talentId).find((p) => p.issuerStudioId === draft.issuerStudioId)!
@@ -628,6 +645,15 @@ export function marketProposalQuoteSnapshot(
         : latestCaseIsExtension(state, talent.id)
           ? `Stands until Week ${String(decisionWeek ?? state.market.tick)}, when ${talent.name} decides on this one final extension before retiring. If they accept, the contract runs from Week ${effectiveWeek} until Week ${(effectiveWeek ?? 0) + (termWeeks ?? 0)} (exclusive; ${contractTermLabel(termWeeks ?? 0)}) at ${dollars(annualSalary ?? 0)} a year and the ${dollars(signingBonus ?? 0)} signing bonus is paid then — nothing is charged now.`
           : `Stands until Week ${String(decisionWeek ?? state.market.tick)}, when ${talent.name} chooses among every proposal on the table. If they choose yours, the contract runs ${contractTermLabel(termWeeks ?? 0)} at ${dollars(annualSalary ?? 0)} a year and the ${dollars(signingBonus ?? 0)} signing bonus is paid then — nothing is charged now. A competing studio's terms stay UNKNOWN.`
+  const trailerId = selectedTrailerId(state, draft)
+  const selected = trailerId === null || termWeeks === null || decisionWeek === null ? undefined :
+    starTrailerBoard(state, talent.id, decisionWeek, termWeeks).find(row => row.placementId === trailerId)
+  const trailer = selected && termWeeks !== null ? {
+    placementId: selected.placementId, name: selected.name, termWeeks, opensWeek: selected.opensWeek,
+    occupantName: selected.occupantName, occupantThroughWeekExclusive: selected.occupantThroughWeekExclusive,
+    promisedNames: selected.promisedNames, capex: selected.capex, weeklyOperatingCost: selected.weeklyOperatingCost,
+    available: selected.available, refusal: selected.refusal,
+  } : null
   return {
     intentId,
     kind: 'marketProposalAction',
@@ -651,7 +677,10 @@ export function marketProposalQuoteSnapshot(
     refusalReason: refusal === null ? null : refusal.reason,
     refusalRemedy: refusal === null ? null : refusal.remedy,
     affordable: signingBonus === null ? true : canAfford(state, signingBonus).ok,
-    consequence,
+    consequence: trailer && ok
+      ? `${consequence} ${trailer.name} is reserved for this contract if accepted. The operating trailer costs ${dollars(trailer.weeklyOperatingCost)} per week whether occupied or empty. ${TRAILER_PREFERENCE}`
+      : consequence,
+    ...(trailer ? { trailer } : {}),
     promise: conversion.promise,
   }
 }
@@ -660,10 +689,11 @@ export function marketProposalQuoteSnapshot(
 export function playerProposalDraft(state: GameState, payload: BridgeMarketProposalDraftPayload): MarketProposalDraft {
   return {
     verb: payload.verb,
+    ...(payload.trailerSelection ? { trailerPlacementId: payload.trailerSelection.placementId } : {}),
     talentId: payload.talentId,
     issuerStudioId: state.hollywood?.playerStudioId ?? '',
     termWeeks: payload.termWeeks,
     premiumTier: payload.premiumTier,
-    promise: payload.promise === undefined || payload.promise === null ? null : { ...payload.promise },
+    ...(payload.promise === undefined && payload.trailerSelection ? {} : {promise: payload.promise ? { ...payload.promise } : null}),
   }
 }

@@ -2,6 +2,7 @@ import { deliveredTvCreditsByPerson, type DeliveredTvCredit } from '../../../src
 import { contractEndRefusal } from '../../../src/core/careerLifecycle.ts'
 export { starRecognition, starTitle, recentStudioStarBreakthroughs } from '../../../src/core/starRecognition.js'
 import { staffCommutes } from '../../../src/core/staffCommutes.js'
+import { starTrailerLotStatus } from '../../../src/core/starTrailers.js'
 import type { TalentSubmissionAction } from '../../../src/core/talentSubmissions.ts'
 export { talentSubmissionsBoard, type TalentSubmissionAction } from '../../../src/core/talentSubmissions.ts'
 import type { OutreachAction } from '../../../src/core/castingOutreach.ts'
@@ -8157,7 +8158,7 @@ export function studioLotSnapshot(state: GameState): StudioLotSnapshotWithJourne
       attention: placed.status === 'operational' ? 'normal' : 'active',
       attentionReason:
         placed.status === 'operational'
-          ? 'Operational'
+          ? placed.blueprintId === 'star-dressing-trailer' ? starTrailerLotStatus(state, placed.id, placed.facilityId) : 'Operational'
           : `${String(completedAdvances)} of ${String(buildWeeks)} weekly advances complete`,
     }
   }

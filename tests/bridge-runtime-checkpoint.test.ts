@@ -1109,6 +1109,7 @@ describe('prior protocol-4 acceptance boundary pins', () => {
       'sha256:a690e6f9e6f93f3a78f8eed8eaa20a1532a9ebd82812b0bc9414a04fdcb5968f',
       'sha256:a6f374596e956800f9547ad538fdd859c01bda3460aac8b877279c67686c6f4b',
       // Projection71 (ASTRA Sprint 27): outgoing70 (the 6ddeeb00 snapshot's identity, tag p18-sprint26-candidate-20261030), prior beneath current71 (its genuine capture below).
+      'sha256:a96a5735fc40d62f2c44ae826f664c267fb1f5d0749c556573090230bac5650c', // Outgoing 93, paid outside television role.
       'sha256:a9da72ae366dc7224387d460e5876bf21bf7d8623f18b16b1af309a4d94037d9', // Outgoing crossover auditions, projection 83.
       'sha256:aaafd0bdf597d3538acc5cb77568dd38de43dd50c7f052767ee40bb8e16ea448',
       'sha256:ad07fa0f59b2cab4ea1291798aa3a33555bf475a0cab520edb06476e32eaa46f', // Laboratory staffing and programmable lighting, projection 80.
@@ -2168,7 +2169,7 @@ it('preserves the signed historical prospect and the separate named pre-hire stu
     expect(after.savedSaveJson).toBe(before.savedSaveJson)
     expect(after.journal).toEqual([])
     const restored = BridgeSession.fromRuntimeCheckpoint(decoded)
-    expect(restored.snapshot().snapshotVersion).toBe(93)
+    expect(restored.snapshot().snapshotVersion).toBe(94)
     const state = restored.gameState
     expect(state.studio.cash).toBe(hired ? 19_980_204 : 20_000_000)
     expect(state.contracts.filter(row => row.talentId === talentId)).toHaveLength(hired ? 1 : 0)
@@ -2198,7 +2199,7 @@ it('recovers the Mac 87 delivered TV performance and its separate named pre-deli
     expect(decoded.checkpoint).toMatchObject({ schemaId: SCHEMA_ID, currentSaveJson: before.currentSaveJson,
       savedSaveJson: before.savedSaveJson, journal: [] })
     const restored = BridgeSession.fromRuntimeCheckpoint(decoded)
-    expect(restored.snapshot().snapshotVersion).toBe(93)
+    expect(restored.snapshot().snapshotVersion).toBe(94)
     expect(restored.gameState.market.tick).toBe(delivered ? 6301 : 6300)
     const pilot = restored.gameState.television!.seasons[0]!
     expect(pilot).toMatchObject({ seasonId: 'tv-season-3', status: delivered ? 'delivered' : 'live' })
@@ -2242,7 +2243,7 @@ it('upgrades the paid Mac 88 course and its separate earlier named print without
     expect(original.journal).toHaveLength(worked ? 4 : 0)
     expect(upgraded.checkpoint).toMatchObject({ schemaId: SCHEMA_ID, currentSaveJson: original.currentSaveJson, savedSaveJson: original.savedSaveJson, journal: [] })
     const restored = BridgeSession.fromRuntimeCheckpoint(upgraded)
-    expect(restored.snapshot().snapshotVersion).toBe(93)
+    expect(restored.snapshot().snapshotVersion).toBe(94)
     expect(restored.gameState.market.tick).toBe(worked ? 6297 : 6295)
     expect(restored.gameState.ledger.filter(row => row.kind === 'actorTraining').map(row => row.amount)).toEqual(worked ? [-4_000] : [])
     expect(restored.gameState.actorTraining ?? []).toMatchObject(worked
@@ -2404,5 +2405,35 @@ it('preserves the signed Mac 92 paid pilot before and after its broadcast, witho
     expect(pilot.firstAiring?.segments.map(row => row.watched) ?? []).toEqual(aired ? [164, 141, 184, 81] : [])
     expect(state.talent.find(person => person.id === 'intake-120-comedy')!.fame).toBe(6)
     expect(state.television!.pilotPitches!.some(pitch => pitch.outsideRole)).toBe(false)
+  }
+})
+
+it('keeps the paid television casting and its earlier named offer when the dressing trailer becomes available', () => {
+  const fixture = new URL('./fixtures/bridge/genuine-projection93-runtime/outgoing93.library.json.gz', import.meta.url)
+  const raw = gunzipSync(readFileSync(fixture)).toString('utf8')
+  expect(sha256(raw)).toBe('6675287809b5b09506d288ed894ef2c36dc486b65ffa7a687981594f76f336ce')
+  const limits = DEFAULT_BRIDGE_RUNTIME_CHECKPOINT_LIMITS
+  const original = decodeCampaignStorage(JSON.parse(raw), limits.maxCheckpointBytes, CAMPAIGN_LIBRARY_MAX_RECORDS) as CampaignLibrary
+  const { library, session, changed } = loadCampaignLibrary(raw, limits)
+  expect(changed && campaignDirty(library, session)).toBe(true)
+  expect(library.receipts).toEqual(original.receipts)
+  expect(library.records[0]!.label).toBe('A new role for Vera')
+  for (const [source, converted, paid] of [
+    [original.workingCheckpointJson, library.workingCheckpointJson, true],
+    [original.records[0]!.checkpointJson, library.records[0]!.checkpointJson, false],
+  ] as const) {
+    const previous = JSON.parse(source) as BridgeRuntimeCheckpointV1
+    expect(previous.schemaId).toBe('sha256:a96a5735fc40d62f2c44ae826f664c267fb1f5d0749c556573090230bac5650c')
+    expect(previous.journal.length).toBe(paid ? 1 : 0)
+    const restored = decodeBridgeRuntimeCheckpoint(converted, limits)
+    expect(restored.checkpoint).toMatchObject({schemaId: SCHEMA_ID, savedSaveJson: previous.savedSaveJson,
+      currentSaveJson: previous.currentSaveJson, currentStateDigest: previous.currentStateDigest, journal: []})
+    const state = BridgeSession.fromRuntimeCheckpoint(restored).gameState
+    expect(state.market.tick).toBe(6311)
+    expect(state.studio.cash).toBe(paid ? 226203186.28173155 : 226177826.28173155)
+    const offer = state.television!.pilotPitches!.find(p => p.pitchId === 'tv-pitch-26')!.outsideRole
+    expect(offer).toMatchObject({status: paid ? 'accepted' : 'offered', fee: 4640, deliveryPremium: 6960, talentId: 'intake-120-comedy'})
+    expect(state.ledger.filter(row => row.note === 'tv-receipt-33' && row.amount === -4640)).toHaveLength(paid ? 1 : 0)
+    expect(state.placement.facilities.some(f => f.blueprintId === 'star-dressing-trailer')).toBe(false)
   }
 })

@@ -1,3 +1,5 @@
+import { bindWinningTrailer, trailerOfferRefusal } from './starTrailers.js'
+import { starTitle } from './starRecognition.js'
 import { isStudioSupportStaff } from './staffJobs.js'
 // ── P14A.1 — One Contested Expiry Core ───────────────────────────────────────
 //
@@ -336,6 +338,7 @@ export function proposalDraft(
   week: number = state.market.tick,
   /** P14B.1 (3): the attached promises' own digest, `''` when none is attached. */
   promisePart = '',
+  trailerPlacementId?: number,
 ): ProposalDraft {
   if (!isPremiumTier(premiumTier)) {
     throw new Error(
@@ -360,7 +363,7 @@ export function proposalDraft(
     // submission and the decision week must not invalidate a version. A proposal
     // carrying NO promise digests byte-identically to its V28 self, so every
     // migrated proposal re-derives its stored digest unchanged.
-    digest: proposalDigest(talentId, issuerStudioId, ask.termWeeks, startWeek, premiumTier, promisePart),
+    digest: proposalDigest(talentId, issuerStudioId, ask.termWeeks, startWeek, premiumTier, promisePart, trailerPlacementId),
   }
 }
 
@@ -407,6 +410,9 @@ function affordabilityRefusal(state: GameState, issuerStudioId: string, bonus: n
 // ── proposals: at most one CURRENT per studio, revised in place ──────────────
 
 export type ProposalIntent = {
+  /** The work editor explicitly replaced or removed the prior attachment. */
+  replaceAttachedWork?: boolean
+  trailerPlacementId?: number | null
   talentId: string
   issuerStudioId: string
   termWeeks: number
@@ -457,7 +463,23 @@ export function submitProposal(state: GameState, intent: ProposalIntent): GameSt
       `a ${intent.termWeeks}-week term from the decision week ${view.decisionWeek} ends at week ${view.decisionWeek + intent.termWeeks}`,
     )
   }
-  const draft = proposalDraft(state, intent.issuerStudioId, intent.talentId, intent.termWeeks, intent.premiumTier, week)
+  const previous = currentProposals(state, intent.talentId).find(row => row.issuerStudioId === intent.issuerStudioId)
+  const trailerPlacementId = intent.trailerPlacementId === undefined ? previous?.trailerPlacementId : intent.trailerPlacementId ?? undefined
+  if (trailerPlacementId !== undefined) {
+    if (extension) throw new Error('The final retirement extension has fixed terms and cannot include a trailer.')
+    const reason = trailerOfferRefusal(state, intent.issuerStudioId, intent.talentId, trailerPlacementId, view.decisionWeek, intent.termWeeks)
+    if (reason) throw new Error(reason)
+  }
+  // Editing the trailer alone leaves the standing work promise intact, including its identity and original deadlines.
+  const promises = intent.trailerPlacementId !== undefined && !intent.replaceAttachedWork ? previous?.promises ?? [] : []
+  for (const promiseId of promises) {
+    const promise = state.promises.find(row => row.promiseId === promiseId)
+    if (!promise) throw new Error('The existing work commitment could not be verified.')
+    const review = promiseFeasibility(state, { ...promise, startWeek: view.decisionWeek, termWeeks: intent.termWeeks }, week)
+    if (review.classification !== 'REASONABLY_ACHIEVABLE') throw new Error('The existing work commitment cannot be kept on these terms: ' + review.bottleneck)
+  }
+  const draft = proposalDraft(state, intent.issuerStudioId, intent.talentId, intent.termWeeks, intent.premiumTier,
+    week, attachedPromiseDigest(state, promises), trailerPlacementId)
   const refusal = affordabilityRefusal(state, intent.issuerStudioId, draft.signingBonus, week)
   if (refusal !== null) throw new Error(`talentMarket: proposal rejected — ${refusal}`)
   const proposal: TalentMarketProposal = {
@@ -470,10 +492,8 @@ export function submitProposal(state: GameState, intent: ProposalIntent): GameSt
     signingBonus: draft.signingBonus,
     submittedWeek: week,
     digest: draft.digest,
-    // A re-submission is this codebase's own "revise in place": the fresh
-    // proposal restores the material terms and carries NO promise, so removing a
-    // promise is exactly a re-submit with nothing attached.
-    promises: [],
+    ...(trailerPlacementId === undefined ? {} : { trailerPlacementId }),
+    promises,
     representation: null,
   }
   const others = state.talentMarket.proposals.filter(
@@ -483,7 +503,7 @@ export function submitProposal(state: GameState, intent: ProposalIntent): GameSt
     { ...state.talentMarket, proposals: [...others, proposal] },
     { kind: 'proposalSubmitted', week, talentId: intent.talentId, studioId: intent.issuerStudioId, reasons: [] },
   )
-  return { ...state, talentMarket: market }
+  return { ...state, talentMarket: market, ...(trailerPlacementId !== undefined && !state.starTrailerAwards ? { starTrailerAwards: [] } : {}) }
 }
 
 export function withdrawProposal(state: GameState, talentId: string, issuerStudioId: string): GameState {
@@ -990,7 +1010,8 @@ type ProposalChoice =
   | { winner: TalentMarketProposal; reasons: string[] }
   | { winner: null; tiedCount: number }
 
-function chooseProposal(
+/** Rank a field of offers which have already passed settlement eligibility and affordability. */
+export function chooseProposal(
   state: GameState,
   kase: TalentMarketCase,
   survivors: readonly TalentMarketProposal[],
@@ -1034,6 +1055,19 @@ function chooseProposal(
   }
   // decline-all rather than pick by array order (R8) — the tied set travels out
   // so the receipt can name how many the order could not separate.
+  // Compare a Star's benefit immediately before incumbency. The old chooser above
+  // establishes the ordinary winning terms (including full dominance and any ties).
+  // A studio can change that result only by matching every higher-priority band.
+  const trailer = survivors.find(proposal => proposal.trailerPlacementId !== undefined)
+  if (trailer && (!tied.includes(trailer) || tied.length > 1)) {
+    const eligible = state.talent.find(person => person.id === kase.talentId)
+    const priority = priorityOrder(state, kase.talentId)
+    const higher = priority.slice(0, priority.indexOf('incumbency'))
+    const trailerBands = bands.get(trailer)!
+    if (eligible && starTitle(eligible.fame) && tied.every(other => higher.every(key => trailerBands[key] === bands.get(other)![key]))) {
+      return { winner: trailer, reasons: ['their higher-priority terms tied; this Star preferred the offered contract benefit before incumbency'] }
+    }
+  }
   if (tied.length !== 1) return { winner: null, tiedCount: tied.length }
   const winner = tied[0]!
   const others = survivors.filter((p) => p !== winner)
@@ -1057,6 +1091,7 @@ function closeCase(
   receiptStudioId: string | null,
   reasons: readonly string[],
   dropped: readonly string[] = [],
+  trailerPlacementId?: number,
 ): GameState {
   const cases = state.talentMarket.cases.map((c) =>
     c === kase ? { ...c, outcome, closedWeek: week, reason } : c)
@@ -1067,7 +1102,7 @@ function closeCase(
       // A terminal case keeps no CURRENT proposal: the receipt is the record.
       proposals: state.talentMarket.proposals.filter((p) => p.talentId !== kase.talentId),
     },
-    { kind: outcome, week, talentId: kase.talentId, studioId: receiptStudioId, reasons, dropped },
+    { kind: outcome, week, talentId: kase.talentId, studioId: receiptStudioId, reasons, dropped, ...(trailerPlacementId === undefined ? {} : { trailerPlacementId }) },
   )
   return { ...state, talentMarket: market }
 }
@@ -1182,6 +1217,7 @@ export type FreezeDrop =
   /** P14C.2b (780 X5, 806 §5b): the extension's re-derived annual is below the
    * retirement-adjusted reservation, `ask × RETIREMENT_EXTENSION_RESERVATION_FACTOR`. */
   | 'belowRetirementReservation'
+  | 'contractBenefitUnavailable'
 
 /** The studio as a person would name it; the id only if this world has no identity
  * for it (a state that could not have produced the proposal in the first place). */
@@ -1200,6 +1236,7 @@ const DROP_SENTENCE: Record<FreezeDrop, (studio: string) => string> = {
   startWeekMoved: (studio) => `${studio}'s offer named a start week that no longer matches this decision.`,
   belowAsk: (studio) => `${studio}'s offer fell below this person's reservation for that term.`,
   materialTermsChanged: (studio) => `${studio}'s terms changed since submission.`,
+  contractBenefitUnavailable: (studio) => `${studio} could no longer deliver its offered contract benefit at the decision week.`,
   bonusUnaffordable: (studio) => `${studio} could not fund the signing bonus.`,
   noSeatForRole: (studio) => `${studio} had no seat open for this person's role at the decision week.`,
   promiseNotFeasible: (studio) => `${studio}'s attached promise no longer had a feasible path by the decision week.`,
@@ -1289,8 +1326,12 @@ function survivesFreeze(
   // promise that DRIFTED after attachment is caught here, as a revision, before
   // anything asks whether it is still feasible.
   const redrawn = proposalDraft(state, proposal.issuerStudioId, proposal.talentId, proposal.termWeeks, proposal.premiumTier, week,
-    attachedPromiseDigest(state, proposal.promises))
+    attachedPromiseDigest(state, proposal.promises), proposal.trailerPlacementId)
   if (redrawn.digest !== proposal.digest) return 'materialTermsChanged'
+  if (proposal.trailerPlacementId !== undefined &&
+      trailerOfferRefusal(state, proposal.issuerStudioId, proposal.talentId, proposal.trailerPlacementId, week, proposal.termWeeks)) {
+    return 'contractBenefitUnavailable'
+  }
   // P14B.1 (5) / companion §2.1.8, the ONE settlement-step addition: every
   // attached promise is re-classified against committed state at W, and a promise
   // no longer REASONABLY ACHIEVABLE invalidates this proposal version BEFORE the
@@ -1366,8 +1407,9 @@ function settleCase(state: GameState, kase: TalentMarketCaseV36, week: number): 
     ? commitPlayerWinner(state, chosen.winner, week)
     : commitRivalWinner(state, chosen.winner, week)
   const feasibility = frozen.find((f) => f.proposal === chosen.winner)!.feasibility
-  return closeCase(commitWinningPromise(committed, chosen.winner, week, feasibility), kase, 'settled', week, 'settled at the decision week',
-    chosen.winner.issuerStudioId, chosen.reasons, dropped)
+  const withTrailer = bindWinningTrailer(committed, chosen.winner)
+  return closeCase(commitWinningPromise(withTrailer, chosen.winner, week, feasibility), kase, 'settled', week, 'settled at the decision week',
+    chosen.winner.issuerStudioId, chosen.reasons, dropped, chosen.winner.trailerPlacementId)
 }
 
 // ── the weekly market step (tick.ts, terminal and fixed-order) ───────────────

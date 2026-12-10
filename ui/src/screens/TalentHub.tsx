@@ -1,5 +1,7 @@
 import { CareerDates } from '../components/CareerDates.tsx'
 import { careerDates } from '../engine/careerDates.ts'
+import { EmployeeNegotiation, SignedStarTrailer } from './EmployeeNegotiation.tsx'
+import { employeeDecision } from '../engine/employeeNegotiation.ts'
 import { StarTitle, StarBreakthroughLine } from '../components/StarRecognition.tsx'
 import { employmentInfo, isEconomyEngaged, starRecognition } from '../engine/adapter.ts'
 // ── Talent Hub (Phase 5.1) ───────────────────────────────────────────────────
@@ -82,9 +84,11 @@ const CAST_SLOT_LABEL: Record<CastSlot, string> = {
 
 export function TalentHub({
   state,
+  onChange,
   onBack,
 }: {
   state: GameState
+  onChange?: ((next: GameState) => void) | undefined
   onBack: () => void
 }) {
   const roster = useMemo(() => talentHubRoster(state), [state])
@@ -110,6 +114,7 @@ export function TalentHub({
         <ProfileView
           state={state}
           profile={profile}
+          onChange={onChange}
           onBackToRoster={() => setSelectedId(null)}
         />
       )}
@@ -312,10 +317,12 @@ function CareerIdentityPanel({ profile }: { profile: TalentProfile }) {
 // ── Profile ─────────────────────────────────────────────────────────────────
 function ProfileView({
   state,
+  onChange,
   profile,
   onBackToRoster,
 }: {
   state: GameState
+  onChange?: ((next: GameState) => void) | undefined
   profile: TalentProfile
   onBackToRoster: () => void
 }) {
@@ -352,6 +359,11 @@ function ProfileView({
         {dates && <CareerDates record={dates} age={profile.age} />}
         {profile.televisionCreditLabel && <div data-testid="hub-profile-career-summary">{screenCareerIdentityLabel(profile)}</div>}
         <StarBreakthroughLine breakthrough={breakthrough} />
+        <SignedStarTrailer state={state} id={profile.id} />
+        {onChange && employeeDecision(state, profile.id) && <details>
+          <summary>Review contract proposals for {profile.name}</summary>
+          <EmployeeNegotiation state={state} id={profile.id} onChange={onChange} />
+        </details>}
 
         <div className="fact-block stack">
           <div>

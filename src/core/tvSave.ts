@@ -25,7 +25,7 @@ import { isBackgroundCost } from './backgroundCalls.js'
 import { assignmentBlockedTalentIds } from './employment.js'
 import { assertNoDoubleBookedResourceSlots } from './occupancy.js'
 import { RIGHTS_COUNTERPARTY_IDS, holderBeforeWrite, resolveTitles, type Licence } from './rights.js'
-import { TUNING } from './tuning.js'
+import { STAR_DRESSING_TRAILER, TUNING } from './tuning.js'
 import { tvWorkBlocks, tvWorkUnits, tvBlockDefinition, tvEngagedTalentIds, tvTermsFor, tvUnitsThrough } from './tvReaders.js'
 import { TV_COMMISSIONER_ID, TV_LEDGER_KINDS, TV_RULESET_VERSION, TV_PILOT_RULESET, TV_FIRST_SEASON_RULESET, TV_SECOND_SEASON_RULESET, TV_PITCH_WEEKS, TV_WORK_BLOCK_ORDER } from './tvTypes.js'
 import type { TelevisionRoot, TvAgreement, TvAgreementTerms, TvMilestoneKind, TvReceipt, TvSeason } from './tvTypes.js'
@@ -34,7 +34,7 @@ import type { GameState } from './types.js'
 /** Cancellations the tick writes at boundary T, whose settlement rows are dated the advance week T − 1. */
 const TICK_CANCELLATION_CAUSES: ReadonlySet<unknown> = new Set(['deadline', 'rights', 'participant'])
 
-export const P18_ROOT_KEYS = ['television', 'backgroundCalls', 'castingOutreach', 'talentSubmissions', 'lotRoadwork', 'actorTraining', 'namedParts', 'staffPositions'] as const
+export const P18_ROOT_KEYS = ['television', 'backgroundCalls', 'castingOutreach', 'talentSubmissions', 'lotRoadwork', 'actorTraining', 'namedParts', 'staffPositions', 'starTrailerAwards'] as const
 const ROOT_KEYS = ['agreements', 'nextId', 'receipts', 'seasons', 'series', 'version']
 const SERIES_KEYS = ['createdWeek', 'producerStudioId', 'propertyId', 'seasonIds', 'seriesId', 'title']
 const SEASON_KEYS = ['adoptionId', 'agreementId', 'commissionerId', 'commitWeek', 'credits', 'distributionLicenceId', 'dueWeek', 'episodes', 'finalWeek',
@@ -69,6 +69,8 @@ export function stripP18Roots(raw: object): Record<string, unknown> {
 
 /** Recorded P18 authority refuses a downgrade, by name: the root, a television money row or a counterparty licence. */
 export function p18DowngradeRefusal(state: Record<string, unknown>): string | null {
+  if (Object.hasOwn(state, 'starTrailerAwards')) return 'cannot discard proposed or issued Star dressing trailer benefits'
+  if ((state.ledger as GameState['ledger'] | undefined)?.some(entry => entry.note === STAR_DRESSING_TRAILER.ledgerNote)) return 'cannot downgrade funded Star dressing trailer construction'
   if (Object.hasOwn(state, 'namedParts')) return 'cannot discard authored named screenplay characters or their bookings'
   if (Object.hasOwn(state, 'actorTraining') || (state.ledger as {kind: string}[] | undefined)?.some(row => row.kind === 'actorTraining')) return 'cannot discard recorded adult actor training'
   if (Object.hasOwn(state, 'castingOutreach')) return 'cannot discard recorded crossover casting outreach'

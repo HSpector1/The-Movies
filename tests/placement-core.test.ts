@@ -93,7 +93,7 @@ describe('Placement Core V12 — the blueprint catalog', () => {
     // Keep every live facility, installation and restoration visible by its stable ID.
     expect(FACILITY_BLUEPRINTS.map(blueprint => blueprint.id)).toEqual([
       'development-casting-annex', 'development-casting-hall', 'development-office-2', 'development-office-3',
-      'craft-annex', 'stage-standard', 'post-building', 'scenery-shop', 'development-casting-office',
+      'craft-annex', 'star-dressing-trailer', 'stage-standard', 'post-building', 'scenery-shop', 'development-casting-office',
       'research-laboratory', 'acoustic-instruments', 'synchronized-sound-stage', 'electrical-control-instruments',
       'lighting-control-stage', 'programmable-lighting-stage', 'synchronized-sound-post', 'office-conversion-ii',
       'office-conversion-iii', 'restoration-sound-stage', 'restoration-lighting-stage', 'restoration-office',
@@ -650,6 +650,7 @@ describe('Placement Core V12 — the build-mode read model', () => {
       'development-office-2',
       'development-office-3',
       'craft-annex',
+      'star-dressing-trailer',
       // C2a-M2 — the §3.4 slate, appended in authored order.
       'stage-standard',
       'post-building',

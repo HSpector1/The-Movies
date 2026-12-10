@@ -1,3 +1,4 @@
+export { signedStarTrailer } from '../../../src/core/starTrailers.ts'
 import { promiseHistoryFor } from '../../../bridge/promises.ts'
 import { trustDescriptor } from '../../../src/core/promises.ts'
 import type { GameState } from './adapter.ts'

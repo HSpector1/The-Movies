@@ -1702,12 +1702,32 @@ const RESTORATION_FOR_INSTALLATION: Readonly<Record<string, string>> = {
   'office-conversion-iii': 'restoration-office',
 }
 
+/** Exclusive contract accommodation, separate from stages, set crews and the catering annex. */
+export const STAR_DRESSING_TRAILER = {
+  id: 'star-dressing-trailer',
+  name: 'Star Dressing Trailer',
+  capability: 'set-scenery',
+  capacity: 0,
+  footprint: { width: 2, depth: 2 },
+  clearanceRing: 1,
+  requiresRoadAccess: true,
+  buildWeeks: 4,
+  capex: 250_000,
+  weeklyOperatingCost: 1_200,
+  facilityIdBase: 'facility-star-trailer',
+  projectIdBase: 'construction-star-trailer',
+  ledgerNote: 'Star dressing trailer construction',
+  effectSummary: 'Offer this private dressing trailer to one Star for their contract term. Equivalent offers can turn on this benefit.',
+  requires: [],
+} as const satisfies FacilityBlueprint
+
 export const FACILITY_BLUEPRINTS: readonly FacilityBlueprint[] = [
   DEVELOPMENT_CASTING_ANNEX_BLUEPRINT,
   DEVELOPMENT_CASTING_HALL_BLUEPRINT,
   DEVELOPMENT_OFFICE_2_BLUEPRINT,
   DEVELOPMENT_OFFICE_3_BLUEPRINT,
   CRAFT_ANNEX_BLUEPRINT,
+  STAR_DRESSING_TRAILER,
   ...STAGE_BLUEPRINTS,
   POST_BUILDING_BLUEPRINT,
   SCENERY_SHOP_BLUEPRINT,

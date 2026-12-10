@@ -1,4 +1,4 @@
-import { EmployeeNegotiation, EmployeePromises } from './EmployeeNegotiation.tsx'
+import { EmployeeNegotiation, EmployeePromises, SignedStarTrailer } from './EmployeeNegotiation.tsx'
 import { employeeDecision } from '../engine/employeeNegotiation.ts'
 import { StarTitle } from '../components/StarRecognition.tsx'
 // ── Studio Roster (D-11.3 / .7 / .9 / .19) ───────────────────────────────────
@@ -397,6 +397,7 @@ function RosterCard({
                 Some releases in this period lack complete credit or rating records. The change shown includes only recorded primary-role work.
               </p>}
 
+              <SignedStarTrailer state={state} id={id} />
               <EmployeePromises state={state} id={id} />
               {decision && <EmployeeNegotiation state={state} id={id} onChange={onProposal} />}
               {!decision && contract.renewalOpen && (

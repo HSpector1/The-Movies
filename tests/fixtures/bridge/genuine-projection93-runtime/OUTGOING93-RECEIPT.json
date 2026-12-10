@@ -1,0 +1,22 @@
+{
+  "source": "Signed macOS player. The studio hired Vera Fenwick for a supporting part on a second broadcaster pilot. The named slot holds the earlier offer at the same calendar week.",
+  "engineCommit": "167af14596b3283f591bc1c01eb5dbed91ded718",
+  "nativeCommit": "d54bf49a5d28ac417b2a5876433f492a7b18e7f3",
+  "schemaId": "sha256:a96a5735fc40d62f2c44ae826f664c267fb1f5d0749c556573090230bac5650c",
+  "librarySha256": "6675287809b5b09506d288ed894ef2c36dc486b65ffa7a687981594f76f336ce",
+  "compressedSha256": "cbb2cfe8b1c4a79bb103b6e84d561a1f4f15c45c3c0c7095e478fe53078a5331",
+  "working": {
+    "week": 6311,
+    "cash": 226203186.28173155,
+    "journal": 1,
+    "saveSha": "22db8075d2c5c5d07444e7c1894b3ac21245a0584fc1120b68fb6cfd86a6cb06",
+    "decision": "accepted"
+  },
+  "named": {
+    "week": 6311,
+    "cash": 226177826.28173155,
+    "journal": 0,
+    "saveSha": "e54483cc71a0964eebb0fb1af57096f1544c37a5bcca78aca5ec169ca30fa6a2",
+    "decision": "offered"
+  }
+}

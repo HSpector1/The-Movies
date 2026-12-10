@@ -1,3 +1,4 @@
+import { validateStarTrailers } from './starTrailerSave.js'
 import { validateStaffPositions } from './staffCommutesSave.js'
 import { validateNamedParts } from './namedPartsSave.js'
 import { validateActorTraining } from './actorTrainingSave.js'
@@ -12254,6 +12255,7 @@ export function validateSaveP18(save: unknown): SaveFileP18 {
   validateStaffPositions(raw as unknown as GameState);
   validateNamedParts(raw as unknown as GameState);
   validateActorTraining(raw as unknown as GameState);
+  validateStarTrailers(raw as unknown as GameState);
   validateCastingOutreach(raw as unknown as GameState);
   validateTalentSubmissions(raw as unknown as GameState);
   validateBackgroundCalls(raw as unknown as GameState);

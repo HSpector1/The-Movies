@@ -332,7 +332,7 @@ export const PROTOCOL_VERSION = 4 as const
 // Projection 82 adds outside pilot offers, pilot and first-season quotes, and distinct television credits.
 // 88 adds the paid adult actor training board and quote-bound start and cancel actions.
 // Projection 93 adds paid supporting-role options based on a measured first airing.
-export const PROJECTION_VERSION = 93 as const
+export const PROJECTION_VERSION = 94 as const
 
 const nonEmptyText = () => text({ minLength: 1 })
 const nonNegativeInteger = () => integer({ minimum: 0 })
@@ -1944,6 +1944,7 @@ const MARKET_PROPOSAL_REFUSAL_KINDS = [
   'unpublishedTier',
   'insufficientFunds',
   'noCurrentProposal',
+  'trailerUnavailable',
 ] as const
 
 // P14B.1: the promise a propose/revise draft may carry. The window is read against
@@ -1997,7 +1998,19 @@ const StudioMarketProposalPromiseDraftPayload = union('StudioMarketProposalPromi
   reference('StudioMarketProposalProjectPromiseDraftPayload', StudioMarketProposalProjectPromiseDraftPayload),
   reference('StudioMarketProposalCountPromiseDraftPayload', StudioMarketProposalCountPromiseDraftPayload),
 ] as const)
+const StudioTrailerSelection = object('StudioTrailerSelection', { placementId: nullable(integer({ minimum: 1 })) })
+const StudioStarTrailerOption = object('StudioStarTrailerOption', {
+  placementId: integer({ minimum: 1 }), name: nonEmptyText(), termWeeks: integer({ minimum: 1 }),
+  opensWeek: nonNegativeInteger(), occupantName: nullable(nonEmptyText()), occupantThroughWeekExclusive: nullable(nonNegativeInteger()),
+  promisedNames: array(nonEmptyText()), capex: nonNegativeInteger(), weeklyOperatingCost: nonNegativeInteger(),
+  available: bool(), refusal: nullable(nonEmptyText()),
+})
+const StudioSignedStarTrailer = object('StudioSignedStarTrailer', {
+  placementId: integer({ minimum: 1 }), name: nonEmptyText(), startWeek: nonNegativeInteger(),
+  throughWeekExclusive: nonNegativeInteger(), weeklyOperatingCost: nonNegativeInteger(),
+})
 const StudioMarketProposalDraftPayload = object('StudioMarketProposalDraftPayload', {
+  trailerSelection: optional(reference('StudioTrailerSelection', StudioTrailerSelection)),
   verb: enumeration(['propose', 'revise', 'withdraw']),
   talentId: nonEmptyText(),
   /** Required for propose/revise: one of the person's PUBLISHED terms. */
@@ -2616,6 +2629,7 @@ const StudioMarketPromiseQuoteSnapshot = object('StudioMarketPromiseQuoteSnapsho
 // the signing bonus is due at settlement IF this person selects it — so the sheet
 // publishes the decision week, the terms and the affordability answer, never a debit.
 const StudioMarketProposalQuoteSnapshot = object('StudioMarketProposalQuoteSnapshot', {
+  trailer: optional(reference('StudioStarTrailerOption', StudioStarTrailerOption)),
   /** The union's shared identity slot; REGISTERED for commit only when `ok`. */
   intentId: nonEmptyText(),
   kind: enumeration(['marketProposalAction']),
@@ -3083,6 +3097,7 @@ const StudioPersonCareerSnapshot = object('StudioPersonCareerSnapshot', {
 const MARKET_UNKNOWN = 'UNKNOWN' as const
 const marketProposalCommon = {
   issuerStudioId: nonEmptyText(),
+  issuerStudioName: optional(nonEmptyText()),
   submittedWeek: nonNegativeInteger(),
   termWeeks: integer({ minimum: 1 }),
   /** The week the proposal would take effect: the case's decision week. */
@@ -3132,6 +3147,7 @@ const StudioMarketPromiseHistoryRow = object('StudioMarketPromiseHistoryRow', {
   progress: nonNegativeInteger(),
 })
 const StudioMarketOwnProposalSnapshot = object('StudioMarketOwnProposalSnapshot', {
+  trailerPlacementId: optional(integer({ minimum: 1 })),
   disclosure: literal('own'),
   ...marketProposalCommon,
   premiumTier: number({ minimum: 1 }),
@@ -3203,6 +3219,10 @@ const marketLifecycleFields = {
   retirementExtension: nullable(reference('StudioRetirementExtension', StudioRetirementExtension)),
 }
 const StudioMarketCaseSnapshot = object('StudioMarketCaseSnapshot', {
+  termWeeksOptions: optional(array(integer({ minimum: 1 }))),
+  premiumTierOptions: optional(array(number({ minimum: 1 }))),
+  trailerOffers: optional(array(reference('StudioStarTrailerOption', StudioStarTrailerOption))),
+  trailerPreference: optional(nonEmptyText()),
   ...marketLifecycleFields,
   talentId: nonEmptyText(),
   /** The employer whose contract is expiring (the case's subject studio). */
@@ -3516,6 +3536,7 @@ const StudioRecentStarBreakthrough = object('StudioRecentStarBreakthrough', {
   breakthrough: reference('StudioStarBreakthrough', StudioStarBreakthrough),
 })
 const StudioPersonProfileSnapshot = object('StudioPersonProfileSnapshot', {
+  signedStarTrailer: optional(reference('StudioSignedStarTrailer', StudioSignedStarTrailer)),
   scouting: reference('StudioStaffScoutingSnapshot', StudioStaffScoutingSnapshot),
   lifecycle: reference('StudioPersonLifecycle', StudioPersonLifecycle),
   professionCareer: reference('StudioPersonCareer', StudioPersonCareer),
@@ -4414,6 +4435,9 @@ const definitions = {
   StudioMarketProposalProjectPromiseDraftPayload,
   StudioMarketProposalCountPromiseDraftPayload,
   StudioMarketProposalPromiseDraftPayload,
+  StudioTrailerSelection,
+  StudioStarTrailerOption,
+  StudioSignedStarTrailer,
   StudioMarketProposalDraftPayload,
   StudioQuoteMarketProposalRequest,
   StudioPromiseWaiverCastClassSubstituteDraftPayload,
@@ -4667,6 +4691,8 @@ export type BridgeContractRefusalKind = (typeof CONTRACT_REFUSAL_KINDS)[number]
 export type BridgeMarketProposalDraftPayload = InferSchema<typeof StudioMarketProposalDraftPayload>
 export type BridgeQuoteMarketProposalRequest = InferSchema<typeof StudioQuoteMarketProposalRequest>
 export type BridgeMarketProposalQuoteSnapshot = InferSchema<typeof StudioMarketProposalQuoteSnapshot>
+export type BridgeStarTrailerOption = InferSchema<typeof StudioStarTrailerOption>
+export type BridgeSignedStarTrailer = InferSchema<typeof StudioSignedStarTrailer>
 export type BridgeMarketProposalRefusalKind = (typeof MARKET_PROPOSAL_REFUSAL_KINDS)[number]
 export type BridgePromiseWaiverSubstituteDraftPayload = InferSchema<typeof StudioPromiseWaiverSubstituteDraftPayload>
 export type BridgePromiseWaiverDraftPayload = InferSchema<typeof StudioPromiseWaiverDraftPayload>

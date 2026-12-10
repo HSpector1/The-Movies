@@ -1677,7 +1677,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 93,
+          "const": 94,
           "type": "integer"
         },
         "stateDigest": {
@@ -1794,7 +1794,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 93,
+          "const": 94,
           "type": "integer"
         },
         "stateDigest": {
@@ -2428,7 +2428,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 93,
+          "const": 94,
           "type": "integer"
         },
         "stateDigest": {
@@ -2507,7 +2507,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 93,
+          "const": 94,
           "type": "integer"
         },
         "stateDigest": {
@@ -2851,7 +2851,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 93,
+          "const": 94,
           "type": "integer"
         },
         "stateDigest": {
@@ -13389,6 +13389,13 @@
         "preferences": {
           "$ref": "#/$defs/StudioMarketPreferencesSnapshot"
         },
+        "premiumTierOptions": {
+          "items": {
+            "minimum": 1,
+            "type": "number"
+          },
+          "type": "array"
+        },
         "promiseHistory": {
           "items": {
             "$ref": "#/$defs/StudioMarketPromiseHistoryRow"
@@ -13446,6 +13453,24 @@
           "type": "string"
         },
         "talentId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "termWeeksOptions": {
+          "items": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "trailerOffers": {
+          "items": {
+            "$ref": "#/$defs/StudioStarTrailerOption"
+          },
+          "type": "array"
+        },
+        "trailerPreference": {
           "minLength": 1,
           "type": "string"
         },
@@ -13755,6 +13780,10 @@
           "minLength": 1,
           "type": "string"
         },
+        "issuerStudioName": {
+          "minLength": 1,
+          "type": "string"
+        },
         "premiumTier": {
           "minimum": 1,
           "type": "number"
@@ -13779,6 +13808,11 @@
           "type": "integer"
         },
         "termWeeks": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "trailerPlacementId": {
           "maximum": 2147483647,
           "minimum": 1,
           "type": "integer"
@@ -14286,6 +14320,9 @@
             }
           ]
         },
+        "trailerSelection": {
+          "$ref": "#/$defs/StudioTrailerSelection"
+        },
         "verb": {
           "enum": [
             "propose",
@@ -14537,7 +14574,8 @@
                 "unpublishedTerm",
                 "unpublishedTier",
                 "insufficientFunds",
-                "noCurrentProposal"
+                "noCurrentProposal",
+                "trailerUnavailable"
               ],
               "type": "string"
             },
@@ -14610,6 +14648,9 @@
             }
           ]
         },
+        "trailer": {
+          "$ref": "#/$defs/StudioStarTrailerOption"
+        },
         "verb": {
           "enum": [
             "propose",
@@ -14676,6 +14717,10 @@
           "type": "integer"
         },
         "issuerStudioId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "issuerStudioName": {
           "minLength": 1,
           "type": "string"
         },
@@ -17426,6 +17471,9 @@
         },
         "scouting": {
           "$ref": "#/$defs/StudioStaffScoutingSnapshot"
+        },
+        "signedStarTrailer": {
+          "$ref": "#/$defs/StudioSignedStarTrailer"
         },
         "specialties": {
           "items": {
@@ -24937,6 +24985,44 @@
       "type": "object",
       "x-csharp-name": "StudioSetupRecipeAction"
     },
+    "StudioSignedStarTrailer": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "placementId": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "startWeek": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "throughWeekExclusive": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "weeklyOperatingCost": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "placementId",
+        "startWeek",
+        "throughWeekExclusive",
+        "weeklyOperatingCost"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioSignedStarTrailer"
+    },
     "StudioStaffCommute": {
       "additionalProperties": false,
       "properties": {
@@ -25816,6 +25902,99 @@
       ],
       "type": "object",
       "x-csharp-name": "StudioStarRecognition"
+    },
+    "StudioStarTrailerOption": {
+      "additionalProperties": false,
+      "properties": {
+        "available": {
+          "type": "boolean"
+        },
+        "capex": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "occupantName": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "occupantThroughWeekExclusive": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "opensWeek": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "placementId": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "promisedNames": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "refusal": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "termWeeks": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "weeklyOperatingCost": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "available",
+        "capex",
+        "name",
+        "occupantName",
+        "occupantThroughWeekExclusive",
+        "opensWeek",
+        "placementId",
+        "promisedNames",
+        "refusal",
+        "termWeeks",
+        "weeklyOperatingCost"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioStarTrailerOption"
     },
     "StudioTalentProjection": {
       "additionalProperties": false,
@@ -27599,6 +27778,28 @@
       "type": "object",
       "x-csharp-name": "StudioTitleSaleSeasonOutcome"
     },
+    "StudioTrailerSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "placementId": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "placementId"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioTrailerSelection"
+    },
     "StudioTreasurySnapshot": {
       "additionalProperties": false,
       "properties": {
@@ -29135,7 +29336,7 @@
       "x-csharp-name": "StudioWrapReceiptSnapshot"
     }
   },
-  "$id": "urn:project-studio:bridge:protocol-4:projection-93",
+  "$id": "urn:project-studio:bridge:protocol-4:projection-94",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Canonical wire contract owned by the authoritative TypeScript runtime.",
   "oneOf": [
@@ -29194,7 +29395,7 @@
   "title": "Project Studio TypeScript to Unity Bridge",
   "x-project-studio": {
     "contractId": "project-studio-current-game-unity-bridge",
-    "projectionVersion": 93,
+    "projectionVersion": 94,
     "protocolVersion": 4,
     "routes": {
       "campaignExport": "GET /campaigns/export",

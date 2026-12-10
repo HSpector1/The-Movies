@@ -211,11 +211,12 @@ export function proposalDigest(
   startWeek: number,
   premiumTier: number,
   promisePart: string,
+  trailerPlacementId?: number,
 ): string {
   const material: readonly unknown[] = promisePart === ''
     ? [talentId, issuerStudioId, termWeeks, startWeek, premiumTier]
     : [talentId, issuerStudioId, termWeeks, startWeek, premiumTier, promisePart]
-  return fnv1a64(JSON.stringify(material))
+  return fnv1a64(JSON.stringify(trailerPlacementId === undefined ? material : [...material, { trailerPlacementId }]))
 }
 
 // ── §4.3 the feasibility service ─────────────────────────────────────────────
@@ -802,7 +803,7 @@ export function attachPromise(
     ...promised,
     digest: proposalDigest(
       promised.talentId, promised.issuerStudioId, promised.termWeeks, promised.startWeek, promised.premiumTier,
-      attachedPromiseDigest({ promises }, promised.promises),
+      attachedPromiseDigest({ promises }, promised.promises), promised.trailerPlacementId,
     ),
   }
   return {

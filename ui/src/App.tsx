@@ -5060,6 +5060,7 @@ export function App() {
       {screen.kind === 'hub' && (
         <TalentHub
           state={state}
+          onChange={replaceAuthoritativeState}
           onBack={() => returnToStudioContext(screen.returnContext)}
         />
       )}

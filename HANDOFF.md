@@ -1,6 +1,6 @@
 # Project Studio handoff
 
-Last writer: Codex, December 9, 2026. The owner wants each expansion playable in the ordinary game, reviewed, published to public main and recorded in the full plan.
+Last writer: Codex, December 10, 2026. The owner wants each expansion playable in the ordinary game, reviewed, published to public main and recorded in the full plan.
 
 ## Start here
 
@@ -61,7 +61,7 @@ The career and hiring update uses Projection 93, Protocol 4 and Save51. [Public 
 
 ## In progress and next work
 
-1. **What a Star can negotiate, P01b/P05.** Public `star-contract-trailers` and private `star-trailer-native94` are testing a funded dressing trailer for one named Star, with a browser and Mac proposal desk. Provisional facility tuning is $250,000, four build weeks and $1,200 a week. Two genuine W415–416 simulation outcomes are in `checks/star-contract-trailers/organic-proof.json`: with identical pay and term, Dana North stayed with Silver Current or signed with the player for exclusive use of the built trailer. Complete player qualification, the previous 93 save migration and verified installation before marking this shipped. Current public P05 covers competing offers from My Studio in the browser.
+1. **What a Star can negotiate, P01b/P05.** The integrated projection 94 candidate adds a funded, single-occupant dressing trailer and contract bargaining through a Star’s full profile, including outside talent. A player bought it for $250,000 on West Lawn in Chrome. With equal pay and term, Dana North stayed with Silver Current Pictures or signed for trailer #1 at $1,168,708/year for 208 weeks. The browser reopened the signed contract and release freed the slot. [Played browser guide](docs/design/STAR-RECOGNITION.md#a-private-trailer-in-a-contract-offer). The native candidate incorporates the current retirement and research screens, and its 26 negotiation checks passed. A frozen projection 93 working and named save retains its paid television role across the upgrade. Run the repository-wide gates and play both decisions in the newly signed Mac before publishing. Receipts are under `~/Studio-Roster/checks/star-contract-trailers`, `star-trailer-migration94` and `star-trailer-native94`.
 2. **Remaining expansion.** The [full plan](docs/design/OWNER-ROLLOUT.md) records each source, status and remaining requirement, including TV episode scheduling (D04b), later career choices (P09), further research eras and owner playtesting (H10).
 
 ## Auto snapshot

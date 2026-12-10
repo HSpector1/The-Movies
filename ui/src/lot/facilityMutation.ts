@@ -125,6 +125,7 @@ export function facilityMutationBlockedReason(
     return `${name} is reserved by current studio work.`
   }
   const first = holders[0]!
+  if (first.kind === 'starTrailer') return name + ' is ' + first.activity + '.'
   const activity = facilityActivityLabel(first.activity)
   const title = isText(first.title) ? first.title : null
   // C2a-M2 — a SET says its own sentence, because the remedy is one the player owns.
@@ -276,6 +277,6 @@ export function facilityHolderLines(
   return holders.map((holder: LotFacilityEngagement, index) => ({
     key: `holder:${holder.holderId}:${String(index)}`,
     term: isText(holder.title) ? holder.title : 'Current studio work',
-    detail: facilityActivityLabel(holder.activity) ?? 'holding this facility',
+    detail: holder.kind === 'starTrailer' ? holder.activity : facilityActivityLabel(holder.activity) ?? 'holding this facility',
   }))
 }

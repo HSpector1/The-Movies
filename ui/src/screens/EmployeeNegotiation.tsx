@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { GameState } from '../engine/adapter.ts'
-import { compensationTiers, employeePromiseRecord, employeeProposal, keepOfferedPromise, negotiationTerms, readEmployeeCase } from '../engine/employeeNegotiation.ts'
+import { compensationTiers, employeePromiseRecord, employeeProposal, keepOfferedPromise, negotiationTerms, readEmployeeCase, signedStarTrailer } from '../engine/employeeNegotiation.ts'
 import { moneyExact } from '../format.ts'
 
 export function EmployeeNegotiation({ state, id, onChange }: { state: GameState; id: string; onChange: (next: GameState) => void }) {
@@ -14,13 +14,18 @@ export function EmployeeNegotiation({ state, id, onChange }: { state: GameState;
   const [tier, setTier] = useState(own?.premiumTier ?? 1)
   const [work, setWork] = useState(existing ? 'existing' : 'none')
   const [receipt, setReceipt] = useState('')
+  const [trailerChoice, setTrailerChoice] = useState<number | null | undefined>(undefined)
+  const selectedTrailer = trailerChoice === undefined ? own?.trailerPlacementId ?? null : trailerChoice
+  const trailers = market.trailerOffers?.filter(row => row.termWeeks === term) ?? []
+  const trailer = trailers.find(row => row.placementId === selectedTrailer)
   const person = state.talent.find(t => t.id === id)!
   const promiseTerm = { count: 1, windowStartWeek: market.decisionWeek, dueWeekExclusive: market.decisionWeek + term }
   const promise = extension ? null : work === 'existing' && existing ? keepOfferedPromise(existing)
     : work === 'appearance' ? { family: 'APPEARANCE_COUNT' as const, ...promiseTerm }
     : work === 'direct' ? { family: 'DIRECTING_COUNT' as const, ...promiseTerm } : null
   const verb = own ? 'revise' : 'propose'
-  const preview = employeeProposal(state, { verb, talentId: id, termWeeks: term, premiumTier: tier, promise: promise ?? null })
+  const preview = employeeProposal(state, { verb, talentId: id, termWeeks: term, premiumTier: tier, promise: promise ?? null,
+    ...(trailerChoice === undefined ? {} : {trailerPlacementId: trailerChoice}) })
   const reason = promise === undefined ? 'These historical work terms can be kept on the standing offer. Select a replacement commitment to revise it.'
     : !preview.ok ? preview.error : preview.refusal ? preview.refusal.reason + ' ' + preview.refusal.remedy
     : preview.promise?.ok === false ? preview.promise.message : null
@@ -31,6 +36,7 @@ export function EmployeeNegotiation({ state, id, onChange }: { state: GameState;
     const result = review.apply(state)
     if (!result.ok) { setReceipt(result.error); return }
     setWork(!withdraw && promise ? 'existing' : 'none')
+    setTrailerChoice(undefined)
     setReceipt(withdraw ? 'Proposal withdrawn.' : 'Your proposal is on file for ' + market.decisionWeekLabel + '.')
     onChange(result.next)
   }
@@ -41,7 +47,8 @@ export function EmployeeNegotiation({ state, id, onChange }: { state: GameState;
     {market.proposals.length > 0 && <ul>{market.proposals.map(row => <li key={row.issuerStudioId}>
       {row.disclosure === 'own'
         ? 'Your studio · ' + row.termWeeks + ' weeks · ' + moneyExact(row.annualSalary) + '/year · ' + moneyExact(row.signingBonus) + ' bonus'
-        : (state.hollywood?.identities.find(s => s.studioId === row.issuerStudioId)?.name ?? row.issuerStudioId) + ' · ' + row.termWeeks + ' weeks · pay and promises private'}
+        : (row.issuerStudioName ?? row.issuerStudioId) + ' · ' + row.termWeeks + ' weeks · pay and promises private'}
+      {row.disclosure === 'own' && row.trailerPlacementId && ' · Star dressing trailer #' + row.trailerPlacementId}
       {' · offered week ' + row.submittedWeek}
     </li>)}</ul>}
     {existing && <p>Current commitment · {existing.count} qualifying {existing.qualifyingRole === 'director' ? 'directing' : 'cast'} {existing.count === 1 ? 'assignment' : 'assignments'}
@@ -59,6 +66,15 @@ export function EmployeeNegotiation({ state, id, onChange }: { state: GameState;
         {person.role === 'director' && <option value="direct">Direct one film</option>}
       </select></label>}
     </div>
+    {market.trailerPreference && <div className="stack">
+      {trailers.length > 0 ? <label>Private dressing trailer <select value={selectedTrailer ?? ''} onChange={e => setTrailerChoice(e.target.value ? Number(e.target.value) : null)}>
+        <option value="">No trailer benefit</option>
+        {trailers.map(row => <option key={row.placementId} value={row.placementId}>{row.name}{row.available ? '' : ' · unavailable'}</option>)}
+      </select></label> : <p>Build a Star Dressing Trailer on the lot to offer this benefit. One Star can occupy each trailer.</p>}
+      {trailer && <p>{moneyExact(trailer.capex)} construction paid · {moneyExact(trailer.weeklyOperatingCost)} per week to operate, occupied or empty.
+        {' If accepted, ' + person.name + ' has exclusive use for weeks ' + market.decisionWeek + '–' + (market.decisionWeek + term - 1) + '.'}</p>}
+      <p className="hint">{market.trailerPreference}</p>
+    </div>}
     {preview.ok && preview.annualSalary !== null && preview.signingBonus !== null && <p>
       At today’s ask · {moneyExact(preview.annualSalary)}/year and a {moneyExact(preview.signingBonus)} signing bonus.
       The studio pays the bonus if {person.name} accepts. The pay is priced again in week {market.decisionWeek}.
@@ -84,5 +100,17 @@ export function EmployeePromises({ state, id }: { state: GameState; id: string }
       {' · ' + (p.outcome ? { SATISFIED: 'Fulfilled', BROKEN: 'Broken', WAIVED: 'Waived', VOIDED: 'Voided' }[p.outcome] : 'In progress')}
       {p.outcomeWeek !== null && ' in week ' + p.outcomeWeek}{p.outcomeCause && ' · ' + p.outcomeCause}
     </li>)}</ul>
+  </section>
+}
+
+export function SignedStarTrailer({state, id}: {state: GameState; id: string}) {
+  const trailer = signedStarTrailer(state, id)
+  if (!trailer) return null
+  const settlement = [...state.talentMarket.receipts].reverse().find(row => row.kind === 'settled' && row.talentId === id
+    && row.week === trailer.startWeek && row.trailerPlacementId === trailer.placementId)
+  return <section aria-label="Signed Star trailer">
+    <p><strong>{trailer.name}</strong> · Exclusive use under this contract through week {trailer.throughWeekExclusive - 1}.
+      {' Studio operating cost ' + moneyExact(trailer.weeklyOperatingCost) + '/week.'}</p>
+    {!!settlement?.reasons.length && <p>Offer decision · {settlement.reasons.join(' · ')}.</p>}
   </section>
 }

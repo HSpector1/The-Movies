@@ -157,7 +157,8 @@ export function lotSceneryShopBodies(snapshot: StudioLotSnapshot): readonly Buil
   for (const placed of placements) {
     // The engine's own capability id (src/core/tuning.ts `capability: 'set-scenery'`); the camel-case
     // spelling matched nothing, so a built shop never counted as a freight origin (L-39).
-    if (placed.capability === 'set-scenery' && placed.status === 'operational') {
+    const capacity = snapshot.placement?.catalog?.find(entry => entry.blueprintId === placed.blueprintId)?.capacity
+    if (placed.capability === 'set-scenery' && placed.status === 'operational' && capacity !== 0) {
       bodies.add(`placed-${String(placed.id)}`)
     }
   }

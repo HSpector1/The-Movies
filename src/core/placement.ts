@@ -1,3 +1,4 @@
+import { trailerEngagements } from './starTrailers.js'
 import { connectedVehicleRoads, hasVehicleFrontage } from './lotAccess.js'
 import { effectiveRoutes } from './lotRouteGrid.js'
 import { hasOperationalFacilityInstallation } from './facilityEffects.js'
@@ -1147,7 +1148,7 @@ export function facilityEngagements(
   state: GameState,
   facilityId: string,
 ): FacilityEngagement[] {
-  const holders: FacilityEngagement[] = []
+  const holders: FacilityEngagement[] = trailerEngagements(state, facilityId)
 
   // C2a-M0: the five sources listed in this module's header ARE
   // `occupiedResourceSlots`' five roots, walked in the same fixed order. This

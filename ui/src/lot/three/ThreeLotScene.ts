@@ -485,6 +485,8 @@ export class ThreeLotScene {
           displayBuilding.fd,
           placement?.progress01 ?? 0,
         )
+      } else if (displayBuilding.blueprintId === 'star-dressing-trailer') {
+        body = this.propFactory.trailer()
       } else {
         body = this.buildingFactory.make(displayBuilding)
       }

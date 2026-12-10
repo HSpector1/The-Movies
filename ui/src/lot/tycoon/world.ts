@@ -400,6 +400,10 @@ export const DEFAULT_BLUEPRINT_PRESENTATION: BlueprintPresentation = {
  * further out, because a bigger frontage puts its door further from the centre.
  */
 export const BLUEPRINT_PRESENTATION: Readonly<Record<string, BlueprintPresentation>> = {
+  'star-dressing-trailer': {
+    texKey: 'tw-trailer',
+    anchors: DEFAULT_BLUEPRINT_PRESENTATION.anchors,
+  },
   'development-casting-annex': {
     texKey: 'tw-annex',
     anchors: DEFAULT_BLUEPRINT_PRESENTATION.anchors,
