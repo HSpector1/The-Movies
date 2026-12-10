@@ -1677,7 +1677,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 91,
+          "const": 92,
           "type": "integer"
         },
         "stateDigest": {
@@ -1794,7 +1794,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 91,
+          "const": 92,
           "type": "integer"
         },
         "stateDigest": {
@@ -2426,7 +2426,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 91,
+          "const": 92,
           "type": "integer"
         },
         "stateDigest": {
@@ -2505,7 +2505,7 @@
           "$ref": "#/$defs/StudioProjectionBundle"
         },
         "snapshotVersion": {
-          "const": 91,
+          "const": 92,
           "type": "integer"
         },
         "stateDigest": {
@@ -2849,7 +2849,7 @@
           "type": "string"
         },
         "snapshotVersion": {
-          "const": 91,
+          "const": 92,
           "type": "integer"
         },
         "stateDigest": {
@@ -17663,6 +17663,9 @@
     "StudioPersonTvCareerCredit": {
       "additionalProperties": false,
       "properties": {
+        "audienceRecognition": {
+          "$ref": "#/$defs/StudioTvAudienceRecognition"
+        },
         "deliveredWeek": {
           "maximum": 2147483647,
           "minimum": 0,
@@ -27131,6 +27134,9 @@
           "minimum": 0,
           "type": "integer"
         },
+        "firstAiring": {
+          "$ref": "#/$defs/StudioTvFirstAiring"
+        },
         "nextMilestone": {
           "anyOf": [
             {
@@ -27816,6 +27822,84 @@
       "type": "object",
       "x-csharp-name": "StudioTvAgreementTerms"
     },
+    "StudioTvAiringSegment": {
+      "additionalProperties": false,
+      "properties": {
+        "liked": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "panel": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "segmentId": {
+          "enum": [
+            "youngAdult",
+            "family",
+            "adult",
+            "prestige"
+          ],
+          "type": "string"
+        },
+        "watched": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "liked",
+        "panel",
+        "segmentId",
+        "watched"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioTvAiringSegment"
+    },
+    "StudioTvAudienceRecognition": {
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "enum": [
+            "lead",
+            "antagonist",
+            "support"
+          ],
+          "type": "string"
+        },
+        "segments": {
+          "items": {
+            "$ref": "#/$defs/StudioTvRecognitionSegment"
+          },
+          "type": "array"
+        },
+        "talentId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "week": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "workId": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "segments",
+        "talentId",
+        "week",
+        "workId"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioTvAudienceRecognition"
+    },
     "StudioTvCastPayload": {
       "additionalProperties": false,
       "properties": {
@@ -28019,6 +28103,38 @@
       "type": "object",
       "x-csharp-name": "StudioTvCreditPractice"
     },
+    "StudioTvFirstAiring": {
+      "additionalProperties": false,
+      "properties": {
+        "licenceId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "segments": {
+          "items": {
+            "$ref": "#/$defs/StudioTvAiringSegment"
+          },
+          "type": "array"
+        },
+        "week": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "workId": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "licenceId",
+        "segments",
+        "week",
+        "workId"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioTvFirstAiring"
+    },
     "StudioTvMilestoneTerms": {
       "additionalProperties": false,
       "properties": {
@@ -28070,6 +28186,37 @@
       ],
       "type": "object",
       "x-csharp-name": "StudioTvPracticeSkill"
+    },
+    "StudioTvRecognitionSegment": {
+      "additionalProperties": false,
+      "properties": {
+        "recognized": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "segmentId": {
+          "enum": [
+            "youngAdult",
+            "family",
+            "adult",
+            "prestige"
+          ],
+          "type": "string"
+        },
+        "watched": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "recognized",
+        "segmentId",
+        "watched"
+      ],
+      "type": "object",
+      "x-csharp-name": "StudioTvRecognitionSegment"
     },
     "StudioTvReturnChoice": {
       "additionalProperties": false,
@@ -28790,7 +28937,7 @@
       "x-csharp-name": "StudioWrapReceiptSnapshot"
     }
   },
-  "$id": "urn:project-studio:bridge:protocol-4:projection-91",
+  "$id": "urn:project-studio:bridge:protocol-4:projection-92",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Canonical wire contract owned by the authoritative TypeScript runtime.",
   "oneOf": [
@@ -28849,7 +28996,7 @@
   "title": "Project Studio TypeScript to Unity Bridge",
   "x-project-studio": {
     "contractId": "project-studio-current-game-unity-bridge",
-    "projectionVersion": 91,
+    "projectionVersion": 92,
     "protocolVersion": 4,
     "routes": {
       "campaignExport": "GET /campaigns/export",

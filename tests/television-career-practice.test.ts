@@ -96,6 +96,7 @@ it('starts practice with the next new commission and recognizes only a returning
   state = applyActions(state, [{ kind: 'acceptTvPilot', pitchId: tvPilotOffers(state).pitches[0]!.pitchId }])
   // The outgoing root stored no practice marker. Its five-unit pilot still earns its signed credit.
   delete state.television!.practiceFromSeasonId
+  delete state.television!.airingFromSeasonId
   state = reload(state)
   const pilot = state.television!.seasons[0]!
   const opening = state.rights.licences.find(row => row.id === pilot.distributionLicenceId)!.endWeekExclusive

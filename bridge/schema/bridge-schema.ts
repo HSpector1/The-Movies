@@ -17,7 +17,7 @@ import {
 import { CROSSOVER_BACKGROUNDS } from '../../src/core/crossoverTalent.js'
 import {StudioBridgeIntentOption} from './intent-schema.ts'
 export {AVAILABLE_INTENT_KINDS} from './intent-schema.ts'
-import {industryDefinitions,StudioIndustryProjection,StudioRightSubject,StudioRightsInstrument,StudioRightsSubjectLicence,StudioTelevisionCancellation,StudioTelevisionSettlement} from './industry-schema.ts'
+import {industryDefinitions,StudioTvAudienceRecognition,StudioIndustryProjection,StudioRightSubject,StudioRightsInstrument,StudioRightsSubjectLicence,StudioTelevisionCancellation,StudioTelevisionSettlement} from './industry-schema.ts'
 
 export const PROTOCOL_VERSION = 4 as const
 // P05A W2: the closed Production projection (fourteen operational states,
@@ -331,7 +331,8 @@ export const PROTOCOL_VERSION = 4 as const
 // T03 publishes programmable lighting cues and the public research requirements for every technology.
 // Projection 82 adds outside pilot offers, pilot and first-season quotes, and distinct television credits.
 // 88 adds the paid adult actor training board and quote-bound start and cancel actions.
-export const PROJECTION_VERSION = 91 as const
+// Projection 92 adds licensed first-airing panels and dated screen-performer recognition.
+export const PROJECTION_VERSION = 92 as const
 
 const nonEmptyText = () => text({ minLength: 1 })
 const nonNegativeInteger = () => integer({ minimum: 0 })
@@ -3058,6 +3059,7 @@ const StudioTvCreditPractice = object('StudioTvCreditPractice', {
   skills: array(reference('StudioTvPracticeSkill', StudioTvPracticeSkill)),
 })
 const StudioPersonTvCareerCredit = object('StudioPersonTvCareerCredit', {
+  audienceRecognition: optional(reference('StudioTvAudienceRecognition', StudioTvAudienceRecognition)),
   seasonId: nonEmptyText(), seriesTitle: nonEmptyText(), workLabel: nonEmptyText(), seasonNumber: nonNegativeInteger(),
   role: enumeration(['writer', 'director', 'lead', 'antagonist', 'support', 'craft']), roleLabel: nonEmptyText(),
   deliveredWeek: nonNegativeInteger(), producerStudioId: nonEmptyText(),

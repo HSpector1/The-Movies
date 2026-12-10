@@ -1,14 +1,14 @@
 {
   "contractId": "project-studio-current-game-unity-bridge",
-  "generatorSourceSha256": "29a3d0a854386ccc6df38a60e2d30c9f802f1c2227bd642ac5a71fb46ba5a34e",
+  "generatorSourceSha256": "ec64f5b61ea167adb23ea351e02dbb6585bff74d352dcce9303433ed0bfd1555",
   "generatorVersion": 1,
   "manifestVersion": 1,
-  "projectionVersion": 91,
+  "projectionVersion": 92,
   "protocolVersion": 4,
-  "schemaId": "sha256:afdce47a4cfe3bc4b6b68803a55926569e8ef681f716e0b382dc13579f15f2c4",
+  "schemaId": "sha256:c1c7eadbc78fee78b38915dda6e3b2c8bc3206da728bb6115b7313456ccea2ed",
   "typescriptGeneratedContractPath": "generated/unity/StudioBridgeDtos.Generated.cs",
-  "typescriptGeneratedContractSha256": "d557866467585b76315ce860ad6086299d76c11fdd25a07d8ec91e9a15372815",
+  "typescriptGeneratedContractSha256": "fafac830660a16c0d79ab24b4bafbca79494bcb8214b7249b3217c9d17f0cba5",
   "unityConsumerRepository": "HSpector1/project-studio-unity-visual-spike",
   "unityGeneratedContractPath": "Assets/Studio/Runtime/Data/Generated/StudioBridgeDtos.Generated.cs",
-  "unityGeneratedContractSha256": "d557866467585b76315ce860ad6086299d76c11fdd25a07d8ec91e9a15372815"
+  "unityGeneratedContractSha256": "fafac830660a16c0d79ab24b4bafbca79494bcb8214b7249b3217c9d17f0cba5"
 }

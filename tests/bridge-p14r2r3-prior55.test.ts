@@ -183,8 +183,8 @@ describe('P14 1308-C: the outgoing projection55 runtime checkpoint migrates to c
 
     // The schema/projection literals the migration target must already carry.
     expect(PROTOCOL_VERSION).toBe(4)
-    expect(PROJECTION_VERSION).toBe(91)
-    expect(BRIDGE_SCHEMA.$id).toBe('urn:project-studio:bridge:protocol-4:projection-91')
+    expect(PROJECTION_VERSION).toBe(92)
+    expect(BRIDGE_SCHEMA.$id).toBe('urn:project-studio:bridge:protocol-4:projection-92')
     expect([...SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS].filter(([id]) => id === OLD_SCHEMA)).toEqual([[OLD_SCHEMA, 'projection-v55']])
     expect(SUPPORTED_PRIOR_PROTOCOL_4_SCHEMA_IDS.has(SCHEMA_ID)).toBe(false)
     // 1308-D required change 1 / 1308-F item 1 (B55-3-style older-roster pin, mirrored from
@@ -219,15 +219,17 @@ describe('P14 1308-C: the outgoing projection55 runtime checkpoint migrates to c
     // M7 adds the registered outgoing72 identity; excluding it reproduces the M5.1 pin.
     // Registering outgoing projection 74 retains the previously certified 61 identities.
     // Preserve the released projection-87 registry independently of the newly accepted identity.
-    const through89 = older.filter(([id]) => id !== 'sha256:62af383c5f6bff1a820c1ea305d12ba8a513b19066198cdf3b159b1fb973df63')
+    const through90 = older.filter(([id]) => id !== 'sha256:afdce47a4cfe3bc4b6b68803a55926569e8ef681f716e0b382dc13579f15f2c4')
+    const through89 = through90.filter(([id]) => id !== 'sha256:62af383c5f6bff1a820c1ea305d12ba8a513b19066198cdf3b159b1fb973df63')
     const through88 = through89.filter(([id]) => id !== 'sha256:118bb59b60a3d1abbe7bf8fd63d50b1b07b667139b710505d247026cad1146ba')
     const through87 = through88.filter(([id]) => id !== 'sha256:86acb8cf9932b306287355d3ec908fa00ad2622c550806aa9670a11d4b1a3c5b')
     expect(sha(canonicalJson(through87.filter(([id]) => id !== 'sha256:7b8f54dd9f99a65b49ba43196ad52e5f349a618bac66f13950a748b55d8a944d')))).toBe('f1091f9587b2df7cd361241e22e3440acdb87338169749c678c20a51418fdf73')
-    expect(older).toHaveLength(78)
+    expect(older).toHaveLength(79)
     expect(sha(canonicalJson(through87))).toBe('42f4867a785c4a16d6e3f9c340e4b10ccbe03504fe79317189527dcc8568ea28')
     expect(sha(canonicalJson(through88))).toBe('962940fe0a0f9808c12ea094b3281cf64c6827f10a2fbd7a24b5499b6cad1e7a')
     expect(sha(canonicalJson(through89))).toBe('8f831ce31921e5f1e7eaa79a7f71b0f38630a40b510cce0b74833da53e01016e')
-    expect(sha(canonicalJson(older))).toBe('0ffbc93f80df667089dc134178016aacde69af66b0ef593c400bd3301c762046')
+    expect(sha(canonicalJson(through90))).toBe('0ffbc93f80df667089dc134178016aacde69af66b0ef593c400bd3301c762046')
+    expect(sha(canonicalJson(older))).toBe('d99c58ae445a9a986b80dcc4ee02df58b237338f6b4ee98e6b5131eef2906738')
 
     const loaded = loadBridgeRuntimeCheckpoint(old.raw, undefined, factory)
     expect(loaded.migratedFromProtocolVersion).toBe(4)

@@ -247,9 +247,9 @@ function dispatchRow(session: BridgeSession, actions: readonly WireAction[], row
 
 describe('P13B-S5-T4 bridge adoption wire: projection bump (36 -> 37)', () => {
   it('bumps PROJECTION_VERSION to 37 and its schema $id / x-project-studio.projectionVersion move with it', () => {
-    expect(PROJECTION_VERSION).toBe(91)
-    expect(BRIDGE_SCHEMA.$id).toContain('projection-91')
-    expect(BRIDGE_SCHEMA['x-project-studio'].projectionVersion).toBe(91)
+    expect(PROJECTION_VERSION).toBe(92)
+    expect(BRIDGE_SCHEMA.$id).toContain('projection-92')
+    expect(BRIDGE_SCHEMA['x-project-studio'].projectionVersion).toBe(92)
   })
   it('AVAILABLE_INTENT_KINDS gains the adoptTechnology kind, distinct from researchAction/installationAction/physicalPlanAction', () => {
     expect((AVAILABLE_INTENT_KINDS as readonly string[])).toContain('adoptTechnology')

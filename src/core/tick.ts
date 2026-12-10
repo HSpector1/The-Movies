@@ -98,6 +98,7 @@ import {
 import { type DevelopmentContext } from './development.js'
 import { economyEngaged, weeklyPayroll } from './employment.js'
 // ── P18 bounded first season ──
+import { recordTvFirstAirings } from './tvAiring.js'
 import { recordTvDeliveryPractice } from './tvCareerPractice.js'
 import { advanceTelevisionWeek, applyTvSweep, tvSweepRequest, type TvSweepOutcome } from './tvSeason.js'
 import { openTheatricalRun } from './economy.js'
@@ -1173,7 +1174,8 @@ export function tick(state: GameState, options?: TickOptions): GameState {
   cash = televisionAdvance.cash
   ledger.push(...televisionAdvance.ledger)
   sets = televisionAdvance.sets
-  const { television, talent } = recordTvDeliveryPractice(televisionAdvance.television, televisionAdvance.deliveredSeasonId, filmTalent)
+  const { television: practicedTelevision, talent } = recordTvDeliveryPractice(televisionAdvance.television, televisionAdvance.deliveredSeasonId, filmTalent)
+  const television = recordTvFirstAirings(admitted, practicedTelevision)
 
   // ── 8. CONTRACT EXPIRATION (D-11.8) ────────────────────────────────────────
   // Contracts whose term ends at or before the NEW week expire; their talent

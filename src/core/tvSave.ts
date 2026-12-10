@@ -1,3 +1,5 @@
+import { sampleTvFirstAiring } from './tvAiring.js'
+import { tvDistributionAvailable } from './tvCommission.js'
 import { validateTvPractice } from './tvCareerPractice.js'
 import { validateTvRenewals } from './tvRenewalSave.js'
 import { isBackgroundCost } from './backgroundCalls.js'
@@ -105,7 +107,7 @@ export function validateP18Roots(raw: Record<string, unknown>, label: string): v
   }
   const root = raw.television as TelevisionRoot
   const rootKeys = root?.version === 3 ? [...ROOT_KEYS, 'pilotPitches', 'renewals'] : root?.version === 2 ? [...ROOT_KEYS, 'pilotPitches'] : ROOT_KEYS
-  const currentRootKeys = Object.hasOwn(root ?? {}, 'practiceFromSeasonId') ? [...rootKeys, 'practiceFromSeasonId'] : rootKeys
+  const currentRootKeys = [...rootKeys, ...['practiceFromSeasonId', 'airingFromSeasonId'].filter(key => Object.hasOwn(root ?? {}, key))]
   if (!sameKeys(root, currentRootKeys)) fail(`root must carry exactly ${rootKeys.join(', ')}`)
   if (Object.hasOwn(root, 'practiceFromSeasonId') && (typeof root.practiceFromSeasonId !== 'string' ||
     !Array.isArray(root.seasons) || !root.seasons.some(row => row?.seasonId === root.practiceFromSeasonId))) {
@@ -116,6 +118,11 @@ export function validateP18Roots(raw: Record<string, unknown>, label: string): v
   if (!whole(root.nextId) || root.nextId < 1) fail('nextId must be a whole number of at least 1')
   for (const key of ['series', 'seasons', 'agreements', 'receipts'] as const) if (!Array.isArray(root[key])) fail(`${key} must be an array`)
   if (root.version === 1 && root.series.length === 0) fail('root is present but records nothing (absence is the empty encoding)')
+  const airingStart = root.seasons.findIndex(season => season?.seasonId === root.airingFromSeasonId)
+  if (Object.hasOwn(root, 'airingFromSeasonId') && (airingStart < 0 || !root.practiceFromSeasonId ||
+    root.seasons.findIndex(season => season.seasonId === root.practiceFromSeasonId) > airingStart)) {
+    fail('invalid first airing policy opening')
+  }
   const h = rest.hollywood
   if (h === null) fail('a television root needs the living industry whose P16 rights it was commissioned under')
   const player = h!.playerStudioId
@@ -174,7 +181,7 @@ export function validateP18Roots(raw: Record<string, unknown>, label: string): v
     // FIX-S13A-1 item 9: the status is read by name before it indexes anything, so a forged status (even an Object
     // prototype key) refuses here, never as a TypeError.
     if (!Object.hasOwn(TERMINAL_KEYS, String(s.status))) fail(`season ${String(s.seasonId)} status ${String(s.status)} is not live, delivered or cancelled`)
-    const seasonKeys = [...SEASON_KEYS, ...TERMINAL_KEYS[String(s.status)]!, ...(Object.hasOwn(s, 'practice') ? ['practice'] : [])]
+    const seasonKeys = [...SEASON_KEYS, ...TERMINAL_KEYS[String(s.status)]!, ...['practice', 'firstAiring'].filter(key => Object.hasOwn(s, key))]
     if (!sameKeys(s, seasonKeys)) fail(`season must carry exactly ${seasonKeys.join(', ')}`)
     id(s.seasonId, 'tv-season')
     id(s.workId, 'tv-work')
@@ -214,6 +221,19 @@ export function validateP18Roots(raw: Record<string, unknown>, label: string): v
     validateWork(s, rest, adoption!.stageFacilityId, adoption!.postFacilityId!, fail)
     validateTerminal(s, rest, fail)
     validateTvPractice(root, s, fail)
+    let airingWeek: number | undefined
+    if (airingStart >= 0 && root.seasons.indexOf(s) >= airingStart && s.status === 'delivered') {
+      const delivered = s.deliveredWeek!
+      const through = Math.min(week, delivered + terms.distributionWeeks)
+      for (let candidate = delivered; candidate < through; candidate++) {
+        if (tvDistributionAvailable(rest, s, terms, candidate)) { airingWeek = candidate; break }
+      }
+    }
+    if (airingWeek === undefined) {
+      if (Object.hasOwn(s, 'firstAiring')) fail('only commissioned, delivered and licensed work can record a first airing')
+    } else if (canonical(s.firstAiring) !== canonical(sampleTvFirstAiring(rest, s, airingWeek))) {
+      fail('first airing, segment audience or performer recognition differs from the licensed exhibition')
+    }
     // The admission's own union (review should-fix 5): every other engagement plus the reserved guest weeks in [C, C + 20).
     const engagedElsewhere = assignmentBlockedTalentIds(rest, s.commitWeek, s.finalWeek)
     for (const person of tvEngagedTalentIds({ ...root, seasons: [s] })) {

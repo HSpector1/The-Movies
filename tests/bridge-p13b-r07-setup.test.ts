@@ -318,9 +318,9 @@ function lightingBallroomAtRehearsal(): GameState {
 
 describe('P13B-S5-R07-T3 bridge projection bump (37 -> 38; 46 after the P14B.2 bump)', () => {
   it('PROJECTION_VERSION is 40; schema $id and x-project-studio.projectionVersion move with it', () => {
-    expect(PROJECTION_VERSION).toBe(91)
-    expect(BRIDGE_SCHEMA.$id).toContain('projection-91')
-    expect(BRIDGE_SCHEMA['x-project-studio'].projectionVersion).toBe(91)
+    expect(PROJECTION_VERSION).toBe(92)
+    expect(BRIDGE_SCHEMA.$id).toContain('projection-92')
+    expect(BRIDGE_SCHEMA['x-project-studio'].projectionVersion).toBe(92)
   })
   it('AVAILABLE_INTENT_KINDS gains productionSetupAction, distinct from every existing kind', () => {
     expect((AVAILABLE_INTENT_KINDS as readonly string[])).toContain('productionSetupAction')

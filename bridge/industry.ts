@@ -1,3 +1,4 @@
+import { tvAudienceRecognition } from '../src/core/tvAiring.js'
 import { namedPartCredits } from '../src/core/namedParts.js'
 import { staffJobTitle } from '../src/core/staffJobs.ts'
 import { buyerScriptConcepts } from '../src/core/continuedScripts.ts'
@@ -471,10 +472,18 @@ export function industryPage(state:GameState,sessionId:string,stateRevision:numb
       .filter(credit => q.period !== 'authored' && (q.period !== 'recent' || credit.deliveredWeek >= state.market.tick - 51))
     const rows: ({film: Film} | {activity: Activity})[] = films.map(film => ({film}))
     for (const credit of television) {
+      const audience = tvAudienceRecognition(state.television, credit.seasonId, person.talentId)
+      const audienceLines = audience ? [
+        `First airing week ${audience.week}`,
+        ...audience.segments.map(segment => {
+          const label = { youngAdult: 'Young adults', family: 'Family', adult: 'Adult', prestige: 'Prestige' }[segment.segmentId]
+          return `${label}: ${segment.recognized} of ${segment.watched} viewers recognized ${person.name}`
+        }),
+      ] : []
       rows.push({activity: {eventId: `tv-credit:${credit.seasonId}:${person.talentId}:${credit.role}`,
         week: credit.deliveredWeek, dateLabel: campaignDate(credit.deliveredWeek).label, group: 'people',
         headline: `${credit.seriesTitle} · Television, ${credit.workLabel.toLowerCase()}`,
-        detail: [credit.roleLabel, `Delivered week ${credit.deliveredWeek}`, ...tvPracticeLines(credit.practice)].join(' · '), studioId: credit.producerStudioId,
+        detail: [credit.roleLabel, `Delivered week ${credit.deliveredWeek}`, ...tvPracticeLines(credit.practice), ...audienceLines].join(' · '), studioId: credit.producerStudioId,
         filmId: null, talentId: null}})
     }
     // Under film-specific rankings, season credits follow the ranked films.

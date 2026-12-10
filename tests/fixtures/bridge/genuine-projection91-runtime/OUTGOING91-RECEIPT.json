@@ -1,0 +1,35 @@
+{
+  "source": "Signed Project Studio macOS 91, Inez Mercer in The Crimson Archipelago. Saved campaign before the review, working campaign after committing to release and advancing a calendar week.",
+  "engineCommit": "7baefb9e3962ba85deb1d79be44106d2b618a24f",
+  "nativeCommit": "e00c61e575915b20866fe230056339291b1e3a2e",
+  "schemaId": "sha256:afdce47a4cfe3bc4b6b68803a55926569e8ef681f716e0b382dc13579f15f2c4",
+  "librarySha256": "b108eeadfeb3dba15b55f4f42de4d6e0c25226c9d7317365bc63d678a70d5bb9",
+  "compressedSha256": "7b15e3addb60ab102f823a34c8aab5a8f4820d8f6bf33c7f571db4bf63702fd4",
+  "working": {
+    "schema": "sha256:afdce47a4cfe3bc4b6b68803a55926569e8ef681f716e0b382dc13579f15f2c4",
+    "saveSha": "2c8211f49d7176ba9587c70b729bcb410801fa5ee9723c98933df6cdc5c6ea9b",
+    "digest": "2c8211f49d7176ba9587c70b729bcb410801fa5ee9723c98933df6cdc5c6ea9b",
+    "week": 10,
+    "cash": 14216440.62882682,
+    "journal": 2,
+    "walk": [],
+    "starPower": 70.29689347894464,
+    "films": [
+      {
+        "id": "prod-0001",
+        "week": 9
+      }
+    ]
+  },
+  "named": {
+    "schema": "sha256:afdce47a4cfe3bc4b6b68803a55926569e8ef681f716e0b382dc13579f15f2c4",
+    "saveSha": "91ba7b26c3ebf5c58f1b0c841a8c1261001ea37818c713a9eaedf47b03f3bcf9",
+    "digest": "91ba7b26c3ebf5c58f1b0c841a8c1261001ea37818c713a9eaedf47b03f3bcf9",
+    "week": 9,
+    "cash": 13585222,
+    "journal": 0,
+    "walk": [],
+    "starPower": 70,
+    "films": []
+  }
+}

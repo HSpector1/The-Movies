@@ -107,6 +107,7 @@ export type TvSeries = {
 }
 
 export type TvSeason = {
+  firstAiring?: import('./tvAiring.js').TvFirstAiring
   /** Prospective delivery evidence for the six signed roles, recorded once. */
   practice?: import('./tvCareerPractice.js').TvPracticeEffect[]
   seasonId: string
@@ -220,6 +221,8 @@ export type TvReceiptDraft = DistributiveOmit<TvReceipt, 'receiptId'>
 export type TelevisionRoot = {
   /** First commission under the television role-practice policy. Older orders keep their recorded career terms. */
   practiceFromSeasonId?: string
+  /** First order commissioned with a subsequent outlet audience survey. */
+  airingFromSeasonId?: string
   version: 1 | 2 | 3
   renewals?: import('./tvRenewal.js').TvRenewals
   pilotPitches?: TvPilotPitch[]

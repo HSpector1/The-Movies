@@ -1,3 +1,4 @@
+import { tvAudienceRecognition } from '../src/core/tvAiring.js'
 // P10A W0 — the player-safe PEOPLE projection (projection 18).
 //
 // One TypeScript projection owns everything Unity may know about a person
@@ -541,7 +542,7 @@ function buildProfile(
     employment.availability = lifecycle.status === 'retired' ? 'Retired from profession' : 'Finishing existing commitments; no new work'
     if (work.kind === 'available') work.reason = lifecycle.line
   }
-  const career = buildCareer(input)
+  const career = buildCareer(input, state.television, talent.id)
   const identityLabel = careerIdentityLabel(identity)
   const viewerStudioId = state.hollywood?.playerStudioId ?? ''
   const marketCase = marketCaseProjection(state, talent.id, viewerStudioId, input.week)
@@ -748,7 +749,7 @@ function buildPresence(input: ProfileInputs): BridgePersonPresenceSnapshot {
   }
 }
 
-function buildCareer(input: ProfileInputs): BridgePersonCareerSnapshot {
+function buildCareer(input: ProfileInputs, root: GameState['television'], talentId: string): BridgePersonCareerSnapshot {
   const principalRows: BridgePersonCareerRowSnapshot[] = [...input.events]
     .sort((a, b) => b.releaseWeek - a.releaseWeek || (a.eventId < b.eventId ? -1 : 1))
     .slice(0,24)
@@ -800,7 +801,10 @@ function buildCareer(input: ProfileInputs): BridgePersonCareerSnapshot {
   const coverage=[televisionNotice,notice,eventCount>24?`Showing the latest 24 of ${eventCount} recorded career changes. Open the Industry record for the complete filmography.`:null,
     input.authoredCredits>0?`${input.authoredCredits} separately labelled authored starting credits are in the Industry record; they did not replay career growth in this campaign.`:null].filter(Boolean).join(' ')
   return { rows, ...(input.namedPartCredits.length ? { namedPartCredits: input.namedPartCredits.slice(0,24) } : {}),
-    ...(input.television.length ? { television: input.television.slice(0,24) } : {}), creditsWithoutEvents, uncapturedFilms: input.uncapturedFilms, provenance, provenanceNotice: coverage||null }
+    ...(input.television.length ? { television: input.television.slice(0,24).map(credit => {
+      const audienceRecognition = tvAudienceRecognition(root, credit.seasonId, talentId)
+      return audienceRecognition ? { ...credit, audienceRecognition } : credit
+    }) } : {}), creditsWithoutEvents, uncapturedFilms: input.uncapturedFilms, provenance, provenanceNotice: coverage||null }
 }
 
 function decideAttention(

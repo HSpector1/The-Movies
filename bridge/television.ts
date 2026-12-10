@@ -1,3 +1,4 @@
+import { tvFirstAiring } from '../src/core/tvAiring.js'
 /** P18 Sprint 13 slice B (projection 68): the limited-series season on the Bridge. Every figure, refusal and verdict is
  * the core's own: the quote is `tvCommissionPreview` (the same admission the action runs), the view is `tvView`, and the
  * commit, cancel and settle verbs are the core `commissionTvSeason`, `cancelTvSeason` and `settleTvObligations` actions,
@@ -131,18 +132,25 @@ export function televisionPage(state: GameState, targetId: string | null, page: 
   if (page > 0 && page >= pageCount) throw new Error('That television page is outside this record.')
   const option = (targetId: string, kind: TvIntentSpec['kind']): AvailableIntent | null =>
     intents.find((intent) => intent.spec.targetId === targetId && intent.spec.kind === kind)?.option ?? null
-  const seasons = view.seasons.slice(start, end).map((row) => ({
-    workLabel: row.workLabel, seasonId: row.seasonId, seriesId: row.seriesId, seriesTitle: row.seriesTitle, propertyId: row.propertyId, status: row.status,
-    block: row.block, blockLabel: TV_BLOCK_LABEL[row.block], creditedUnits: row.creditedUnits, totalUnits: row.totalUnits, stall: row.stall,
-    commitWeek: row.commitWeek, dueWeek: row.dueWeek, finalWeek: row.finalWeek, deliveredWeek: row.deliveredWeek,
-    cancellation: row.cancellation === null ? null : { ...row.cancellation },
-    nextMilestone: row.nextMilestone === null ? null : { ...row.nextMilestone },
-    agreement: { ...row.agreement, settlement: row.agreement.settlement === null ? null : { ...row.agreement.settlement } },
-    distribution: { ...row.distribution },
-    cancelPreview: row.cancelPreview === null ? null : { ...row.cancelPreview },
-    settlePreview: row.settlePreview === null ? null : { ...row.settlePreview },
-    cancelIntent: option(row.seasonId, 'cancelTvSeason'), settleIntent: option(row.seasonId, 'settleTvObligations'),
-  }))
+  const seasons = view.seasons.slice(start, end).map((row) => {
+    const airing = tvFirstAiring(state.television, row.seasonId)
+    return {
+      ...(airing ? { firstAiring: {
+        week: airing.week, workId: airing.workId, licenceId: airing.licenceId,
+        segments: airing.segments.map(({ segmentId, panel, watched, liked }) => ({ segmentId, panel, watched, liked })),
+      } } : {}),
+      workLabel: row.workLabel, seasonId: row.seasonId, seriesId: row.seriesId, seriesTitle: row.seriesTitle, propertyId: row.propertyId, status: row.status,
+      block: row.block, blockLabel: TV_BLOCK_LABEL[row.block], creditedUnits: row.creditedUnits, totalUnits: row.totalUnits, stall: row.stall,
+      commitWeek: row.commitWeek, dueWeek: row.dueWeek, finalWeek: row.finalWeek, deliveredWeek: row.deliveredWeek,
+      cancellation: row.cancellation === null ? null : { ...row.cancellation },
+      nextMilestone: row.nextMilestone === null ? null : { ...row.nextMilestone },
+      agreement: { ...row.agreement, settlement: row.agreement.settlement === null ? null : { ...row.agreement.settlement } },
+      distribution: { ...row.distribution },
+      cancelPreview: row.cancelPreview === null ? null : { ...row.cancelPreview },
+      settlePreview: row.settlePreview === null ? null : { ...row.settlePreview },
+      cancelIntent: option(row.seasonId, 'cancelTvSeason'), settleIntent: option(row.seasonId, 'settleTvObligations'),
+    }
+  })
   const pilotOffers = offers.pitches.slice(start, end).map(offer => {
     const { firstSeasonCondition, ...terms } = offer.terms
     return {
