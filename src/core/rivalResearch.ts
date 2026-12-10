@@ -251,7 +251,8 @@ export function advanceRivalResearch(state: GameState, h: HollywoodState, busine
         const project = technology.projects.find(p => p.id === projectId)
         const seated = project ? project.seats.filter(s => s.releasedWeek === null).length : 0
         if (seated >= row.seats) break
-        if (technology.projects.some(p => p.seats.some(s => s.releasedWeek === null && s.talentId === employment.terms.talentId))) continue
+        if (technology.projects.some(p => p.studioId === business.studioId &&
+          p.seats.some(s => s.releasedWeek === null && s.talentId === employment.terms.talentId))) continue
         let next: GameState
         try {
           next = assignSeat(working(), studioContext(working(), business.studioId),

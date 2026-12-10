@@ -400,7 +400,19 @@ export function assignSeat(state: GameState, context: StudioContext,
   if (!lab) throw new Error('Complete this Research Laboratory before assigning its seats.')
   const scientist = state.talent.find(t => t.id === request.scientistId)
   if (scientist?.role !== 'scientist' || !context.employed(request.scientistId, state.market.tick)) throw new Error('Employ this Scientist before assigning a Laboratory seat.')
-  if (state.technology.projects.some(p => occupiedSeats(p).some(s => s.talentId === request.scientistId))) throw new Error('This Scientist already holds a Laboratory seat.')
+  // An unpaid reservation survives expiry for a possible rehire. When a new
+  // employer assigns the scientist, close the old reservation on that date.
+  const previous = state.technology.projects.find(project =>
+    occupiedSeats(project).some(seat => seat.talentId === request.scientistId))
+  if (previous) {
+    if (previous.studioId === own || contextFor(state, previous).employed(request.scientistId, state.market.tick)) {
+      throw new Error('This Scientist already holds a Laboratory seat.')
+    }
+    state = changeProject(state, previous.id, project => pausedWithoutEligibleSeats(state, {
+      ...project, seats: project.seats.map(seat => seat.talentId === request.scientistId && seat.releasedWeek === null
+        ? { ...seat, releasedWeek: state.market.tick } : seat),
+    }), previous.studioId)
+  }
   // P17 Shape A: an open-ended Laboratory seat may not consume a reserved guest week (cameo contract §4).
   if (assignmentBlockedTalentIds(state).has(request.scientistId)) throw new Error('This Scientist already has an active assignment.')
   const entry = technologyEntry(request.technologyId)

@@ -7,6 +7,7 @@ import { applyActions, beginFounding, generateWorld, tick } from '../src/core/in
 import { commitFacilityInstallation, facilityDemolitionRefusal } from '../src/core/placement.js'
 import { exportCurrentState, importSave, migrateToLive } from '../src/core/save.js'
 import { supportJob } from '../src/core/staffJobs.js'
+import { laboratoryCandidates } from '../src/core/scientistSupply.js'
 import { researchCandidates, scientistResearchRating, studioContext } from '../src/core/technology.js'
 import { deriveSetupProvenance, setupRecipeById } from '../src/core/productionSetup.js'
 import { technologyEntry } from '../src/core/technologyCatalogue.js'
@@ -137,7 +138,7 @@ function researchAccess(state: GameState, technologyId: TechnologyId) {
   })
   state = advanceTo(state, entry.researchableWeek)
 
-  const candidates = researchCandidates(state)
+  const candidates = laboratoryCandidates(state)
   const offers = laboratoryActionSpecs(state).flatMap(({ enabled, action }) => {
     if (!enabled || action.kind !== 'recruitScientist') return []
     const person = candidates.find(candidate => candidate.id === action.scientistId)!
@@ -145,12 +146,20 @@ function researchAccess(state: GameState, technologyId: TechnologyId) {
   })
   const hire = offers.sort((left, right) => right.fit - left.fit)[0]
   assert(hire, 'Expected an available scientist at the laboratory')
+  const previousReservation = state.technology.projects.find(p => p.studioId !== state.hollywood!.playerStudioId &&
+    p.seats.some(s => s.talentId === hire.person.id && s.releasedWeek === null))
   state = applyActions(state, [hire.action])
   const seat = laboratoryActionSpecs(state).find(({ enabled, action }) =>
     enabled && action.kind === 'assignResearchScientist' &&
     action.scientistId === hire.person.id && action.technologyId === technologyId)
   assert(seat, 'The named scientist must be able to work on this technology')
   state = applyActions(state, [seat.action])
+  if (previousReservation) {
+    const past = state.technology.projects.find(p => p.id === previousReservation.id)!
+    expect(past.seats.find(s => s.talentId === hire.person.id && s.releasedWeek === state.market.tick)).toBeDefined()
+    expect(past.weeks).toEqual(previousReservation.weeks)
+    expect(past.verifiedWork).toBe(previousReservation.verifiedWork)
+  }
 
   const project = state.technology.projects.find(row =>
     row.studioId === state.hollywood!.playerStudioId && row.technologyId === technologyId)!
