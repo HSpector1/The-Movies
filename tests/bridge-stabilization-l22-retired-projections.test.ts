@@ -29,7 +29,8 @@ import { exportSave, makeSaveV14 } from '../src/core/index.js'
 const PROJECTION_38 = 'sha256:baecd21e5fbfd4f13bd08b7af132d4b05fe24a40f1b38cd19d2782d9e2d0851e' // 06f05cf5
 const LOWEST_REGISTERED = 'sha256:ba9cd199704f66d375585d0bec2128c950618a3ba6a8cf0845a5550fde41659f' // projection-v4-early, 720826bd
 const PROJECTION_74 = 'sha256:401e3978d88fc8722cdd5f087e92ac7072197ba855203e53c5b08d64535c657a' // outgoing projection 74
-const HIGHEST_REGISTERED = 'sha256:7b8f54dd9f99a65b49ba43196ad52e5f349a618bac66f13950a748b55d8a944d' // projection 87, bc8d6526
+const PROJECTION_87 = 'sha256:7b8f54dd9f99a65b49ba43196ad52e5f349a618bac66f13950a748b55d8a944d' // television practice
+const HIGHEST_REGISTERED = 'sha256:86acb8cf9932b306287355d3ec908fa00ad2622c550806aa9670a11d4b1a3c5b' // projection 88, 3d2dd8f6
 const RETIRED_LABELS = Array.from({ length: 13 }, (_, i) => `projection-v${String(32 + i)}`)
 
 const sha256 = (value: string): string => createHash('sha256').update(value, 'utf8').digest('hex')
@@ -110,11 +111,12 @@ describe('L-22: projections 32–44 are retired by name, and the registered rang
     resolves(LOWEST_REGISTERED, 'projection-v4-early', Math.min)
   })
 
-  it('the former upper boundary (74) still resolves and takes the governed prior path', () => {
+  it('the former upper boundaries (74 and 87) still resolve and take the governed prior path', () => {
     resolves(PROJECTION_74, 'projection-v74')
+    resolves(PROJECTION_87, 'projection-v87')
   })
 
-  it('the highest registered projection (87) resolves and takes the governed prior path', () => {
-    resolves(HIGHEST_REGISTERED, 'projection-v87', Math.max)
+  it('the highest registered projection (88) resolves and takes the governed prior path', () => {
+    resolves(HIGHEST_REGISTERED, 'projection-v88', Math.max)
   })
 })

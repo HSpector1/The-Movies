@@ -9,6 +9,7 @@ import { describe, it, expect } from 'vitest'
 import { filmResultSnapshot } from '../engine/adapter.ts'
 import type { GameState } from '../engine/adapter.ts'
 import type { FilmResult } from '../../../src/core/index.ts'
+import type { NamedPartCredit } from '../../../src/core/namedParts.ts'
 import { schemaDefinition } from '../../../bridge/schema/runtime.ts'
 
 const film: FilmResult = {
@@ -62,10 +63,24 @@ describe('P07A W2 — StudioFilmResultSnapshot mapper ↔ schema alignment', () 
   const snap = filmResultSnapshot(state, film, 46) as Record<string, unknown>
   const schema = schemaDefinition('StudioFilmResultSnapshot') as unknown as {
     properties: Record<string, unknown>
+    required: string[]
   }
 
-  it('mapper output keys exactly match the schema DTO properties (no drift)', () => {
-    expect(Object.keys(snap).sort()).toEqual(Object.keys(schema.properties).sort())
+  it('matches every required field on a film with no recorded named character', () => {
+    expect(Object.keys(snap).sort()).toEqual([...schema.required].sort())
+    expect(snap).not.toHaveProperty('namedPartCredits')
+  })
+
+  it('matches the complete schema when a named performance was recorded for this film', () => {
+    const credit: NamedPartCredit = {
+      projectId: 'script-A', productionId: film.productionId, filmTitle: 'The Quiet Hour',
+      characterId: 'part-A', characterName: 'Station Clerk', talentId: 'actor-A', talentName: 'Irene Bell',
+      fee: 400, workWeek: 36, releaseWeek: film.releaseTick, actingBefore: 39, actingAfter: 40,
+    }
+    const otherFilm = { ...credit, productionId: 'prod-B', filmTitle: 'The Next Train' }
+    const credited = filmResultSnapshot(state, film, 46, [otherFilm, credit])
+    expect(Object.keys(credited).sort()).toEqual(Object.keys(schema.properties).sort())
+    expect(credited.namedPartCredits).toEqual([credit])
   })
 
   it('carries the three independent channels', () => {

@@ -529,8 +529,10 @@ describe('CF-08 sound union-to-C# generation', () => {
         // P16: the healthy-absorption and paid-due-diligence quote families join the envelope (bridge-schema.ts).
         ['StudioQuoteAbsorptionRequest', ['quoteHealthyAbsorption'], ['draft', 'type']],
         ['StudioQuoteActorTrainingRequest', ['quoteActorTraining'], ['draft', 'type']],
+        ['StudioQuoteAuthorNamedPartRequest', ['quoteAuthorNamedPart'], ['draft', 'type']],
         ['StudioQuoteCancelActorTrainingRequest', ['quoteCancelActorTraining'], ['draft', 'type']],
         ['StudioQuoteCastingRequest', ['quoteCasting'], ['draft', 'type']],
+        ['StudioQuoteChooseNamedPartRequest', ['quoteChooseNamedPart'], ['draft', 'type']],
         ['StudioQuoteCommissionRequest', ['quoteCommission'], ['draft', 'type']],
         // P10-R1: the contract quote family (renewal / early release) joins the same envelope.
         ['StudioQuoteContractRequest', ['quoteContract'], ['draft', 'type']],
@@ -561,6 +563,11 @@ describe('CF-08 sound union-to-C# generation', () => {
       ])
 
       const response = discriminatedUnion(schema, 'StudioQuoteSnapshot')
+      const part = response.cases.find(member => member.className === 'StudioNamedPartQuote')!
+      expect(part.discriminatorValues).toEqual(['authorNamedPart', 'chooseNamedPart'])
+      expect(part.properties.map(property => property.wireName)).toEqual(expect.arrayContaining([
+        'projectId', 'characterId', 'characterName', 'talentId', 'talentName', 'fee', 'retained', 'refundable', 'workWeek',
+      ]))
       expect(response.discriminator).toBe('kind')
       expect(response.promotedProperties.map((property) => property.wireName)).toEqual([
         'commitLabel', 'intentId', 'queueNote', 'queues', 'startsNow',
@@ -622,10 +629,10 @@ describe('CF-08 sound union-to-C# generation', () => {
       // Projection 84 adds Season 2 renewal terms and orders.
       const generated = generateCsharpContract({ schema, protocolVersion: 4, projectionVersion: 59 })
       expect(generated).toContain(
-        '// Schema identity: sha256:86acb8cf9932b306287355d3ec908fa00ad2622c550806aa9670a11d4b1a3c5b',
+        '// Schema identity: sha256:118bb59b60a3d1abbe7bf8fd63d50b1b07b667139b710505d247026cad1146ba',
       )
       expect(schemaIdentity(schema)).toBe(
-        'sha256:86acb8cf9932b306287355d3ec908fa00ad2622c550806aa9670a11d4b1a3c5b',
+        'sha256:118bb59b60a3d1abbe7bf8fd63d50b1b07b667139b710505d247026cad1146ba',
       )
       expect(generated).toContain('public sealed partial class StudioQuoteCastingRequest : StudioBridgeQuoteRequest')
       expect(generated).toContain('public StudioCastingDraftPayload draft;')
@@ -816,8 +823,8 @@ describe('CF-08 sound union-to-C# generation', () => {
         // of the same pure function over the same fixture schema before this pin was written (F10 and F11 the same body by
         // construction); F12 unchanged.
         // Projection 86 includes road segments, prices and affected worksite routes. Both fixtures independently emitted 652,393 bytes.
-        F10_CURRENT_QUOTE_UNIONS: 'ffb77b114dedfeb07183ffc78863e1c33b8b9d9ea8bfd9205e5ba95b1ef5f410',
-        F11_CURRENT_COMMAND_UNION: 'ffb77b114dedfeb07183ffc78863e1c33b8b9d9ea8bfd9205e5ba95b1ef5f410',
+        F10_CURRENT_QUOTE_UNIONS: '050f206521805700d280d6e6366c2a300447393ea4a6b0b85846f2fef0c2f702',
+        F11_CURRENT_COMMAND_UNION: '050f206521805700d280d6e6366c2a300447393ea4a6b0b85846f2fef0c2f702',
         F12_P05_PRODUCTION_SENTINEL: '78d68a2d7670585946f79ebbfc449c85c8ad98ac381b422a8a9abea66702bde6',
       } as const
       for (const [name, expectedHash] of Object.entries(expected)) {

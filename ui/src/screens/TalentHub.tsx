@@ -234,7 +234,7 @@ function CareerIdentityLine({
           <strong data-testid={`${testid}-credited`}>{label}</strong>
         </span>
       ) : credits.length > 0 ? (
-        <span data-testid={`${testid}-working`}>Credited work in {credits.map(row => DISCIPLINE_LABEL[row.discipline]).join(', ')}</span>
+        <span data-testid={`${testid}-working`}>Credited roles · {credits.map(row => DISCIPLINE_LABEL[row.discipline]).join(', ')}</span>
       ) : (
         <span className="hint" data-testid={`${testid}-none`}>
           No credited role yet — {DISCIPLINE_LABEL[profile.primaryDiscipline]} by training.
