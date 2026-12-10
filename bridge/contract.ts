@@ -635,6 +635,8 @@ export function marketProposalQuoteSnapshot(
 ): BridgeMarketProposalQuoteSnapshot {
   const { talent, refusal, annualSalary, signingBonus, termWeeks, decisionWeek, effectiveWeek } = conversion
   const ok = refusal === null && conversion.promise?.ok !== false
+  const pricedWeek = decisionWeek ?? state.market.tick
+  const priceTerms = `The offer is ${Math.round((draft.premiumTier ?? 1) * 100)}% of the ask at the decision. Today that is ${dollars(annualSalary ?? 0)} a year and a ${dollars(signingBonus ?? 0)} signing bonus. Both amounts are recalculated in Week ${pricedWeek}. The studio pays the final bonus only if the offer is accepted.`
   const consequence = refusal !== null
     ? `${refusal.reason} ${refusal.remedy}`.trim()
     : conversion.promise?.ok === false
@@ -643,8 +645,8 @@ export function marketProposalQuoteSnapshot(
         ? `Withdraws your proposal for ${talent.name}. Nothing is charged, and you may propose again while the case is open.`
         // P14C.2b (780 §5.3): the one final extension is one issuer's offer, never a contest.
         : latestCaseIsExtension(state, talent.id)
-          ? `Stands until Week ${String(decisionWeek ?? state.market.tick)}, when ${talent.name} decides on this one final extension before retiring. If they accept, the contract runs from Week ${effectiveWeek} until Week ${(effectiveWeek ?? 0) + (termWeeks ?? 0)} (exclusive; ${contractTermLabel(termWeeks ?? 0)}) at ${dollars(annualSalary ?? 0)} a year and the ${dollars(signingBonus ?? 0)} signing bonus is paid then — nothing is charged now.`
-          : `Stands until Week ${String(decisionWeek ?? state.market.tick)}, when ${talent.name} chooses among every proposal on the table. If they choose yours, the contract runs ${contractTermLabel(termWeeks ?? 0)} at ${dollars(annualSalary ?? 0)} a year and the ${dollars(signingBonus ?? 0)} signing bonus is paid then — nothing is charged now. A competing studio's terms stay UNKNOWN.`
+          ? `Stands until Week ${String(decisionWeek ?? state.market.tick)}, when ${talent.name} decides on this one final extension before retiring. If they accept, the contract runs from Week ${effectiveWeek} until Week ${(effectiveWeek ?? 0) + (termWeeks ?? 0)} (exclusive, ${contractTermLabel(termWeeks ?? 0)}). ${priceTerms}`
+          : `Stands until Week ${String(decisionWeek ?? state.market.tick)}, when ${talent.name} chooses among every proposal on the table. If they choose yours, the contract runs ${contractTermLabel(termWeeks ?? 0)}. ${priceTerms} Competing studios keep their pay and promises private.`
   const trailerId = selectedTrailerId(state, draft)
   const selected = trailerId === null || termWeeks === null || decisionWeek === null ? undefined :
     starTrailerBoard(state, talent.id, decisionWeek, termWeeks).find(row => row.placementId === trailerId)

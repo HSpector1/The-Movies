@@ -60,7 +60,7 @@ export function EmployeeNegotiation({ state, id, onChange }: { state: GameState;
     <p>Decision on <strong>{market.decisionWeekLabel}</strong> (week {market.decisionWeek}). {market.preferences.line}. Preferred term {market.preferences.preferredTermWeeks} weeks.</p>
     {market.proposals.length > 0 && <ul>{market.proposals.map(row => <li key={row.issuerStudioId}>
       {row.disclosure === 'own'
-        ? 'Your studio · ' + row.termWeeks + ' weeks · ' + moneyExact(row.annualSalary) + '/year · ' + moneyExact(row.signingBonus) + ' bonus'
+        ? 'Your studio · at the current ask · ' + row.termWeeks + ' weeks · ' + moneyExact(row.annualSalary) + '/year · ' + moneyExact(row.signingBonus) + ' bonus'
         : (row.issuerStudioName ?? row.issuerStudioId) + ' · ' + row.termWeeks + ' weeks · pay and promises private'}
       {row.disclosure === 'own' && row.trailerPlacementId && ' · Star dressing trailer #' + row.trailerPlacementId}
       {' · offered week ' + row.submittedWeek}

@@ -58,10 +58,21 @@ it('quotes a physical benefit with private terms, and preserves an existing work
 
 
 it('publishes the studio name and term while protecting the outside studio’s compensation and private benefits', () => {
-  const {state, player, rival, talentId} = outsideStarTrailerOpening()
+  const {state, player, rival, talentId, placementId} = outsideStarTrailerOpening()
   const market = marketCaseProjection(state, talentId, player)!
   const offer = market.proposals.find(row => row.issuerStudioId === rival)!
   expect(offer).toMatchObject({ issuerStudioName:'Silver Current Pictures', termWeeks:208,
     annualSalary:'UNKNOWN', signingBonus:'UNKNOWN', promise:'UNKNOWN' })
   expect(offer).not.toHaveProperty('trailerPlacementId')
+  const draft = playerProposalDraft(state, { verb: 'propose', talentId, termWeeks: 208, premiumTier: 1, trailerSelection: { placementId } })
+  const conversion = marketProposalDraftToEngine(state, draft)
+  if (!conversion.ok) throw new Error(conversion.error)
+  const sheet = marketProposalQuoteSnapshot(state, draft, conversion, 'weekly-rate')
+  expect(sheet.consequence).toContain('100% of the ask at the decision')
+  expect(sheet.consequence).toContain('Both amounts are recalculated in Week 416')
+  expect([sheet.annualSalary, sheet.signingBonus]).toEqual([1_171_256, 210_826])
+  const filed = conversion.apply(state)
+  if (!filed.ok) throw new Error(filed.error)
+  const signed = advanceTo(filed.next, 416).contracts.find(contract => contract.talentId === talentId)
+  expect(signed).toMatchObject({ annualSalary: 1_168_708, signingBonus: 210_367, termWeeks: 208 })
 })
