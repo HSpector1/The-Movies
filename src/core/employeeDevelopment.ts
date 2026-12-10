@@ -13,8 +13,8 @@ export type EmployeeDevelopment = {
   operational: boolean
 }
 
-/** Only released, credited work with a frozen perceived OVR can establish development.
- * Covers film work at any studio, including before this employee joined this one. */
+/** Only credited work with a frozen perceived OVR can establish development.
+ * Includes films at any studio and delivered television work, even before employment here. */
 export function employeeDevelopment(
   state: GameState, people: readonly Pick<Talent, 'id' | 'authored' | 'role'>[],
 ): ReadonlyMap<string, EmployeeDevelopment> {
@@ -25,17 +25,17 @@ export function employeeDevelopment(
   const entries = new Map(people.map(person => {
     const operational = person.role === 'scientist' || isStudioSupportStaff(person)
     return [person.id, {
-      discipline: ROLE_TO_DISCIPLINE[person.role], films: new Set<string>(), measured: new Set<string>(),
+      discipline: ROLE_TO_DISCIPLINE[person.role], works: new Set<string>(), measured: new Set<string>(),
       report: { credits: 0, recorded: 0, change: 0, incomplete: incompleteCast, operational } satisfies EmployeeDevelopment,
     }] as const
   }))
 
-  function credit(person: string, discipline: Discipline, film: string, change?: number) {
+  function credit(person: string, discipline: Discipline, workId: string, change?: number) {
     const entry = entries.get(person)
     if (!entry || entry.report.operational || entry.discipline !== discipline) return
-    entry.films.add(film)
-    if (change !== undefined && !entry.measured.has(film)) {
-      entry.measured.add(film)
+    entry.works.add(workId)
+    if (change !== undefined && !entry.measured.has(workId)) {
+      entry.measured.add(workId)
       entry.report.change += change
     }
   }
@@ -65,9 +65,17 @@ export function employeeDevelopment(
     if (f.provenance !== 'simulation/v1' || !inWindow(f.result.releaseTick)) continue
     for (const member of f.credits) credit(member.talentId, roleDiscipline(member.role), f.filmId)
   }
+  for (const season of state.television?.seasons ?? []) {
+    if (season.status !== 'delivered' || !inWindow(season.deliveredWeek!)) continue
+    for (const member of season.credits) {
+      const effect = season.practice?.find(row => row.talentId === member.talentId)
+      credit(member.talentId, roleDiscipline(member.role), season.seasonId,
+        effect && effect.ovrAfter - effect.ovrBefore)
+    }
+  }
   return new Map([...entries].map(([id, entry]) => [id, { ...entry.report,
-    credits: entry.films.size, recorded: entry.measured.size,
-    incomplete: entry.report.incomplete || entry.films.size > entry.measured.size,
+    credits: entry.works.size, recorded: entry.measured.size,
+    incomplete: entry.report.incomplete || entry.works.size > entry.measured.size,
   }]))
 }
 

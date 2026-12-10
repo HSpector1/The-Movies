@@ -6,7 +6,7 @@ import { greenlightWith } from '../../../tests/helpers/p18-season-world.ts'
 import { request, seasonRoute, tickUntil } from '../../../tests/helpers/p18-route.ts'
 import { PilotOrders, SeasonCard } from '../components/P18Season.tsx'
 import { TalentProfileDrawer } from '../components/TalentProfileDrawer.tsx'
-import { applyTvPilotAction, deliveredTvCreditsByPerson, firstTvSeasonPreview, seasonChoices, tvPilotOffers, tvRenewalConditionLabel, type HandleTvPilotAction } from '../engine/television.ts'
+import { applyTvPilotAction, tvCareerCreditsByPerson, firstTvSeasonPreview, seasonChoices, tvPilotOffers, tvRenewalConditionLabel, type HandleTvPilotAction } from '../engine/television.ts'
 import { talentProfile, type GameState } from '../engine/adapter.ts'
 import { Assembly } from './Assembly.tsx'
 
@@ -101,14 +101,22 @@ it('waits for the pilot licence, replaces just the lead and preserves both perfo
   expect(screen.getByTestId('season-card')).toHaveTextContent('Season 1')
   state = tickUntil(state, current => current.television!.seasons[1]!.status === 'delivered', 20, 'first season delivery')
   cleanup()
-  const careers = deliveredTvCreditsByPerson(state.television)
+  const careers = tvCareerCreditsByPerson(state.television)
   for (const [id,label] of [[pilotLead, 'pilot'], [replacement.talentId, 'season 1']]) {
     const credits = careers.get(id!)!
     expect(credits).toHaveLength(1)
     render(<TalentProfileDrawer profile={talentProfile(state,id!)!} history={[]} preV5Credits={0} televisionCredits={credits} onClose={() => {}} />)
-    expect(screen.getByTestId('talent-profile-history')).toHaveTextContent(`${commission.seriesTitle} · Television, ${label}`)
+    const history = screen.getByTestId('talent-profile-history')
+    expect(history).toHaveTextContent(`${commission.seriesTitle} · Television, ${label}`)
+    expect(history).toHaveTextContent(label === 'pilot' ? '2 work units' : '5 work units')
+    expect(history).toHaveTextContent('Acting technique')
+    expect(history).not.toHaveTextContent('Returned in the same role.')
     cleanup()
   }
+  const returning = careers.get(firstSeason.roster.cast.support)!
+  expect(returning.map(credit => credit.practice?.returningRole)).toEqual([true, false])
+  render(<TalentProfileDrawer profile={talentProfile(state,firstSeason.roster.cast.support)!} history={[]} preV5Credits={0} televisionCredits={returning} onClose={() => {}} />)
+  expect(screen.getByTestId('talent-profile-history')).toHaveTextContent('Returned in the same role.')
 })
 
 it('keeps the payment and pilot credits visible when late delivery costs the first-season order', () => {

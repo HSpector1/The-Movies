@@ -296,7 +296,7 @@ export function commitTelevisionWork(state: GameState, request: CommissionTvSeas
     agreementId, seasonId, studioId: admitted.player, commissionerId: TV_COMMISSIONER_ID, rulesetVersion: ruleset, terms,
     earned: 0, received: terms.advance, milestones: [],
   }
-  root = { ...root, series: existingSeries ? root.series.map(row => row.seriesId === existingSeries.seriesId ? { ...row, seasonIds: [...row.seasonIds, seasonId] } : row) : [...root.series, series], seasons: [...root.seasons, season], agreements: [...root.agreements, agreement] }
+  root = { ...root, practiceFromSeasonId: root.practiceFromSeasonId ?? seasonId, series: existingSeries ? root.series.map(row => row.seriesId === existingSeries.seriesId ? { ...row, seasonIds: [...row.seasonIds, seasonId] } : row) : [...root.series, series], seasons: [...root.seasons, season], agreements: [...root.agreements, agreement] }
   root = appendTvReceipt(root, { kind: 'commissioned', week: C, seasonId, agreementId, seriesId, distributionLicenceId: granted.licence.id }).root
   const advance = appendTvReceipt(root, { kind: 'advancePaid', week: C, seasonId, agreementId, amount: terms.advance })
   // The advance is cash received with an unearned obligation (U = A − E), never earned revenue (contract §5).

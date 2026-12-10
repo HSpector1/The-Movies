@@ -21,6 +21,7 @@ import type {
   Genre,
   Promise as FilmPromise,
   ShapeEffects,
+  SkillPair,
   Talent,
 } from './types.js'
 
@@ -39,8 +40,15 @@ export type DevelopmentContext = {
 }
 
 // weMult(workEthic): DEV_WE_FLOOR + (DEV_WE_CEIL − DEV_WE_FLOOR)·(WE/99).
-function weMult(workEthic: number): number {
+export function developmentWorkEthicMultiplier(workEthic: number): number {
   return TUNING.DEV_WE_FLOOR + (TUNING.DEV_WE_CEIL - TUNING.DEV_WE_FLOOR) * (workEthic / 99)
+}
+
+/** Apply earned craft to a real skill, respecting its ceiling and the existing scouting catch-up rule. */
+export function gainPractisedSkill(before: SkillPair, ceiling: number, increment: number): SkillPair {
+  if (increment <= 0 || before.actual >= ceiling) return before
+  const actual = Math.min(ceiling, before.actual + increment)
+  return { actual, perceived: clamp(before.perceived + Math.round(TUNING.DEV_PERCEIVED_CATCHUP * (actual - before.actual)), 1, 99) }
 }
 
 // Deep-copy a DisciplineSkills record so the update is immutable.
@@ -71,7 +79,7 @@ export function developTalent(
   // reweights the exercised set identically to §5/§7 — the shared weighting path.
   const w = projectSkillWeights(discipline, ctx.concept, undefined, ctx.shapeEffects, ctx.promise, ctx.shape)
 
-  const wm = weMult(talent.workEthic)
+  const wm = developmentWorkEthicMultiplier(talent.workEthic)
   const ageMult = ageRunwayMult(talent.age)
   const devRateD = talent.devRate[discipline]
 
@@ -130,14 +138,7 @@ export function developTalent(
     const increment = Math.floor(rawGain) + lands
     if (increment <= 0) continue
 
-    const newActual = Math.min(c, a + increment)
-    const gained = newActual - a
-    const newPerceived = clamp(
-      developed[key]!.perceived + Math.round(TUNING.DEV_PERCEIVED_CATCHUP * gained),
-      1,
-      99,
-    )
-    developed[key] = { actual: newActual, perceived: newPerceived }
+    developed[key] = gainPractisedSkill(developed[key]!, c, increment)
   }
 
   // Genre experience growth for the film's (discipline, genre) (D-9.8).

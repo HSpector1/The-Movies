@@ -203,10 +203,11 @@ describe('D-14 Talent Profile drawer', () => {
     const history = talentCareerHistory(s, id)
     render(<TalentProfileDrawer profile={talentProfile(s, id)!} history={history} preV5Credits={0}
       onClose={() => {}} televisionCredits={[{ seasonId:'tv-season-2', seriesTitle:'The Long Night', workLabel:'Season 1', seasonNumber:1,
-        role:'lead', roleLabel:'Lead actor', deliveredWeek:441, producerStudioId:'studio' }]} />)
+        role:'lead', roleLabel:'Lead actor', deliveredWeek:441, producerStudioId:'studio', practice:null }]} />)
     const career = screen.getByTestId('talent-profile-history')
     expect(career.textContent).toContain('The Long Night · Television, season 1')
     expect(career.textContent).toContain('Lead actor · Delivered week 441')
+    expect(career.textContent).toContain('Skill changes were not recorded for this delivery.')
     expect(career.textContent).toContain(history[0]!.filmTitle)
     expect(screen.queryByTestId('talent-profile-history-empty')).toBeNull()
   })

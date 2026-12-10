@@ -49,6 +49,13 @@ it('keeps credited TV work and a later film distinct across release of the actor
   expect(credits(state).get(lead)).toEqual([tvCredit])
   const profile = peopleProjection(state).profiles.find(p => p.talentId === lead)!
   expect(profile.career.provenanceNotice).toContain(`The Long Night, season 1 · Lead actor · Delivered week ${week}`)
+  expect(profile.career.television).toMatchObject([{
+    seasonId: first.seasonId, role: 'lead', practice: {
+      discipline: 'acting', workUnits: 5, returningRole: false,
+      skills: [{key:'actingTechnique', before:expect.any(Number), after:expect.any(Number)}, {key:'screenPresence'}],
+    },
+  }])
+  expect(parseWireValue(BRIDGE_SCHEMA.$defs.StudioPersonCareerSnapshot, profile.career)).toEqual(profile.career)
   expect(profile.career.rows.map(row => row.filmId)).toContain(film.productionId)
   expect(profile.career.rows.map(row => row.filmId)).not.toContain(first.seasonId)
   const browse = (page: number, period: IndustryQuery['period'] = 'all') => industryPage(state, 'read', 0, {
@@ -59,7 +66,7 @@ it('keeps credited TV work and a later film distinct across release of the actor
   expect(newest.films[0]?.filmId).toBe(film.productionId)
   const older = browse(1)
   expect(older.totalRows).toBe(newest.totalRows)
-  expect(older.activities).toMatchObject([{headline:'The Long Night · Television, season 1', week, filmId:null, detail:`Lead actor · Delivered week ${week}`}])
+  expect(older.activities).toMatchObject([{headline:'The Long Night · Television, season 1', week, filmId:null, detail:expect.stringContaining(`Lead actor · Delivered week ${week}`)}])
   expect(parseWireValue(BRIDGE_SCHEMA.$defs.StudioIndustryResponse, older)).toEqual(older)
   expect(browse(0,'authored').activities).toEqual([])
   expect(browse(1,'live').activities).toEqual(older.activities)

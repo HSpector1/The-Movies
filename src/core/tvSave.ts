@@ -1,3 +1,4 @@
+import { validateTvPractice } from './tvCareerPractice.js'
 import { validateTvRenewals } from './tvRenewalSave.js'
 import { isBackgroundCost } from './backgroundCalls.js'
 // ── P18 save step (Save51 over P17's Save50): the lazy `television` root ──────────────────────────────
@@ -101,7 +102,12 @@ export function validateP18Roots(raw: Record<string, unknown>, label: string): v
   }
   const root = raw.television as TelevisionRoot
   const rootKeys = root?.version === 3 ? [...ROOT_KEYS, 'pilotPitches', 'renewals'] : root?.version === 2 ? [...ROOT_KEYS, 'pilotPitches'] : ROOT_KEYS
-  if (!sameKeys(root, rootKeys)) fail(`root must carry exactly ${rootKeys.join(', ')}`)
+  const currentRootKeys = Object.hasOwn(root ?? {}, 'practiceFromSeasonId') ? [...rootKeys, 'practiceFromSeasonId'] : rootKeys
+  if (!sameKeys(root, currentRootKeys)) fail(`root must carry exactly ${rootKeys.join(', ')}`)
+  if (Object.hasOwn(root, 'practiceFromSeasonId') && (typeof root.practiceFromSeasonId !== 'string' ||
+    !Array.isArray(root.seasons) || !root.seasons.some(row => row?.seasonId === root.practiceFromSeasonId))) {
+    fail('invalid TV practice opening')
+  }
   if (root.version !== 1 && root.version !== 2 && root.version !== 3) fail('unknown root version')
   if (root.version >= 2 && (!Array.isArray(root.pilotPitches) || root.pilotPitches.length === 0)) fail('version 2 records at least one pilot pitch')
   if (!whole(root.nextId) || root.nextId < 1) fail('nextId must be a whole number of at least 1')
@@ -165,7 +171,7 @@ export function validateP18Roots(raw: Record<string, unknown>, label: string): v
     // FIX-S13A-1 item 9: the status is read by name before it indexes anything, so a forged status (even an Object
     // prototype key) refuses here, never as a TypeError.
     if (!Object.hasOwn(TERMINAL_KEYS, String(s.status))) fail(`season ${String(s.seasonId)} status ${String(s.status)} is not live, delivered or cancelled`)
-    const seasonKeys = [...SEASON_KEYS, ...TERMINAL_KEYS[String(s.status)]!]
+    const seasonKeys = [...SEASON_KEYS, ...TERMINAL_KEYS[String(s.status)]!, ...(Object.hasOwn(s, 'practice') ? ['practice'] : [])]
     if (!sameKeys(s, seasonKeys)) fail(`season must carry exactly ${seasonKeys.join(', ')}`)
     id(s.seasonId, 'tv-season')
     id(s.workId, 'tv-work')
@@ -204,6 +210,7 @@ export function validateP18Roots(raw: Record<string, unknown>, label: string): v
     if (adoption === undefined || adoption.studioId !== player || adoption.technologyId !== 'synchronized-sound' || adoption.postFacilityId === null) fail(`season ${s.seasonId} names no player synchronized-sound adoption`)
     validateWork(s, rest, adoption!.stageFacilityId, adoption!.postFacilityId!, fail)
     validateTerminal(s, rest, fail)
+    validateTvPractice(root, s, fail)
     // The admission's own union (review should-fix 5): every other engagement plus the reserved guest weeks in [C, C + 20).
     const engagedElsewhere = assignmentBlockedTalentIds(rest, s.commitWeek, s.finalWeek)
     for (const person of tvEngagedTalentIds({ ...root, seasons: [s] })) {

@@ -620,10 +620,10 @@ describe('CF-08 sound union-to-C# generation', () => {
       // Projection 84 adds Season 2 renewal terms and orders.
       const generated = generateCsharpContract({ schema, protocolVersion: 4, projectionVersion: 59 })
       expect(generated).toContain(
-        '// Schema identity: sha256:f737781beed3a4240f08c36b3b9adac70319f5a8f30ca3a0c5d18ca9e478f667',
+        '// Schema identity: sha256:7b8f54dd9f99a65b49ba43196ad52e5f349a618bac66f13950a748b55d8a944d',
       )
       expect(schemaIdentity(schema)).toBe(
-        'sha256:f737781beed3a4240f08c36b3b9adac70319f5a8f30ca3a0c5d18ca9e478f667',
+        'sha256:7b8f54dd9f99a65b49ba43196ad52e5f349a618bac66f13950a748b55d8a944d',
       )
       expect(generated).toContain('public sealed partial class StudioQuoteCastingRequest : StudioBridgeQuoteRequest')
       expect(generated).toContain('public StudioCastingDraftPayload draft;')
@@ -814,8 +814,8 @@ describe('CF-08 sound union-to-C# generation', () => {
         // of the same pure function over the same fixture schema before this pin was written (F10 and F11 the same body by
         // construction); F12 unchanged.
         // Projection 86 includes road segments, prices and affected worksite routes. Both fixtures independently emitted 652,393 bytes.
-        F10_CURRENT_QUOTE_UNIONS: '4b35438a7f76b9ba6854b38e38ce3e1c409b515abe2e27a20f6f0826f8452b65',
-        F11_CURRENT_COMMAND_UNION: '4b35438a7f76b9ba6854b38e38ce3e1c409b515abe2e27a20f6f0826f8452b65',
+        F10_CURRENT_QUOTE_UNIONS: '2269cd70015ae8f81650a576dabd464f5231db0a46f3551a73f3b4eb04fdf3d4',
+        F11_CURRENT_COMMAND_UNION: '2269cd70015ae8f81650a576dabd464f5231db0a46f3551a73f3b4eb04fdf3d4',
         F12_P05_PRODUCTION_SENTINEL: '78d68a2d7670585946f79ebbfc449c85c8ad98ac381b422a8a9abea66702bde6',
       } as const
       for (const [name, expectedHash] of Object.entries(expected)) {

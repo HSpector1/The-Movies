@@ -10,7 +10,7 @@ import { useEffect, useRef } from 'react'
 import { staffJobTitle, type TalentProfile } from '../engine/adapter.ts'
 import type { CareerImpactRow } from '../engine/careerImpact.ts'
 import { CareerImpactCard } from './CareerImpact.tsx'
-import type { DeliveredTvCredit } from '../engine/television.ts'
+import { tvPracticeLines, type TvCareerCredit } from '../engine/television.ts'
 import { money } from '../format.ts'
 
 export const STAR_POWER_DESCRIPTION = 'Commercial recognition and demonstrated audience drawing power.'
@@ -28,7 +28,7 @@ export function TalentProfileDrawer({
   profile: TalentProfile
   history: CareerImpactRow[]
   backgroundCredits?: BackgroundCredit[]
-  televisionCredits?: DeliveredTvCredit[]
+  televisionCredits?: TvCareerCredit[]
   preV5Credits: number
   onClose: () => void
 }) {
@@ -217,6 +217,7 @@ export function TalentProfileDrawer({
           {televisionCredits.map(credit => <article className="card" key={credit.seasonId + ':' + credit.role}>
             <strong>{credit.seriesTitle}</strong> · Television, {credit.workLabel.toLowerCase()}
             <p>{credit.roleLabel} · Delivered week {credit.deliveredWeek}</p>
+            {tvPracticeLines(credit.practice).map(line => <p key={line}>{line}</p>)}
           </article>)}
           {backgroundCredits.map(c => <article className="card" key={c.releaseWeek + ':' + c.filmTitle}>
             <strong>{c.filmTitle}</strong> · Background performer · Released week {c.releaseWeek}

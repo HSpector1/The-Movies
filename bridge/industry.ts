@@ -26,7 +26,7 @@ import {plansPage,type PlanIntent} from './plans.ts'
 import {officePage,type OfficeIntent} from './office.ts'
 import {contractTermLabel} from './contract.ts'
 import {marketPage,MARKET_CLOSED_PAGE_SIZE} from './market.ts'
-import {deliveredTvCreditsByPerson} from '../src/core/tvReaders.js'
+import { tvCareerCreditsByPerson, tvPracticeLines } from '../src/core/tvCareerCredits.js'
 import {personWorldRoute} from './world.ts'
 import {personCareer,personLifecycle} from './lifecycle.ts'
 import {recentCareerEvents} from '../src/core/studioCalendar.ts'
@@ -463,14 +463,14 @@ export function industryPage(state:GameState,sessionId:string,stateRevision:numb
     const person=index.people.get(q.targetId??'');if(!person)throw new Error('That person is absent from this campaign.')
     result.title=person.name;result.people=[person];result.notice=person.notice
     const films = filterFilms(index.filmsByPerson.get(person.talentId) ?? [], q, state.market.tick)
-    const television = (deliveredTvCreditsByPerson(state.television).get(person.talentId) ?? [])
+    const television = (tvCareerCreditsByPerson(state.television).get(person.talentId) ?? [])
       .filter(credit => q.period !== 'authored' && (q.period !== 'recent' || credit.deliveredWeek >= state.market.tick - 51))
     const rows: ({film: Film} | {activity: Activity})[] = films.map(film => ({film}))
     for (const credit of television) {
       rows.push({activity: {eventId: `tv-credit:${credit.seasonId}:${person.talentId}:${credit.role}`,
         week: credit.deliveredWeek, dateLabel: campaignDate(credit.deliveredWeek).label, group: 'people',
         headline: `${credit.seriesTitle} · Television, ${credit.workLabel.toLowerCase()}`,
-        detail: `${credit.roleLabel} · Delivered week ${credit.deliveredWeek}`, studioId: credit.producerStudioId,
+        detail: [credit.roleLabel, `Delivered week ${credit.deliveredWeek}`, ...tvPracticeLines(credit.practice)].join(' · '), studioId: credit.producerStudioId,
         filmId: null, talentId: null}})
     }
     // Under film-specific rankings, season credits follow the ranked films.

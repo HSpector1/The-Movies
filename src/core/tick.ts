@@ -95,6 +95,7 @@ import {
 import { type DevelopmentContext } from './development.js'
 import { economyEngaged, weeklyPayroll } from './employment.js'
 // ── P18 bounded first season ──
+import { recordTvDeliveryPractice } from './tvCareerPractice.js'
 import { advanceTelevisionWeek, applyTvSweep, tvSweepRequest, type TvSweepOutcome } from './tvSeason.js'
 import { openTheatricalRun } from './economy.js'
 import { clamp } from './math.js'
@@ -1083,7 +1084,7 @@ export function tick(state: GameState, options?: TickOptions): GameState {
     : {talent:industry.talent,careerEvents:[],cameoCareerEvents:[]}
   // P17 Shape A: the careers step's one cameo record per completed, released guest lands on its booking.
   if (cameos !== undefined) cameos = attachCameoCareerEvents(cameos, growth.cameoCareerEvents)
-  const { talent, calls: backgroundCalls } = awardBackgroundCredits(state.seed, growth.talent, backgroundShoot.calls, records)
+  const { talent: filmTalent, calls: backgroundCalls } = awardBackgroundCredits(state.seed, growth.talent, backgroundShoot.calls, records)
   const industryFilmIds = new Set([...continuedReception.growth,...industry.growth].map(r=>r.filmResult.productionId))
   const newCareerEvents = growth.careerEvents.filter(e=>!industryFilmIds.has(e.filmId))
   const industryCareerEvents = growth.careerEvents.filter(e=>industryFilmIds.has(e.filmId))
@@ -1167,7 +1168,7 @@ export function tick(state: GameState, options?: TickOptions): GameState {
   cash = televisionAdvance.cash
   ledger.push(...televisionAdvance.ledger)
   sets = televisionAdvance.sets
-  const television = televisionAdvance.television
+  const { television, talent } = recordTvDeliveryPractice(televisionAdvance.television, televisionAdvance.deliveredSeasonId, filmTalent)
 
   // ── 8. CONTRACT EXPIRATION (D-11.8) ────────────────────────────────────────
   // Contracts whose term ends at or before the NEW week expire; their talent

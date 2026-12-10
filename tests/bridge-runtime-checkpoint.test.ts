@@ -1137,6 +1137,7 @@ describe('prior protocol-4 acceptance boundary pins', () => {
       'sha256:eed312b58cfcd6f4540c5028a43646e2f5aba60e3866bd091bfdf3521282b6a4', // Outgoing television renewals, projection 84.
       'sha256:f036ccdd62c4ac2a700a27796631e1c4f8c85f9cccfb14ac6850083fb8dba5f2',
       'sha256:f5092bfa2d6130a47e5b87d3a20f3f72ef894843d9d161d2ba4829a46986f3b7', // Outgoing inbound casting, projection 85.
+      'sha256:f737781beed3a4240f08c36b3b9adac70319f5a8f30ca3a0c5d18ca9e478f667', // Outgoing studio roads and historical prospects, projection 86.
       'sha256:f84ae77ec59a0d7ca7cdd89115456504ddecbde2c6e3839936e4951bd65bce61',
       // Authentic P11 core25, preserved in the v2 public corpus and copied core control.
       'sha256:fe9bf4558dc12abc5f258ba8b8f581242e06361cfbae8ae31d8c676f6c7a6460',
@@ -2134,4 +2135,36 @@ it('restores the signed Mac submissions campaign and its earlier named slot befo
   expect(reopened.gameState.studio.cash).toBe(15286416)
   expect(reopened.gameState.lotRoadwork).toHaveLength(1)
   expect(reopened.gameState.talentSubmissions!.submissions).toHaveLength(2)
+})
+
+it('preserves the signed historical prospect and the separate named pre-hire studio from the Mac 86 player', () => {
+  const url = new URL('./fixtures/bridge/genuine-projection86-runtime/outgoing86.library.json.gz', import.meta.url)
+  const bytes = gunzipSync(readFileSync(url)).toString('utf8')
+  expect(sha256(bytes)).toBe('0e8b28bf452b276cb597b2a00ef66141b34fd3ff36bbe42dfb6b4b9f08c1ae8d')
+  const limits = DEFAULT_BRIDGE_RUNTIME_CHECKPOINT_LIMITS
+  const original = decodeCampaignStorage(JSON.parse(bytes), limits.maxCheckpointBytes, CAMPAIGN_LIBRARY_MAX_RECORDS) as CampaignLibrary
+  const { library, changed, session } = loadCampaignLibrary(bytes, limits)
+  expect(changed).toBe(true)
+  expect(library.receipts).toEqual(original.receipts)
+  expect(campaignDirty(library, session)).toBe(true)
+  const talentId = 'era-prospect-1920-nell-aldermere'
+  for (const [outgoing, current, hired] of [
+    [original.records[0]!.checkpointJson, library.records[0]!.checkpointJson, false],
+    [original.workingCheckpointJson, library.workingCheckpointJson, true],
+  ] as const) {
+    const before = JSON.parse(outgoing) as BridgeRuntimeCheckpointV1
+    const decoded = decodeBridgeRuntimeCheckpoint(current, limits)
+    const after = decoded.checkpoint
+    expect(before.schemaId).toBe('sha256:f737781beed3a4240f08c36b3b9adac70319f5a8f30ca3a0c5d18ca9e478f667')
+    expect(before.journal).toHaveLength(hired ? 1 : 0)
+    expect(after.schemaId).toBe(SCHEMA_ID)
+    expect(after.currentSaveJson).toBe(before.currentSaveJson)
+    expect(after.savedSaveJson).toBe(before.savedSaveJson)
+    expect(after.journal).toEqual([])
+    const restored = BridgeSession.fromRuntimeCheckpoint(decoded)
+    expect(restored.snapshot().snapshotVersion).toBe(87)
+    const state = restored.gameState
+    expect(state.studio.cash).toBe(hired ? 19_980_204 : 20_000_000)
+    expect(state.contracts.filter(row => row.talentId === talentId)).toHaveLength(hired ? 1 : 0)
+  }
 })

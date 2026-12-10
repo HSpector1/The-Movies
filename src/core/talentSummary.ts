@@ -91,7 +91,7 @@ function applyGates(x: number, weightedMeanVal: number, minCore: number): number
 
 // Core OVR computation over an arbitrary 6-vector of skills (perceived skills for
 // the display OVR; ceilings for the potential ceilingOVR). Weights = OVR_WEIGHTS[d].
-function ovrCore(skills: number[], discipline: Discipline): number {
+export function ovrCore(skills: number[], discipline: Discipline): number {
   const w = OVR_WEIGHTS[discipline]
 
   let weightedMeanVal = 0

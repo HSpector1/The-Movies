@@ -209,7 +209,7 @@ export function tvSceneryLoadIn(state: Pick<GameState, 'placement' | 'property'>
   return Math.max(0, sceneryLoadInWeeksForDistance(gridDistance(from, to)) - (week - called))
 }
 
-export type TelevisionAdvance = { television: TelevisionRoot | undefined; cash: number; ledger: LedgerEntry[]; sets: readonly StudioSet[] }
+export type TelevisionAdvance = { deliveredSeasonId?: string; television: TelevisionRoot | undefined; cash: number; ledger: LedgerEntry[]; sets: readonly StudioSet[] }
 
 /**
  * Tick step 7.8, the MONEY step for the advance `week` → `week` + 1: at most one valid paid work unit for the live
@@ -310,7 +310,7 @@ function deliverTvSeason(worked: TelevisionAdvance, season: TvSeason, boundary: 
   let cash = worked.cash
   root = earnMilestone(root, season, 'delivery', terms.milestones.delivery - reduction, boundary, week, ledger, (amount) => { cash += amount })
   root = replaceSeason(root, { ...season, status: 'delivered', deliveredWeek: boundary, work: { ...season.work, stall: null } })
-  return { ...worked, television: root, cash, ledger }
+  return { ...worked, television: root, cash, ledger, deliveredSeasonId: season.seasonId }
 }
 
 /** Contract §6: the exclusive window ends at delivered + 52; a noncash receipt marks it, nothing is paid or reversed. */

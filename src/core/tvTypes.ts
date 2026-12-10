@@ -107,6 +107,8 @@ export type TvSeries = {
 }
 
 export type TvSeason = {
+  /** Prospective delivery evidence for the six signed roles, recorded once. */
+  practice?: import('./tvCareerPractice.js').TvPracticeEffect[]
   seasonId: string
   seriesId: string
   workId: string
@@ -216,6 +218,8 @@ export type TvReceiptDraft = DistributiveOmit<TvReceipt, 'receiptId'>
 
 /** The lazy P18 root: absent until the first commission, never emptied (no row is ever deleted). */
 export type TelevisionRoot = {
+  /** First commission under the television role-practice policy. Older orders keep their recorded career terms. */
+  practiceFromSeasonId?: string
   version: 1 | 2 | 3
   renewals?: import('./tvRenewal.js').TvRenewals
   pilotPitches?: TvPilotPitch[]

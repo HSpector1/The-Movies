@@ -330,7 +330,7 @@ export const PROTOCOL_VERSION = 4 as const
 // Projection 79 adds reviewed one-week background work and the active film desk.
 // T03 publishes programmable lighting cues and the public research requirements for every technology.
 // Projection 82 adds outside pilot offers, pilot and first-season quotes, and distinct television credits.
-export const PROJECTION_VERSION = 86 as const
+export const PROJECTION_VERSION = 87 as const
 
 const nonEmptyText = () => text({ minLength: 1 })
 const nonNegativeInteger = () => integer({ minimum: 0 })
@@ -2921,7 +2921,22 @@ const StudioPersonCareerRowSnapshot = object('StudioPersonCareerRowSnapshot', {
   reasonCodes: array(nonEmptyText()),
   resultAvailable: bool(),
 })
+const StudioTvPracticeSkill = object('StudioTvPracticeSkill', {
+  key: nonEmptyText(), label: nonEmptyText(), before: nonNegativeInteger(), after: nonNegativeInteger(),
+})
+const StudioTvCreditPractice = object('StudioTvCreditPractice', {
+  discipline: enumeration(['acting', 'writing', 'directing', 'craft']), workUnits: nonNegativeInteger(),
+  ovrBefore: nonNegativeInteger(), ovrAfter: nonNegativeInteger(), returningRole: bool(),
+  skills: array(reference('StudioTvPracticeSkill', StudioTvPracticeSkill)),
+})
+const StudioPersonTvCareerCredit = object('StudioPersonTvCareerCredit', {
+  seasonId: nonEmptyText(), seriesTitle: nonEmptyText(), workLabel: nonEmptyText(), seasonNumber: nonNegativeInteger(),
+  role: enumeration(['writer', 'director', 'lead', 'antagonist', 'support', 'craft']), roleLabel: nonEmptyText(),
+  deliveredWeek: nonNegativeInteger(), producerStudioId: nonEmptyText(),
+  practice: nullable(reference('StudioTvCreditPractice', StudioTvCreditPractice)),
+})
 const StudioPersonCareerSnapshot = object('StudioPersonCareerSnapshot', {
+  television: optional(array(reference('StudioPersonTvCareerCredit', StudioPersonTvCareerCredit))),
   rows: array(reference('StudioPersonCareerRowSnapshot', StudioPersonCareerRowSnapshot)),
   creditsWithoutEvents: nonNegativeInteger(),
   uncapturedFilms: nonNegativeInteger(),
@@ -4307,6 +4322,9 @@ const definitions = {
   StudioPersonPresenceSnapshot,
   StudioPersonAttentionSnapshot,
   StudioPersonCareerRowSnapshot,
+  StudioTvPracticeSkill,
+  StudioTvCreditPractice,
+  StudioPersonTvCareerCredit,
   StudioPersonCareerSnapshot,
   StudioMarketPromiseSnapshot,
   StudioMarketPromiseHistoryRow,

@@ -1,3 +1,4 @@
+import { tvCreditPractice } from '../src/core/tvCareerPractice.js'
 import { expect, it } from 'vitest'
 import { applyActions } from '../src/core/actions.js'
 import { exportCurrentState, importSave, migrateToLive } from '../src/core/save.js'
@@ -60,6 +61,8 @@ it('pays for a binding return option once, negotiates real replies, recasts and 
   expect(final.television!.seasons.map(row => row.seasonNumber)).toEqual([0, 1, 2])
   expect(new Set(final.television!.seasons.map(row => row.workId)).size).toBe(3)
   const second = final.television!.seasons[2]!
+  expect(tvCreditPractice(final.television, second.seasonId, replacement)).toMatchObject({ workUnits: 5, returningRole: false })
+  expect(tvCreditPractice(final.television, second.seasonId, first.roster.cast.support)).toMatchObject({ workUnits: 5, returningRole: true })
   expect(final.television!.agreements.find(row => row.seasonId === second.seasonId)?.received).toBe(600_000)
   expect(deliveredTvCreditsByPerson(final.television).get(replacement)?.map(credit => credit.workLabel)).toEqual(['Season 2'])
   expect(deliveredTvCreditsByPerson(final.television).get(first.roster.cast.lead)?.length).toBe(2)

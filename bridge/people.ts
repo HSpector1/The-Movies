@@ -23,7 +23,7 @@
 //     morale/relationship/training invention (REQ-019/040);
 //   * returned data is freshly built per call (no reference into GameState).
 
-import { deliveredTvCreditsByPerson, type DeliveredTvCredit } from '../src/core/tvReaders.js'
+import { tvCareerCreditsByPerson, type TvCareerCredit } from '../src/core/tvCareerCredits.js'
 import { employeeDevelopment, EMPLOYEE_DEVELOPMENT_WEEKS } from '../src/core/employeeDevelopment.js'
 import { submissionRosterSnapshot } from './talent-submissions.ts'
 import { outreachRosterSnapshot } from './casting-outreach.ts'
@@ -187,6 +187,7 @@ export type BridgePersonCareerRowSnapshot = {
 }
 
 export type BridgePersonCareerSnapshot = {
+  television?: TvCareerCredit[]
   rows: BridgePersonCareerRowSnapshot[]
   /** Credits captured on released films (P07 participants) but without a frozen career event. */
   creditsWithoutEvents: number
@@ -432,7 +433,7 @@ export function peopleProjection(state: GameState): BridgePeopleProjection {
   const nameCounts = new Map<string, number>()
   for (const t of state.talent) nameCounts.set(t.name, (nameCounts.get(t.name) ?? 0) + 1)
 
-  const televisionCredits = deliveredTvCreditsByPerson(state.television)
+  const televisionCredits = tvCareerCreditsByPerson(state.television)
   const profiles: BridgePersonProfileSnapshot[] = []
   const lastEmployers = latestEmployers(state)
   for (const talent of [...state.talent].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))) {
@@ -464,7 +465,7 @@ export function peopleProjection(state: GameState): BridgePeopleProjection {
 }
 
 type ProfileInputs = {
-  television: DeliveredTvCredit[]
+  television: TvCareerCredit[]
   background: BridgePersonCareerRowSnapshot[]
   week: number
   busy: boolean
@@ -777,7 +778,7 @@ function buildCareer(input: ProfileInputs): BridgePersonCareerSnapshot {
     : null
   const coverage=[televisionNotice,notice,eventCount>24?`Showing the latest 24 of ${eventCount} recorded career changes. Open the Industry record for the complete filmography.`:null,
     input.authoredCredits>0?`${input.authoredCredits} separately labelled authored starting credits are in the Industry record; they did not replay career growth in this campaign.`:null].filter(Boolean).join(' ')
-  return { rows, creditsWithoutEvents, uncapturedFilms: input.uncapturedFilms, provenance, provenanceNotice: coverage||null }
+  return { rows, ...(input.television.length ? { television: input.television.slice(0,24) } : {}), creditsWithoutEvents, uncapturedFilms: input.uncapturedFilms, provenance, provenanceNotice: coverage||null }
 }
 
 function decideAttention(

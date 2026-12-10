@@ -1,3 +1,4 @@
+import { tvCreditPractice } from '../src/core/tvCareerPractice.js'
 import { expect, it } from 'vitest'
 import { applyActions } from '../src/core/actions.js'
 import { exportCurrentState, importSave, migrateToLive } from '../src/core/save.js'
@@ -138,6 +139,7 @@ it('pays for a late delivered pilot while the outlet passes on a first season af
   state = reload(tickUntil(state, next => next.television!.seasons[0]!.status === 'delivered', 5, 'late pilot delivery'))
   const pilot = state.television!.seasons[0]!
   expect(pilot.deliveredWeek).toBe(start + 11)
+  expect(tvCreditPractice(state.television, pilot.seasonId, commission.roster.cast.lead)).toMatchObject({ workUnits: 2, returningRole: false })
   expect(state.television!.agreements[0]!.received).toBe(141_000)
   expect(deliveredTvCreditsByPerson(state.television).get(commission.roster.writerId)).toMatchObject([{ workLabel: 'Pilot' }])
   const offer = tvPilotOffers(state).firstSeasons[0]!

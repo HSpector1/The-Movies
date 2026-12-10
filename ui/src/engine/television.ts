@@ -95,6 +95,7 @@ export const cancelTvSeasonAction = (state: GameState, seasonId: string): Action
 export const settleTvObligationsAction = (state: GameState, agreementId: string, expectedRemaining: number, amount: number): ActionOutcome =>
   run(state, { kind: 'settleTvObligations', agreementId, expectedRemaining, amount })
 
+export { tvCareerCreditsByPerson, tvPracticeLines, type TvCareerCredit } from '../../../src/core/tvCareerCredits.js'
 export { deliveredTvCreditsByPerson, type DeliveredTvCredit } from '../../../src/core/tvReaders.js'
 
 export { tvPilotPreview, firstTvSeasonPreview, tvPilotOffers, tvPilotPickupLabel }

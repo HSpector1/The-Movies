@@ -1,0 +1,32 @@
+{
+  "source": "Signed Mac 86 historical studio with the working hire before overwriting its named opening",
+  "sourceEngine": "3b2fdd321b3c124cf9fa483281778e924cf18ccc",
+  "projection": 86,
+  "schemaId": "sha256:f737781beed3a4240f08c36b3b9adac70319f5a8f30ca3a0c5d18ca9e478f667",
+  "sourceLibrarySha256": "0e8b28bf452b276cb597b2a00ef66141b34fd3ff36bbe42dfb6b4b9f08c1ae8d",
+  "gzipSha256": "4ffcf76a9b361f6511a4a9455ba85d2da313ecd1ced3a75a8e76dd41b644d61f",
+  "working": {
+    "checkpointSha256": "dac021fa9f61e1b56f97b6d038c5d48eb296c5a01726ef44fa7b1bcb7f109189",
+    "stateDigest": "adbbfccc9e55d121881100386a4d3596b31b563243f77c4360940c7e9e5f6d5f",
+    "week": 0,
+    "cash": 19980204,
+    "journalEntries": 1,
+    "contract": {
+      "annualSalary": 109975,
+      "endWeekExclusive": 52,
+      "signingBonus": 19796,
+      "startWeek": 0,
+      "talentId": "era-prospect-1920-nell-aldermere",
+      "termWeeks": 52
+    }
+  },
+  "named": {
+    "checkpointSha256": "749abe9d5f6bbef61ae0d6dd5d1d481f041032f5e0d1999cd5dc3699ea2018c8",
+    "stateDigest": "abddfe29a7b29b36ffe2ec5dc3573114df5cb764731e874d9c09832cdb440a63",
+    "week": 0,
+    "cash": 20000000,
+    "journalEntries": 0,
+    "contract": null
+  },
+  "catalogueReceipts": 1
+}

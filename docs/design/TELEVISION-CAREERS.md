@@ -1,0 +1,18 @@
+# Careers in television
+
+Open the person’s profile from My Studio or Industry after their pilot or season has been delivered. Each new credited job shows the production, role, delivery week and the specific skills that changed. When a returning cast or crew member completes the same role on the same series, their profile records that return. The employee comparison includes observed development in the person’s primary discipline over the displayed interval.
+
+| Job | Work that contributes | Skills practised |
+| --- | --- | --- |
+| Writer | Scripts | Dialogue, rewriting |
+| Director | Preparation, rehearsal, shooting | Performance direction, production management |
+| Lead actor | Rehearsal, shooting | Acting technique, screen presence |
+| Antagonist | Rehearsal, shooting | Acting technique, emotional range |
+| Supporting actor | Rehearsal, shooting | Acting technique, dialogue delivery |
+| Craft lead | Shooting, post-production | Technical coordination, editing |
+
+A pilot gives fewer opportunities to practise than a full season. The amount each participant learns depends on their worked units, age, development rate, work ethic and available room in those skills. Completed work can produce a skill improvement even when the rounded overall rating stays level. An unfinished or cancelled order adds no delivery credit. Older saves show any existing credits and identify deliveries for which skill changes were never recorded. [Role rules and public skill evidence](../../src/core/tvCareerPractice.ts) · [Delivery and compatibility tests](../../tests/television-career-practice.test.ts)
+
+In the 2041 studio, Vera Fenwick played the lead in the pilot of *After the Last Reel Television*. Her acting technique rose from 56 to 57, screen presence from 64 to 65 and acting overall from 39 to 40. Her next two-year contract quote increased from $134,034 to $137,212 **per year**. Her current contract kept its signed terms. Star Power stayed at 6. The broadcaster’s delivery payment records the sale of the program. Audience recognition from actual exhibition is a separate outstanding rollout item. [Pilot career in Chrome](tv-pilot-career-chrome.png)
+
+Buster Underwood returned as craft lead for Season 1. His technical coordination rose from 38 to 39 and editing from 62 to 63. The scouted craft overall rose from 23 to 24. His profile kept both jobs and identified his return. [Returning craft lead](tv-return-career-chrome.png) · [Expansion tracker](OWNER-ROLLOUT.md)
