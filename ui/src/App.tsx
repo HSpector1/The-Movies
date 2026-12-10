@@ -88,6 +88,7 @@ import {
 } from './engine/adapter.ts'
 import { placedFacilityIdOf } from './lot/snapshot/StudioLotSnapshot.ts'
 import { filmCareerImpact, talentCareerHistory, preV5CreditCount } from './engine/careerImpact.ts'
+import { careerDates } from './engine/careerDates.ts'
 import { TalentProfileDrawer } from './components/TalentProfileDrawer.tsx'
 import { StartScreen } from './screens/StartScreen.tsx'
 import { Dashboard } from './screens/Dashboard.tsx'
@@ -4686,6 +4687,7 @@ export function App() {
       {openProfile && (
         <TalentProfileDrawer
           profile={openProfile}
+          dates={careerDates(state, openProfile.id)}
           employment={isEconomyEngaged(state) ? employmentInfo(state, openProfile.id) : undefined}
           breakthrough={starRecognition(state, openProfile.id).firstBreakthrough}
           history={talentCareerHistory(state, openProfile.id)}
@@ -4835,6 +4837,7 @@ export function App() {
           onOutreach={action => runSeasonAction(current => runCastingOutreach(current, action))}
           arrivalPeriod={screen.arrivalPeriod}
           initialJob={screen.initialJob}
+          onOpenProfile={openTalentProfile}
           onOpenRoster={(initialJob) => setScreen({ kind: 'roster', initialJob, returnContext: withoutTransientWorldReturnIntent(screen.returnContext) })}
           state={state}
           onChange={replaceAuthoritativeState}

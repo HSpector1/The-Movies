@@ -25,6 +25,7 @@ import { money, moneyExact, starPower, ageYears } from '../format.ts'
 import { TalentSubmissions } from './TalentSubmissions.tsx'
 import { CrossoverAuditions } from './CrossoverAuditions.tsx'
 import { CrossoverCreator } from './CrossoverCreator.tsx'
+import { CareerUpdates } from '../components/CareerUpdates.tsx'
 import { Metric } from '../components/common.tsx'
 import { StaffComparison, StaffDuties, referenceOffer, scoutingValue, useScoutingColumns, useStaffDirectory, useStaffPicks, type JobFilter, type ScoutingColumn, type SortKey } from './StaffDirectory.tsx'
 
@@ -47,6 +48,7 @@ export function HiringMarket({
   onSubmission,
   arrivalPeriod,
   onOpenRoster,
+  onOpenProfile,
 }: {
   arrivalPeriod?: { from: number; to: number } | undefined
   initialJob?: JobFilter | undefined
@@ -54,6 +56,7 @@ export function HiringMarket({
   initialSubmissions?: boolean | undefined
   onSubmission?: (action: TalentSubmissionAction) => ActionOutcome | undefined
   onOutreach?: (action: OutreachAction) => ActionOutcome | undefined
+  onOpenProfile?: (talentId: string) => void
   onOpenRoster?: (job: JobFilter) => void
   state: GameState
   onChange: (next: GameState) => void
@@ -245,6 +248,8 @@ export function HiringMarket({
         setReceipt(`${name} joined the free-agent pool.`)
         onChange(next)
       }} />}
+
+      {onOpenProfile && <CareerUpdates state={state} onOpenProfile={onOpenProfile} />}
 
       {error !== null && (
         <div className="errbox" role="alert" data-testid="error-box">

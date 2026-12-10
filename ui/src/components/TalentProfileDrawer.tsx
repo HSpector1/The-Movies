@@ -11,6 +11,8 @@ import type { NamedPartCredit } from '../engine/namedParts.ts'
 
 import { useEffect, useRef } from 'react'
 import { campaignDate, screenCareerIdentityLabel, staffJobTitle, type EmploymentInfo, type TalentProfile } from '../engine/adapter.ts'
+import { CareerDates } from './CareerDates.tsx'
+import type { careerDates } from '../engine/careerDates.ts'
 import { NamedCharacterCredits } from './NamedCharacterCredits.tsx'
 import { ActorTrainingHistory } from './ActorTrainingHistory.tsx'
 import type { actorTrainingCourses } from '../engine/actorTraining.ts'
@@ -24,7 +26,7 @@ export const STAR_POWER_DESCRIPTION = 'Commercial recognition and demonstrated a
 import type { BackgroundCredit } from '../engine/adapter.ts'
 
 export function TalentProfileDrawer({
-  profile, employment,
+  profile, employment, dates,
   history, breakthrough = null,
   preV5Credits,
   backgroundCredits = [],
@@ -34,6 +36,7 @@ export function TalentProfileDrawer({
   onClose,
 }: {
   profile: TalentProfile
+  dates?: ReturnType<typeof careerDates>
   employment?: EmploymentInfo | undefined
   breakthrough?: StarBreakthrough | null
   history: CareerImpactRow[]
@@ -102,7 +105,7 @@ export function TalentProfileDrawer({
   const primary = profile.disciplines.find((d) => d.isPrimary) ?? profile.disciplines[0]
   const job = staffJobTitle(profile)
   const primaryGenres = profile.genreExperience[profile.primaryDiscipline] ?? []
-  const pay = talentPay(profile.salary, employment)
+  const pay = dates?.workStatus && !employment?.contract ? null : talentPay(profile.salary, employment)
 
   return (
     <div
@@ -147,6 +150,8 @@ export function TalentProfileDrawer({
         <StarBreakthroughLine breakthrough={breakthrough} />
         {profile.scouting?.biography && <p className="card">{profile.scouting.biography}</p>}
 
+        {dates && <CareerDates record={dates} age={profile.age} />}
+
         {/* Overview — the distinct axes a player must be able to tell apart. */}
         <div className="card">
           <table className="data" data-testid="talent-profile-overview">
@@ -169,13 +174,13 @@ export function TalentProfileDrawer({
               <tr>
                 <td>Status</td>
                 <td colSpan={2} data-testid="talent-profile-status">
-                  {profile.available
+                  {dates?.workStatus ?? (profile.available
                     ? 'Available'
                     : profile.engagedIn
                       ? profile.assignmentKind === 'script'
                         ? profile.engagedIn
                         : `Engaged on ${profile.engagedIn}`
-                      : 'Under contract'}
+                      : 'Under contract')}
                 </td>
               </tr>
               <tr>

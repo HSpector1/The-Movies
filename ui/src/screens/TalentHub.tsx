@@ -1,3 +1,5 @@
+import { CareerDates } from '../components/CareerDates.tsx'
+import { careerDates } from '../engine/careerDates.ts'
 import { StarTitle, StarBreakthroughLine } from '../components/StarRecognition.tsx'
 import { employmentInfo, isEconomyEngaged, starRecognition } from '../engine/adapter.ts'
 // ── Talent Hub (Phase 5.1) ───────────────────────────────────────────────────
@@ -127,7 +129,7 @@ function RosterView({
     <div className="card">
       <h2>Roster</h2>
       <p className="hint">
-        Everyone the studio can work with. OVR is broad ability in a discipline (it does not change
+        The industry register includes current professionals and alumni. OVR is broad ability in a discipline (it does not change
         with the film). Potential, Work Ethic and Temperament describe upside, growth and expressive
         style — never current quality. Open a profile to compare Project Fit for a specific film.
       </p>
@@ -317,7 +319,9 @@ function ProfileView({
   profile: TalentProfile
   onBackToRoster: () => void
 }) {
-  const pay = talentPay(profile.salary, isEconomyEngaged(state) ? employmentInfo(state, profile.id) : undefined)
+  const dates = careerDates(state, profile.id)
+  const job = isEconomyEngaged(state) ? employmentInfo(state, profile.id) : undefined
+  const pay = dates?.workStatus && !job?.contract ? null : talentPay(profile.salary, job)
   const breakthrough = starRecognition(state, profile.id).firstBreakthrough
   return (
     <div className="stack" data-testid="hub-profile" style={{ gap: 16 }}>
@@ -345,6 +349,7 @@ function ProfileView({
               : ` · Working on ${profile.engagedIn}`)}
         </div>
 
+        {dates && <CareerDates record={dates} age={profile.age} />}
         {profile.televisionCreditLabel && <div data-testid="hub-profile-career-summary">{screenCareerIdentityLabel(profile)}</div>}
         <StarBreakthroughLine breakthrough={breakthrough} />
 
