@@ -1,6 +1,14 @@
 # Project Studio handoff
 
-Updated December 10, 2026 by Codex.
+Updated December 11, 2026 by Codex.
+
+## Current player feedback and checkpoint
+
+- December 11. The owner identified the game shown to their brother around Thanksgiving. Open **The Movies Reconstruction Lab** on the desktop for the November 20 Godot build. Its app and sibling data passed an isolated launch through the new shortcut. **The Movies** opens Project Studio with the newer hiring, roster and contract systems. Each game uses its own saves. The two November Project Studio gameplay commits are ancestors of the current Mac and engine releases.
+- The Mac screenshot placed Drama 76 pixels away from its heading. The bridge sent candidates only for the first unmet founding job. Changes in `~/Studio-Roster/tutorial-native` and `~/Studio-Roster/tutorial-web` align the table and expose offers across needed roles. Browser work adds one-click market and role access. The owner's running Project Studio release remains the December 10 binary.
+- Continue in `~/Studio-Roster/checks/hiring-alignment`. First PlayMode run passed 22 of 23. The remaining fixture's viewport collapsed after the test disabled flex growth. Its corrected fixture needs a fresh PlayMode run. EditMode, full UI and bridge runs are writing `edit-hiring.xml`, `fullui-2.log` and `bridge-2.log`. Read results and fix failures. Source changes span both development checkouts and remain in progress.
+- Then build using `bash gate.sh build-hiring` from the checks directory, run `sign-candidate.py`, build the engine in tutorial-web, and run `journey.py`. It must sign a Director and Writer first, verify terms and complete a film across save/reopen. Use `../paired-release.py` to stage. Clone the signed candidate into frozen-native, rehearse, and queue with `promote.py`. Keep the open game running. Publish both release refs only after verification.
+- A fresh operating studio can open the browser Free agents board from the lot. Verify the new role buttons, pricing and follow-through against a real contract. The future gameplay target is an owner choice. Do not infer a project migration or move saves from identification of the Thanksgiving build.
 
 ## Player release
 
