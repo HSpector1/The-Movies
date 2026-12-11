@@ -1,4 +1,5 @@
 import { scoutingValue, useScoutingColumns, type ScoutingColumn } from './StaffDirectory.tsx'
+import { TutorialLesson, TutorialToggle } from '../components/FirstFilmTutorial.tsx'
 import { StarTitle } from '../components/StarRecognition.tsx'
 // ── Founding screen (D-11.2 / D-11.D) ────────────────────────────────────────
 // The player hires an initial roster from the bounded applicant pool (drawing the
@@ -193,6 +194,15 @@ export function FoundingScreen({
           roster, and what it cannot start yet, it queues. */}
       <div className="card stack" data-testid="founding-intro">
         <h2 style={{ marginTop: 0 }}>You are founding a small independent studio</h2>
+        <TutorialLesson title={canFound ? 'Your founding team is ready' : 'Hire your first film crew'}>
+          <p>{canFound ? 'Choose Found the studio below. On the lot, Picture Journey will take you to Development for your first screenplay.' :
+            'Hire three actors for the lead, antagonist and supporting parts, plus a director, writer and craft lead. Compare applicants in each role tab. Review terms to see the bonus paid from your recruitment fund and the salary your studio will owe.'}</p>
+          <p>{progress.map(row => `${ROLE_GROUP_LABEL[row.role]} ${row.count}/${row.min}`).join(' · ')}</p>
+          {!canFound && nextIncomplete && nextIncomplete !== tab && <button type="button" onClick={() => { clearFilters(); setTab(nextIncomplete) }}>
+            Browse {ROLE_GROUP_LABEL[nextIncomplete].toLowerCase()}
+          </button>}
+        </TutorialLesson>
+        <TutorialToggle />
         <details><summary>Studio capacity and production teams</summary>
           <p className="hint" style={{ marginBottom: 0 }}>
             There is no Small / Medium / Large choice — every studio starts the same way, small and

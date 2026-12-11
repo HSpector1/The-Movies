@@ -1,3 +1,4 @@
+import { TutorialLesson } from './FirstFilmTutorial.tsx'
 // ── The Scenery Shop — where a studio commissions the places it films in ─────
 //
 // C2a-M2 gave the engine three verbs on a first-class entity — commission, repair,
@@ -238,7 +239,7 @@ export function SceneryShopPanel({
       <div className="spread">
         <div>
           <div className="eyebrow">Scenery Shop · Week {state.market.tick}</div>
-          <h2 id="scenery-shop-heading">The sets your pictures stand on</h2>
+          <h2 id="scenery-shop-heading" tabIndex={-1}>The sets your pictures stand on</h2>
         </div>
         <span className="tag fact" data-testid="scenery-crew-state">
           {board.freeSceneryCrew ? 'A crew is free' : 'Every crew is working'}
@@ -264,6 +265,7 @@ export function SceneryShopPanel({
         {receipt ?? ''}
       </p>
 
+      <TutorialLesson title="Prepare scenery for your first film"><p>Check the condition of each standing set. If a set needs repair, choose Order a repair. For a new set, choose a stage and a design, review the cost and construction time, then commission it.</p></TutorialLesson>
       <h3 style={{ marginBottom: 0 }}>What is standing today</h3>
       <div className="stack" data-testid="scenery-stages">
         {board.stages.map((stage) => (

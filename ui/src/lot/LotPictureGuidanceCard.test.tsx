@@ -11,6 +11,7 @@ import {
   LotPictureGuidanceCard,
   PICTURE_GUIDANCE_COLLAPSED_STORAGE_KEY,
 } from './LotPictureGuidanceCard.tsx'
+import { FirstFilmTutorial } from '../components/FirstFilmTutorial.tsx'
 import type { FirstFilmJourneyView } from './snapshot/firstFilmJourney.ts'
 
 afterEach(() => {
@@ -53,6 +54,19 @@ function renderCard(
 }
 
 describe('LotPictureGuidanceCard — the picture is followable from before it exists', () => {
+  it('offers the Scenery Shop in the guided set hold and requires an explicit click', () => {
+    const openShop = vi.fn()
+    render(<FirstFilmTutorial.Provider value={{ enabled: true, firstReleaseId: null, setEnabled: vi.fn() }}>
+      <LotPictureGuidanceCard state={{ kind: 'view', view: journey({ stage: 'in-production', beat: 'rehearsal',
+        next: { kind: 'advance-week', site: null, label: 'Advance the week for another production check' } }) }}
+        onNextStep={vi.fn()} onOpenSetShop={openShop} />
+    </FirstFilmTutorial.Provider>)
+    expect(screen.getByRole('complementary', { name: 'First-film tutorial' })).toHaveTextContent('Repair a worn set')
+    expect(openShop).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByRole('button', { name: 'Open the Scenery Shop' }))
+    expect(openShop).toHaveBeenCalledTimes(1)
+  })
+
   it('is a labelled, persistent journey for Picture 1', () => {
     renderCard(journey())
     expect(screen.getByRole('region', { name: 'Picture guidance' })).toBeInTheDocument()

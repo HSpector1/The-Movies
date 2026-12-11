@@ -1,3 +1,4 @@
+import { TutorialLesson } from '../components/FirstFilmTutorial.tsx'
 // ── Film assembly wizard ─────────────────────────────────────────────────────
 // Staged: Concept → Shape → Promise → Talent → Budget & Forecast → Review.
 // Back-navigation keeps valid selections (all draft state lives in one object at
@@ -793,6 +794,11 @@ export function Assembly({
       </div>
 
       <div ref={contentRef} data-testid="assembly-step-content">
+        {lockedScript && <TutorialLesson title="Package your first film"><p>{
+          step === 'talent' ? 'Choose an available director, three distinct actors and a craft lead. If a role is empty, check eligible freelancers or return to the hiring market. Then continue to Budget.' :
+          step === 'budget' ? 'Set the production and marketing budgets, then continue to Review. Check any set or stage requirement shown for this package.' :
+          'Read the forecast and any blockers. Greenlight this film when the company, required facilities and budget are ready.'
+        }</p></TutorialLesson>}
         {step === 'concept' && (
           <ConceptStep concepts={concepts} selected={draft.conceptId} onSelect={(id) => patch({ conceptId: id })} />
         )}

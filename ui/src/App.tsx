@@ -123,6 +123,8 @@ import type { JobFilter } from './screens/StaffDirectory.tsx'
 import { actorTrainingCourses, applyActorTraining } from './engine/actorTraining.ts'
 import { StudioRoster } from './screens/StudioRoster.tsx'
 import { prospectArrivalWeeks } from './engine/adapter.ts'
+import { FirstFilmTutorial } from './components/FirstFilmTutorial.tsx'
+import { loadPrefs, savePrefs } from './prefs.ts'
 import { HiringMarket } from './screens/HiringMarket.tsx'
 import { Laboratory } from './screens/Laboratory.tsx'
 import { hasPlacedLaboratory } from './engine/laboratory.ts'
@@ -376,7 +378,7 @@ type Screen =
       focusCastingDecision?: CastingDecisionFocusToken
     }
   | { kind: 'calendar'; returnContext: StudioReturnContext }
-  | { kind: 'studioDevelopment'; returnContext: StudioReturnContext }
+  | { kind: 'studioDevelopment'; returnContext: StudioReturnContext; focus?: 'scenery' }
   | { kind: 'assembly'; returnContext: StudioReturnContext; scriptProjectId?: string; openPilotPitch?: boolean }
   | {
       kind: 'release'
@@ -903,6 +905,11 @@ export function App() {
   // D-12 session recovery: on FIRST mount, restore the active-session autosave (through the same
   // validate/migrate path as a manual load) BEFORE offering a new game — so a browser refresh, HMR
   // reload, or dev-server restart never discards a valid studio. Runs exactly once (lazy initializer).
+  const [tutorialEnabled, setTutorialEnabled] = useState(() => loadPrefs().firstFilmTutorial === true)
+  function setFirstFilmTutorial(enabled: boolean) {
+    setTutorialEnabled(enabled)
+    savePrefs({ ...loadPrefs(), firstFilmTutorial: enabled })
+  }
   const [restore] = useState(loadActiveSession)
   // Studio Home V1: freeze the environment/session gate once. A founded ordinary-player
   // session starts in the living world; an explicit rollback keeps the legacy Dashboard root.
@@ -1771,7 +1778,8 @@ export function App() {
     setLotCadenceFeedback(null)
   }
 
-  function startGame(next: GameState, details: { converted: boolean }) {
+  function startGame(next: GameState, details: { converted: boolean; tutorial?: boolean }) {
+    if (details.tutorial !== undefined) setFirstFilmTutorial(details.tutorial)
     replaceAuthoritativeState(next)
     clearTalentProfileWithoutFocusRestore()
     setSnapshots({})
@@ -2900,7 +2908,7 @@ export function App() {
         setScreen({ kind: 'saves', returnContext })
         break
       case 'studioDevelopment':
-        setScreen({ kind: 'studioDevelopment', returnContext })
+        setScreen({ kind: 'studioDevelopment', returnContext, ...(route.focus ? { focus: route.focus } : {}) })
         break
     }
   }
@@ -4679,6 +4687,8 @@ export function App() {
 
   return (
     <DevErrorBoundary>
+      <FirstFilmTutorial.Provider value={{ enabled: tutorialEnabled, setEnabled: setFirstFilmTutorial,
+        firstReleaseId: state.studio.releasedFilms[0]?.productionId ?? null }}>
       {recoveryBanner}
       {saveMigrationBanner}
       {persistenceBanner}
@@ -4897,6 +4907,7 @@ export function App() {
       {screen.kind === 'studioDevelopment' && (
         <StudioDevelopment
           state={state}
+          focusScenery={screen.focus === 'scenery'}
           // One call site (`StudioDevelopment.tsx:131`): the Annex breaking ground.
           onChange={(next) => {
             replaceAuthoritativeState(next)
@@ -5462,6 +5473,7 @@ export function App() {
       */}
       {settingsDialog}
       {newGameConfirmDialog}
+      </FirstFilmTutorial.Provider>
     </DevErrorBoundary>
   )
 }

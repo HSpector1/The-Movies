@@ -1,3 +1,4 @@
+import { TutorialLesson } from '../components/FirstFilmTutorial.tsx'
 import type { ReactNode } from 'react'
 import { LotRetainedWorkspace } from './LotRetainedWorkspace'
 import type { LotCommissionQueueReceipt } from './snapshot/queueAdmission'
@@ -72,7 +73,10 @@ export function LotCommissionWorkspace({
               </button>
             </div>
           </header>
-          <div className="lot-commission-workspace-scroll">{children}</div>
+          <div className="lot-commission-workspace-scroll">
+            <TutorialLesson title="Commission your screenplay"><p>Choose a premise and an available writer. Check the cost and due week, then commission the draft.</p></TutorialLesson>
+            {children}
+          </div>
         </>
       ) : committedPresentation.kind === 'queued' ? (
         <div

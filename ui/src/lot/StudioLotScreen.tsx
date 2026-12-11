@@ -1,3 +1,4 @@
+import { FirstFilmTutorial } from '../components/FirstFilmTutorial.tsx'
 import { Roadwork } from './Roadwork.tsx'
 import type { CommitLotRoute, CommitStaffWalk } from '../engine/lotRoadwork.ts'
 import { LandMarket } from './LandMarket.tsx'
@@ -17,7 +18,7 @@ import type { BuyStudioLand } from '../engine/land.ts'
 // they emit identity/intent and the host dispatches only engine-projected commands.
 
 import { recentStudioStarBreakthroughs, prospectArrivalWeeks, talentSubmissionUpdates } from '../engine/adapter.ts'
-import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type {
   ActionOutcome,
   ConstructionCompletionSummary,
@@ -79,6 +80,7 @@ import type {
   AttentionState,
   BuildingId,
   LotPublicityOffer,
+  LotPlacementProjection,
   LotPersonState,
   LotProductionCommand,
   ProductionOperationsState,
@@ -234,6 +236,18 @@ function currentStageSceneryLoadIn(snapshot: StudioLotSnapshot) {
 
 function currentStageProductionDetail(snapshot: StudioLotSnapshot) {
   return anyStageProductionDetailContext(snapshot, lotStageBuildingIds(snapshot))
+}
+
+function nextBuildParcel(placement: LotPlacementProjection | null) {
+  const parcels = placement?.parcels.filter(p => p.terrain === 'buildable' && p.id !== 'expansion')
+  return parcels?.find(p => lotParcelInspectorContext(placement, p.id)?.canBuild) ?? parcels?.[0]
+}
+
+function heldForSet(world: StudioLotSnapshot, productionId: string | null) {
+  if (!productionId || !Array.isArray(world.productionOperations)) return false
+  const matches = world.productionOperations.filter(operation => operation.productionId === productionId)
+  const blocker = matches.length === 1 ? matches[0]?.blockerAnatomy : null
+  return blocker?.kind === 'set-unavailable' && blocker.remedies.some(remedy => remedy.kind === 'open-scenery-shop')
 }
 
 /**
@@ -6295,12 +6309,41 @@ export function StudioLotScreen({
    * (`focusHollywoodPlace` glides and no-ops when the place is already comfortably in
    * frame), and never a full-screen management screen.
    */
+  const tutorial = useContext(FirstFilmTutorial)
+  const guidedId = pictureJourney.kind === 'view' ? pictureJourney.view.productionId : null
+  const openTutorialSetShop = tutorial?.enabled && tutorial.firstReleaseId === null && heldForSet(snapshot, guidedId)
+    ? () => {
+      if (worldInputSuspendedRef.current || !heldForSet(latestSnapshotRef.current, guidedId)) return
+      onNavigate({ kind: 'studioDevelopment', focus: 'scenery' })
+    } : undefined
+  const buildUnavailable = pictureJourney.kind === 'view' && pictureJourney.view.next?.kind === 'build' &&
+    (!tycoon || !nextBuildParcel(placementView))
+    ? 'The lot has no buildable parcel available in this view.' : undefined
   const takePictureGuidanceStep = useCallback((
     next: FirstFilmJourneyNext,
     renderedProductionId: string | null,
   ) => {
     if (worldInputSuspendedRef.current) return
     const latest = latestSnapshotRef.current
+    if (next.kind === 'build') {
+      const journey = firstFilmJourneyContext(latest)
+      if (journey.kind !== 'view' || journey.view.next?.kind !== 'build') return
+      const placement = latestPlacementRef.current
+      const parcel = nextBuildParcel(placement)
+      if (parcel && enterParcelInspectorContext(parcel.id) && lotParcelInspectorContext(placement, parcel.id)?.canBuild) {
+        openBuildCatalog()
+      }
+      return
+    }
+    if (tutorial?.enabled && tutorial.firstReleaseId === null && next.kind === 'release-review') {
+      // The Dashboard owns the review and its separate confirmation. Only navigate to it
+      // when the currently offered decision still belongs to this exact picture.
+      const decision = studioDecision(latestGameStateRef.current)
+      if (decision?.kind === 'releaseReview' && decision.decision.productionId === renderedProductionId) {
+        onExit()
+      }
+      return
+    }
     const target = journeyTargetBuildingId(next.site, latest)
     // An unaddressable step is a real answer, not a fallback to some other building.
     if (target === null) return
@@ -6373,7 +6416,7 @@ export function StudioLotScreen({
     if (!focused && authoredPlace !== undefined) {
       view?.focusHollywoodPlace?.(authoredPlace.placeId)
     }
-  }, [activate, enterHollywoodProductionContext, inspectHollywoodSceneryLoadIn])
+  }, [tutorial, onExit, activate, enterParcelInspectorContext, openBuildCatalog, enterHollywoodProductionContext, inspectHollywoodSceneryLoadIn])
 
   /**
    * Take one of a building inspector's engine-published verbs (M-B).
@@ -9039,6 +9082,8 @@ export function StudioLotScreen({
                 {pictureJourney.kind !== 'absent' && pictureJourneyMatchesHollywoodOperation && (
                   <LotPictureGuidanceCard
                     state={pictureGuidanceState}
+                    onOpenSetShop={openTutorialSetShop}
+                    buildUnavailable={buildUnavailable}
                     packageProgress={packageJourneyProgress}
                     onNextStep={takePictureGuidanceStep}
                     reducedMotion={reducedMotion}
@@ -9152,6 +9197,8 @@ export function StudioLotScreen({
                   >
                     <LotPictureGuidanceCard
                       state={pictureGuidanceState}
+                      onOpenSetShop={openTutorialSetShop}
+                      buildUnavailable={buildUnavailable}
                       packageProgress={packageJourneyProgress}
                       onNextStep={takePictureGuidanceStep}
                       reducedMotion={reducedMotion}

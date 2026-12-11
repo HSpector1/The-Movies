@@ -1,3 +1,4 @@
+import { TutorialRelease } from '../components/FirstFilmTutorial.tsx'
 // ── Film Chronicle V1 release reveal ────────────────────────────────────────
 // A deterministic studio one-sheet beside the existing truthful release story.
 // All claims arrive through NewspaperView / FilmChronicleView; this screen adds
@@ -186,6 +187,7 @@ export function NewspaperReveal({
         <FilmPoster view={primary.chronicle} titleAsHeading titleRef={headingRef} />
 
         <article className="film-chronicle-newspaper" data-testid="newspaper-reveal">
+          <TutorialRelease productionId={primary.chronicle.productionId} />
           <header className="film-chronicle-masthead">
             <span className="film-chronicle-masthead__name" data-testid="newspaper-masthead">
               {primary.masthead}

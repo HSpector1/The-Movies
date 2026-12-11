@@ -1,3 +1,5 @@
+import { useContext } from 'react'
+import { FirstFilmTutorial, LotTutorialLesson, TutorialToggle } from '../components/FirstFilmTutorial.tsx'
 import type {
   FirstFilmJourneyNext,
   FirstFilmJourneyView,
@@ -28,6 +30,8 @@ export type LotPictureGuidanceCardProps = {
    */
   onNextStep: (next: FirstFilmJourneyNext, productionId: string | null) => void
   /** No animated collapse when the player has asked for reduced motion. */
+  onOpenSetShop?: (() => void) | undefined
+  buildUnavailable?: string | undefined
   reducedMotion?: boolean
   /** Native inertness while a modal or the renderer owns input. */
   disabled?: boolean
@@ -101,10 +105,13 @@ function journeyChapter(beat: PictureJourneyBeat): JourneyChapter {
 export function LotPictureGuidanceCard({
   state,
   onNextStep,
+  onOpenSetShop,
+  buildUnavailable,
   reducedMotion = false,
   disabled = false,
   packageProgress = null,
 }: LotPictureGuidanceCardProps) {
+  const tutorial = useContext(FirstFilmTutorial)
   const view = state.kind === 'view' ? state.view : null
   const title = view === null ? 'Picture unavailable' : view.pictureTitle ?? 'No picture yet'
   // Working titles are display copy and may collide. Unsaved Package choices belong only
@@ -244,6 +251,7 @@ export function LotPictureGuidanceCard({
                 <span>{view.blocked.reason}</span>
               </p>
             )}
+            {livePackage === null && <LotTutorialLesson view={view} onOpenSetShop={onOpenSetShop} disabled={disabled} />}
             <div className="hollywood-picture-guidance-next-step">
               <strong>NEXT</strong>
               {livePackage === null && view.waiting !== null && (
@@ -282,10 +290,10 @@ export function LotPictureGuidanceCard({
                   className="hollywood-picture-guidance-next"
                   data-testid="lot-picture-guidance-next"
                   data-guidance-kind={next.kind}
-                  disabled={disabled}
+                  disabled={disabled || (next.kind === 'build' && !!buildUnavailable)}
                   onClick={() => onNextStep(next, view.productionId)}
                 >
-                  {next.label}
+                  {tutorial?.enabled && tutorial.firstReleaseId === null && next.kind === 'release-review' ? 'Review the release on the Dashboard' : next.label}
                 </button>
               )
               ) : (
@@ -293,10 +301,12 @@ export function LotPictureGuidanceCard({
                   No action required.
                 </p>
               )}
+              {next?.kind === 'build' && buildUnavailable && <p>{buildUnavailable}</p>}
             </div>
           </>
         )}
       </div>
+      {view !== null && <TutorialToggle disabled={disabled} />}
     </section>
   )
 }

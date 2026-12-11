@@ -1,3 +1,4 @@
+import { TutorialRelease } from '../components/FirstFilmTutorial.tsx'
 // ── Release result panel ─────────────────────────────────────────────────────
 // An event panel (NOT a Broadcast feed) shown after a week that produced releases.
 // Critic score, segment responses, opening + total box office, committed cost,
@@ -95,6 +96,7 @@ export function ReleaseResult({
                 <span className="tag result">Result</span>
               </div>
 
+              <TutorialRelease productionId={f.productionId} />
               <div className="grid grid-4 result-block" style={{ marginTop: 12 }}>
                 <Metric label="Critic score" small testid={`res-critic-${f.productionId}`}>
                   {score(f.criticScore)}

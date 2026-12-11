@@ -1,3 +1,4 @@
+import { TutorialLesson, TutorialToggle } from '../components/FirstFilmTutorial.tsx'
 // ── Studio dashboard ─────────────────────────────────────────────────────────
 // What do I own / what's in production / what happened / what's my next decision.
 // Current week, cash, three standing channels (labeled + one-line meanings),
@@ -321,6 +322,10 @@ export function Dashboard({
               Sim to next event
             </button>
           </div>
+          {pendingReleaseDecision && <div>
+            <TutorialLesson title="Book your first release"><p>Review the release for {pendingReleaseDecision.title}. Confirm the commitment, then advance the week to see the actual opening.</p></TutorialLesson>
+            <TutorialToggle />
+          </div>}
           {pendingReleaseDecision !== null && onCommitPictureToRelease && releaseArmed && armedRelease === null && (
             <section className="panel" role="alert" data-testid="release-commit-review-missing">
               <p>

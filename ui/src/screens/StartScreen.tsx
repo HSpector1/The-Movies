@@ -1,6 +1,6 @@
 // ── Start screen ─────────────────────────────────────────────────────────────
 // New game (seed input, sensible default), or import a save. One line noting the
-// same seed → same world. No tutorial.
+// same seed → same world. The optional tutorial uses the same campaign.
 //
 // PF1-M3 — THE FRONT DOOR. A STATIC title card, and static on purpose: no timed
 // sequence, no camera move, no skippable intro. The only thing that happens on arrival is
@@ -24,20 +24,20 @@ export function StartScreen({
   replacesUnreadableSave = false,
 }: {
   replacesUnreadableSave?: boolean
-  onStart: (state: GameState, details: { converted: boolean }) => void
+  onStart: (state: GameState, details: { converted: boolean; tutorial?: boolean }) => void
 }) {
   const [seed, setSeed] = useState(DEFAULT_SEED)
   const [importText, setImportText] = useState('')
   const [error, setError] = useState<string | null>(null)
 
-  function handleNew() {
+  function handleNew(tutorial: boolean) {
     setError(null)
     const trimmed = seed.trim()
     if (trimmed.length === 0) {
       setError('Enter a seed to start a new studio.')
       return
     }
-    onStart(newGame(trimmed), { converted: false })
+    onStart(newGame(trimmed), { converted: false, tutorial })
   }
 
   function handleImport() {
@@ -80,9 +80,12 @@ export function StartScreen({
               data-testid="seed-input"
             />
           </div>
-          <div>
-            <button className="accent" onClick={handleNew} data-testid="new-game">
+          <div className="btn-row">
+            <button className="accent" onClick={() => handleNew(false)} data-testid="new-game">
               {replacesUnreadableSave ? 'Replace unreadable autosave with new studio' : 'Open the studio'}
+            </button>
+            <button className="ghost" onClick={() => handleNew(true)} data-testid="new-game-tutorial">
+              {replacesUnreadableSave ? 'Replace unreadable autosave and start tutorial' : 'Play first-film tutorial'}
             </button>
           </div>
         </div>

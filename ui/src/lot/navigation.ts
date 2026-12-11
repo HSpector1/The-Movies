@@ -30,7 +30,7 @@ export type LotRoute =
   // separate kind because the ruling widened one verb, not every way into
   // Development.
   | { kind: 'commissionScreenplay' }
-  | { kind: 'studioDevelopment' } // complete deep surface; lot also owns a bounded world-native start
+  | { kind: 'studioDevelopment'; focus?: 'scenery' } // complete deep surface; lot also owns a bounded world-native start
 
 export type LotActionResolution = {
   route: LotRoute

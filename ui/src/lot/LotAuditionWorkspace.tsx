@@ -1,3 +1,4 @@
+import { TutorialLesson } from '../components/FirstFilmTutorial.tsx'
 import type { ActionOutcome, CastingProjectView } from '../engine/adapter.ts'
 import {
   CastingSlatePlanner,
@@ -78,6 +79,7 @@ export function LotAuditionWorkspace({
             </div>
           </header>
           <div className="lot-audition-workspace-scroll">
+            <TutorialLesson title="Run a camera test"><p>Select eligible performers for the test slate, then start the auditions. The results will help you choose the cast in your film package.</p></TutorialLesson>
             <CastingSlatePlanner
               project={project}
               disabled={disabled}

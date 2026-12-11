@@ -26,6 +26,7 @@ export type Prefs = {
   volumes: Record<AudioChannel, number>
   muted: boolean
   motion: MotionPref
+  firstFilmTutorial?: boolean
 }
 
 const MOTION_PREFS: readonly MotionPref[] = ['system', 'reduced', 'full']
@@ -116,6 +117,7 @@ export function loadPrefs(): Prefs {
     },
     muted: typeof payload.muted === 'boolean' ? payload.muted : defaults.muted,
     motion: readMotion(payload.motion) ?? defaults.motion,
+    ...(payload.firstFilmTutorial === true ? { firstFilmTutorial: true } : {}),
   }
 }
 
@@ -143,6 +145,7 @@ export function savePrefs(p: Prefs): boolean {
         },
         muted: p.muted === true,
         motion: readMotion(p.motion) ?? 'system',
+        ...(p.firstFilmTutorial === true ? { firstFilmTutorial: true } : {}),
       }),
     )
     return true

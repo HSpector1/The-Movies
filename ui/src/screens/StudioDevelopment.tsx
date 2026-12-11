@@ -100,7 +100,9 @@ export function StudioDevelopment({
   state,
   onChange,
   onBack,
+  focusScenery = false,
 }: {
+  focusScenery?: boolean
   state: GameState
   onChange: (state: GameState) => void
   onBack: () => void
@@ -113,8 +115,10 @@ export function StudioDevelopment({
   const [announcement, setAnnouncement] = useState('')
 
   useEffect(() => {
-    headingRef.current?.focus()
-  }, [])
+    const scenery = focusScenery ? headingRef.current?.closest('main')?.querySelector<HTMLElement>('#scenery-shop-heading') : null
+    const destination = scenery ?? headingRef.current
+    destination?.focus()
+  }, [focusScenery])
 
   useEffect(() => {
     if (previousStatus.current === 'building' && view.status === 'operational') {

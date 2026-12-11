@@ -13,7 +13,10 @@
 
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { applyActions } from '../../../src/core/index.ts'
+import { applyActions, tick } from '../../../src/core/index.ts'
+import { commissionFor, freePackage } from '../../../tests/_m4Fixtures.ts'
+import { advance, managedStudio } from '../../../tests/contracts/_contractFixtures.ts'
+import { FirstFilmTutorial } from '../components/FirstFilmTutorial.tsx'
 import type { CreativeRole, GameState } from '../engine/adapter.ts'
 import {
   clearOperationHollywoodOverride,
@@ -21,6 +24,7 @@ import {
   clearTycoonWorldOverride,
   setOperationHollywoodOverride,
   setStudioLotOverviewOverride,
+  setTycoonWorldOverride,
 } from '../flags.ts'
 import { newFoundedGame } from '../test/founding.ts'
 import { StudioLotScreen } from './StudioLotScreen.tsx'
@@ -206,6 +210,43 @@ afterEach(() => {
 
 describe('Picture guidance owns the desk before the first greenlight', () => {
   // FALSIFICATION: against the old idle card this fails on every assertion below.
+  it('routes a real set hold to the Scenery Shop without spending or advancing the week', async () => {
+    let state = managedStudio('tutorial-held-set')
+    state = tick(applyActions(state, [{ kind: 'commissionScript', project: commissionFor(state, 0, 0) }]))
+    const projectId = state.scriptDevelopment.projects[0]!.id
+    state = applyActions(state, [{ kind: 'acceptScript', projectId }])
+    state = applyActions(state, [{ kind: 'greenlightScriptProject', production: freePackage(state, projectId) }])
+    for (const set of state.sets.filter(set => set.status === 'standing')) {
+      state = applyActions(state, [{ kind: 'strikeSet', setId: set.id }])
+    }
+    state = advance(state, 3)
+    const before = JSON.stringify(state)
+    const route = vi.fn()
+    render(<FirstFilmTutorial.Provider value={{ enabled: true, firstReleaseId: null, setEnabled: vi.fn() }}>
+      <StudioLotScreen state={state} onNavigate={route} onExit={vi.fn()} onAdvance={vi.fn()} />
+    </FirstFilmTutorial.Provider>)
+    await onlyView()
+    fireEvent.click(screen.getByRole('button', { name: 'Open the Scenery Shop' }))
+    expect(route).toHaveBeenCalledWith({ kind: 'studioDevelopment', focus: 'scenery' })
+    expect(JSON.stringify(state)).toBe(before)
+  })
+
+  it('opens the Build catalogue on eligible studio ground when the journey calls for an office', async () => {
+    setTycoonWorldOverride(true)
+    projection.override = { kind: 'value', value: journey({
+      stage: 'no-capacity', beat: 'no-capacity', productionId: null, scriptProjectId: null, pictureTitle: null,
+      next: { kind: 'build', label: 'Open Build to place the Development & Casting Office', site: 'build' },
+    }) }
+    const state = managedWeekZero('first-film-build-catalogue')
+    const before = JSON.stringify(state)
+    const { routes } = renderLot(state)
+    await onlyView()
+    fireEvent.click(screen.getByTestId('lot-picture-guidance-next'))
+    expect(screen.getByTestId('lot-build-catalog')).toBeVisible()
+    expect(routes).toHaveLength(0)
+    expect(JSON.stringify(state)).toBe(before)
+  })
+
   it('names the picture and its next step instead of calling the lot idle', async () => {
     projection.override = { kind: 'value', value: journey() }
     renderLot(managedWeekZero('picture-guidance-drafting'))
