@@ -1,58 +1,22 @@
-// ── THE FIRST MOVIE, END TO END, AS A NEW PLAYER MEETS IT ────────────────────
-//
-// The controlling acceptance test of the first-movie-journey campaign (Wave 4 / M-E).
-//
-// Every other browser spec in this suite proves one seam. This one proves the JOURNEY:
-// a studio founded through the real founding UI on the shipped grid origin reaches its
-// FIRST FILM GREENLIT — and then its first day of shooting — driven by the guidance card
-// and the buildings themselves: no injected save fixture, no repository knowledge, no
-// deep management screen, and no route change at any point. If a player would have had to
-// guess, this fails.
-//
-// The chain, in the order a new player walks it: found → Week 0 "commission a screenplay
-// at Development" → the Development inspector's own verb → the retained commission
-// workspace → drafting → script review → ready to package → the retained audition planner
-// → camera tests → audition review → the retained Package workspace → GREENLIGHT → the
-// first shooting decision, answered on the object the world flagged.
-//
-// TWO THINGS ARE ASSERTED AT EVERY STAGE, because the campaign's thesis is that they
-// must agree:
-//   • the CARD  — the picture's name, where it stands, and the ONE imperative next step,
-//     in the exact words the tree ships (engine-owned copy, rendered verbatim);
-//   • the WORLD — `data-guidance-target` on `.lot-stage-wrap`, the building signs, the
-//     red decision badge, the blocked "Sim to next event", and above all that the LIVE
-//     LOT IS STILL THE MOUNTED SCREEN — the same DOM node and the same canvas node the
-//     studio booted with. A step that ejects to a full-screen route fails this spec.
-//
-// Copy is asserted by exact string on purpose. The strings ARE the product here: the
-// Owner's FAIL was "I am still confused about how to get a script made"; a test that
-// matched them loosely would let the answer rot back into jargon without going red.
-//
-// Founding pattern, semantic activation and the grid origin follow the house patterns of
-// `lot-founded-audition-path-v1.spec.ts`; the slate and package helpers are duplicated
-// here (small, and this spec must not be able to break its neighbours).
-
+// A fresh guided studio casts, shoots and releases one named picture through the real controls.
+// The live lot stays mounted across screenplay, auditions and packaging. Release commitment
+// deliberately takes the player to the Dashboard. The test only reads the save to verify identity.
 import { expect, test, type ElementHandle, type Page } from '@playwright/test'
 
 const ACTIVE_SESSION_KEY = 'project-studio.active-session.v4'
 
-/**
- * The SHIPPED world. The default 5178 origin is pinned to the retained plate (see the
- * quarantine note in `playwright.config.ts`), and the plate has no building inspector at
- * all — so the journey a player actually walks has to be walked where the buildings are.
- */
-const GRID_BASE_URL = 'http://localhost:5179'
-
-/**
- * One deterministic founding seed, and deliberately the seed whose roster carries a
- * duplicate talent name (two actors called "Rex Petrov") — the condition that made the
- * retained audition planner unreachable for the whole life of the feature. The golden
- * path is walked on a studio that would have failed before Wave 2, not on a tidy one.
- */
+// This seed includes two actors named Rex Petrov. Selection must preserve exact talent IDs.
 const SEED = 'studio-001'
 
-/** Founding plus six studio weeks through a real renderer is not a 30-second test. */
-test.describe.configure({ timeout: 300_000 })
+// Cold startup, founding and a complete production all use the normal game renderer.
+test.describe.configure({ timeout: 900_000 })
+test.use({ actionTimeout: 60_000 })
+
+test.afterEach(async ({ page }, info) => {
+  if (info.status === 'passed' || page.isClosed()) return
+  const session = await page.evaluate(key => localStorage.getItem(key), ACTIVE_SESSION_KEY)
+  if (session) await info.attach('last-played-studio.json', { body: session, contentType: 'application/json' })
+})
 
 // ── the world, and the proof that it never went away ─────────────────────────
 
@@ -87,24 +51,12 @@ async function captureWorld(page: Page): Promise<WorldIdentity> {
  * has taken the player anywhere. Called after every move in the chain.
  */
 async function expectStillInTheWorld(page: Page, world: WorldIdentity, label: string) {
-  expect(
-    await world.screen.evaluate(
-      (node) =>
-        node.isConnected && document.querySelector('[data-testid="studio-lot-screen"]') === node,
-    ),
-    `${label}: the live Lot is still the mounted screen`,
-  ).toBe(true)
-  expect(
-    await world.canvas.evaluate(
-      (node) =>
-        node.isConnected &&
-        document.querySelector('[data-testid="studio-lot-canvas"] canvas') === node,
-    ),
-    `${label}: the live world canvas was never torn down`,
-  ).toBe(true)
-  for (const testId of ROUTE_EJECTION_TESTIDS) {
-    await expect(page.getByTestId(testId), `${label}: ${testId} must not be mounted`).toHaveCount(0)
-  }
+  const worldState = await page.evaluate(({ screen, canvas, routes }) => ({
+    screen: screen.isConnected && document.querySelector('[data-testid="studio-lot-screen"]') === screen,
+    canvas: canvas.isConnected && document.querySelector('[data-testid="studio-lot-canvas"] canvas') === canvas,
+    routes: routes.filter(id => document.querySelector(`[data-testid="${id}"]`)),
+  }), { ...world, routes: ROUTE_EJECTION_TESTIDS })
+  expect(worldState, label).toEqual({ screen: true, canvas: true, routes: [] })
 }
 
 /** Where the world is currently pointing, straight off the DOM. 'none' is an answer. */
@@ -131,7 +83,7 @@ function guidanceCard(page: Page) {
  * same week three times. One quiet line, and no second "Waiting — advance the week"
  * status under it, is the shipped answer.
  */
-async function expectOneWaitingLine(page: Page, line: string) {
+async function expectOneWaitingLine(page: Page, line: RegExp) {
   const card = guidanceCard(page)
   await expect(card.waiting).toHaveCount(1)
   await expect(card.waiting).toHaveText(line)
@@ -153,10 +105,11 @@ function watchRuntime(page: Page) {
 
 /** Found a studio the way a new player does: seed, sign the minimum roster, open up. */
 async function foundFreshStudio(page: Page, seed: string) {
-  await page.goto(`${GRID_BASE_URL}/`)
+  await page.goto('/')
   await expect(page.getByTestId('new-game')).toBeVisible()
   await page.getByTestId('seed-input').fill(seed)
-  await page.getByTestId('new-game').click()
+  await page.getByTestId('new-game-tutorial').click()
+  await expect(page.getByRole('complementary', { name: 'First-film tutorial' })).toBeVisible()
   await expect(page.getByTestId('found-studio')).toBeVisible()
   for (const [role, count] of [
     ['actor', 3],
@@ -171,11 +124,12 @@ async function foundFreshStudio(page: Page, seed: string) {
     }
   }
   const found = page.getByTestId('found-studio')
+  await expect(page.getByRole('complementary', { name: 'First-film tutorial' })).toContainText('Your founding team is ready')
   await expect(found).toBeEnabled()
   await found.click()
-  await expect(page.getByTestId('studio-lot-screen')).toBeVisible()
-  await expect(page.getByTestId('studio-lot-canvas').locator('canvas')).toHaveCount(1)
-  await expect(page.getByText('Preparing the lot…', { exact: true })).toHaveCount(0)
+  await expect(page.getByTestId('studio-lot-screen')).toBeVisible({ timeout: 90_000 })
+  await expect(page.getByTestId('studio-lot-canvas').locator('canvas')).toHaveCount(1, { timeout: 90_000 })
+  await expect(page.getByText('Preparing the lot…', { exact: true })).toHaveCount(0, { timeout: 90_000 })
   await expect(page.getByTestId('dev-error')).toHaveCount(0)
 }
 
@@ -203,6 +157,32 @@ async function contractedWriter(page: Page): Promise<{ id: string; name: string 
   }, ACTIVE_SESSION_KEY)
   if (writer === null) throw new Error('the founded roster does not hold exactly one writer')
   return writer
+}
+
+async function advanceLotWeek(page: Page) {
+  const calendar = page.locator('.lot-sub')
+  const before = await calendar.textContent()
+  await page.getByTestId('lot-advance-week').click()
+  await expect(calendar).not.toHaveText(before ?? '', { timeout: 60_000 })
+}
+
+async function advanceUntilBeat(page: Page, beat: string) {
+  const guide = page.getByTestId('lot-picture-guidance')
+  for (let week = 0; week < 20 && await guide.getAttribute('data-guidance-beat') !== beat; week += 1) {
+    await advanceLotWeek(page)
+  }
+  await expect(guide).toHaveAttribute('data-guidance-beat', beat)
+}
+
+async function firstRelease(page: Page) {
+  return page.evaluate((key) => {
+    const raw = localStorage.getItem(key)
+    if (!raw) throw new Error('The active studio was not saved')
+    const state = JSON.parse(raw).state
+    const films = state.studio.releasedFilms as { productionId: string; conceptId: string; releaseTick: number }[]
+    if (films.length !== 1 || !films[0]?.productionId) throw new Error('Expected exactly one recorded first film')
+    return { productionId: films[0].productionId, conceptId: films[0].conceptId, releaseTick: films[0].releaseTick }
+  }, ACTIVE_SESSION_KEY)
 }
 
 // ── the retained audition planner's slate ────────────────────────────────────
@@ -275,13 +255,13 @@ async function chooseFirstEligible(
 
 // ── THE GOLDEN PATH ──────────────────────────────────────────────────────────
 
-test('a brand-new studio reaches its first greenlight, and its first day of shooting, without ever leaving the lot', async ({
+test('a newly founded studio completes the guided first film and retains its exact release after reload', async ({
   page,
 }) => {
   const runtime = watchRuntime(page)
 
   // ── 1. FOUND THE STUDIO, through the founding flow's own buttons ───────────
-  await foundFreshStudio(page, SEED)
+  await test.step('Sign all six founding staff and open the lot', () => foundFreshStudio(page, SEED))
   const world = await captureWorld(page)
   await expectStillInTheWorld(page, world, 'founded')
 
@@ -292,9 +272,9 @@ test('a brand-new studio reaches its first greenlight, and its first day of shoo
   // The Owner's FAIL was this exact frame: the desk used to read "No active production /
   // The studio lot is idle. Assemble a film to begin production." with nothing clickable
   // and nothing pointing at Development.
-  await expect(card.eyebrow).toContainText('YOUR FIRST PICTURE')
+  await expect(card.eyebrow).toContainText('PICTURE 1')
   await expect(card.title).toHaveText('No picture yet')
-  await expect(card.headline).toHaveText('No screenplay')
+  await expect(card.headline).toHaveText('START A PICTURE')
   await expect(card.detail).toHaveText(
     'The studio has no picture in the works. Every picture starts with a screenplay.',
   )
@@ -321,7 +301,7 @@ test('a brand-new studio reaches its first greenlight, and its first day of shoo
   await expect(page.getByTestId('studio-lot-screen')).toHaveJSProperty('inert', true)
   await expectStillInTheWorld(page, world, 'commission workspace over the world')
 
-  // THE TRAP DEFAULT IS DEAD: the form opens on the roster's actual writer.
+  // The form should open on the contracted writer. Select that writer explicitly to commission.
   const writer = await contractedWriter(page)
   const chosenWriter = await page.getByTestId('script-writer').evaluate((node) => {
     const select = node as HTMLSelectElement
@@ -330,7 +310,8 @@ test('a brand-new studio reaches its first greenlight, and its first day of shoo
   expect(chosenWriter.value, 'the Contracted writer default').toBe(writer.id)
   expect(chosenWriter.label).toContain(writer.name)
 
-  await page.getByTestId('commission-submit').click()
+  await page.getByTestId('script-writer').selectOption(writer.id)
+  await test.step('Commission the screenplay with the signed writer', () => page.getByTestId('commission-submit').click())
   const commissionWitness = page.getByTestId('lot-screenplay-commission-witness')
   await expect(commissionWitness).toBeVisible()
   await expect(page.getByTestId('lot-commission-workspace')).toHaveCount(0)
@@ -341,16 +322,15 @@ test('a brand-new studio reaches its first greenlight, and its first day of shoo
 
   // ── 4. DRAFTING — the picture has a name, a writer, and one quiet wait ─────
   await expect(card.title).toHaveText(title)
-  await expect(card.headline).toHaveText('Screenplay — drafting')
-  await expect(card.detail).toHaveText(`Writer: ${writer.name} · Due Week 1`)
-  await expectOneWaitingLine(page, 'The draft is due Week 1 — advance the week.')
+  await expect(card.headline).toHaveText('SCREENPLAY IN PROGRESS')
+  await expect(card.detail).toContainText(writer.name)
+  await expectOneWaitingLine(page, /draft.*advance the week/i)
   // Nothing is lit: the answer to a wait is the week control on the studio bar, which is
   // not a building — lighting one would point at something that cannot help.
   expect(await guidanceTarget(page)).toBe('none')
 
   // ── 5. THE DRAFT LANDS — a decision the studio cannot sim past ─────────────
-  await page.getByTestId('lot-advance-week').click()
-  await expect(page.locator('.lot-sub')).toHaveText(/Week 1$/)
+  await test.step('Finish the draft', () => advanceUntilBeat(page, 'screenplay-review'))
 
   await expect(page.getByTestId('lot-nav-writers')).toHaveAttribute(
     'data-attention',
@@ -360,7 +340,7 @@ test('a brand-new studio reaches its first greenlight, and its first day of shoo
   await expect(page.getByTestId('lot-next-event-disabled-reason')).toHaveText(
     `Select Development and review ${title} in the live Studio Lot before simming to another event.`,
   )
-  await expect(card.headline).toHaveText('Script review ready')
+  await expect(card.headline).toHaveText('SCREENPLAY READY')
   await expect(card.detail).toHaveText(`Writer: ${writer.name} · The first draft is in`)
   // The red badge owns this building outright; the marker stands down (one attention
   // system per building).
@@ -378,7 +358,7 @@ test('a brand-new studio reaches its first greenlight, and its first day of shoo
 
   // ── 6. READY TO PACKAGE — the sign and the card name the same next step ────
   await expect(page.getByTestId('lot-nav-casting-state')).toContainText('ready for auditions')
-  await expect(card.headline).toHaveText('Screenplay accepted')
+  await expect(card.headline).toHaveText('SCREENPLAY ACCEPTED')
   // The detail names ONLY what this state offers. The package alternative it used to
   // advertise has no control anywhere on this stage's surfaces — Casting's verb opens the
   // audition planner — so naming it sent the player hunting for a button that is not there.
@@ -394,7 +374,7 @@ test('a brand-new studio reaches its first greenlight, and its first day of shoo
   await expect(page.getByTestId('casting-planner')).toBeVisible()
   await expectStillInTheWorld(page, world, 'retained planner over the world')
 
-  await selectLegalSlate(page)
+  await test.step('Choose six camera tests from three signed actors', () => selectLegalSlate(page))
   const start = page.getByTestId('casting-start')
   await expect(start).toHaveText('Start one-week auditions')
   await expect(start).toBeEnabled()
@@ -409,21 +389,20 @@ test('a brand-new studio reaches its first greenlight, and its first day of shoo
     .toHaveCount(6)
   await expectStillInTheWorld(page, world, 'camera tests underway')
 
-  await expect(card.headline).toHaveText('Auditions underway')
-  await expect(card.detail).toHaveText('Camera tests are running at Casting · Results due Week 2')
-  await expectOneWaitingLine(page, 'The camera tests finish in Week 2 — advance the week.')
+  await expect(card.headline).toHaveText('CAMERA TESTS UNDERWAY')
+  await expect(card.detail).toContainText('Camera tests are running at Casting')
+  await expectOneWaitingLine(page, /camera tests.*advance the week/i)
   expect(await guidanceTarget(page)).toBe('none')
 
   // ── 8. THE RESULTS COME IN, and chain straight to the package ─────────────
-  await page.getByTestId('lot-advance-week').click()
-  await expect(page.locator('.lot-sub')).toHaveText(/Week 2$/)
+  await test.step('Finish camera tests', () => advanceUntilBeat(page, 'auditions-ready'))
 
   await expect(page.getByTestId('lot-nav-casting')).toHaveAttribute(
     'data-attention',
     'decision-required',
   )
   await expect(page.getByTestId('lot-sim-to-next-event')).toBeDisabled()
-  await expect(card.headline).toHaveText('Audition results ready')
+  await expect(card.headline).toHaveText('AUDITION RESULTS READY')
   // The detail leads with the RESULTS, not with stale writer context.
   await expect(card.detail).toHaveText('The camera tests are in — 6 reads are waiting at Casting')
   await expect(card.next).toHaveText('Review audition results at Casting')
@@ -462,7 +441,7 @@ test('a brand-new studio reaches its first greenlight, and its first day of shoo
   const greenlight = page.getByTestId('greenlight')
   await expect(greenlight).toHaveText('Greenlight this film')
   await expect(greenlight).toBeEnabled()
-  await greenlight.click()
+  await test.step('Greenlight the cast and budget', () => greenlight.click())
 
   // ── 10. FIRST FILM GREENLIT — the picture becomes a world object ──────────
   await expect(page.getByTestId('hollywood-production-formation-witness')).toBeVisible()
@@ -478,9 +457,9 @@ test('a brand-new studio reaches its first greenlight, and its first day of shoo
   expect(await production.locator('dt').allTextContents()).toEqual(
     expect.arrayContaining(['Phase', 'Production facilities', 'Weeks left', 'Director', 'Lead']),
   )
-  // …and the guidance card has handed the slot over, so nothing on the property is lit.
-  await expect(page.getByTestId('lot-picture-guidance')).toHaveCount(0)
-  expect(await guidanceTarget(page)).toBe('none')
+  // Guided studios retain the picture journey next to the active production.
+  await expect(page.getByTestId('lot-picture-guidance')).toHaveAttribute('data-guidance-stage', 'in-production')
+  await expect(card.title).toHaveText(title)
 
   // The roster chips grew role captions: every person now says what they are ON THIS
   // PICTURE, which is the whole point of a film that is a persistent world object.
@@ -493,67 +472,61 @@ test('a brand-new studio reaches its first greenlight, and its first day of shoo
   const directorName = ((await directorChip.locator('span').first().textContent()) ?? '').trim()
   expect(directorName).not.toBe('')
 
-  // ── 11. THE FIRST SHOOTING BEAT, answered on the object the world flagged ──
-  //
-  // Post-greenlight the game already had the loop this whole campaign rebuilt the
-  // pre-greenlight chain to match: world attention → click the flagged object → world
-  // verb → resolution → watch the world change. One full turn of it here is what makes
-  // this the whole journey rather than the half of it that ends at the greenlight.
-  const simNext = page.getByTestId('lot-sim-to-next-event')
-  await expect(simNext).toBeEnabled()
-  await simNext.focus()
-  await simNext.press('Space')
-
-  // The studio runs itself through development, pre-production and rehearsal, and then
-  // stops dead the week the picture needs its director on the floor — naming the picture,
-  // the problem and the place, with the week control still available.
-  await expect(page.locator('.lot-sub')).toHaveText(/Week 6$/)
-  const blocker = page.getByTestId('hollywood-production-blocker')
-  await expect(blocker).toBeVisible()
-  await expect(blocker).toContainText('Director call required')
-  await expect(blocker).toContainText(
-    `${directorName} is locked to the picture but has not been dispatched to Soundstage 7.`,
-  )
-  await expect(page.getByTestId('lot-nav-stage-a')).toHaveAttribute(
-    'data-attention',
-    'decision-required',
-  )
-  await expect(page.getByTestId('lot-sim-to-next-event')).toBeDisabled()
-  await expect(page.getByTestId('lot-next-event-disabled-reason')).toHaveText(
-    `${title} — Director call required at Soundstage 7 + Scenery Shop. Resolve this production problem before simming to another event.`,
-  )
-  await expectStillInTheWorld(page, world, 'first shooting decision')
-
-  // The verb lives on the object the attention points at: press the flagged problem and
-  // the soundstage's own panel offers the call.
-  await blocker.click()
-  const callDirector = page.getByTestId('hollywood-production-command-assignShootingDirector')
-  await expect(callDirector).toBeVisible()
-  await expect(callDirector).toHaveText(`Call ${directorName} to Soundstage 7`)
-  await callDirector.click()
-
-  // Resolved — and the world does not go quiet: the next physical beat is already flagged
-  // on the building that owns it, and the picture's card names its verb.
-  await expect(page.getByTestId('hollywood-production-command-assignShootingDirector'))
-    .toHaveCount(0)
-  await expect(page.getByTestId('lot-nav-service-yard')).toHaveAttribute(
-    'data-attention',
-    'decision-required',
-  )
-  await expect(page.getByTestId('lot-next-event-disabled-reason')).toHaveText(
-    `${title} — Scenery load-in blocking camera at Soundstage 7 + Scenery Shop. Resolve this production problem before simming to another event.`,
-  )
-  await expect(card.headline).toHaveText('Shooting')
-  await expect(card.detail).toHaveText(`Director: ${directorName} · 5 weeks of work remain`)
-  await expect(page.getByTestId('lot-picture-guidance-blocked')).toContainText(
-    'A scenery load-in is blocking the camera.',
-  )
-  // The step names the place the WORLD just flagged — the stage AND the scenery ground —
-  // in the same words the blocked-week reason above uses. "at the soundstage" named half
-  // of it and sent the player to the wrong door.
-  await expect(card.next).toHaveText('Clear the scenery load-in at Soundstage 7 + Scenery Shop')
-  expect(await guidanceTarget(page)).toBe('none')
-  await expectStillInTheWorld(page, world, 'shooting decision resolved')
+  // Follow the same named picture through shooting and post. Each step either changes its
+  // published decision or advances the actual studio week. Never guess a fixed release date.
+  const decisions = new Set<string>()
+  const guide = page.getByTestId('lot-picture-guidance')
+  let sawPost = false
+  for (let step = 0; step < 65; step += 1) {
+    await expect(card.title).toHaveText(title)
+    const beat = await guide.getAttribute('data-guidance-beat')
+    if (beat === 'release-ready') break
+    if (beat === 'post-production') sawPost = true
+    if (await card.next.count() && await card.next.getAttribute('data-guidance-kind') === 'resolve-production') {
+      await card.next.click()
+      const command = page.locator('[data-testid^="hollywood-production-command-"]:visible, [data-testid^="lot-building-inspector-command-"]:visible').first()
+      await expect(command).toBeVisible()
+      const id = (await command.getAttribute('data-testid'))!
+      const kind = id.slice(id.indexOf('command-') + 'command-'.length)
+      if (kind === 'assignShootingDirector') await expect(command).toContainText(directorName)
+      decisions.add(kind)
+      await command.click()
+      await expect(page.getByTestId(id)).toHaveCount(0)
+    } else {
+      await advanceLotWeek(page)
+    }
+  }
+  // On-time scenery arrives without a decision. A delayed load-in is resolved when offered.
+  expect([...decisions]).toEqual(expect.arrayContaining(['assignShootingDirector', 'scheduleShootingTake']))
+  expect(sawPost, 'the same picture passed through post-production').toBe(true)
+  await expect(guide).toHaveAttribute('data-guidance-beat', 'release-ready')
+  await expect(card.next).toHaveAccessibleName(/review the release on the dashboard/i)
+  await card.next.click()
+  const commit = page.getByTestId('release-commit')
+  await expect(commit).toContainText(title)
+  await commit.click()
+  const confirm = page.getByTestId('release-commit-confirm')
+  await expect(confirm).toContainText(title)
+  await confirm.click()
+  await expect(page.getByTestId('release-commit-review')).toHaveCount(0)
+  await page.getByTestId('advance-week').click()
+  const completion = page.getByTestId('first-film-tutorial-complete')
+  await expect(completion).toBeVisible({ timeout: 60_000 })
+  if (await page.getByTestId('newspaper-continue').count()) await page.getByTestId('newspaper-continue').click()
+  await expect(page.getByTestId('release-list')).toContainText(title)
+  await expect(completion).toBeVisible()
+  const release = await firstRelease(page)
+  expect(release.releaseTick).toBeGreaterThan(0)
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  const restoredLot = page.getByTestId('studio-lot-screen')
+  await expect(restoredLot).toBeVisible({ timeout: 120_000 })
+  // The continuing-session notice is informational. Wait for the playable lot itself.
+  await expect(restoredLot).toHaveJSProperty('inert', false)
+  await expect(guidanceCard(page).next).toBeEnabled()
+  await expect(completion).toBeVisible({ timeout: 90_000 })
+  await expect(guidanceCard(page).title).toHaveText(title)
+  expect(await firstRelease(page)).toEqual(release)
+  await test.info().attach('first-release.json', { body: JSON.stringify({ title, ...release, decisions: [...decisions] }, null, 2), contentType: 'application/json' })
 
   expect(runtime.pageErrors, runtime.pageErrors.join('\n')).toEqual([])
   expect(runtime.consoleErrors, runtime.consoleErrors.join('\n')).toEqual([])

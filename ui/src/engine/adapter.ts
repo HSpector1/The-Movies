@@ -284,7 +284,7 @@ import {
 } from '../../../src/core/index.ts'
 import type { ReceptionBand, CriticTier } from '../../../src/core/index.ts'
 // Re-export for existing external consumers that imported filmCommittedCost from the adapter.
-export { filmCommittedCost } from '../../../src/core/index.ts'
+export { commitPictureToReleaseRefusal, filmCommittedCost } from '../../../src/core/index.ts'
 import { canAfford as coreCanAfford, legacyAnnexOffered as coreLegacyAnnexOffered } from '../../../src/core/index.ts'
 import { buyerOperatedProductions as coreBuyerOperatedProductions, releaseHoldBusyTalentIds as coreReleaseHoldBusyTalentIds } from '../../../src/core/index.ts'
 import { SET_BLUEPRINTS } from '../../../src/core/tuning.ts'

@@ -39,6 +39,7 @@ import {
   facilityDemolitionRefusal,
   scriptProjectsBoard,
   studioCalendarBoard,
+  commitPictureToReleaseRefusal,
   studioDecision,
   studioDevelopment,
   studioLotSnapshot,
@@ -245,9 +246,9 @@ function nextBuildParcel(placement: LotPlacementProjection | null) {
 
 function heldForSet(world: StudioLotSnapshot, productionId: string | null) {
   if (!productionId || !Array.isArray(world.productionOperations)) return false
-  const matches = world.productionOperations.filter(operation => operation.productionId === productionId)
+  const matches = world.productionOperations.filter(operation => operation?.productionId === productionId)
   const blocker = matches.length === 1 ? matches[0]?.blockerAnatomy : null
-  return blocker?.kind === 'set-unavailable' && blocker.remedies.some(remedy => remedy.kind === 'open-scenery-shop')
+  return blocker?.kind === 'set-unavailable' && Array.isArray(blocker.remedies) && blocker.remedies.some(remedy => remedy.kind === 'open-scenery-shop')
 }
 
 /**
@@ -6313,7 +6314,9 @@ export function StudioLotScreen({
   const guidedId = pictureJourney.kind === 'view' ? pictureJourney.view.productionId : null
   const openTutorialSetShop = tutorial?.enabled && tutorial.firstReleaseId === null && heldForSet(snapshot, guidedId)
     ? () => {
-      if (worldInputSuspendedRef.current || !heldForSet(latestSnapshotRef.current, guidedId)) return
+      const latest = latestSnapshotRef.current
+      const journey = firstFilmJourneyContext(latest)
+      if (worldInputSuspendedRef.current || journey.kind !== 'view' || journey.view.productionId !== guidedId || !heldForSet(latest, guidedId)) return
       onNavigate({ kind: 'studioDevelopment', focus: 'scenery' })
     } : undefined
   const buildUnavailable = pictureJourney.kind === 'view' && pictureJourney.view.next?.kind === 'build' &&
@@ -6336,11 +6339,13 @@ export function StudioLotScreen({
       return
     }
     if (tutorial?.enabled && tutorial.firstReleaseId === null && next.kind === 'release-review') {
-      // The Dashboard owns the review and its separate confirmation. Only navigate to it
-      // when the currently offered decision still belongs to this exact picture.
-      const decision = studioDecision(latestGameStateRef.current)
-      if (decision?.kind === 'releaseReview' && decision.decision.productionId === renderedProductionId) {
-        onExit()
+      // The Dashboard may have a different studio decision queued. Carry this picture
+      // to its own two-step review, rechecking both the current journey and release law.
+      const journey = firstFilmJourneyContext(latest)
+      if (renderedProductionId !== null && journey.kind === 'view' &&
+        journey.view.productionId === renderedProductionId && journey.view.next?.kind === 'release-review' &&
+        commitPictureToReleaseRefusal(latestGameStateRef.current, renderedProductionId) === null) {
+        onNavigate({ kind: 'dashboard', releaseReviewId: renderedProductionId })
       }
       return
     }
@@ -6416,7 +6421,7 @@ export function StudioLotScreen({
     if (!focused && authoredPlace !== undefined) {
       view?.focusHollywoodPlace?.(authoredPlace.placeId)
     }
-  }, [tutorial, onExit, activate, enterParcelInspectorContext, openBuildCatalog, enterHollywoodProductionContext, inspectHollywoodSceneryLoadIn])
+  }, [tutorial, onNavigate, activate, enterParcelInspectorContext, openBuildCatalog, enterHollywoodProductionContext, inspectHollywoodSceneryLoadIn])
 
   /**
    * Take one of a building inspector's engine-published verbs (M-B).

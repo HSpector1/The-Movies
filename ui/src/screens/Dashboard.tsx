@@ -34,6 +34,7 @@ import {
   studioDecision,
   scriptProjectsBoard,
   releaseCommitReview,
+  commitPictureToReleaseRefusal,
 } from '../engine/adapter.ts'
 import { money, score } from '../format.ts'
 import { Metric, StandingBar } from '../components/common.tsx'
@@ -82,6 +83,7 @@ export function Dashboard({
   onRenewalAction,
   onOpenPilotPitch,
   onSettleTvObligations,
+  releaseReviewId,
   focusProductionId,
   focusRunId,
   focusSection,
@@ -136,6 +138,8 @@ export function Dashboard({
   onScheduleTvEpisodes?: (seasonId: string, doubleBills: number[]) => ActionOutcome | undefined
   onCancelTvSeason?: (seasonId: string) => ActionOutcome | undefined
   onSettleTvObligations?: (agreementId: string, expectedRemaining: number, amount: number) => ActionOutcome | undefined
+  /** The exact picture named by the lot’s release-review button. */
+  releaseReviewId?: string
   /** Navigation-only handoffs from the Studio Calendar. */
   focusProductionId?: string
   focusRunId?: string
@@ -169,8 +173,10 @@ export function Dashboard({
   // P06A W5 (browser player route): the exact Release Ready picture awaiting the
   // player's explicit commitment. Its card carries the exact title; commit/hold
   // is a choice, so it renders its OWN control (never a production command).
-  const pendingReleaseDecision =
-    pendingDecision?.kind === 'releaseReview' ? pendingDecision.decision : null
+  const queuedRelease = pendingDecision?.kind === 'releaseReview' ? pendingDecision.decision : null
+  const pendingReleaseDecision = releaseReviewId === undefined ? queuedRelease :
+    commitPictureToReleaseRefusal(state, releaseReviewId) === null
+      ? board.cards.find(card => card.productionId === releaseReviewId) ?? null : null
   // ASTRA Sprint 22 (decision A): the commit is irreversible, so it takes two gestures. The first shows the review the
   // core already holds for this exact picture (the frozen Greenlight outlook, the money already paid, who the hold keeps
   // busy, the finality); the second commits. The arming is bound to the exact production id: if the pending picture
@@ -315,7 +321,7 @@ export function Dashboard({
                 pendingScriptDecision !== null ||
                 pendingCastingDecision !== null ||
                 pendingProductionDecision !== null ||
-                pendingReleaseDecision !== null
+                queuedRelease !== null
               }
               data-testid="sim-to-event"
             >

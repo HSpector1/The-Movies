@@ -19,6 +19,8 @@ import {
   releaseHoldBusyTalentIds,
   tick,
 } from '../../../src/core/index.ts'
+import { starBreakthroughOpening } from '../../../tests/helpers/star-breakthrough.ts'
+import { commissionFor } from '../../../tests/_m4Fixtures.ts'
 import { money } from '../format.ts'
 import type { CastSlot, GameState, SegmentId } from '../../../src/core/index.ts'
 
@@ -127,6 +129,30 @@ describe('P06A — the browser release-commit affordance', () => {
     fireEvent.click(screen.getByTestId('release-commit-confirm'))
     expect(onCommit).toHaveBeenCalledTimes(1)
     expect(onCommit).toHaveBeenCalledWith(id)
+  })
+
+  it('reviews only the named release when a screenplay takes priority and drops a booked or stale target', () => {
+    const opening = starBreakthroughOpening()
+    const state = tick(applyActions(opening.state, [{
+      kind: 'commissionScript', project: commissionFor(opening.state, 1, 0),
+    }]))
+    expect(nextStudioDecision(state)?.kind).toBe('scriptReview')
+    const commit = vi.fn()
+    const props = { state, onCommitPictureToRelease: commit, onAdvance: vi.fn(), onAssemble: vi.fn(),
+      onSimToEvent: vi.fn(), onCreateTalent: vi.fn(), onSaves: vi.fn(), onOpenAutopsy: vi.fn() }
+    const { rerender } = render(<Dashboard {...props} />)
+    expect(screen.queryByTestId('release-commit')).toBeNull()
+    rerender(<Dashboard {...props} releaseReviewId={opening.productionId} />)
+    fireEvent.click(screen.getByRole('button', { name: `Commit ${opening.title} to release` }))
+    expect(commit).not.toHaveBeenCalled()
+    rerender(<Dashboard {...props} releaseReviewId="stale-production" />)
+    expect(screen.queryByTestId('release-commit-confirm')).toBeNull()
+    expect(screen.queryByTestId('release-commit')).toBeNull()
+    const booked = applyActions(state, [{ kind: 'commitPictureToRelease', productionId: opening.productionId }])
+    rerender(<Dashboard {...props} state={booked} releaseReviewId={opening.productionId} />)
+    expect(screen.queryByTestId('release-commit-confirm')).toBeNull()
+    expect(screen.queryByTestId('release-commit')).toBeNull()
+    expect(commit).not.toHaveBeenCalled()
   })
 
   it('shows no commit control when nothing is Release Ready', () => {

@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test'
+import { applyActions, tick } from '../../src/core/index.ts'
+import { commissionFor } from '../../tests/_m4Fixtures.ts'
 import { exportSaveJson, importSaveJson } from '../src/engine/adapter.ts'
 import { starBreakthroughOpening } from '../../tests/helpers/star-breakthrough.ts'
 
@@ -49,3 +51,23 @@ test('an existing first picture can join the tutorial at release review and comp
   expect(loaded.state.studio.releasedFilms[0]?.productionId).toBe(productionId)
   expect(errors).toEqual([])
 })
+
+for (const secondProject of [false, true]) {
+  test(`an established studio with ${secondProject ? 'a second script' : 'one older release'} keeps ordinary picture guidance`, async ({ page }) => {
+    const opening = starBreakthroughOpening()
+    let state = tick(tick(applyActions(opening.state, [{ kind: 'commitPictureToRelease', productionId: opening.productionId }])))
+    if (secondProject) state = applyActions(state, [{ kind: 'commissionScript', project: commissionFor(state, 1, 0) }])
+    expect(state.studio.releasedFilms).toHaveLength(1)
+    await page.addInitScript(({ key, json }) => {
+      localStorage.setItem(key, json)
+      localStorage.setItem('project-studio.prefs.v1', JSON.stringify({ version: 1, firstFilmTutorial: true }))
+    }, { key: sessionKey, json: exportSaveJson(state) })
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('recovery-dismiss').press('Enter')
+    await expect(page.getByTestId('lot-picture-guidance')).toHaveAttribute('data-guidance-beat', secondProject ? 'screenplay-writing' : 'released')
+    if (secondProject) await expect(page.getByTestId('lot-picture-guidance-eyebrow')).toContainText('PICTURE 2')
+    await expect(page.getByRole('complementary', { name: 'First-film tutorial' })).toHaveCount(0)
+    await expect(page.getByRole('button', { name: /first-film tutorial/i })).toHaveCount(0)
+    await expect(page.getByTestId('first-film-tutorial-complete')).toHaveCount(0)
+  })
+}

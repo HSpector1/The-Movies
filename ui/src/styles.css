@@ -12,11 +12,13 @@
   --border-strong: #414a5e;
   --text: #e8eaf0;
   --text-dim: #9aa2b5;
-  --text-faint: #6b7488;
+  --text-faint: #8892a7;
   --accent: #c9a24a; /* brass — restrained cinematic */
   --accent-dim: #8a7233;
-  --primary: #4a7bd4;
-  --primary-hover: #5b8ae0;
+  --primary: #83aef7;
+  --primary-hover: #a8c7ff;
+  --primary-fill: #4266a6;
+  --primary-fill-hover: #4b70b1;
   --pos: #4bbf7a;
   --neg: #e06767;
   --estimate: #b58adf; /* estimates tinted violet */
@@ -182,14 +184,14 @@ button:disabled {
   cursor: not-allowed;
 }
 button.primary {
-  background: var(--primary);
-  border-color: var(--primary);
+  background: var(--primary-fill);
+  border-color: var(--primary-fill);
   color: #fff;
   font-weight: 600;
 }
 button.primary:hover:not(:disabled) {
-  background: var(--primary-hover);
-  border-color: var(--primary-hover);
+  background: var(--primary-fill-hover);
+  border-color: var(--primary-fill-hover);
 }
 button.accent {
   background: var(--accent);

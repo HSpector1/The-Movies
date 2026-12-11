@@ -8,9 +8,9 @@ The [recovered Stars, TV and expansion plans](#recovered-stars-tv-and-expansion-
 
 | ID | Status | Acceptance |
 | --- | --- | --- |
-| ON01 | In progress · guided first release | Start with an unsigned founding team, hire the required people, open the studio, commission and approve a script, cast, shoot, finish, commit the release and see the released title. The browser and Mac should open the proper desk and show what to do while waiting. Restore a save partway through. |
+| ON01 | Verified · first release on browser and Mac | Start with an unsigned founding team, hire the required people, open the studio, commission and approve a script, cast, shoot, finish, commit the release and see the released title. The browser released *A Season of Archipelago* and reopened its result. The signed Mac player observed *Under the Inheritance* release in week 11, with restarts during writing and after release. [Tutorial and verification](../../HANDOFF.md). |
 | ON02 | Plan ready · implementation pending | [One-building start with sources, construction costs, save rules and four rollout stages](ONE-BUILDING-START.md). Trace the original game's opening, identify one prebuilt building, establish how the player recruits and pays a builder and can afford the facilities needed to release a first film. Specify rollout, tests and treatment of older studios before changing a campaign default. |
-| UX01 | In progress · player task review | [Game interface review, research and repeatable playtests](GAME-UI-REVIEW.md). Verify focus and paid feedback from founding through release. Review contract comparison, returning to the same row, cancellation of a changed quote, legibility and mouse/keyboard access on each client. |
+| UX01 | Implemented · owner playtest open | [Game interface review, research and repeatable playtests](GAME-UI-REVIEW.md). Verify focus and paid feedback from founding through release. Review contract comparison, returning to the same row, cancellation of a changed quote, legibility and mouse/keyboard access on each client. |
 
 ## How to resume and update
 

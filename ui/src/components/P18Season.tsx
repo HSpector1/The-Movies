@@ -369,7 +369,7 @@ export function SeasonCard({
   onSettle?: ((agreementId: string, expectedRemaining: number, amount: number) => ActionOutcome | undefined) | undefined
 }) {
   const rows = seasonRows(state)
-  const [confirming, setConfirming] = useState<string | null>(null)
+  const [confirming, setConfirming] = useState<{ seasonId: string; state: GameState } | null>(null)
   const [refusal, setRefusal] = useState<string | null>(null)
   if (rows.length === 0) return null
   const handle = (outcome: ActionOutcome | undefined) => {
@@ -406,7 +406,10 @@ export function SeasonCard({
             Earned {moneyExact(row.agreement.earned)} of {moneyExact(row.agreement.fee)} · received {moneyExact(row.agreement.received)}
             {row.agreement.outstanding > 0 ? ` · owed ${moneyExact(row.agreement.outstanding)}` : ''}
           </span>
-          {row.cancelPreview !== null && (confirming === row.seasonId ? (
+          {row.cancelPreview !== null && confirming?.seasonId === row.seasonId && confirming.state !== state && (
+            <p role="status">The studio changed. Review the current cancellation settlement for {row.seriesTitle}.</p>
+          )}
+          {row.cancelPreview !== null && (confirming?.seasonId === row.seasonId && confirming.state === state ? (
             <div className="stack" style={{ gap: 4 }}>
               <span data-testid={`season-cancel-settlement-${row.seasonId}`}>
                 Cancelling now returns the unearned advance {moneyExact(row.cancelPreview.refundDue)} and charges {moneyExact(row.cancelPreview.chargeDue)}:
@@ -423,7 +426,7 @@ export function SeasonCard({
               </span>
             </div>
           ) : (
-            <button type="button" className="ghost" onClick={() => setConfirming(row.seasonId)} data-testid={`season-cancel-${row.seasonId}`}>
+            <button type="button" className="ghost" onClick={() => setConfirming({ seasonId: row.seasonId, state })} data-testid={`season-cancel-${row.seasonId}`}>
               Cancel the season
             </button>
           ))}

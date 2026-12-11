@@ -5,6 +5,7 @@ export const FirstFilmTutorial = createContext<{
   enabled: boolean
   setEnabled: (enabled: boolean) => void
   firstReleaseId: string | null
+  openingWeek?: boolean
 } | null>(null)
 
 /** The preference controls coaching. Only the studio's actual releases can finish the tutorial. */
@@ -36,11 +37,12 @@ export function TutorialRelease({ productionId }: { productionId: string }) {
 export function LotTutorialLesson({ view, onOpenSetShop, disabled }: {
   view: FirstFilmJourneyView; onOpenSetShop?: (() => void) | undefined; disabled?: boolean
 }) {
+  const tutorial = useContext(FirstFilmTutorial)
   if (onOpenSetShop) return <TutorialLesson title="Prepare a usable set">
     <p>Open the Scenery Shop under Studio Development. Repair a worn set or commission one on a free stage, then advance the week when a suitable set is ready.</p>
     <button type="button" disabled={disabled} onClick={onOpenSetShop}>Open the Scenery Shop</button>
   </TutorialLesson>
-  if (view.beat === 'released') return view.productionId ? <TutorialRelease productionId={view.productionId} /> : null
+  if (view.beat === 'released') return tutorial?.openingWeek && view.productionId ? <TutorialRelease productionId={view.productionId} /> : null
   if (view.blocked && !view.next) return <TutorialLesson title="Resolve the blocker">
     <p>Check the reason above. For a missing role, open the studio roster, browse free agents and review a contract. If a room is occupied, check when its current project finishes.</p>
   </TutorialLesson>

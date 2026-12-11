@@ -13,6 +13,7 @@ import { render, screen, within, fireEvent, cleanup } from '@testing-library/rea
 import { Assembly } from './Assembly.tsx'
 import { Dashboard } from './Dashboard.tsx'
 import { Autopsy } from './Autopsy.tsx'
+import { FirstFilmTutorial } from '../components/FirstFilmTutorial.tsx'
 import { NewspaperReveal } from './NewspaperReveal.tsx'
 import { FoundingScreen } from './FoundingScreen.tsx'
 import { FilmPackageSummary } from '../components/FilmPackageSummary.tsx'
@@ -359,6 +360,7 @@ describe('A9: same-week secondary releases carry full reception + financials', (
     const secondary: NewspaperView = {
       ...primary,
       filmTitle: 'Second Feature',
+      chronicle: { ...primary.chronicle, productionId: 'first-historical-release' },
       headline: 'SECOND FEATURE OPENS',
       financial: {
         ...primary.financial,
@@ -370,9 +372,13 @@ describe('A9: same-week secondary releases carry full reception + financials', (
     }
     let opened = -1
     render(
-      <NewspaperReveal views={[primary, secondary]} onOpenAutopsy={(i) => (opened = i)} onContinue={() => {}} />,
+      <FirstFilmTutorial.Provider value={{ enabled: true, firstReleaseId: secondary.chronicle.productionId, setEnabled: () => {} }}>
+        <NewspaperReveal views={[primary, secondary]} onOpenAutopsy={(i) => (opened = i)} onContinue={() => {}} />
+      </FirstFilmTutorial.Provider>,
     )
     const story = screen.getByTestId('newspaper-secondary-1')
+    expect(within(story).getByTestId('first-film-tutorial-complete')).toBeVisible()
+    expect(screen.getAllByTestId('first-film-tutorial-complete')).toHaveLength(1)
     // Title, critic, audience are all present for the secondary.
     expect(screen.getByTestId('newspaper-secondary-title-1').textContent).toBe('Second Feature')
     expect(within(story).getByTestId('newspaper-secondary-critic-1').textContent).toMatch(/Critics/)

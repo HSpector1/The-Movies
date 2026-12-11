@@ -125,6 +125,21 @@ describe('P18 browser slice — the Dashboard season row', () => {
     expect(screen.getByTestId(`season-state-${seasonId}`)).toHaveTextContent('In production')
   })
 
+  it('reopens cancellation terms when the studio cash changes and preserves the season when kept', () => {
+    const onCancel = vi.fn()
+    const { rerender } = render(<SeasonCard state={firstUnit} onCancel={onCancel} />)
+    fireEvent.click(screen.getByTestId(`season-cancel-${seasonId}`))
+    const oldAmount = screen.getByTestId(`season-cancel-settlement-${seasonId}`).textContent
+    const changed = withCash(firstUnit, 50_000)
+    rerender(<SeasonCard state={changed} onCancel={onCancel} />)
+    expect(screen.queryByTestId(`season-cancel-confirm-${seasonId}`)).toBeNull()
+    expect(screen.getByRole('status')).toHaveTextContent('Review the current cancellation settlement')
+    fireEvent.click(screen.getByTestId(`season-cancel-${seasonId}`))
+    expect(screen.getByTestId(`season-cancel-settlement-${seasonId}`).textContent).not.toBe(oldAmount)
+    fireEvent.click(screen.getByTestId(`season-cancel-keep-${seasonId}`))
+    expect(onCancel).not.toHaveBeenCalled()
+  })
+
   it('cancel shows the settlement before the confirm, dispatches only on confirm, and the row turns terminal', () => {
     const onCancel = vi.fn((id: string) => actOn(firstUnit, { kind: 'cancelTvSeason', seasonId: id }))
     dashboard(firstUnit, { onCancelTvSeason: onCancel })

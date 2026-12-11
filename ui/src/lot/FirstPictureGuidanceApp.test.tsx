@@ -13,6 +13,7 @@
 
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { starBreakthroughOpening } from '../../../tests/helpers/star-breakthrough.ts'
 import { applyActions, tick } from '../../../src/core/index.ts'
 import { commissionFor, freePackage } from '../../../tests/_m4Fixtures.ts'
 import { advance, managedStudio } from '../../../tests/contracts/_contractFixtures.ts'
@@ -210,6 +211,35 @@ afterEach(() => {
 
 describe('Picture guidance owns the desk before the first greenlight', () => {
   // FALSIFICATION: against the old idle card this fails on every assertion below.
+  it('opens only the named guided release, yields to suspended input, and preserves the ordinary lot action', async () => {
+    const { state, productionId } = starBreakthroughOpening()
+    const route = vi.fn()
+    const props = { state, onNavigate: route, onExit: vi.fn(), onAdvance: vi.fn() }
+    const lot = (enabled: boolean, suspended: boolean, firstReleaseId: string | null = null) =>
+      <FirstFilmTutorial.Provider value={{ enabled, firstReleaseId, setEnabled: vi.fn() }}>
+        <StudioLotScreen {...props} worldInputSuspended={suspended} />
+      </FirstFilmTutorial.Provider>
+    const { rerender } = render(lot(false, false))
+    await onlyView()
+    expect(screen.getByTestId('lot-picture-guidance-next')).not.toHaveTextContent('Dashboard')
+    fireEvent.click(screen.getByTestId('lot-picture-guidance-next'))
+    expect(route).not.toHaveBeenCalled()
+    rerender(lot(true, true))
+    const button = screen.getByTestId('lot-picture-guidance-next')
+    expect(button).toBeDisabled()
+    fireEvent.click(button)
+    expect(route).not.toHaveBeenCalled()
+    rerender(lot(true, false))
+    fireEvent.click(screen.getByTestId('lot-picture-guidance-next'))
+    expect(route.mock.calls).toEqual([[{ kind: 'dashboard', releaseReviewId: productionId }]])
+    expect(state.releaseAuthority.commitments).toHaveLength(0)
+    rerender(lot(true, false, 'earlier-release'))
+    expect(screen.getByTestId('lot-picture-guidance-next')).not.toHaveTextContent('Dashboard')
+    expect(screen.queryByRole('complementary', { name: 'First-film tutorial' })).toBeNull()
+    expect(screen.queryByRole('button', { name: /first-film tutorial/i })).toBeNull()
+    expect(screen.queryByTestId('first-film-tutorial-complete')).toBeNull()
+  })
+
   it('routes a real set hold to the Scenery Shop without spending or advancing the week', async () => {
     let state = managedStudio('tutorial-held-set')
     state = tick(applyActions(state, [{ kind: 'commissionScript', project: commissionFor(state, 0, 0) }]))

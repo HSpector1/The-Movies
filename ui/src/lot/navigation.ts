@@ -15,7 +15,7 @@ import { buildingActionFor } from './snapshot/StudioLotSnapshot'
 
 /** Existing app destinations a lot intent can open. */
 export type LotRoute =
-  | { kind: 'dashboard' } // overview + finances section + in-production + recent releases
+  | { kind: 'dashboard'; releaseReviewId?: string } // overview + finances section + in-production + recent releases
   | { kind: 'castingRoom' } // Casting Sessions workspace
   | { kind: 'roster' } // Studio Roster
   | { kind: 'laboratory'; buildingId: string }

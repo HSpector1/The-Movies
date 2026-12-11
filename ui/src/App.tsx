@@ -355,6 +355,7 @@ type Screen =
   | {
       kind: 'dashboard'
       returnContext: StudioReturnContext
+      releaseReviewId?: string
       focusProductionId?: string
       focusRunId?: string
       focusSection?: DashboardFocusSection
@@ -2816,7 +2817,7 @@ export function App() {
     }
     switch (route.kind) {
       case 'dashboard':
-        setScreen({ kind: 'dashboard', returnContext })
+        setScreen({ ...route, returnContext })
         break
       case 'roster':
         setScreen({ kind: 'roster', returnContext })
@@ -4688,7 +4689,8 @@ export function App() {
   return (
     <DevErrorBoundary>
       <FirstFilmTutorial.Provider value={{ enabled: tutorialEnabled, setEnabled: setFirstFilmTutorial,
-        firstReleaseId: state.studio.releasedFilms[0]?.productionId ?? null }}>
+        firstReleaseId: state.studio.releasedFilms[0]?.productionId ?? null,
+        openingWeek: state.studio.releasedFilms[0]?.releaseTick === state.market.tick - 1 }}>
       {recoveryBanner}
       {saveMigrationBanner}
       {persistenceBanner}
@@ -4813,6 +4815,7 @@ export function App() {
           onScheduleTvEpisodes={handleScheduleTvEpisodes}
           onCancelTvSeason={handleCancelTvSeason}
           onSettleTvObligations={handleSettleTvObligations}
+          {...(screen.releaseReviewId ? { releaseReviewId: screen.releaseReviewId } : {})}
           {...(screen.focusProductionId ? { focusProductionId: screen.focusProductionId } : {})}
           {...(screen.focusRunId ? { focusRunId: screen.focusRunId } : {})}
           {...(screen.focusSection ? { focusSection: screen.focusSection } : {})}

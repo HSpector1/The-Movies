@@ -67,6 +67,21 @@ describe('LotPictureGuidanceCard — the picture is followable from before it ex
     expect(openShop).toHaveBeenCalledTimes(1)
   })
 
+  it('shows the completion receipt on the lot only during the actual first opening week', () => {
+    const view = journey({ stage: 'released', beat: 'released', productionId: 'first-film' })
+    const lot = (openingWeek: boolean, productionId: string = 'first-film') =>
+      <FirstFilmTutorial.Provider value={{ enabled: true, firstReleaseId: 'first-film', openingWeek, setEnabled: vi.fn() }}>
+        <LotPictureGuidanceCard state={{ kind: 'view', view: { ...view, productionId } }} onNextStep={vi.fn()} />
+      </FirstFilmTutorial.Provider>
+    const { rerender } = render(lot(true))
+    expect(screen.getByTestId('first-film-tutorial-complete')).toBeVisible()
+    rerender(lot(true, 'different-film'))
+    expect(screen.queryByTestId('first-film-tutorial-complete')).toBeNull()
+    rerender(lot(false))
+    expect(screen.queryByTestId('first-film-tutorial-complete')).toBeNull()
+    expect(screen.queryByRole('button', { name: /first-film tutorial/i })).toBeNull()
+  })
+
   it('is a labelled, persistent journey for Picture 1', () => {
     renderCard(journey())
     expect(screen.getByRole('region', { name: 'Picture guidance' })).toBeInTheDocument()

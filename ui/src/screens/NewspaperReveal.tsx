@@ -78,6 +78,7 @@ function SecondaryStory({
           </button>
         )}
       </div>
+      <TutorialRelease productionId={view.chronicle.productionId} />
       <span className="hint">{view.headline}</span>
       <div className="row" style={{ gap: 24, flexWrap: 'wrap' }}>
         <span className="mono" data-testid={`newspaper-secondary-critic-${index}`}>
