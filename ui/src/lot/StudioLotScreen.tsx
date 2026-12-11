@@ -8660,8 +8660,8 @@ export function StudioLotScreen({
           <button
             type="button"
             className="ghost"
-            aria-label="Studio roster and free agents"
-            title="Manage your studio roster and hire free agents"
+            aria-label="Studio roster"
+            title="Manage your studio roster"
             disabled={worldInputSuspended}
             onPointerDown={containWorldInput}
             onMouseDown={containWorldInput}
@@ -8671,8 +8671,12 @@ export function StudioLotScreen({
             }}
             data-testid="lot-open-roster"
           >
-            Staff
+            Studio roster
           </button>
+          <button type="button" className="ghost" disabled={worldInputSuspended}
+            onPointerDown={containWorldInput} onMouseDown={containWorldInput} onTouchStart={containWorldInput}
+            onClick={() => { if (!worldInputSuspendedRef.current) onNavigateRef.current({ kind: 'hiring' }) }}
+            data-testid="lot-open-free-agents">Free agents</button>
           <button
             className="ghost lot-topbar-compactable"
             aria-label="Open Dashboard"

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
-import { exportSaveJson, foundingApplicantRows, foundingBudgetRemaining, importSaveJson, newGame } from '../src/engine/adapter.ts'
+import { employeeReleaseReview, exportSaveJson, foundingApplicantRows, foundingBudgetRemaining, importSaveJson, newGame, rosterCards } from '../src/engine/adapter.ts'
 import { newFoundedGame } from '../src/test/founding.ts'
 
 const sessionKey = 'project-studio.active-session.v4'
@@ -123,13 +123,17 @@ for (const scenario of ['new studio', 'older save'] as const) {
     await expect(page.getByText(/signed for 2 years/)).toBeVisible()
     await page.getByRole('button', { name: 'Studio roster' }).click()
     await expect(page.getByTestId('roster-filter-profession')).toHaveValue('Cleaner')
-    await expect(page.getByTestId(`roster-card-${id}`)).toContainText('Set upkeep')
-    await page.screenshot({ path: testInfo.outputPath('studio-roster.png') })
     const saved = await page.evaluate((key) => localStorage.getItem(key), sessionKey)
     const restored = importSaveJson(saved ?? '')
     expect(restored.ok, restored.ok ? undefined : restored.error).toBe(true)
     if (!restored.ok) throw new Error(restored.error)
     expect(restored.state.contracts.filter((contract) => contract.talentId === id)).toHaveLength(1)
+    const employee = rosterCards(restored.state).find(card => card.profile.id === id)!
+    const work = employeeReleaseReview(restored.state, employee)
+    await expect(page.getByTestId('roster-assignment-' + id)).toHaveText(work.hold || work.assignment)
+    await page.getByTestId('roster-manage-' + id).click()
+    await expect(page.getByTestId('roster-card-' + id)).toContainText('maintains an idle set')
+    await page.screenshot({ path: testInfo.outputPath('studio-roster.png') })
     // Exercise the supporting Dashboard on recovery as well as the normal lot entry above.
     await page.evaluate(() => localStorage.setItem('project-studio.flags.studio-lot-overview', '0'))
     await page.reload({ waitUntil: 'domcontentloaded' })
@@ -220,4 +224,77 @@ test('two 1920 prospects can be compared by craft and a signed actor keeps her b
   await expect(profile).toContainText(bio)
   await page.screenshot({ path: testInfo.outputPath('reopened-historical-prospect.png') })
   expect(errors).toEqual([])
+})
+
+test('filters the market directly, preserves sorted comparisons and signs the named actor at their displayed price', async ({ page }, info) => {
+  test.setTimeout(180_000)
+  const state = newFoundedGame('align-market')
+  await page.addInitScript(({ key, save }) => {
+    if (!localStorage.getItem(key)) localStorage.setItem(key, save)
+  }, { key: sessionKey, save: exportSaveJson(state) })
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  await page.getByTestId('recovery-dismiss').press('Enter')
+  await page.getByTestId('lot-open-free-agents').click()
+
+  const table = page.getByRole('table', { name: 'Free agents' })
+  const jobs = page.getByRole('group', { name: 'Quick job filters' })
+  const roleCells = table.locator('tbody > tr:first-child > td:first-of-type')
+  const actors = jobs.getByRole('button', { name: 'Actor', exact: true })
+  await actors.click()
+  await table.getByRole('button', { name: 'Age', exact: true }).click()
+  const ordered = await table.getByRole('heading').allTextContents()
+  expect(ordered.length).toBeGreaterThan(1)
+  expect(new Set(await roleCells.allTextContents())).toEqual(new Set(['Actor']))
+  await jobs.getByRole('button', { name: 'Director', exact: true }).click()
+  expect(new Set(await roleCells.allTextContents())).toEqual(new Set(['Director']))
+  const directors = await table.getByRole('heading').allTextContents()
+  expect(directors.length).toBeGreaterThan(1)
+  expect(directors.every(name => !ordered.includes(name))).toBe(true)
+  const search = page.getByRole('searchbox', { name: 'Find people' })
+  await search.fill('No such professional')
+  await expect(page.getByTestId('hiring-empty')).toBeVisible()
+  await actors.click()
+  await search.fill('')
+  await expect(table.getByRole('columnheader', { name: 'Age' })).toHaveAttribute('aria-sort', 'ascending')
+  expect(await table.getByRole('heading').allTextContents()).toEqual(ordered)
+  const choices = table.getByRole('checkbox')
+  await choices.nth(0).check()
+  await choices.nth(1).check()
+  await page.getByRole('button', { name: 'Compare selected (2)' }).click()
+  expect(await table.getByRole('heading').allTextContents()).toEqual(ordered.slice(0, 2))
+  await page.getByRole('button', { name: 'Back to filtered list' }).click()
+  expect(await table.getByRole('heading').allTextContents()).toEqual(ordered)
+
+  for (const width of [1440, 740, 390]) {
+    await page.setViewportSize({ width, height: 850 })
+    await table.scrollIntoViewIfNeeded()
+    const geometry = await table.evaluate((element: HTMLTableElement) => {
+      const region = element.parentElement!
+      region.scrollTop = 45
+      region.scrollLeft = region.scrollWidth
+      const headers = Array.from(element.tHead!.rows[0]!.cells)
+      const cellOffsets = Array.from(element.tBodies).flatMap(body => Array.from(body.rows[0]!.cells, (cell, i) => {
+        const header = headers[i]!.getBoundingClientRect()
+        const value = cell.getBoundingClientRect()
+        return Math.max(Math.abs(header.left - value.left), Math.abs(header.width - value.width))
+      }))
+      return { maxOffset: Math.max(...cellOffsets), scroll: region.scrollLeft, pageWidth: document.documentElement.scrollWidth }
+    })
+    expect(geometry.maxOffset).toBeLessThan(1)
+    expect(geometry.pageWidth).toBe(width)
+    if (width < 1440) expect(geometry.scroll).toBeGreaterThan(0)
+    await page.screenshot({ path: info.outputPath('actor-market-' + width + '.png') })
+  }
+  const row = table.locator('tbody').filter({ has: page.getByRole('heading', { name: ordered[0]!, exact: true }) })
+  const id = (await row.getAttribute('data-testid'))!.slice('hiring-card-'.length)
+  const ask = Number((await row.locator('tr').first().locator('td').last().innerText()).replace(/[^0-9]/g, ''))
+  await row.getByRole('button', { name: 'Review terms' }).click()
+  await row.getByTestId('hiring-sign-' + id + '-52').click()
+  await expect(page.getByRole('status')).toContainText(ordered[0]! + ' signed for 1 year.')
+  const saved = importSaveJson(await page.evaluate(key => localStorage.getItem(key) ?? '', sessionKey))
+  if (!saved.ok) throw new Error(saved.error)
+  expect(saved.state.contracts.filter(contract => contract.talentId === id)).toHaveLength(1)
+  expect(saved.state.studio.cash).toBe(state.studio.cash - ask)
+  expect(await table.getByRole('heading').allTextContents()).toEqual(ordered.slice(1))
 })

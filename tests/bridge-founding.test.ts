@@ -7,7 +7,7 @@ import {
 } from '../bridge/runtime-checkpoint.ts'
 import { canonicalJson } from '../bridge/schema/canonical.ts'
 import { BridgeSession } from '../bridge/session.ts'
-import { foundingApplicantRows, offerObligation, payrollSummary } from '../ui/src/engine/adapter.ts'
+import { exportSaveJson, foundingApplicantRows, offerObligation, payrollSummary } from '../ui/src/engine/adapter.ts'
 
 function submit(
   session: BridgeSession,
@@ -39,20 +39,20 @@ function roleOfFirstOffer(session: BridgeSession): string {
 }
 
 describe('Bridge production founding v1', () => {
-  it('opens a fresh production runtime on draft-ordered, profession-gated 104-week Actor offers', () => {
+  it('offers all required founding roles immediately on exact 104-week contracts', () => {
     const session = BridgeSession.createRuntime()
     const snapshot = session.snapshot()
-    const actorRows = foundingApplicantRows(session.gameState, 'actor')
+    const rows = foundingApplicantRows(session.gameState)
 
     expect(session.stateRevision).toBe(0)
     expect(session.gameState.market.tick).toBe(0)
     expect(session.gameState.founding).not.toBeNull()
     expect(session.gameState.contracts).toEqual([])
     expect(snapshot.availableIntents.map((option) => option.kind)).toEqual(
-      actorRows.map(() => 'signFoundingContract'),
+      rows.map(() => 'signFoundingContract'),
     )
     expect(snapshot.availableIntents.map((option) => option.label)).toEqual(
-      actorRows.map((row) => `Offer ${row.name} a 2-year actor contract`),
+      snapshot.founding!.arrivals.map(row => `Offer ${row.name} a 2-year ${row.roleLabel} contract`),
     )
     expect(snapshot.availableIntents.every((option) =>
       option.projectId === null &&
@@ -65,6 +65,42 @@ describe('Bridge production founding v1', () => {
     expect(snapshot.availableIntents.some((option) =>
       option.kind === 'commissionScreenplay' || option.kind === 'startConstruction'
     )).toBe(false)
+  })
+
+  it('signs a director before any actor and resumes without charging for browsing', () => {
+    const session = BridgeSession.createRuntime()
+    const before = session.snapshot()
+    const draft = before.founding!
+    expect(new Set(draft.arrivals.map(row => row.role))).toEqual(new Set(['actor', 'director', 'writer', 'craft']))
+    const director = draft.arrivals.find(row => row.role === 'director')!
+    const intent = before.availableIntents.find(row => row.intentId === director.intentId)!
+    expect(session.snapshot().stateDigest).toBe(before.stateDigest)
+    expect(submit(session, intent, 'director-first')).toMatchObject({ accepted: true })
+    const after = session.snapshot()
+    expect(after.founding!.recruitmentFund).toBe(draft.recruitmentFund - director.signingBonus)
+    expect(after.founding!.progress.find(row => row.role === 'actor')!.count).toBe(0)
+    expect(after.founding!.progress.find(row => row.role === 'director')!.met).toBe(true)
+    expect(after.founding!.arrivals.some(row => row.role === 'director')).toBe(false)
+    expect(new Set(after.founding!.arrivals.map(row => row.role))).toEqual(new Set(['actor', 'writer', 'craft']))
+    const restored = BridgeSession.fromRuntimeCheckpoint(decodeBridgeRuntimeCheckpoint(encodeBridgeRuntimeCheckpoint(session.exportRuntimeCheckpoint())))
+    expect(restored.snapshot().founding).toEqual(after.founding)
+  })
+
+  it('omits unaffordable 104-week offers for each profession in a limited-fund draft', () => {
+    const original = BridgeSession.createRuntime(undefined, 'endowed', 'role-order')
+    const offers = original.snapshot().founding!.arrivals
+    const budget = Math.min(...offers.filter(row => row.role === 'director').map(row => row.signingBonus))
+    const state = structuredClone(original.gameState)
+    state.founding!.budget = budget
+    const session = BridgeSession.fromSaveJson(exportSaveJson(state))
+    const draft = session.snapshot().founding!
+    expect(offers.some(row => row.role === 'director' && row.signingBonus > budget)).toBe(true)
+    expect(draft.arrivals.map(row => row.talentId)).toEqual(offers.filter(row => row.signingBonus <= budget).map(row => row.talentId))
+    const exact = draft.arrivals.find(row => row.role === 'director' && row.signingBonus === budget)!
+    expect(exact.fundAfter).toBe(0)
+    const intent = session.snapshot().availableIntents.find(row => row.intentId === exact.intentId)!
+    expect(submit(session, intent, 'last-affordable-director')).toMatchObject({ accepted: true })
+    expect(session.snapshot().founding).toMatchObject({ recruitmentFund: 0, arrivals: [], readyToFound: false })
   })
 
   it('emits the exact founding action at Core coverage and keeps the reserve Actor optional', () => {
@@ -206,14 +242,14 @@ describe('Bridge production founding v1', () => {
       .map((option) => option.intentId)
     expect(founding?.arrivals.map((arrival) => arrival.intentId)).toEqual(signingIds)
     // Every displayed fact equals the engine's own read models — Unity never prices.
-    const rows = foundingApplicantRows(session.gameState, 'actor')
+    const rows = foundingApplicantRows(session.gameState)
     for (const arrival of founding?.arrivals ?? []) {
       const row = rows.find((candidate) => candidate.id === arrival.talentId)
       expect(row).toBeDefined()
       const offer = row!.card.employment.offerOptions.find((option) => option.termWeeks === 104)!
       const obligation = offerObligation(offer)
       expect(arrival.name).toBe(row!.name)
-      expect(arrival.role).toBe('actor')
+      expect(arrival.role).toBe(row!.role)
       expect(arrival.ovr).toBe(row!.ovr)
       expect(arrival.ovrTier).toBe(row!.ovrTier)
       // Projection v6 stat block: fame, work ethic, and market standing are the

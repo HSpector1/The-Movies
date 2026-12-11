@@ -2175,6 +2175,12 @@ th.num {
 .staff-directory .topbar, .staff-directory .spread { flex-wrap: wrap; }
 .staff-controls, .staff-controls label { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .staff-controls { gap: 14px; }
+.staff-job-shortcuts { gap: 4px; }
+.staff-job-shortcuts button { padding: 5px 9px; }
+@media (max-width: 760px) {
+  /* Keep the three creative jobs one click away. The adjacent Job title menu lists every job. */
+  .staff-job-shortcuts button:nth-child(n+5) { display: none; }
+}
 .staff-controls label, .staff-comparison small, .staff-identity > span { color: var(--text-dim); font-size: 13px; }
 .staff-list { border-top: 1px solid var(--border-strong); }
 .staff-row { padding: 10px 12px; border-bottom: 1px solid var(--border); }

@@ -516,7 +516,7 @@ function ApplicantCard({ row, fund, columns, onSign }: {
   }
   return <tbody className="staff-row" data-testid={`founding-card-${row.id}`}>
     <tr>
-      <th scope="row"><h3 id={`founding-name-${row.id}`}>{row.name}</h3><StarTitle fame={row.fame} />
+      <th scope="row"><h3 id={`founding-name-${row.id}`}>{row.name}</h3><small className="staff-pinned-role">{ROLE_LABEL[row.role]}</small><StarTitle fame={row.fame} />
         {row.signed ? <span className="tag fact" data-testid={`founding-signed-${row.id}`}>Signed</span> :
           first ? <>{signButton(first)}<small className="staff-origin">{moneyExact(offerObligation(first).total)} total</small></> :
           <small className="staff-origin">No offers available.</small>}

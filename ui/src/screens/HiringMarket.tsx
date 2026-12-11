@@ -67,7 +67,11 @@ export function HiringMarket({
 }) {
   const market = useMemo(() => hiringMarketCards(state).filter((card) => card.employment.offerOptions.length > 0), [state])
   const picks = useStaffPicks(market)
-  const directory = useStaffDirectory('market', initialJob, market, picks.browse)
+  const [pinnedId, setPinnedId] = useState<string | null>(null)
+  const directory = useStaffDirectory('market', initialJob, market, () => {
+    picks.browse()
+    setPinnedId(null)
+  })
   const { columns: scoutColumns, controls: scoutingControls } = directory.scouting
   const columns: ReadonlyArray<[SortKey, string]> = [
     ...baseColumns.slice(0, 4), ['firstScout', scoutColumns[0].label], ['secondScout', scoutColumns[1].label],
@@ -75,7 +79,6 @@ export function HiringMarket({
   ]
   const [submissionsOpen, setSubmissionsOpen] = useState(initialSubmissions === true)
   const [submittedOnly, setSubmittedOnly] = useState(false)
-  const [pinnedId, setPinnedId] = useState<string | null>(null)
   const focusSubmission = useRef<string | null>(null)
   const [expandedTerms, setExpandedTerms] = useState<Set<string>>(() => new Set())
   const inbox = useMemo(() => submissionsOpen ? talentSubmissionsBoard(state) : null, [state, submissionsOpen])
@@ -343,6 +346,7 @@ export function HiringMarket({
                     })
                     if (id === pinnedId) setPinnedId(null)
                   }}
+                  showAudition={outreach !== null}
                   invitation={candidates.get(card.profile.id)}
                   onInvite={() => actOnAudition({ kind: 'inviteCrossover', projectId, slot: part, talentId: card.profile.id })}
                   headingRef={(heading) => {
@@ -388,6 +392,7 @@ function HiringCard({
   state,
   onSign,
   invitation,
+  showAudition,
   onInvite,
   showSubmission,
   submission,
@@ -401,6 +406,7 @@ function HiringCard({
   scoutColumns: readonly ScoutingColumn[]
   state: GameState
   onSign: (talentId: string, termWeeks: number) => void
+  showAudition: boolean
   invitation: ReturnType<typeof castingOutreachBoard>['candidates'][number] | undefined
   onInvite: () => void
   showSubmission: boolean
@@ -448,13 +454,13 @@ function HiringCard({
           obligation ? moneyExact(obligation.total) : '—'}</td>}
         {showSubmission && <td>{submission ? <>{submission.sourceLabel}<small className="staff-origin">Week {submission.receivedWeek}
           {submission.fit !== null && ' · Part fit ' + submission.fit + '/100'}</small></> : '—'}</td>}
-        {invitation && <td className="audition-invite">
+        {showAudition && <td className="audition-invite">{invitation ? <>
           <button type="button" onClick={onInvite} aria-label={`Invite ${profile.name} to audition`}
             disabled={invitation.inviteRefusal !== null}>Invite to audition</button>
           {invitation.inviteRefusal && <small className="staff-origin">{invitation.inviteRefusal}</small>}
-        </td>}
+        </> : '—'}</td>}
       </tr>
-      {reviewOpen && <tr className="staff-terms-row"><td colSpan={baseColumns.length + scoutColumns.length + Number(showExtra) + Number(!!invitation) + Number(showSubmission)}>
+      {reviewOpen && <tr className="staff-terms-row"><td colSpan={baseColumns.length + scoutColumns.length + Number(showExtra) + Number(showAudition) + Number(showSubmission)}>
         <div className="stack">
           {profile.scouting.biography && <p>{profile.scouting.biography}</p>}
           <StaffDuties card={card} />

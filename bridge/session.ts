@@ -649,7 +649,9 @@ function resolveFounding(
   const reserveWave = requiredRole === null && actorProgress.extra === 0
   const offerRole = requiredRole ?? (reserveWave ? 'actor' : null)
   if (offerRole !== null) {
-    for (const row of foundingApplicantRows(state, offerRole)) {
+    const roles = reserveWave ? [offerRole] : progress.filter(entry => !entry.met).map(entry => entry.role)
+    const applicants = foundingApplicantRows(state)
+    for (const row of roles.flatMap(role => applicants.filter(row => row.role === role))) {
       if (row.signed) continue
       const offer = row.card.employment.offerOptions.find(
         (candidate) => candidate.termWeeks === FOUNDING_OFFER_TERM_WEEKS,

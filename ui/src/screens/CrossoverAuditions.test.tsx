@@ -35,6 +35,23 @@ describe('crossover auditions on the free-agent comparison', () => {
     expect(open).toHaveBeenLastCalledWith(undefined)
   })
 
+  it('keeps every selected person under the Audition header even when one is ineligible for an invitation', () => {
+    const { state } = opening()
+    render(<Harness initial={state} />)
+    const table = screen.getByRole('table', { name: 'Free agents' }) as HTMLTableElement
+    const director = Array.from(table.tBodies).find(body => body.rows[0]?.cells[1]?.textContent === 'Director')!
+    const id = director.getAttribute('data-testid')!
+    fireEvent.click(within(director).getByRole('checkbox'))
+    fireEvent.click(screen.getByRole('button', { name: 'Crossover auditions' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Compare selected (1)' }))
+    const selected = screen.getByTestId(id) as HTMLTableSectionElement
+    const headers = table.tHead!.rows[0]!.cells
+    expect(headers[headers.length - 1]).toHaveTextContent('Audition')
+    expect(selected.rows[0]!.cells).toHaveLength(headers.length)
+    expect(selected.rows[0]!.cells[headers.length - 1]).toHaveTextContent('—')
+    expect(within(selected).queryByRole('button', { name: /invite/i })).toBeNull()
+  })
+
   it('keeps the named approach visible when the performer has signed and leaves the market', () => {
     const { state, projectId, artist } = opening()
     const signed = tick(applyActions(state, [

@@ -163,6 +163,11 @@ export function useStaffDirectory(kind: 'roster' | 'market', initialJob: JobFilt
   const filtered = Boolean(names.length || job !== 'all' || maxAge || minStar || minOverall || starsOnly || scouting.filtered)
   const controls = (
     <div className="staff-controls">
+      <div role="group" aria-label="Quick job filters" className="btn-row staff-job-shortcuts">
+        {(['all', ...STAFF_JOB_TITLES] as const).map(role => <button type="button" key={role}
+          className={job === role ? 'primary' : 'ghost'} aria-pressed={job === role}
+          onClick={() => { setJob(role); onFilterChange() }}>{role === 'all' ? 'All jobs' : role}</button>)}
+      </div>
       <div className="staff-controls" onChange={onFilterChange}>
         <label>Find people
           <input type="search" placeholder="Names, separated by commas" value={search} onChange={event => setSearch(event.target.value)} />
