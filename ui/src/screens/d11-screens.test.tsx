@@ -58,6 +58,43 @@ function requiredFoundingByRole(seed: string): [CreativeRole, string[]][] {
 }
 
 describe('FoundingScreen — hire an initial roster, then found', () => {
+  it('finds a founding Star across jobs and reviews the same bonus the recruitment fund will pay', () => {
+    const state = newGame('opening-directory')
+    const card = foundingApplicantCards(state).find(c => c.profile.role === 'writer')!
+    const star = { ...state, talent: state.talent.map(c => c.id === card.profile.id ? { ...c, fame: 81 } : c) }
+    render(<FoundingScreen state={star} onChange={() => {}} onCreate={() => {}} onFounded={() => {}} />)
+    fireEvent.click(screen.getByRole('button', { name: 'All jobs' }))
+    const table = screen.getByRole('table', { name: 'Founding applicants' })
+    fireEvent.change(screen.getByLabelText('Find applicants'), { target: { value: card.profile.name.toLowerCase() } })
+    const row = within(table).getByTestId('founding-card-' + card.profile.id)
+    expect(within(table).getAllByRole('rowheader')).toHaveLength(1)
+    expect(row).toHaveTextContent('Star')
+    expect(screen.getByLabelText('Min overall')).toBeVisible()
+    expect(within(row).getByRole('button', { name: /Sign 1 yr/ })).toBeVisible()
+    fireEvent.click(within(row).getByRole('button', { name: 'Review terms' }))
+    expect(within(row).getByTestId('founding-sign-' + card.profile.id + '-104')).toBeVisible()
+    fireEvent.change(screen.getByLabelText('Min overall'), { target: { value: '999' } })
+    expect(screen.getByTestId('founding-tab-empty')).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }))
+    expect(within(screen.getByRole('table', { name: 'Founding applicants' })).getAllByRole('rowheader')).toHaveLength(foundingApplicantCards(star).length)
+  })
+
+  it('points to a longer affordable offer when the one-year founding bonus exceeds the fund', () => {
+    const base = newGame('opening-affordable')
+    const card = foundingApplicantCards(base).find(c => c.profile.role === 'actor')!
+    const offers = card.employment.offerOptions
+    const cheapest = offers.reduce((lowest, offer) => offer.signingBonus < lowest.signingBonus ? offer : lowest)
+    const first = offers.find(offer => offer.termWeeks === 52)!
+    expect(cheapest.signingBonus).toBeLessThan(first.signingBonus)
+    const state = { ...base, founding: { ...base.founding!, budget: cheapest.signingBonus, spentBonus: 0 } }
+    render(<FoundingScreen state={state} onChange={() => {}} onCreate={() => {}} onFounded={() => {}} />)
+    const row = within(screen.getByTestId('founding-card-' + card.profile.id))
+    expect(row.getByTestId('founding-sign-' + card.profile.id + '-52')).toBeDisabled()
+    expect(row.getByText('Review the ' + cheapest.termWeeks / 52 + '-year offer within your fund')).toBeVisible()
+    fireEvent.click(row.getByRole('button', { name: 'Review terms' }))
+    expect(row.getByTestId('founding-sign-' + card.profile.id + '-' + cheapest.termWeeks)).toBeEnabled()
+  })
+
   it('found-studio is disabled until the required minimums are met, then founds the studio', () => {
     let founded: GameState | null = null
     render(<FoundingHarness seed="ui-found-1" onFounded={(s) => (founded = s)} />)
@@ -196,6 +233,38 @@ describe('HiringMarket — sign a free agent; freelancers shown separately', () 
       expect(within(screen.getByTestId(kind + '-card-' + second!.profile.id)).getByRole('checkbox')).not.toBeChecked()
     })
   }
+
+  it('combines job, overall and both scouted skills, and responds to a filter edit while comparing', () => {
+    const state = newFoundedGame('staff-directory')
+    const cards = hiringMarketCards(state).filter(card => card.employment.offerOptions.length > 0)
+    const actors = cards.filter(card => staffJobTitle(card.profile) === 'Actor')
+    const nell = actors.find(card => card.profile.id === 'era-prospect-1920-nell-aldermere')!
+    const rating = nell.profile.disciplines.find(discipline => discipline.isPrimary)!.ovr
+    const timing = nell.profile.scouting.attributes.find(skill => skill.key === 'comicTiming')!.rating
+    const drama = nell.profile.scouting.genres.find(genre => genre.genre === 'drama')!.rating
+    render(<HiringMarket state={state} onChange={() => {}} onCreate={() => {}} onBack={() => {}} />)
+    const change = (label: string, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } })
+    change('Job title', 'Actor')
+    change('Min overall', String(rating))
+    change('First scouting column', 'comicTiming')
+    change('Min Comic timing', String(timing))
+    change('Min Drama', String(drama))
+    const expected = actors.filter(card =>
+      card.profile.disciplines.find(discipline => discipline.isPrimary)!.ovr >= rating &&
+      (card.profile.scouting.attributes.find(skill => skill.key === 'comicTiming')?.rating ?? -1) >= timing &&
+      (card.profile.scouting.genres.find(skill => skill.genre === 'drama')?.rating ?? -1) >= drama)
+    const list = screen.getByTestId('hiring-list')
+    expect(within(list).getAllByRole('heading').map(heading => heading.textContent).sort()).toEqual(expected.map(card => card.profile.name).sort())
+    const row = screen.getByTestId('hiring-card-' + nell.profile.id)
+    const identity = within(row).getByRole('rowheader')
+    expect(within(identity).getByRole('button', { name: 'Review terms' })).toBeVisible()
+    fireEvent.click(within(identity).getByRole('checkbox'))
+    fireEvent.click(screen.getByRole('button', { name: 'Compare selected (1)' }))
+    change('Job title', 'Cleaner')
+    expect(screen.getByTestId('hiring-empty')).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: 'Clear search filters' }))
+    expect(within(screen.getByTestId('hiring-list')).getAllByRole('rowheader')).toHaveLength(cards.length)
+  })
 
   it('compares 18-year-old actors by scouted genres, role skills, Looks, estimated potential and work ethic', () => {
     const state = newFoundedGame('staff-directory')

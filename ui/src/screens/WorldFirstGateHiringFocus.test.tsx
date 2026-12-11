@@ -156,6 +156,9 @@ describe('World-First Gate → focused Hiring', () => {
         focusTalentId={candidate.profile.id}
       />,
     )
+    const row = screen.getByTestId('hiring-card-' + candidate.profile.id)
+    const minimumBonus = Math.min(...candidate.employment.offerOptions.map(option => option.signingBonus))
+    expect(row).toHaveTextContent('Needs $' + minimumBonus.toLocaleString('en-US') + ' more cash to sign')
     fireEvent.click(screen.getByTestId(`review-terms-${candidate.profile.id}`))
     const sign = screen.getByTestId(`hiring-sign-${candidate.profile.id}-${offer.termWeeks}`)
     sign.focus()

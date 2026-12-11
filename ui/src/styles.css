@@ -2211,6 +2211,14 @@ th.num {
 .staff-market { max-width: 1500px; }
 .staff-controls input[type=number] { width: 5.2em; }
 .staff-controls input[type=search] { width: min(31ch, 100%); max-width: 100%; }
+.founding-outlook { margin: 8px 0 12px; }
+.founding-market summary { color: var(--accent); cursor: pointer; }
+.founding-market .card.stack { gap: 8px; }
+.founding-market .staff-table .linkish { display: block; }
+.founding-market .card h2 { margin: 0; }
+.founding-market .staff-table th, .founding-market .staff-table td { padding: 4px 7px; }
+.staff-review { display: block; margin-top: 3px; padding: 2px 7px; color: var(--accent); font-size: 12px; }
+.scouting-pair { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
 .scouting-controls { border-top: 1px solid var(--border); padding-top: 10px; }
 .staff-origin { display: block; color: var(--text-dim); font-size: 11px; font-weight: 450; }
 .staff-table .audition-invite { min-width: 10em; max-width: 17em; white-space: normal; }

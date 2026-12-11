@@ -2,6 +2,14 @@
 
 A studio head deciding between two hires needs to see who does the job, how well they do it, and what it will cost to put them on payroll. That comparison should fit on one screen and work with ordinary clicks or a keyboard.
 
+## Hiring from the comparison board
+
+**Opening a studio.** On the Mac, choose **Compare founding applicants** in the opening memo or **Compare applicants** on a gate applicant or Administration card. Search by name or genre, filter by overall or a scouted attribute, and click a column heading to sort. **Review offer** shows the exact applicant, term, signing bonus, weekly pay and remaining recruitment fund. **Sign** hires that person. The Mac opens the next profession when the current founding requirement is met. In the browser, the founding board also has an **All jobs** tab and a choice of contract lengths.
+
+**Running a studio.** Open **Free Agents** from the lot or **Find Talent** in the Casting Office on the Mac. Choose **Actor**, set the maximum age to **18**, and compare the published acting attributes. Sort one skill high to low, then switch skills to see whether a different performer leads. Names, ratings, Looks, potential, work ethic, Star Power and pay stay on the board. A missing scouting grade stays unknown. Use **Hire** on the Mac or **Review terms** in the browser to choose a term and check the signing bonus before committing. The wider people directory also lists people who already work for another studio. Their profile explains their current employment.
+
+[Opening-day hiring board with sortable ratings and contract asks](founding-hiring-comparison.png)
+
 ## Design references
 
 | Game | Pattern to bring to the studio |
@@ -9,6 +17,7 @@ A studio head deciding between two hires needs to see who does the job, how well
 | Madden NFL 27 | Keep roster management and free agency close together. Show ratings while the player decides whom to sign. [Franchise overview](https://www.ea.com/games/madden-nfl/madden-nfl-27/news/madden-27-franchise-mode) |
 | NHL 27 | Choose a candidate, inspect the terms, then submit the offer. Explain an affordability refusal where the decision takes place. [Connected Franchise guide](https://help.ea.com/en/articles/nhl/connected-franchise-mode-trades/) |
 | NBA 2K27 | Give contract commitments their own review step. [MyNBA overview](https://newsroom-uk.2k.com/news/nbar-2k27-mynba-answers-the-community-with-a-back-to-basics-franchise-overhaul-and-modern-cba-rules) |
+| MLB The Show player databases | Search across the roster, narrow by position and overall, then filter an individual attribute. [Play Now player ratings](https://www.showdd.io/play-now/players) |
 | Out of the Park Baseball | Filter available personnel by occupation and see the asking price for that job. [Personnel contracts](https://manuals.ootpdevelopments.com/index.php?man=ootp24&page=personnel_contracts) |
 | Football Manager | Use role-specific attributes to compare staff. [FM26 staff guide](https://www.footballmanager.com/the-dugout/delegating-success-football-manager-26) |
 

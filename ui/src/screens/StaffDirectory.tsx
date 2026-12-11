@@ -11,7 +11,7 @@ export type JobFilter = 'all' | typeof STAFF_JOB_TITLES[number]
 export type SortKey = 'name' | 'job' | 'age' | 'ovr' | 'salary' | 'bonus' | 'starPower' | 'potential' | 'workEthic' | 'contractValue' | 'specialty' | 'firstScout' | 'secondScout' | 'looks' | 'growth' | 'credits' | 'remaining' | 'assignment'
 
 const SORT_LABELS: Record<SortKey, string> = {
-  name: 'Name', job: 'Job title', age: 'Age', ovr: 'Role rating', salary: 'Pay', bonus: 'Signing bonus',
+  name: 'Name', job: 'Job title', age: 'Age', ovr: 'Overall (role rating)', salary: 'Pay', bonus: 'Signing bonus',
   starPower: 'Star power', potential: 'Potential', workEthic: 'Work ethic',
   contractValue: 'Contract value', specialty: 'Highest discipline rating',
   growth: 'Recorded OVR change', credits: 'Primary-role credits', remaining: 'Weeks left', assignment: 'Assignment',
@@ -36,7 +36,7 @@ export function scoutingValue(card: EmploymentCard, key: string) {
     scouting.attributes.find((item) => item.key === key)?.rating
 }
 
-export function useScoutingColumns(cards: readonly EmploymentCard[]) {
+export function useScoutingColumns(cards: readonly EmploymentCard[], onFilterChange?: () => void) {
   const skills = useMemo(() => {
     const available = new Map<string, string>()
     for (const card of cards) for (const skill of card.profile.scouting.attributes) available.set(skill.key, skill.label)
@@ -46,20 +46,40 @@ export function useScoutingColumns(cards: readonly EmploymentCard[]) {
   const [columns, setColumns] = useState<readonly [ScoutingColumn, ScoutingColumn]>([
     { key: 'comedy', label: 'Comedy' }, { key: 'drama', label: 'Drama' },
   ])
+  const [minimums, setMinimums] = useState(['', ''])
   const controls = <div className="staff-controls scouting-controls">
-    {columns.map((column, index) => <label key={index}>{index === 0 ? 'Compare' : 'With'}
-      <select aria-label={index === 0 ? 'First scouting column' : 'Second scouting column'} value={column.key} onChange={event => {
-        const selected = [...genres, ...skills].find(option => option.key === event.target.value)
-        if (selected) setColumns(index === 0 ? [selected, columns[1]] : [columns[0], selected])
-      }}>
-        {([['Genre aptitude', genres], ['Role skills', skills]] as const).map(([group, options]) =>
-          <optgroup key={group} label={group}>{options.map(option => <option key={option.key} value={option.key}
-            disabled={option.key === columns[1-index]?.key}>{option.label}</option>)}</optgroup>)}
-      </select>
-    </label>)}
+    {columns.map((column, index) => <div key={index} className="scouting-pair">
+      <label>{index === 0 ? 'Compare' : 'With'}
+        <select aria-label={index === 0 ? 'First scouting column' : 'Second scouting column'} value={column.key} onChange={event => {
+          const selected = [...genres, ...skills].find(option => option.key === event.target.value)
+          if (!selected) return
+          setColumns(index === 0 ? [selected, columns[1]] : [columns[0], selected])
+          if (minimums[index]) onFilterChange?.()
+        }}>
+          {([['Genre aptitude', genres], ['Role skills', skills]] as const).map(([group, options]) =>
+            <optgroup key={group} label={group}>{options.map(option => <option key={option.key} value={option.key}
+              disabled={option.key === columns[1-index]?.key}>{option.label}</option>)}</optgroup>)}
+        </select>
+      </label>
+      <label>Min
+        <input type="number" min={1} max={99} aria-label={'Min ' + column.label}
+          placeholder="Any" value={minimums[index]} onChange={event => {
+            const value = event.target.value
+            setMinimums(current => current.map((old, i) => i === index ? value : old))
+            onFilterChange?.()
+          }} />
+      </label>
+    </div>)}
     <span className="hint">Genre and skill ratings 1–99 · — outside this job</span>
   </div>
-  return { columns, controls }
+  function matches(card: EmploymentCard) {
+    return columns.every((column, index) => {
+      if (!minimums[index]) return true
+      const rating = scoutingValue(card, column.key)
+      return rating !== undefined && rating >= Number(minimums[index])
+    })
+  }
+  return { columns, controls, matches, filtered: minimums.some(Boolean), reset: () => setMinimums(['', '']) }
 }
 
 function sortValue(card: EmploymentCard, key: SortKey, kind: ListKind, scoutColumns?: readonly ScoutingColumn[], development?: ReadonlyMap<string, EmployeeDevelopment>, assignment?: ReadonlyMap<string, { assignment: string }>) {
@@ -97,8 +117,11 @@ function sortValue(card: EmploymentCard, key: SortKey, kind: ListKind, scoutColu
   }
 }
 
-export function useStaffDirectory(kind: 'roster' | 'market', initialJob: JobFilter = 'all', scoutColumns?: readonly ScoutingColumn[], development?: ReadonlyMap<string, EmployeeDevelopment>, assignment?: ReadonlyMap<string, { assignment: string }>) {
-  const [job, setJob] = useState(initialJob)
+export function useStaffDirectory(kind: 'roster' | 'market', initialJob: JobFilter | undefined, cards: readonly EmploymentCard[], onFilterChange: () => void, development?: ReadonlyMap<string, EmployeeDevelopment>, assignment?: ReadonlyMap<string, { assignment: string }>) {
+  const scouting = useScoutingColumns(cards, onFilterChange)
+  const scoutColumns = scouting.columns
+  const [job, setJob] = useState<JobFilter>(initialJob ?? 'all')
+  const [minOverall, setMinOverall] = useState('')
   const [search, setSearch] = useState('')
   const [maxAge, setMaxAge] = useState('')
   const [minStar, setMinStar] = useState('')
@@ -109,10 +132,14 @@ export function useStaffDirectory(kind: 'roster' | 'market', initialJob: JobFilt
 
   const names = search.toLowerCase().split(',').map(name => name.trim()).filter(Boolean)
   function list(cards: EmploymentCard[], listKind: ListKind = kind, applyFilters = true) {
-    const filtered = !applyFilters ? [...cards] : cards.filter(({ profile }) =>
-      (!names.length || names.some(name => profile.name.toLowerCase().includes(name))) &&
-      (job === 'all' || staffJobTitle(profile) === job) && (!maxAge || Math.floor(profile.age) <= Number(maxAge)) &&
-      (!minStar || Math.round(profile.fame) >= Number(minStar)) && (!starsOnly || starTitle(profile.fame) === 'Star'))
+    const filtered = !applyFilters ? [...cards] : cards.filter(card => {
+      const { profile } = card
+      return scouting.matches(card) &&
+        (!minOverall || (profile.disciplines.find(d => d.isPrimary)?.ovr ?? -1) >= Number(minOverall)) &&
+        (!names.length || names.some(name => profile.name.toLowerCase().includes(name))) &&
+        (job === 'all' || staffJobTitle(profile) === job) && (!maxAge || Math.floor(profile.age) <= Number(maxAge)) &&
+        (!minStar || Math.round(profile.fame) >= Number(minStar)) && (!starsOnly || starTitle(profile.fame) === 'Star')
+    })
     return filtered.sort((a, b) => {
       const av = sortValue(a, sort, listKind, scoutColumns, development, assignment)
       const bv = sortValue(b, sort, listKind, scoutColumns, development, assignment)
@@ -133,47 +160,56 @@ export function useStaffDirectory(kind: 'roster' | 'market', initialJob: JobFilt
     }
   }
 
+  const filtered = Boolean(names.length || job !== 'all' || maxAge || minStar || minOverall || starsOnly || scouting.filtered)
   const controls = (
     <div className="staff-controls">
-      <label>Find people
-        <input type="search" placeholder="Names, separated by commas" value={search} onChange={event => setSearch(event.target.value)} />
-      </label>
-      <label>Job title
-        <select data-testid={listId + '-filter-profession'} value={job} onChange={(e) => setJob(e.target.value as JobFilter)}>
-          <option value="all">All jobs</option>
-          {STAFF_JOB_TITLES.map((title) => <option key={title}>{title}</option>)}
-        </select>
-      </label>
-      <label>Max age
-        <input type="number" min={18} max={120} placeholder="Any" value={maxAge} onChange={(event) => setMaxAge(event.target.value)} />
-      </label>
-      <label>Min star power
-        <input type="number" min={0} max={100} placeholder="Any" value={minStar} onChange={(event) => setMinStar(event.target.value)} />
-      </label>
-      <label className="row"><input type="checkbox" checked={starsOnly} onChange={event => setStarsOnly(event.target.checked)} /> Stars only</label>
+      <div className="staff-controls" onChange={onFilterChange}>
+        <label>Find people
+          <input type="search" placeholder="Names, separated by commas" value={search} onChange={event => setSearch(event.target.value)} />
+        </label>
+        <label>Job title
+          <select data-testid={listId + '-filter-profession'} value={job} onChange={(e) => setJob(e.target.value as JobFilter)}>
+            <option value="all">All jobs</option>
+            {STAFF_JOB_TITLES.map((title) => <option key={title}>{title}</option>)}
+          </select>
+        </label>
+        <label>Min overall
+          <input type="number" min={0} max={99} placeholder="Any" value={minOverall} onChange={event => setMinOverall(event.target.value)} />
+        </label>
+        <label>Max age
+          <input type="number" min={18} max={120} placeholder="Any" value={maxAge} onChange={(event) => setMaxAge(event.target.value)} />
+        </label>
+        <label>Min star power
+          <input type="number" min={0} max={100} placeholder="Any" value={minStar} onChange={(event) => setMinStar(event.target.value)} />
+        </label>
+        <label className="row"><input type="checkbox" checked={starsOnly} onChange={event => setStarsOnly(event.target.checked)} /> Stars only</label>
+      </div>
       <label>Sort by
         <select data-testid={listId + '-sort'} value={sort} onChange={(e) => {
           const key = e.target.value as SortKey
           orderBy(key)
         }}>
           {(Object.keys(SORT_LABELS) as SortKey[]).filter((k) => kind === 'market' ? !['growth', 'credits', 'remaining', 'assignment'].includes(k) : !['contractValue', 'bonus'].includes(k)).map((k) => (
-            <option key={k} value={k}>{k === 'firstScout' ? scoutColumns?.[0]?.label : k === 'secondScout' ? scoutColumns?.[1]?.label : SORT_LABELS[k]}</option>
+            <option key={k} value={k}>{k === 'firstScout' ? scoutColumns[0].label : k === 'secondScout' ? scoutColumns[1].label : SORT_LABELS[k]}</option>
           ))}
         </select>
       </label>
       <button type="button" onClick={() => setAscending(!ascending)} aria-label={ascending ? 'Sort descending' : 'Sort ascending'}>
         {ascending ? '↑ Ascending' : '↓ Descending'}
       </button>
+      {filtered && <button type="button" onClick={() => { resetFilters(); onFilterChange() }}>Clear search filters</button>}
     </div>
   )
   function resetFilters() {
+    setMinOverall('')
+    scouting.reset()
     setJob('all')
     setSearch('')
     setMaxAge('')
     setMinStar('')
     setStarsOnly(false)
   }
-  return { job, maxAge, minStar, starsOnly, searching: names.length > 0, controls, list, sort, ascending, orderBy, resetFilters }
+  return { job, filtered, scouting, controls, list, sort, ascending, orderBy, resetFilters }
 }
 
 /** Picks use current person IDs, so sorting, identical names, and a hire or release are safe. */

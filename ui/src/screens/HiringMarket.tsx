@@ -27,7 +27,7 @@ import { CrossoverAuditions } from './CrossoverAuditions.tsx'
 import { CrossoverCreator } from './CrossoverCreator.tsx'
 import { CareerUpdates } from '../components/CareerUpdates.tsx'
 import { Metric } from '../components/common.tsx'
-import { StaffComparison, StaffDuties, referenceOffer, scoutingValue, useScoutingColumns, useStaffDirectory, useStaffPicks, type JobFilter, type ScoutingColumn, type SortKey } from './StaffDirectory.tsx'
+import { StaffComparison, StaffDuties, referenceOffer, scoutingValue, useStaffDirectory, useStaffPicks, type JobFilter, type ScoutingColumn, type SortKey } from './StaffDirectory.tsx'
 
 const baseColumns: ReadonlyArray<[SortKey, string]> = [
   ['name', 'Name'], ['job', 'Job title'], ['age', 'Age'], ['ovr', 'Rating'],
@@ -66,13 +66,13 @@ export function HiringMarket({
   focusTalentId?: string
 }) {
   const market = useMemo(() => hiringMarketCards(state).filter((card) => card.employment.offerOptions.length > 0), [state])
-  const { columns: scoutColumns, controls: scoutingControls } = useScoutingColumns(market)
+  const picks = useStaffPicks(market)
+  const directory = useStaffDirectory('market', initialJob, market, picks.browse)
+  const { columns: scoutColumns, controls: scoutingControls } = directory.scouting
   const columns: ReadonlyArray<[SortKey, string]> = [
     ...baseColumns.slice(0, 4), ['firstScout', scoutColumns[0].label], ['secondScout', scoutColumns[1].label],
     ...baseColumns.slice(4),
   ]
-  const directory = useStaffDirectory('market', initialJob, scoutColumns)
-  const picks = useStaffPicks(market)
   const [submissionsOpen, setSubmissionsOpen] = useState(initialSubmissions === true)
   const [submittedOnly, setSubmittedOnly] = useState(false)
   const [pinnedId, setPinnedId] = useState<string | null>(null)
@@ -261,35 +261,37 @@ export function HiringMarket({
         <div className="spread">
           <h2 ref={contractHeadingRef} tabIndex={-1} data-testid="hiring-contract-heading">
             Free agents <span className="staff-count" data-testid="hiring-count">
-              {picks.active ? `${contractCards.length} selected of ${market.length}` : outreach ? `${contractCards.length} of ${candidates.size} crossover performers` : directory.job === 'all' && !directory.searching && !directory.maxAge && !directory.minStar && !directory.starsOnly && !arrivalFilter && !(inbox && submittedOnly) ? market.length : `${contractCards.length} of ${market.length}`}
+              {picks.active ? `${contractCards.length} selected of ${market.length}` : outreach ? `${contractCards.length} of ${candidates.size} crossover performers` : !directory.filtered && !arrivalFilter && !(inbox && submittedOnly) ? market.length : `${contractCards.length} of ${market.length}`}
             </span>
           </h2>
           {onSubmission && <button type="button" aria-expanded={submissionsOpen} onClick={() => {
+            picks.browse()
             setSubmissionsOpen(!submissionsOpen)
             setAuditionsOpen(false)
             setPinnedId(null)
             setError(null)
           }}>Talent submissions{state.talentSubmissions?.submissions.length ? ' (' + state.talentSubmissions.submissions.length + ')' : ''}</button>}
           {onOutreach && <button type="button" aria-expanded={auditionsOpen} onClick={() => {
+            picks.browse()
             setSubmissionsOpen(false)
             setPinnedId(null)
             setAuditionsOpen(!auditionsOpen)
             setError(null)
           }}>Crossover auditions{state.castingOutreach?.length ? ` (${state.castingOutreach.length})` : ''}</button>}
           <button type="button" aria-pressed={arrivalFilter !== undefined}
-            onClick={() => setArrivalFilter(arrivalFilter ? undefined : { from: yearStart, to: state.market.tick })}>
+            onClick={() => { picks.browse(); setArrivalFilter(arrivalFilter ? undefined : { from: yearStart, to: state.market.tick }) }}>
             {arrivalFilter === arrivalPeriod && arrivalPeriod ? 'Reported arrivals' : 'This year’s prospects'}
           </button>
-          {directory.controls}
-          {picks.controls}
         </div>
+        {directory.controls}
+        {picks.controls}
         {inbox && <TalentSubmissions board={inbox} onAction={actOnSubmission} onReview={reviewSubmission}
-          compareOnly={submittedOnly} onCompare={value => { setPinnedId(null); setSubmittedOnly(value) }} />}
+          compareOnly={submittedOnly} onCompare={value => { picks.browse(); setPinnedId(null); setSubmittedOnly(value) }} />}
         {outreach && <CrossoverAuditions board={outreach} part={part} projectId={projectId}
           onPart={setPart} onProject={setProjectId} onAction={actOnAudition} />}
         {scoutingControls}
         <p className="hint">
-          Select names to compare them together. Weekly ask and signing bonus are for a one-year contract. Review terms for other lengths.
+          Select names to compare them together. Weekly ask and signing bonus are for one year. Choose Review terms beside a name to sign a contract.
         </p>
         <div role="status" className="staff-receipt">{receipt}</div>
 
@@ -317,7 +319,6 @@ export function HiringMarket({
                   </th>}
                   {inbox && <th scope="col">Submission</th>}
                   {outreach && <th scope="col">Audition</th>}
-                  <th scope="col">Contract</th>
                 </tr>
               </thead>
               {contractCards.map((card) => (
@@ -414,6 +415,8 @@ function HiringCard({
 
   const offer = referenceOffer(card)
   const obligation = offer && offerObligation(offer)
+  const cheapestBonus = Math.min(...employment.offerOptions.map(option => option.signingBonus))
+  const shortfall = cheapestBonus - selectCash(state)
   const showExtra = sort === 'contractValue' || sort === 'specialty'
 
   return (
@@ -422,7 +425,15 @@ function HiringCard({
         <th scope="row">{pick}<h3 ref={headingRef} tabIndex={-1} data-testid={`hiring-card-heading-${id}`}>{profile.name}</h3>
           <small className="staff-pinned-role">{staffJobTitle(profile)}</small>
           <StarTitle fame={profile.fame} />
-          {profile.scouting.originLabel && <small className="staff-origin">{profile.scouting.originLabel}</small>}</th>
+          {profile.scouting.originLabel && <small className="staff-origin">{profile.scouting.originLabel}</small>}
+          <button type="button" className="staff-review" title={`Choose a contract to hire ${profile.name}`} aria-expanded={reviewOpen}
+            data-testid={`review-terms-${id}`} onClick={event => {
+              const region = event.currentTarget.closest('.staff-table-scroll')
+              if (region && !reviewOpen) region.scrollLeft = 0
+              toggleReview()
+            }}>Review terms</button>
+          {shortfall > 0 && <small className="staff-origin">Needs {moneyExact(shortfall)} more cash to sign</small>}
+        </th>
         <td>{staffJobTitle(profile)}</td>
         <td data-stat="age">{ageYears(profile.age)}</td>
         <td data-stat="rating" title={primary?.label}>{primary?.ovr ?? '—'}</td>
@@ -442,12 +453,8 @@ function HiringCard({
             disabled={invitation.inviteRefusal !== null}>Invite to audition</button>
           {invitation.inviteRefusal && <small className="staff-origin">{invitation.inviteRefusal}</small>}
         </td>}
-        <td><button type="button" className="linkish" aria-expanded={reviewOpen}
-          data-testid={`review-terms-${id}`} onClick={toggleReview}>
-          Review terms
-        </button></td>
       </tr>
-      {reviewOpen && <tr className="staff-terms-row"><td colSpan={baseColumns.length + scoutColumns.length + 1 + Number(showExtra) + Number(!!invitation) + Number(showSubmission)}>
+      {reviewOpen && <tr className="staff-terms-row"><td colSpan={baseColumns.length + scoutColumns.length + Number(showExtra) + Number(!!invitation) + Number(showSubmission)}>
         <div className="stack">
           {profile.scouting.biography && <p>{profile.scouting.biography}</p>}
           <StaffDuties card={card} />

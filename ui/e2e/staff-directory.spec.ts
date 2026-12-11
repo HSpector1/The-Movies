@@ -1,11 +1,45 @@
 import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
-import { exportSaveJson, importSaveJson } from '../src/engine/adapter.ts'
+import { exportSaveJson, foundingApplicantRows, foundingBudgetRemaining, importSaveJson, newGame } from '../src/engine/adapter.ts'
 import { newFoundedGame } from '../src/test/founding.ts'
 
 const sessionKey = 'project-studio.active-session.v4'
-test.use({ baseURL: 'http://localhost:5179', reducedMotion: 'reduce' })
+test.use({ baseURL: process.env.STUDIO_GRID_BASE_URL ?? 'http://localhost:5179', reducedMotion: 'reduce' })
 const previousSave = new URL('./world-first-scenery-load-in-v1/week-30-nights-of-watchtower-stage-7-ready.save.json', import.meta.url)
+
+test('opening day searches across jobs, prices a two-year signature and recovers the founding roster', async ({ page }, info) => {
+  test.setTimeout(180_000)
+  const opening = newGame('founding-comparison')
+  const applicant = foundingApplicantRows(opening, 'writer').find(row => row.affordable)!
+  const offer = applicant.card.employment.offerOptions.find(option => option.termWeeks === 104)!
+  await page.addInitScript(({ key, json }) => {
+    if (localStorage.getItem(key) === null) localStorage.setItem(key, json)
+  }, { key: sessionKey, json: exportSaveJson(opening) })
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  await page.getByTestId('recovery-dismiss').click()
+  await page.getByRole('button', { name: 'All jobs' }).click()
+  await page.getByLabel('Find applicants').fill(applicant.name)
+  await page.getByLabel('Min overall').fill(String(applicant.ovr))
+  const table = page.getByRole('table', { name: 'Founding applicants' })
+  await expect(table.getByRole('rowheader')).toHaveCount(1)
+  await table.getByRole('button', { name: 'Overall' }).click()
+  await expect(table.getByRole('columnheader', { name: 'Overall' })).toHaveAttribute('aria-sort', 'ascending')
+  const row = table.getByTestId('founding-card-' + applicant.id)
+  await row.getByRole('button', { name: 'Review terms' }).click()
+  const sign = row.getByTestId('founding-sign-' + applicant.id + '-104')
+  await expect(sign).toContainText('$' + offer.signingBonus.toLocaleString('en-US'))
+  await sign.click()
+  await expect(row.getByTestId('founding-signed-' + applicant.id)).toBeVisible()
+  const saved = importSaveJson(await page.evaluate(key => localStorage.getItem(key) ?? '', sessionKey))
+  if (!saved.ok) throw Error(saved.error)
+  expect(foundingBudgetRemaining(saved.state)).toBe(foundingBudgetRemaining(opening) - offer.signingBonus)
+  expect(saved.state.studio.cash).toBe(opening.studio.cash)
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await page.getByTestId('recovery-dismiss').click()
+  await page.getByTestId('founding-tab-writer').click()
+  await expect(page.getByTestId('founding-signed-' + applicant.id)).toBeVisible()
+  await page.screenshot({ path: info.outputPath('opening-day-roster.png') })
+})
 
 for (const scenario of ['new studio', 'older save'] as const) {
   test(`${scenario} can sign a cleaner from the lot and recover the hire`, async ({ page }, testInfo) => {
@@ -130,7 +164,28 @@ test('two 1920 prospects can be compared by craft and a signed actor keeps her b
       await expect(row.locator('[data-stat="' + skill + '"]')).toContainText(/\d/)
     }
   }
-  await nell.getByRole('button', { name: 'Review terms' }).press('Enter')
+  const overall = await nell.locator('[data-stat="rating"]').innerText()
+  const timing = await nell.locator('[data-stat="comicTiming"]').innerText()
+  await page.getByRole('spinbutton', { name: 'Min overall' }).fill(overall)
+  await page.getByRole('spinbutton', { name: /^Min comic timing$/i }).fill(timing)
+  await page.getByLabel('Find people').fill('Aldermere')
+  await expect(nell).toBeVisible()
+  await expect(tomas).toHaveCount(0)
+  await page.getByRole('button', { name: 'Clear search filters' }).click()
+  await expect(tomas).toBeVisible()
+  const fullViewport = page.viewportSize()!
+  await page.setViewportSize({ width: 750, height: 800 })
+  const comparison = page.getByRole('region', { name: 'Free-agent comparison' })
+  await comparison.evaluate(node => { node.scrollLeft = node.scrollWidth })
+  const review = nell.getByRole('rowheader').getByRole('button', { name: 'Review terms' })
+  await nell.getByRole('heading').focus()
+  const button = await review.boundingBox()
+  const viewport = await comparison.boundingBox()
+  expect(button!.x).toBeGreaterThanOrEqual(viewport!.x)
+  expect(button!.x + button!.width).toBeLessThanOrEqual(viewport!.x + viewport!.width)
+  await review.click()
+  await page.setViewportSize(fullViewport)
+  await comparison.evaluate(node => { node.scrollLeft = 0 })
   const bio = 'Touring small theatres, she learned to sell a joke with a hat, a chair and a pause.'
   await expect(nell.getByText(bio)).toBeVisible()
   const terms = nell.getByTestId('offer-obligation-' + id + '-52')

@@ -22,7 +22,7 @@ import {
 import { ageYears, money, moneyExact, starPower } from '../format.ts'
 import { ActorTraining, type TrainingCommand } from './ActorTraining.tsx'
 import { Metric } from '../components/common.tsx'
-import { StaffDuties, scoutingValue, useScoutingColumns, useStaffDirectory, useStaffPicks, type JobFilter, type ScoutingColumn, type SortKey } from './StaffDirectory.tsx'
+import { StaffDuties, scoutingValue, useStaffDirectory, useStaffPicks, type JobFilter, type ScoutingColumn, type SortKey } from './StaffDirectory.tsx'
 
 import { employeeDevelopment, employeeReleaseReview, noGainOnCreditedWork, type EmployeeDevelopment } from '../engine/adapter.ts'
 
@@ -62,9 +62,9 @@ export function StudioRoster({
   const development = useMemo(() => employeeDevelopment(state, all.map(card => card.profile)), [state, all])
   const assignments = useMemo(() => new Map(all.map(card => [card.profile.id, employeeReleaseReview(state, card)])), [state, all])
   const [assignmentFilter, setAssignmentFilter] = useState('all')
-  const scouting = useScoutingColumns(all)
-  const directory = useStaffDirectory('roster', initialJob, scouting.columns, development, assignments)
   const picks = useStaffPicks(all)
+  const directory = useStaffDirectory('roster', initialJob, all, picks.browse, development, assignments)
+  const { scouting } = directory
   const [noGainOnly, setNoGainOnly] = useState(false)
   const columns: Array<[SortKey, string]> = [
     ['name', 'Name'], ['job', 'Job title'], ['age', 'Age'], ['ovr', 'Rating'],
@@ -176,20 +176,20 @@ export function StudioRoster({
               <input
                 type="checkbox"
                 checked={renewalsOnly}
-                onChange={(e) => setRenewalsOnly(e.target.checked)}
+                onChange={e => { picks.browse(); setRenewalsOnly(e.target.checked) }}
                 data-testid="roster-filter-renewals"
               />
               <span className="hint">Renewals only</span>
             </label>
             <label>Assignment
-              <select value={assignmentFilter} onChange={event => setAssignmentFilter(event.target.value)}>
+              <select value={assignmentFilter} onChange={event => { picks.browse(); setAssignmentFilter(event.target.value) }}>
                 <option value="all">All assignments</option><option value="training">Actor training</option><option value="available">Available</option>
                 <option value="production">Film production</option><option value="script">Screenplay</option>
                 <option value="research">Research</option><option value="television">Television</option>
                 <option value="construction">Construction</option><option value="upkeep">Set upkeep</option><option value="unavailable">Unavailable</option>
               </select>
             </label>
-            <label className="row"><input type="checkbox" checked={noGainOnly} onChange={(event) => setNoGainOnly(event.target.checked)} /> No rating gain on credited work</label>
+            <label className="row"><input type="checkbox" checked={noGainOnly} onChange={event => { picks.browse(); setNoGainOnly(event.target.checked) }} /> No rating gain on credited work</label>
           </div>
         </div>
         {scouting.controls}
