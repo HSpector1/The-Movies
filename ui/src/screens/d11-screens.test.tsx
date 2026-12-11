@@ -79,6 +79,20 @@ describe('FoundingScreen — hire an initial roster, then found', () => {
     expect(within(screen.getByRole('table', { name: 'Founding applicants' })).getAllByRole('rowheader')).toHaveLength(foundingApplicantCards(star).length)
   })
 
+  it('keeps keyboard focus on a named receipt after a founding contract is signed', () => {
+    const seed = 'founding-keyboard-receipt'
+    const card = foundingApplicantCards(newGame(seed)).find(c => c.profile.role === 'actor')!
+    render(<FoundingHarness seed={seed} onFounded={() => {}} />)
+    const sign = screen.getByTestId(`founding-sign-${card.profile.id}-52`)
+    sign.focus()
+    fireEvent.click(sign)
+    const receipt = screen.getByRole('status')
+    expect(receipt).toHaveTextContent(card.profile.name)
+    expect(receipt).toHaveTextContent('52 weeks')
+    expect(receipt).toHaveTextContent('Recruitment fund')
+    expect(receipt).toHaveFocus()
+  })
+
   it('points to a longer affordable offer when the one-year founding bonus exceeds the fund', () => {
     const base = newGame('opening-affordable')
     const card = foundingApplicantCards(base).find(c => c.profile.role === 'actor')!

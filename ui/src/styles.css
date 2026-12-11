@@ -2217,7 +2217,7 @@ th.num {
 .founding-market .staff-table .linkish { display: block; }
 .founding-market .card h2 { margin: 0; }
 .founding-market .staff-table th, .founding-market .staff-table td { padding: 4px 7px; }
-.staff-review { display: block; margin-top: 3px; padding: 2px 7px; color: var(--accent); font-size: 12px; }
+.staff-review { display: block; min-height: 2rem; margin-top: 3px; padding: 3px 7px; color: var(--accent); font-size: .875rem; }
 .scouting-pair { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
 .scouting-controls { border-top: 1px solid var(--border); padding-top: 10px; }
 .staff-origin { display: block; color: var(--text-dim); font-size: 11px; font-weight: 450; }
@@ -2263,6 +2263,6 @@ th.num {
 .studio-star-title { display: inline-block; color: #f3cf78; background: #393021; border: 1px solid #947443; border-radius: .25rem; padding: .1rem .35rem; font-size: .72rem; font-weight: 700; white-space: nowrap; vertical-align: middle; }
 .star-milestone { color: var(--accent); }
 
-.first-film-lesson { margin: 5px 0; padding: 6px 10px; border-left: 2px solid var(--accent); color: var(--text); font-size: 13px; line-height: 1.45; }
+.first-film-lesson { margin: 5px 0; padding: 6px 10px; border-left: 2px solid var(--accent); color: var(--text); font-size: .9375rem; line-height: 1.45; }
 .first-film-lesson p { margin: 3px 0; }
-.tutorial-toggle { width: fit-content; padding: 3px 7px; font-size: 12px; }
+.tutorial-toggle { width: fit-content; min-height: 2rem; padding: 3px 7px; font-size: .875rem; }

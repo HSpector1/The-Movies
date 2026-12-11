@@ -9,7 +9,7 @@ import { StarTitle } from '../components/StarRecognition.tsx'
 // is 3 actors / 1 director / 1 writer / 1 craft. Every value shown comes from the adapter
 // — no salary/fee/OVR/percentile is computed in this component.
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type {
   GameState,
   CreativeRole,
@@ -111,6 +111,12 @@ export function FoundingScreen({
   const [sortKey, setSortKey] = useState<ApplicantSort>('ovr')
   const [filters, setFilters] = useState<FoundingFilters>(FOUNDING_FILTERS_NONE)
   const [filtersOpen, setFiltersOpen] = useState(false)
+  const [lastHire, setLastHire] = useState<{ id: string; name: string } | null>(null)
+  const receiptRef = useRef<HTMLParagraphElement>(null)
+  const signedContract = lastHire && state.contracts.find(contract => contract.talentId === lastHire.id)
+  useEffect(() => {
+    if (signedContract) receiptRef.current?.focus()
+  }, [signedContract?.talentId])
 
   const fund = foundingBudgetRemaining(state)
   const cash = selectCash(state)
@@ -145,12 +151,14 @@ export function FoundingScreen({
     scouting.reset()
   }
 
-  function sign(talentId: string, termWeeks: number) {
-    const out = signContractAction(state, talentId, termWeeks)
+  function sign(row: FoundingApplicantRow, termWeeks: number) {
+    const out = signContractAction(state, row.id, termWeeks)
     if (out.ok) {
       setError(null)
+      setLastHire({ id: row.id, name: row.name })
       onChange(out.next)
     } else {
+      setLastHire(null)
       setError(out.error)
     }
   }
@@ -434,6 +442,9 @@ export function FoundingScreen({
           </div>
         )}
 
+        <p role="status" ref={receiptRef} tabIndex={-1} className="staff-receipt">{lastHire && signedContract &&
+          `${lastHire.name} signed for ${signedContract.termWeeks} weeks. Bonus paid ${moneyExact(signedContract.signingBonus)}. Recruitment fund remaining ${moneyExact(fund)}.`}
+        </p>
         <div className="stack" data-testid={`founding-group-${tab}`}>
           {rows.length === 0 ? (
             <div className="empty" data-testid="founding-tab-empty">
@@ -491,7 +502,7 @@ function ApplicantCard({ row, fund, columns, onSign }: {
   row: FoundingApplicantRow
   fund: number
   columns: readonly ScoutingColumn[]
-  onSign: (talentId: string, termWeeks: number) => void
+  onSign: (applicant: FoundingApplicantRow, termWeeks: number) => void
 }) {
   const [review, setReview] = useState(false)
   const offers = row.card.employment.offerOptions
@@ -499,20 +510,20 @@ function ApplicantCard({ row, fund, columns, onSign }: {
   const lowestBonusTerm = offers.find(offer => offer.signingBonus === row.signingBonus)
   function signButton(offer: typeof offers[number]) {
     return <button type="button" className="staff-review" disabled={offer.signingBonus > fund}
-      onClick={() => onSign(row.id, offer.termWeeks)} data-testid={`founding-sign-${row.id}-${offer.termWeeks}`}>
+      aria-describedby={`founding-name-${row.id}`} onClick={() => onSign(row, offer.termWeeks)} data-testid={`founding-sign-${row.id}-${offer.termWeeks}`}>
       Sign {offer.termWeeks / 52} yr · {moneyExact(offer.signingBonus)} bonus
     </button>
   }
   return <tbody className="staff-row" data-testid={`founding-card-${row.id}`}>
     <tr>
-      <th scope="row"><h3>{row.name}</h3><StarTitle fame={row.fame} />
+      <th scope="row"><h3 id={`founding-name-${row.id}`}>{row.name}</h3><StarTitle fame={row.fame} />
         {row.signed ? <span className="tag fact" data-testid={`founding-signed-${row.id}`}>Signed</span> :
           first ? <>{signButton(first)}<small className="staff-origin">{moneyExact(offerObligation(first).total)} total</small></> :
           <small className="staff-origin">No offers available.</small>}
         {first && first.signingBonus > fund && <small className="staff-origin">{row.affordable && lowestBonusTerm
           ? `Review the ${lowestBonusTerm.termWeeks / 52}-year offer within your fund`
           : `Needs ${moneyExact(row.signingBonus - fund)} more in recruitment fund`}</small>}
-        <button type="button" className="linkish" aria-expanded={review} onClick={event => {
+        <button type="button" className="linkish" aria-describedby={`founding-name-${row.id}`} aria-expanded={review} onClick={event => {
           const region = event.currentTarget.closest('.staff-table-scroll')
           if (region && !review) region.scrollLeft = 0
           setReview(!review)
