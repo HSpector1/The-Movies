@@ -10,7 +10,7 @@ Updated December 10, 2026 by Codex.
 
 ## Qualification
 
-Chrome signed six founders and released *A Season of Archipelago*, production `prod-0002` at tick 10. The saved studio reopened at tick 11 with the film result and next screenplay action. The continuous regression is [first-movie-golden-path-v1](ui/e2e/first-movie-golden-path-v1.spec.ts). Four separate browser scenarios cover founding recovery, release on an existing first film and later careers. The full UI suite passed 2,836 checks, with five historical skips. The focused core suite passed 17.
+Chrome signed six founders and released *A Season of Archipelago*, production `prod-0002` at tick 10. The saved studio reopened at tick 11 with the film result and next screenplay action. The continuous fresh campaign passed in Chrome in 7.9 minutes with no browser errors. Its regression is [first-movie-golden-path-v1](ui/e2e/first-movie-golden-path-v1.spec.ts). Four separate browser scenarios cover founding recovery, release on an existing first film and later careers. The full UI suite passed 2,836 checks, with five historical skips. The focused core suite passed 17.
 
 Mac passed 1,009 EditMode and 21 PlayMode checks. A signed headless player reconnected during writing and after releasing *Under the Inheritance* in week 11. The engine executed 26 ordinary commands, including six signatures. Repeatable results are under `~/Studio-Roster/checks/first-film-ux/first-release-bx00xiwr` and `~/Studio-Roster/checks/first-movie-tutorial`. The user's personal campaign was separate.
 
@@ -21,8 +21,6 @@ Mac passed 1,009 EditMode and 21 PlayMode checks. A signed headless player recon
 3. **Expansion backlog.** The [owner rollout](docs/design/OWNER-ROLLOUT.md) indexes the Stars, TV, land, research and historical plans. D04b.2 and D04b.3 cover showrunner decisions and renewal terms. Q08–Q09 track unresolved simulation regressions. The last historical full-simulation run recorded 112 failures across 43 files. [Archived handoff](https://github.com/HSpector1/The-Movies/blob/f3f2192dc36fefcc3859cde6804d1bcef8f608c8/HANDOFF.md)
 
 Public `main` and `feature/staff-roster` move together from `~/Studio-Roster/engine`. Mac uses private `feature/staff-roster` in `~/Studio-Roster/unity`. Development checkouts for this delivery are `~/Studio-Roster/tutorial-web` and `~/Studio-Roster/tutorial-native`. Verify the owner identity before commits and inspect every outgoing commit before publishing.
-
-**Current qualification step.** The unprompted reload was also verified directly. The final fresh Chrome repeat is running. A foreground Mac click test stopped when the desktop became active, before sending a click. The attached-panel and real keyboard results stand. Publish the public changes after the Chrome rerun finishes.
 
 ## Auto snapshot
 
