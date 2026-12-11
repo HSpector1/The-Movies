@@ -4,6 +4,13 @@
 
 The [recovered Stars, TV and expansion plans](#recovered-stars-tv-and-expansion-plans) include the September talent academy, family label, broadcaster and later platform designs. Their original requirement registers survive on separate research branches. The [historical source index](#historical-source-index) records the earlier design archive still missing.
 
+## First movie and studio opening
+
+| ID | Status | Acceptance |
+| --- | --- | --- |
+| ON01 | In progress · guided first release | Start with an unsigned founding team, hire the required people, open the studio, commission and approve a script, cast, shoot, finish, commit the release and see the released title. The browser and Mac should open the proper desk and show what to do while waiting. Restore a save partway through. |
+| ON02 | Research and rollout plan in progress | Trace the original game's opening, identify one prebuilt building, establish how the player recruits and pays a builder and can afford the facilities needed to release a first film. Specify rollout, tests and treatment of older studios before changing a campaign default. |
+
 ## How to resume and update
 
 | Status | What the next agent can rely on |
