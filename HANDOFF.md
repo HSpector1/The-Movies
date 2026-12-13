@@ -1,12 +1,12 @@
 # Project Studio handoff
 
-Updated December 11, 2026 by Codex.
+Updated December 13, 2026 by Codex.
 
 ## Player release
 
 - **Hiring from the lot.** Open **Free agents**, select a job and sort the comparison. On Mac, founding offers now include every unfilled job that has an affordable 104-week contract. A Director or Writer can sign before the first Actor. Founding still requires three Actors, a Director, a Writer and a craft lead. A reserve Actor is optional. The operating roster uses the same one-click role controls.
-- **Desktop builds.** The owner identified **The Movies Reconstruction Lab** as the game shown to their brother around Thanksgiving. Its new desktop shortcut passed an isolated launch of the November 20 build with the original data. **The Movies** opens Project Studio with the new hiring features. Keep the two games and their saves available. Confirm the owner's preferred future gameplay target before moving work between projects.
-- **Mac release.** The signed 184-file candidate is queued for the next launch after the open player quits. Manifest `dfbab4fcc881c36380a65604c63ea8fc848b176662c3b2593c6b5f485c974136`. The install and rollback receipts are under `~/Studio-Roster/checks/hiring-alignment`. A playing studio can quit normally and reopen **The Movies** to take the update. The live profile remains `~/Studio-Roster/Release Player Profile`.
+- **Owner’s chosen game.** On December 13 the owner chose the Thanksgiving Godot Reconstruction Lab for expanded rosters, free agents, contracts, TV shows and the wider studio ideas. The desktop **The Movies Reconstruction Lab** opens that game. **The Movies** opens Project Studio. Each has its own saves. The [Reconstruction Lab expansion plan](https://github.com/HSpector1/the-movies-rea-research-20261014/blob/plan/reconstruction-studio-expansion/docs/development/reconstruction-studio-expansion.md) is the implementation handoff.
+- **Mac release.** The signed 184-file candidate was installed on December 13. Manifest `dfbab4fcc881c36380a65604c63ea8fc848b176662c3b2593c6b5f485c974136`. The install and rollback receipts are under `~/Studio-Roster/checks/hiring-alignment`. The live profile remains `~/Studio-Roster/Release Player Profile`.
 
 [Mac release source](https://github.com/HSpector1/project-studio-unity-visual-spike/commit/33a9617b8bd0fa763758b4868c5b3e382474ae79) · [Expansion rollout](docs/design/OWNER-ROLLOUT.md) · [Hiring guide](docs/design/STAFF-ROSTER.md) · [First-film walkthrough](docs/design/GAME-UI-REVIEW.md)
 
@@ -17,9 +17,10 @@ Updated December 11, 2026 by Codex.
 
 ## Pick up here
 
-1. **One-building start, ON02.** The [sourced plan](docs/design/ONE-BUILDING-START.md) reuses Administration as the single Staff Office. Start by exposing sparse versus established lots at campaign creation on both clients. Then qualify paid development, scenery, a mounted set, stage and post on starting land. The tested bridge route released in week 37 with cash above $8.86M. The plan covers default rollout and older saves.
-2. **Player feedback, H10 and UX01.** Compare two similarly rated actors, sign one, and revisit the roster. Check how easily a new player finds the Mac guide, then check Retina text size and VoiceOver. Use the task-based protocol in the [interface review](docs/design/GAME-UI-REVIEW.md).
-3. **Expansion backlog.** The [owner rollout](docs/design/OWNER-ROLLOUT.md) indexes the Stars, TV, land, research and historical plans. D04b.2 and D04b.3 cover showrunner decisions and renewal terms. Q08–Q09 track unresolved simulation regressions. The last historical full-simulation run recorded 112 failures across 43 files. [Archived handoff](https://github.com/HSpector1/The-Movies/blob/f3f2192dc36fefcc3859cde6804d1bcef8f608c8/HANDOFF.md)
+1. **First Lab release.** Follow the linked plan starting with a protected save and the Staff Office hiring/roster board. Test one paid hire through the actual lot and a cold reload. The Lab already starts with one Staff Office.
+2. **Project Studio reference, ON02.** The [sourced plan](docs/design/ONE-BUILDING-START.md) reuses Administration as the single Staff Office. It describes sparse and established starts for these clients. The tested bridge route released in week 37 with cash above $8.86M. The plan covers default rollout and older saves.
+3. **Player feedback, H10 and UX01.** Compare two similarly rated actors, sign one, and revisit the roster. Check how easily a new player finds the Mac guide, then check Retina text size and VoiceOver. Use the task-based protocol in the [interface review](docs/design/GAME-UI-REVIEW.md).
+4. **Expansion backlog.** The [owner rollout](docs/design/OWNER-ROLLOUT.md) indexes the Stars, TV, land, research and historical plans. D04b.2 and D04b.3 cover showrunner decisions and renewal terms. Q08–Q09 track unresolved simulation regressions. The last historical full-simulation run recorded 112 failures across 43 files. [Archived handoff](https://github.com/HSpector1/The-Movies/blob/f3f2192dc36fefcc3859cde6804d1bcef8f608c8/HANDOFF.md)
 
 Public `main` and `feature/staff-roster` move together from `~/Studio-Roster/engine`. Mac uses private `feature/staff-roster` in `~/Studio-Roster/unity`. Development checkouts for this delivery are `~/Studio-Roster/tutorial-web` and `~/Studio-Roster/tutorial-native`. Verify the owner identity before commits and inspect every outgoing commit before publishing.
 

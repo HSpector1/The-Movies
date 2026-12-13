@@ -1,8 +1,22 @@
 # Project Studio owner rollout and implementation tracker
 
-**December 11, 2026.** Start a studio, discover people, make pictures with them, and see what happens to their careers, the lot and the films over decades. This tracker covers the working game and the full expansion program the owner requested, including previously parked features. The immediate delivery is a no-drag roster and free-agent market, continuous prospect supply and a usable Research Laboratory. The first six milestones below connect that work to an ordinary long-running campaign. [Staff directory and design sources](STAFF-ROSTER.md) · [Original success blueprint](../../PROJECT-STUDIO-SUCCESS-BLUEPRINT.md) · [Parity plan](../../THE-MOVIES-PARITY-MASTER-PLAN.md)
+**December 13, 2026.** Start a studio, discover people, make pictures with them, and see what happens to their careers, the lot and the films over decades. This tracker covers the working game and the full expansion program the owner requested, including previously parked features. The immediate delivery is a no-drag roster and free-agent market, continuous prospect supply and a usable Research Laboratory. The first six milestones below connect that work to an ordinary long-running campaign. [Staff directory and design sources](STAFF-ROSTER.md) · [Original success blueprint](../../PROJECT-STUDIO-SUCCESS-BLUEPRINT.md) · [Parity plan](../../THE-MOVIES-PARITY-MASTER-PLAN.md)
 
 The [recovered Stars, TV and expansion plans](#recovered-stars-tv-and-expansion-plans) include the September talent academy, family label, broadcaster and later platform designs. Their original requirement registers survive on separate research branches. The [historical source index](#historical-source-index) records the earlier design archive still missing.
+
+## Delivering the ideas in Reconstruction Lab
+
+The owner chose the Thanksgiving Godot game on December 13. The [Reconstruction Lab expansion plan](https://github.com/HSpector1/the-movies-rea-research-20261014/blob/plan/reconstruction-studio-expansion/docs/development/reconstruction-studio-expansion.md) specifies that game's milestones, contributors and playable acceptance checks. The rows below this map retain the original Project Studio evidence, including partial work and open decisions. A Lab milestone earns its own result in a packaged Godot playthrough. Its one-building start and staffed Laboratory already exist.
+
+| Lab delivery | Existing requirements to carry forward |
+| --- | --- |
+| Protected saves and a dependable desktop package | Q01–Q09, UX01. Preserve the original Lab mode, profiles and captured films. |
+| Free Agents, My Studio and contracts | H01–H05, H10, P01–P11, P19. Compare talent and trades, sign the displayed person, review progress and manage retention or dismissal on the lot. |
+| One-building opening and first picture | ON02, F01–F05, L01. Follow both the supplied script and a newly hired writer’s original film through release. |
+| New people, crossovers and Star careers | P01a–c, P08–P09, P18–P22a. Preserve continuing intake, earned fame above 70, scoutable skills, biography, extra-to-lead progression, academy and mentoring. |
+| Ground, buildings, science and technology | H06–H08, L01–L07, L04a, T01–T10. Paid expansion and working research come first, with later eras and commercialization tracked separately. |
+| TV pilot, season and renewal | D03, D04a–c including D04b.1–3. Use physical production, contracts and shared capacity. Prove paid delivery, episode scheduling, actual airing, audience, cast decisions and renewal. D08–D11 cover later family labels, cross-media work and outlet ownership. |
+| Remaining studio, industry and creator work | Preserve the complete P, F, L, T, A, I, D, E and Q registers below, including personal lives, markets and empire, awards, the film library, franchises, location production, authorship, sandbox and the historical source gaps. Select each follow-on by the player decision it adds. |
 
 ## First movie and studio opening
 
